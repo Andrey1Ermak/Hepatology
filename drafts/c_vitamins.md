@@ -57,3 +57,6 @@
 
 ### 05-06 · PFIC VI: BRIC and intrahepatic cholestasis of pregnancy (synced 2026-11-26)
 - **Episodic cholestasis (BRIC):** during an attack — parenteral vitamin K if INR raised, check vitamins A, D, E; calories and MCT if steatorrheic (lesson 05-06 slide 12; expert practice). Long attacks (months) behave like chronic cholestasis for vitamin dosing; stop when the attack resolves (TODO(verify) — no source on duration).
+
+### 05-08 · PFIC VIII: IBAT inhibitors in PFIC (synced 2026-11-28)
+- **IBAT inhibitors raise vitamin loss (FDA class labeling 2025 — VERIFIED, warning on bleeding from fat-soluble vitamin deficiency):** measure A, D, E and INR at baseline and during treatment; replace vitamin K and act on any bleed (lesson slide 17). Adds weight to debt item 1 (register Livmarli/Bylvay labels). No new doses.

@@ -63,3 +63,6 @@ Main home is `hps_poph` (32); here only the link from portal hypertension to the
 
 ### 05-05 · PFIC V: the new genes (synced 2026-11-25)
 - **High GGT + patent ducts + big spleen/varices:** ZFYVE19 (ciliopathy, ductal plate malformation/CHF pattern; Luan 2021: 9 of 25 undiagnosed high-GGT children, all with PH, 4 transplanted for GI bleeding — TODO(verify)) and KIF12 (PH; transplants at 10 mo and 6 y — Maddirevula 2019, TODO(verify)) → genetics alongside ABCB4, DCDC2, fibrocystic genes; renal ultrasound; portal hypertension, not cholestasis, drives the plan (lesson slide 12). Diversion has no role for PH.
+
+### 05-08 · PFIC VIII: IBAT inhibitors in PFIC (synced 2026-11-28)
+- **Before and during an IBAT inhibitor (slide 17):** check for portal hypertension (spleen, platelets, varices history); prior or active decompensation — variceal bleed, ascites, encephalopathy — is an FDA contraindication since 2025 (VERIFIED, FDA notice 27 Jun 2025); stop permanently if it occurs. → pitfall at build.

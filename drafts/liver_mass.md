@@ -56,3 +56,6 @@ BA is a model for malignancy in a cholestatic, cirrhotic native liver; every num
 
 ### 05-07 · PFIC VII: diagnosing PFIC — IHC, EM, genetics, NAPPED (synced 2026-11-27)
 - Repeats the 05-03 numbers (NAPPED HCC by 15 y 4% / 7% / 34% in BSEP1/2/3; Strautnieks 38% vs 10% for HCC or cholangiocarcinoma, RR 3.7) — no new figure. New: no HCC among 130 NAPPED FIC1 patients (van Wessel 2021 — TODO(verify)), and "HCC after diversion 3% vs 7%, p = 0.32" (= 2/61 vs 13/180 in the 05-03 entry). Surveillance interval: expert practice, no trial (lesson slide 13).
+
+### 05-08 · PFIC VIII: IBAT inhibitors in PFIC (synced 2026-11-28)
+- **IBAT inhibitor does not change cancer surveillance in BSEP deficiency (slides 16, 20):** the tumour risk follows the genotype, not the itch; keep ultrasound + AFP on drug. No new figure.

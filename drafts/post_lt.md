@@ -124,3 +124,7 @@ Lesson sources: Yanagi 2026 (Vanguard LDLT, Pediatr Transplant 30:e70426, n = 49
 
 ### 05-05 · PFIC V: the new genes (synced 2026-11-25)
 - **Gene-specific post-LT problem list (slide 17; "which organs besides the liver express it?"):** FXR (NR1H4) — progressive graft steatosis and mild persistent test abnormalities in both survivors (gut FXR absent; Gomez-Ospina 2016 — TODO(verify)); MYO5B — MVID diarrhea persists or worsens, consider intestinal/combined planning; TJP2 — image for HCC before listing, sample explant, no immune recurrence described (unlike BSEP); USP53 — hearing loss continues → audiology follow-up; ZFYVE19/KIF12 — ciliopathy → check kidneys.
+
+### 05-08 · PFIC VIII: IBAT inhibitors in PFIC (synced 2026-11-28)
+- **FIC1 after transplant (slide 13):** odevixibat off label for graft diarrhea and steatosis — 9 recipients, median 13 months: diarrhea and function improved in most, steatosis in 3 of 5 (JPGN 2025;81:1410–21 — TODO(verify)). EASL 2024: medical or surgical interruption of the enterohepatic circulation — weak recommendation (already in this Inbox from 05-02).
+- **BSEP after transplant:** antibody-mediated recurrence remains the main post-LT burden (slide 18; already in Inbox 05-03).

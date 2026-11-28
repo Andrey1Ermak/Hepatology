@@ -103,3 +103,7 @@
 ### 05-02 · PFIC II: FIC1 deficiency (ATP8B1) (synced 2026-11-22)
 - **Published 2026-11-22:** "When the gene changes the plan" → item "ATP8B1, both copies (FIC1 deficiency)": number of truncating variants does not predict native liver survival (NLS at 10 y 67/41/59% by 0/1/2 truncating variants, NS; 44% at 18 y — van Wessel 2021, abstract verified Europe PMC 33666275); transplant resolves cholestasis, not the extrahepatic disease, + pre-transplant counseling line (Bull 2018, abstract verified Europe PMC 29761168). plan.json block 5 day 2 → ref_genetics. Not published (reviewer): "genotype does not set prognosis" in general — specific variants (p.I661T mild, p.G308V severe) do track severity.
 - Not published: founder variants (p.G308V, p.D554N, p.I661T — Klomp 2004 TODO(verify)); heterozygous carriers and ICP (→ chol_low_ggt build).
+
+### 05-08 · PFIC VIII: IBAT inhibitors in PFIC (synced 2026-11-28)
+- **Genotype → IBAT response (slides 3, 12):** truncating ABCB11 (BSEP3) — no substrate; US labels: odevixibat "may not be effective", maralixibat "not recommended"; EU (maralixibat, Livmarli): BSEP3 "not expected to respond" (TODO(verify) wording in current labels — debt item 4). Consistent with the published Felzen 2023 line ("an IBAT inhibitor is unlikely to help") — no change needed.
+- **Phase before predicting (slide 20 trap):** starting a drug without phasing leaves a child with two truncating alleles waiting months for a drug that cannot work → supports the existing "parents in the same request" point (→ publish at build of chol_low_ggt).

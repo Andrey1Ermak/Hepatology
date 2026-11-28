@@ -48,3 +48,6 @@ Built 2026-11-05 (Day 20) → `Content/Cards/inr_prolonged.json`, `Pathways/inr_
 
 ### 05-06 · PFIC VI: BRIC and intrahepatic cholestasis of pregnancy (synced 2026-11-26)
 - **BRIC attack:** INR rises from vitamin K malabsorption (fat malabsorption during cholestasis), corrected by parenteral vitamin K; trap — coagulopathy first found at a procedure (lesson 05-06 slides 6, 18). Already covered by the vitamin K trial logic of the card; at the next synthesis consider a cause line "episodic low-GGT cholestasis (BRIC)" beside PFIC. → publish at synthesis (not a safety change: the card already says to test the vitamin K response).
+
+### 05-08 · PFIC VIII: IBAT inhibitors in PFIC (synced 2026-11-28)
+- **IBAT inhibitor as a cause of vitamin K–deficient INR (FDA class labeling 2025 — VERIFIED bleeding warning):** a child with PFIC or ALGS on odevixibat or maralixibat with a new high INR or bleeding → parenteral vitamin K, check A/D/E. → add to the vitamin K–deficiency causes at the next pass (not a correction: the published card covers cholestatic malabsorption).
