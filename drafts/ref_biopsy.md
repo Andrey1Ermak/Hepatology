@@ -47,3 +47,8 @@ Reference card C (task: day 22). Inbox is filled by daily lesson sync (§3.4).
 
 ### 04-14 · Block 4 synthesis (synced 2026-11-20)
 - **Published 2026-11-20 (D-2026-11-20-1):** "Who bleeds" — Lykavieris 2003 (38/174, 22%, normal median platelets and PT, 8 bleeding deaths, 1 after needle biopsy; abstract verified); ARC split into its own line. Still open: paucity threshold conflict (0.9 vs 0.5), duct-count metrics, DILIN prognosis indication — at card 3/26 build.
+
+## Applied 2026-11-28 — AASLD 2026 EXPO (library note aasld_2026_expo_biopsy)
+- AASLD 2009 → AASLD 2026 EXPO everywhere (supersedes). ≥ 11 portal tracts kept; core > 1.5 cm; ≥ 16 G percutaneous / ≥ 19 G transjugular; no INR or platelet threshold; transjugular from ~8–10 kg; sucrose + local in infants (expert opinion); severe pain = strongest warning of a major complication, merged into the observation note (adult data); infant cores shorter — count tracts. Throw length held back (below). D-2026-11-28-1.
+- Not published: EUS-guided biopsy in children (limited data); 1/50,000 sampling fraction; expert pathology review statements (→ next pass "what to ask the pathologist"); sickle cell / amyloidosis bleeding risk (adult).
+- Held back (review blocking 2026-11-28): automated throw length by size — AASLD 2026 text (1 cm < 3 kg; 2 cm 3–20 kg; 3 cm ≥ 2 y / 20 kg) vs its Table 4 (1 cm < 2.5 kg; 2 cm 2.5–15 kg; 3 cm > 15 kg) disagree; publish only if a second pediatric source settles it.

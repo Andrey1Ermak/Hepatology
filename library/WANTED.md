@@ -3,13 +3,12 @@
 > Файл генерируется командой `python3 tools/library.py render` из `library/catalog.json` — руками не править.
 > Как отдать документ — `library/README.md`. Коротко: положи PDF в `library/inbox/` (имя любое) и скажи Claude Code в проекте `/library`.
 
-**Нужно:** 0 (P1: 0, P2: 0, P3: 0) · **Получено, ждёт конспекта:** 0 · **Конспект готов:** 12 · **Учтено в приложении:** 4
+**Нужно:** 0 (P1: 0, P2: 0, P3: 0) · **Получено, ждёт конспекта:** 0 · **Конспект готов:** 11 · **Учтено в приложении:** 5
 
 ## Конспект готов — ждёт внесения в приложение
 
 - `aap_2025_ba_primary_care` · Harpavat S et al. Guidance for the Primary Care Provider in Identifying Infants With Biliary Atresia by 2-4 Weeks of Life: Clinical Report (AAP). Pediatrics 2025;155:e2024070077 — [конспект](notes/aap_2025_ba_primary_care.md) · 2026-11-24
 - `aasld_2025_masld_peds` · Xanthakos SA et al. AASLD Practice Statement on pediatric MASLD. Hepatology 2025;82:1352-1394 — [конспект](notes/aasld_2025_masld_peds.md) · 2026-11-21
-- `aasld_2026_expo_biopsy` · Verna EC et al. AASLD EXPO: Liver biopsy. Hepatology 2026 — [конспект](notes/aasld_2026_expo_biopsy.md) · 2026-11-21
 - `aasld_ast_naspghan_2026_lt_eval` · Martinez M et al. AASLD/AST/NASPGHAN Practice Guideline on pediatric liver transplantation: candidate evaluation. Hepatology 2026 — [конспект](notes/aasld_ast_naspghan_2026_lt_eval.md) · 2026-11-21
 - `baveno_viii_2026` · Baveno VIII Faculty. Baveno VIII — Advancing consensus in portal hypertension. J Hepatol 2026;85:993-1018 — [конспект](notes/baveno_viii_2026.md) · 2026-11-21
 - `easl_2025_vascular` · EASL Clinical Practice Guidelines on vascular diseases of the liver. J Hepatol 2026;84:399-456 — [конспект](notes/easl_2025_vascular.md) · 2026-11-24
@@ -23,6 +22,7 @@
 ## Учтено в приложении
 
 - `aap_2022_hyperbili` · Kemper AR et al. Clinical Practice Guideline Revision: Management of Hyperbilirubinemia in the Newborn Infant 35 or More Weeks of Gestation (AAP). Pediatrics 2022;150:e2022058859 — [конспект](notes/aap_2022_hyperbili.md) · 2026-11-21
+- `aasld_2026_expo_biopsy` · Verna EC et al. AASLD EXPO: Liver biopsy. Hepatology 2026 — [конспект](notes/aasld_2026_expo_biopsy.md) · 2026-11-28
 - `colantonio_2012_caliper` · Colantonio DA et al. Closing the gaps in pediatric laboratory reference intervals: a CALIPER database of 40 biochemical markers. Clin Chem 2012;58:854-868 — [конспект](notes/colantonio_2012_caliper.md) · 2026-11-26
 - `iorio_2005` · Iorio R et al. Hypertransaminasemia in childhood as a marker of genetic liver disorders. J Gastroenterol 2005;40:820-826 — [конспект](notes/iorio_2005.md) · 2026-11-27
 - `naspghan_espghan_2017_nc` · Fawaz R et al. Guideline for the Evaluation of Cholestatic Jaundice in Infants (NASPGHAN/ESPGHAN). JPGN 2017;64:154-168 — [конспект](notes/naspghan_espghan_2017_nc.md) · 2026-11-21
