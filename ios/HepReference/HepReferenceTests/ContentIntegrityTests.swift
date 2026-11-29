@@ -378,6 +378,108 @@ final class ContentIntegrityTests: XCTestCase {
         }
     }
 
+    /// On a card with an age switch, LabNormsBlockView highlights the rows of
+    /// the chosen age through each band's `AgeBand`. A finer band that
+    /// straddles an `AgeBand` boundary (CALIPER "15 d–11 mo" holds days of
+    /// `neo`) would light up for the wrong age, so every band shown there
+    /// must lie wholly inside the `AgeBand` it names (D-2026-11-28-2).
+    func testLabNormsOnAgeSwitchCardsStayInsideTheirAgeBand() throws {
+        let labs = try registry("labs", as: [LabTest].self)
+        let byID = Dictionary(labs.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+        for card in try allCards() {
+            let hasAgeSwitch = card.blocks.contains {
+                if case .ageSwitch = $0 { return true } else { return false }
+            }
+            guard hasAgeSwitch else { continue }
+            for block in card.blocks {
+                guard case .labNorms(let b) = block else { continue }
+                for id in b.analytes {
+                    for band in byID[id]?.bands ?? [] {
+                        let problem = Self.ageBoundaryProblem(band)
+                        XCTAssertNil(problem, "\(card.id) · \(id): \(problem ?? "")")
+                    }
+                }
+            }
+        }
+    }
+
+    /// The guard above is not vacuous: it flags straddling labels such as
+    /// the CALIPER ones and a mis-assigned `within`, and passes whole and
+    /// contained ones. It also flags a real straddling band in labs.json, so
+    /// the parser stays tied to the bundled label format.
+    func testAgeBoundaryCheckFlagsStraddlingBands() throws {
+        let alp = try XCTUnwrap(try registry("labs", as: [LabTest].self).first { $0.id == "alp" })
+        let infancy = try XCTUnwrap(alp.bands.first { $0.age == "15 d\u{2013}11 mo" })
+        XCTAssertNotNil(Self.ageBoundaryProblem(infancy), "CALIPER 15 d–11 mo starts inside neo")
+
+        func band(_ age: String, _ within: AgeBand?) -> LabBand {
+            LabBand(age: age, within: within, sex: nil, low: nil, high: 1, source: "x")
+        }
+        XCTAssertNotNil(Self.ageBoundaryProblem(band("15 d–11 mo", .infant)))
+        XCTAssertNotNil(Self.ageBoundaryProblem(band("7–11 y", .child)))
+        XCTAssertNotNil(Self.ageBoundaryProblem(band("10–12 y", .teen)))
+        XCTAssertNotNil(Self.ageBoundaryProblem(band("1–2 y", .infant)))
+        XCTAssertNotNil(Self.ageBoundaryProblem(band("about 2 weeks", .neo)), "unreadable label must fail")
+        XCTAssertNil(Self.ageBoundaryProblem(band("child", nil)))
+        XCTAssertNil(Self.ageBoundaryProblem(band("Day 3", .neo)))
+        XCTAssertNil(Self.ageBoundaryProblem(band("0–14 d", .neo)))
+        XCTAssertNil(Self.ageBoundaryProblem(band("22–28 d", .neo)))
+        XCTAssertNil(Self.ageBoundaryProblem(band("29–45 d", .infant)))
+        XCTAssertNil(Self.ageBoundaryProblem(band("6–12 mo", .infant)))
+        XCTAssertNil(Self.ageBoundaryProblem(band("1–10 y", .child)))
+        XCTAssertNil(Self.ageBoundaryProblem(band("12–18 y", .teen)))
+    }
+
+    /// Age in days, half-open: neo 0–28 d, infant 29 d to the 1st birthday,
+    /// child 1–10 y, teen 11–18 y (CLAUDE.md §5.1).
+    private static func dayRange(of age: AgeBand) -> Range<Double> {
+        switch age {
+        case .neo: 0..<29
+        case .infant: 29..<365
+        case .child: 365..<(11 * 365)
+        case .teen: (11 * 365)..<(19 * 365)
+        }
+    }
+
+    /// Reads a finer label as a half-open range of days. "A–B y" runs to the
+    /// (B+1)th birthday, "A–B d" through day B, "A–B mo" through month B
+    /// except that "12 mo" means the first birthday; "Day N" is one day.
+    /// Nil when the label is not one of these forms.
+    private static func dayRange(of label: String) -> Range<Double>? {
+        let text = label.replacingOccurrences(of: "\u{2013}", with: "-")
+        let unit: [String: Double] = ["d": 1, "mo": 365.0 / 12, "y": 365]
+        func end(_ value: Double, _ u: String) -> Double {
+            u == "mo" && value == 12 ? 365 : (value + 1) * unit[u]!
+        }
+        if let m = text.wholeMatch(of: #/Day (\d+)/#), let n = Double(m.1) {
+            return n..<(n + 1)
+        }
+        if let m = text.wholeMatch(of: #/(\d+)-(\d+) (d|mo|y)/#),
+           let a = Double(m.1), let b = Double(m.2), let u = unit[String(m.3)], a <= b {
+            return (a * u)..<end(b, String(m.3))
+        }
+        if let m = text.wholeMatch(of: #/(\d+) (d|mo|y)-(\d+) (d|mo|y)/#),
+           let a = Double(m.1), let ua = unit[String(m.2)], let b = Double(m.3) {
+            let lower = a * ua, upper = end(b, String(m.4))
+            return lower < upper ? lower..<upper : nil
+        }
+        return nil
+    }
+
+    /// Why a band would highlight for the wrong age, or nil when it fits.
+    private static func ageBoundaryProblem(_ band: LabBand) -> String? {
+        if AgeBand(rawValue: band.age) != nil { return nil }
+        guard let within = band.within else { return "\"\(band.age)\" has no \"within\"" }
+        guard let range = dayRange(of: band.age) else {
+            return "cannot read age label \"\(band.age)\" (use \"Day N\", \"A–B d|mo|y\" or \"A d–B mo\")"
+        }
+        let outer = dayRange(of: within)
+        guard range.lowerBound >= outer.lowerBound, range.upperBound <= outer.upperBound else {
+            return "\"\(band.age)\" crosses the edge of \(within.rawValue)"
+        }
+        return nil
+    }
+
     /// Every lab band has an age that resolves to an `AgeBand`, no two
     /// bands of one analyte share an age label and sex (two rows for the
     /// same age with conflicting limits), no limit is negative, and every
