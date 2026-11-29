@@ -288,3 +288,6 @@ Card not built yet (trigger: lesson 05-14). Inbox is filled by daily lesson sync
 ### 05-08 · PFIC VIII: IBAT inhibitors in PFIC (synced 2026-11-28)
 - **Low-GGT infant, genetics pending (slide 22):** lesson scenario "consider starting a licensed drug" rests on McKiernan 2024 only (industry-funded opinion) → keep as DIFFERS, not standard (same as 05-07 row). Vitamins, MCT and itch control do not wait.
 - **Decompensation contraindication (FDA 2025 — VERIFIED)** applies to ALGS use as well (already a pitfall in the 04-08 Inbox) — no new item.
+
+### 05-09 · PFIC IX: Surgery in PFIC (synced 2026-11-29)
+- **Infant with low-GGT cholestasis and a diversion question:** genotype class and fibrosis stage first (slides 16, 20); NAPPED median age at diversion 2.3 y (TODO(verify)) → surgery is rarely an infant decision (team inference); in the 3–12 month card point to chol_low_ggt rather than adding a surgery branch.

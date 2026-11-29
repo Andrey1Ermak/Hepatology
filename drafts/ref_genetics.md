@@ -107,3 +107,6 @@
 ### 05-08 · PFIC VIII: IBAT inhibitors in PFIC (synced 2026-11-28)
 - **Genotype → IBAT response (slides 3, 12):** truncating ABCB11 (BSEP3) — no substrate; US labels: odevixibat "may not be effective", maralixibat "not recommended"; EU (maralixibat, Livmarli): BSEP3 "not expected to respond" (TODO(verify) wording in current labels — debt item 4). Consistent with the published Felzen 2023 line ("an IBAT inhibitor is unlikely to help") — no change needed.
 - **Phase before predicting (slide 20 trap):** starting a drug without phasing leaves a child with two truncating alleles waiting months for a drug that cannot work → supports the existing "parents in the same request" point (→ publish at build of chol_low_ggt).
+
+### 05-09 · PFIC IX: Surgery in PFIC (synced 2026-11-29)
+- **Genotype before any diversion (slides 16, 20):** BSEP3 and one common + one truncating allele gain little from surgery (Felzen 2023: after diversion NLS at 10 y 27% BSEP1/3, 92% BSEP1/1, 14% BSEP3/3 — abstract; the published line gives NLS at age 10, consistent); published low-GGT line corrected 2026-11-29: "no surgery" → "no Kasai" (diversion is surgery); NAPPED FIC1: number of truncating variants does not predict outcome (van Wessel 2021 — already published) → no change needed. Supports "phase alleles before surgery" at build of chol_low_ggt.

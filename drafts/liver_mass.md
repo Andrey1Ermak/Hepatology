@@ -59,3 +59,6 @@ BA is a model for malignancy in a cholestatic, cirrhotic native liver; every num
 
 ### 05-08 · PFIC VIII: IBAT inhibitors in PFIC (synced 2026-11-28)
 - **IBAT inhibitor does not change cancer surveillance in BSEP deficiency (slides 16, 20):** the tumour risk follows the genotype, not the itch; keep ultrasound + AFP on drug. No new figure.
+
+### 05-09 · PFIC IX: Surgery in PFIC (synced 2026-11-29)
+- **Tumour surveillance does not stop after diversion (slide 11; EASL 2024 — already published in ref_genetics):** ultrasound + AFP every 3 months with two truncating alleles, every 3–6 months with missense, even after a good surgical response. HCC by age 15: 4% BSEP1, 7% BSEP2, 34% BSEP3 (van Wessel 2020 — VERIFIED, abstract; already published in ref_genetics). Lesson figure HCC 2/61 after diversion vs 13/180 without (P = 0.32, not significant) — TODO(verify) full text; Bull 2018: 3 HCCs after PEBD, all with p.E297G (TODO(verify)). → pitfall at build: "A good itch response is not a reason to stop AFP + ultrasound".

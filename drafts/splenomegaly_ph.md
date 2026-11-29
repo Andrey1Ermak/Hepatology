@@ -66,3 +66,6 @@ Main home is `hps_poph` (32); here only the link from portal hypertension to the
 
 ### 05-08 · PFIC VIII: IBAT inhibitors in PFIC (synced 2026-11-28)
 - **Before and during an IBAT inhibitor (slide 17):** check for portal hypertension (spleen, platelets, varices history); prior or active decompensation — variceal bleed, ascites, encephalopathy — is an FDA contraindication since 2025 (VERIFIED, FDA notice 27 Jun 2025); stop permanently if it occurs. → pitfall at build.
+
+### 05-09 · PFIC IX: Surgery in PFIC (synced 2026-11-29)
+- **PFIC with portal hypertension or cirrhosis → transplant assessment, not diversion (slide 16; Melter 2000 — benefit in non-cirrhotic children; EASL 2024):** check spleen, platelets, elastography before any diversion referral. → pitfall at build.

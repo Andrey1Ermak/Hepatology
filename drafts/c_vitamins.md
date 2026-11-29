@@ -60,3 +60,6 @@
 
 ### 05-08 · PFIC VIII: IBAT inhibitors in PFIC (synced 2026-11-28)
 - **IBAT inhibitors raise vitamin loss (FDA class labeling 2025 — VERIFIED, warning on bleeding from fat-soluble vitamin deficiency):** measure A, D, E and INR at baseline and during treatment; replace vitamin K and act on any bleed (lesson slide 17). Adds weight to debt item 1 (register Livmarli/Bylvay labels). No new doses.
+
+### 05-09 · PFIC IX: Surgery in PFIC (synced 2026-11-29)
+- **Before and after biliary diversion (slide 18; synthesis, Expert opinion):** vitamins A, D, E, K and INR before surgery and on follow-up; external stoma also loses water, sodium and bicarbonate — this is fluid/electrolyte care, not a vitamin dose → no new doses.

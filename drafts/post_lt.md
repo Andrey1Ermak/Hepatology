@@ -128,3 +128,8 @@ Lesson sources: Yanagi 2026 (Vanguard LDLT, Pediatr Transplant 30:e70426, n = 49
 ### 05-08 · PFIC VIII: IBAT inhibitors in PFIC (synced 2026-11-28)
 - **FIC1 after transplant (slide 13):** odevixibat off label for graft diarrhea and steatosis — 9 recipients, median 13 months: diarrhea and function improved in most, steatosis in 3 of 5 (JPGN 2025;81:1410–21 — TODO(verify)). EASL 2024: medical or surgical interruption of the enterohepatic circulation — weak recommendation (already in this Inbox from 05-02).
 - **BSEP after transplant:** antibody-mediated recurrence remains the main post-LT burden (slide 18; already in Inbox 05-03).
+
+### 05-09 · PFIC IX: Surgery in PFIC (synced 2026-11-29)
+- **FIC1 after transplant (slide 14; Bull 2018 — direction VERIFIED in abstract: steatosis, diarrhea and/or pancreatic disease common after transplant, poor growth often persists):** lesson figures diarrhea 17/21, graft steatosis 19/21, pancreatic disease 8/20, height > 3rd centile 35% vs 88% in BSEP — TODO(verify) Bull full text (open access). Systematic review: ~50% of PFIC1 recipients develop diarrhea and steatosis; diarrhea after LT predicts steatosis (Hepatology Communications 2023 meta-analysis, PMID 37756114 — abstract VERIFIED; diversion pooled efficacy n = 8 only → Limited data).
+- **Total biliary diversion at or after transplant in FIC1:** case reports; EASL 2024 recommends medical or surgical interruption of the circulation (not total diversion specifically), weak — TODO(verify) LoE at build → "consider", not standard.
+- **Reversal of a stoma (slide 11):** 5 of 6 NAPPED closures were followed by transplant (TODO(verify) full text) → a child referred for closure is a transplant-assessment patient.
