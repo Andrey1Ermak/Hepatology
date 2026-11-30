@@ -1,14 +1,18 @@
 name: Daily autonomous run
 
 # Runs every day on a GitHub-hosted Mac, independent of the author's computer.
-# 11:00 UTC = 07:00 New York (summer) / 06:00 (winter). GitHub may start
-# scheduled jobs hours late, or fail to give them a Mac at all. The 15:00 and
-# 19:00 UTC runs are backups: the gate job skips them once today's report exists.
+# Times avoid the top of the hour (GitHub's busiest moment for scheduled jobs,
+# which it delays by hours or drops) and US/European working hours.
+# 07:41 UTC = 02:41 New York (winter) / 03:41 (summer): after the nightly lesson
+# lands in reading-final (~01:15 New York), while GitHub is quietest.
+# 10:23, 13:17 and 17:53 UTC are backups: the gate job skips them once today's
+# report exists.
 on:
   schedule:
-    - cron: "0 11 * * *"
-    - cron: "0 15 * * *"
-    - cron: "0 19 * * *"
+    - cron: "41 7 * * *"
+    - cron: "23 10 * * *"
+    - cron: "17 13 * * *"
+    - cron: "53 17 * * *"
   workflow_dispatch:
     inputs:
       mode:
