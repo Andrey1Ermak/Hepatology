@@ -16,10 +16,12 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "normal or dry-run"
+        # auto = external daily trigger (cron-job.org): same as normal, but the
+        # gate skips it when today's report already exists, like a scheduled run.
+        description: "normal, dry-run or auto"
         default: normal
         type: choice
-        options: [normal, dry-run]
+        options: [normal, dry-run, auto]
 
 permissions:
   contents: write
@@ -42,7 +44,7 @@ jobs:
       - id: check
         run: |
           SHOULD_RUN=true
-          if [ "${{ github.event_name }}" = "schedule" ]; then
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.mode }}" = "auto" ]; then
             if gh api "repos/${{ github.repository }}/contents/reports/$(date +%Y-%m-%d).md?ref=main" --silent 2>/dev/null; then
               echo "::notice title=Skipped::Report for $(date +%Y-%m-%d) already exists"
               SHOULD_RUN=false
@@ -121,6 +123,7 @@ jobs:
         run: |
           set +e -o pipefail
           MODE="${{ inputs.mode || 'normal' }}"
+          [ "$MODE" = "auto" ] && MODE=normal
           PROMPT="$(cat automation/DAILY_RUN.md)"
           if [ "$MODE" = "dry-run" ]; then
             PROMPT+=$'\n\n---\n**DRY RUN.** Выполни только фазы 1 и 2. Ничего не меняй: никаких правок файлов, коммитов, push и --done у синхронизации. В конце выведи план дня в формате фазы 2.'
