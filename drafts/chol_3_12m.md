@@ -291,3 +291,9 @@ Card not built yet (trigger: lesson 05-14). Inbox is filled by daily lesson sync
 
 ### 05-09 · PFIC IX: Surgery in PFIC (synced 2026-11-29)
 - **Infant with low-GGT cholestasis and a diversion question:** genotype class and fibrosis stage first (slides 16, 20); NAPPED median age at diversion 2.3 y (TODO(verify)) → surgery is rarely an infant decision (team inference); in the 3–12 month card point to chol_low_ggt rather than adding a surgery branch.
+
+### 05-10 · PFIC X: Transplantation in PFIC (synced 2026-12-01)
+- Counselling frame for PFIC children reaching listing in infancy: transplant fixes the hepatocyte, not the gut (FIC1) or immune tolerance (BSEP3). Details → post_lt, chol_low_ggt Inbox 05-10.
+
+### 05-11 · PFIC XI: Bile acid synthesis disorders (synced 2026-12-01)
+- Late-presenting 3β-HSD deficiency: chronic hepatitis, rickets, vitamin K bleeding, malabsorption beyond infancy → urine bile acids at any age (lesson slide 8). CYP7B1 — severe infantile cholestasis/liver failure. Normal-GGT + low serum bile acids + no itch triad → urine MS before UDCA. Details → chol_low_ggt Inbox 05-11.

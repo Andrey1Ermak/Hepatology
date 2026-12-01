@@ -1,7 +1,7 @@
 {
   "id": "alt_elevated",
   "title": "Elevated Transaminases",
-  "code": "AASLD 2025 · SEGHNP 2022 · ESPGHAN 2026 · ACG 2017 · BSG 2018",
+  "code": "AASLD 2025 · SEGHNP 2022 · ESPGHAN SIG 2026 · ACG 2017 · BSG 2018",
   "cat": "labs",
   "acu": "rt",
   "tags": [
@@ -229,7 +229,7 @@
             "espghan_2026_masld": "MASLD screen: ALT 30–80, repeat in 2–6 months; ≥ 80, clinical assessment and investigations"
           },
           "verdict": "material",
-          "note": "The app repeats in 2–4 weeks if the child is well and ALT is under 5 × ULN, and starts tier 1 at once above that. ESPGHAN's rule (repeat only if there is no concern for acute liver disease; 80 U/L) applies to MASLD screening in obese children (the app uses it in the teen branch); its figure says \"over 80\", its text \"≥ 80\"."
+          "note": "The app repeats in 2–4 weeks if the child is well and ALT is under 5 × ULN, and starts tier 1 at once above that. The ESPGHAN SIG rule (repeat only if there is no concern for acute liver disease; 80 U/L) applies to MASLD screening in obese children (the app uses it in the teen branch); its figure says \"over 80\", its text \"≥ 80\"."
         },
         {
           "topic": "CK",
@@ -237,7 +237,7 @@
             "kwo_2017_acg_lft": "If the history suggests muscle",
             "bsg_2018_lft": "May help in children",
             "seghnp_2022_htra": "Tier 1",
-            "espghan_2026_masld": "First-line"
+            "espghan_2026_masld": "First-line (suspected MASLD)"
           },
           "verdict": "material",
           "note": "The app adds CK to the first repeat in every child: a missed muscular dystrophy costs a liver biopsy (McMillan 2011)."

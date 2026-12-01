@@ -73,8 +73,8 @@
     {"day": 7, "topic": "Diagnosing PFIC", "cards": [], "lesson": "2026-11-27"},
     {"day": 8, "topic": "IBAT inhibitors in PFIC", "cards": [], "lesson": "2026-11-28"},
     {"day": 9, "topic": "Surgery in PFIC", "cards": [], "lesson": "2026-11-29"},
-    {"day": 10, "topic": "Transplant in PFIC", "cards": []},
-    {"day": 11, "topic": "Bile-acid synthesis and peroxisomal disorders", "cards": []},
+    {"day": 10, "topic": "Transplant in PFIC", "cards": [], "lesson": "2026-11-30"},
+    {"day": 11, "topic": "Bile-acid synthesis and peroxisomal disorders", "cards": [], "lesson": "2026-12-01"},
     {"day": 12, "topic": "Unconjugated hyperbilirubinemias", "cards": []},
     {"day": 13, "topic": "Dubin–Johnson, Rotor and rarities", "cards": []},
     {"day": 14, "topic": "Synthesis and self-test", "cards": []}

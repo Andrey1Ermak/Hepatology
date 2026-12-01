@@ -22,10 +22,10 @@ Decisions: D-2026-10-31-1 … -6. Clinical review 2026-10-31: 9 blocking + 19 no
 | `korman_2008` (new) | Korman JD et al. Hepatology 2008;48:1167–74 — Wilson ALF ratios | Add (pearl) |
 | `pettersson_2008` (new) | Pettersson J et al. Br J Clin Pharmacol 2008;65:253–9 — weightlifting raises ALT/AST ≥ 7 days | Add (pitfall) |
 
-Newer-version check 2026-10-31: no new ACG/BSG liver-test guideline; AASLD 2025 current; ESPGHAN 2026 MASLD paper is the newest pediatric document; no new international pediatric consensus on hypertransaminasemia found.
+Newer-version check 2026-10-31: no new ACG/BSG liver-test guideline; AASLD 2025 current; ESPGHAN SIG 2026 MASLD paper is the newest pediatric document; no new international pediatric consensus on hypertransaminasemia found.
 
 ## I. Red flags (Duty, first block)
-Three tiers (SEGHNP 2022 Rec 8, 9, 19; lesson 01-01 part 9; ESPGHAN 2026 "refer at once" list via lesson slide 16 — TODO(verify) wording):
+Three tiers (SEGHNP 2022 Rec 8, 9, 19; lesson 01-01 part 9; ESPGHAN SIG 2026 "refer at once" list via lesson slide 16 — TODO(verify) wording):
 - **`picu` · Call PICU / transplant center now:** encephalopathy (confusion, drowsiness, irritability); hypoglycemia; renal failure; hemodynamic instability; PALF — INR ≥ 1.5 with encephalopathy or ≥ 2.0 without, not corrected by IV vitamin K (CLAUDE.md §4.2 card 13; SEGHNP transfer list incl. "INR above 2.5"). → link `palf` when built (block 12).
 - **`floor`/`step` · Same-day hepatology:** jaundice, pale stools or dark urine; INR > 1.5 → give IV vitamin K, recheck INR (lesson 01-01 part 8; 01-14 pearl 5); ALT > 10 × ULN (SEGHNP Rec 19: "priority"); suspected liver mass (SEGHNP Rec 8); large liver or spleen (ESPGHAN list via lesson).
 - **Acetaminophen:** ALT > 15 × ULN, or any possible ingestion (incl. repeated supratherapeutic dosing, teen self-harm) → acetaminophen level now; `link_calc_id: nac` (lesson 01-01 slide 4 "Paracetamol level"; D-2026-10-31-5).
@@ -45,7 +45,7 @@ Ascites: no source in hand for this card — leave to splenomegaly_ph/ascites ca
 5. **Repeat or investigate** (D-2026-10-31-2):
    - Well, ALT < 80 U/L, no red flags → repeat once in 2–4 weeks with CK (SEGHNP Rec 6; up to 8 weeks if a transient cause is expected — e.g., recent viral illness). Not during an infection or after strenuous exercise: no strenuous exercise for ≥ 7 days, ideally 2 weeks, before the repeat (Pettersson 2008; SEGHNP).
    - New drug or supplement → stop or review it now; do not wait it out.
-   - ALT ≥ 80 U/L (ESPGHAN 2026 via lesson — TODO(verify); fallback "> 5 × ULN", ACG moderate band), or still raised on repeat → tier 1 now.
+   - ALT ≥ 80 U/L (ESPGHAN SIG 2026 via lesson — TODO(verify); fallback "> 5 × ULN", ACG moderate band), or still raised on repeat → tier 1 now.
    - ALT > 10 × ULN → same-day panel and hepatology (SEGHNP Rec 19).
 6. **Traps:** AST > ALT, or both up in a boy → CK first; isolated AST with normal ALT and CK → macro-AST (card 8 when built; SEGHNP Rec 16).
 
@@ -115,7 +115,7 @@ Ascites: no source in hand for this card — leave to splenomegaly_ph/ascites ca
 - pearl: Isolated AST, normal ALT and CK → macro-AST (card 8 when built).
 
 ## VIII. Guidelines (`guideline_compare`)
-| Topic | ACG 2017 | BSG 2018 | AASLD 2025 | ESPGHAN 2026 | SEGHNP 2022 | Verdict |
+| Topic | ACG 2017 | BSG 2018 | AASLD 2025 | ESPGHAN SIG 2026 | SEGHNP 2022 | Verdict |
 |---|---|---|---|---|---|---|
 | Normal ALT | 29–33 M · 19–25 F (adults) | Lab range | > 26 M / > 22 F from 10 y; < 10 y no validated cut-off (> 30 used in population studies) | ≥ 30 all ages (screening) | > 40 M / > 35 F (> 18 mo); > 60 / > 55 (< 18 mo); 26/22 for teen screening | differs |
 | First response | Repeat or clarify | Investigate now | Repeat within 3 months; 24–48 h if acute | 30–80: repeat 2–6 mo; ≥ 80 now (TODO(verify)) | Confirm in 2–4 weeks (up to 8) | material |
@@ -146,5 +146,5 @@ Positions for ACG/BSG/AASLD/ESPGHAN from lesson 01-01 slides 6, 16–18; SEGHNP 
 - Red flags have three tiers with pills — build as the first block, either a short `pathway` or three `note` blocks (crit/warn/info); check the Anatomy gate (§3.3 order).
 - Close the Red Book HSV chapter citation, or §6 removes the acyclovir line.
 - `ages` all four; age_switch default = first option (D-2026-10-22-1) — order teen → child → infant → neo? Keep §5.1 order neo → teen for consistency with other cards; check the integrity gate.
-- No published number without a source: every threshold above carries one; ESPGHAN 2026 positions stay TODO(verify) until the full text is read — if still closed on day 16, show them as "per lesson summary" only in guideline_compare `note`, not in the Duty layer (the Duty layer uses AASLD/SEGHNP).
+- No published number without a source: every threshold above carries one; ESPGHAN SIG 2026 positions stay TODO(verify) until the full text is read — if still closed on day 16, show them as "per lesson summary" only in guideline_compare `note`, not in the Duty layer (the Duty layer uses AASLD/SEGHNP).
 - Synonyms: "transaminitis", "hypertransaminasemia", "raised LFTs", "elevated liver enzymes".

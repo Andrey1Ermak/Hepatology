@@ -14,6 +14,13 @@ Card not built yet (trigger reached 2026-10-22: lesson 02-14; backlog day 31). I
 - Ferritin (> 10,000 suggests HLH — TODO(verify) Allen 2008; in a neonate with liver failure at birth also think GALD) and HLH criteria when splenomegaly or liver failure at birth; extrahepatic iron (lip biopsy or MRI) for GALD.
 - Diet on suspicion: stop lactose before results in suspected galactosemia — the diet is diagnostic and therapeutic.
 
+### 05-11 · PFIC XI: Bile acid synthesis disorders (synced 2026-12-01)
+- **UDCA washout — discrepancy → publish at build:** published "Stop it for 7–10 days" (lesson 02-07; Heubi 2007 abstract). The reference lab that runs the test (Cincinnati Children's bile acid synthesis disorders info sheet and requisition) asks for **5 days** off Urso/Actigall; Rady Children's and Children's Minnesota manuals — at least 5 days; Mayo — "preferable". Both are safe (longer washout delays the answer by days, not the diagnosis). At chol_low_ggt build: switch to "at least 5 days (reference-lab instruction)" with the lab sheet as source, record in DECISIONS.
+- **Specimen:** random urine 5–25 mL (1 mL minimum; lesson slide 7), sterile container, frozen promptly; **never from a diaper or cotton ball** (lesson; Cincinnati sheet). → publish. Shipping (frozen on dry ice, overnight, no weekend delivery) — TODO(verify) against the current Cincinnati requisition.
+- **Low serum bile acids in a cholestatic infant = red flag:** enzymatic kits miss atypical 3β species (lesson 05-11 slide 8) — strengthens the published "A tendency, not a rule". → publish.
+- **Peroxisomal door:** cholestasis + hypotonia/seizures, or C27 intermediates (DHCA, THCA) on the urine profile → VLCFA (C26:0, C26/C22), phytanic/pristanic acid, pipecolic acid, plasmalogens the same day; PEX panel; adrenal screen. Raised GGT common in Zellweger spectrum. TODO(verify) Braverman 2016.
+- **CTX:** plasma cholestanol + CYP27A1 when neonatal cholestasis history plus cataracts, diarrhea or tendon xanthomas.
+
 ## Card draft (day 31, 2026-11-16)
 
 Built as `Content/Cards/ref_metabolic.json` (reference card, free-form). Scope per CLAUDE.md §4.3 F: what to draw before infusions, feeding changes and transfusion.

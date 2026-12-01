@@ -33,7 +33,7 @@ PSC/ASC (IBD may be silent); choledochal cyst, stones; AIH; Alagille; CF liver d
 ## Review 2026-11-03 (round 1) — applied
 - IBD < 2 × ULN: persisting > 1 month → cause workup, MRCP not routine, GGT every 3–6 months (ESPGHAN 2025 §4.1.2); ≥ 2 × ULN → prompt. Study ULN 50 U/L noted. guideline_compare row ESPGHAN vs Berhane.
 - Bleeding → ED; spleen/platelets → hepatology within days.
-- Obesity split: ALT > 26/22 → alt_elevated; GGT ≥ 60 suspected MASLD → full tier 1 + hepatology (ESPGHAN 2026, as alt_elevated_teen); normal ALT → step 3.
+- Obesity split: ALT > 26/22 → alt_elevated; GGT ≥ 60 suspected MASLD → full tier 1 + hepatology (ESPGHAN SIG 2026, as alt_elevated_teen); normal ALT → step 3.
 - Valproate (not inducer: ALT, INR, ammonia; boxed warning); DRESS/DILI same day; AED "no workup" labeled expert opinion with ceiling (GGT > 3 × ULN or rising).
 - 34%/14.9% → Hadzagic-Catibusic only. Biopsy only if > 6 months with normal MRCP (ACG Fig. 4).
 - Case c2: ALT normal.

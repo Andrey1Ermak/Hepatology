@@ -407,3 +407,6 @@ Mostly Learn layer for this card (ages neo/infant): the long-term picture behind
 ### Guideline watch (2026-11-02, weekly check)
 - AASLD/AST/NASPGHAN pediatric liver transplant candidate evaluation guideline, Hepatology 2026, doi 10.1097/HEP.0000000000001805 — published (June 2026), replaces Squires 2014; first author Martinez M, senior author Ng VL (confirmed 2026-11-06, CiteDrive record; the 03-14 lesson calls it "Ng 2026"). Settle the 03-08 referral-trigger TODO from its full text.
 - SEGHNP/AEPap/SEPEAP cholestasis consensus, An Pediatr 2025 — candidate extra column for guideline_compare (not a successor of Fawaz 2017).
+
+### 05-11 · PFIC XI: Bile acid synthesis disorders (synced 2026-12-01)
+- Published "Urine bile acids before the first UDCA dose" stands (lesson 05-11 slides 7, 8). Add at the next pass: low serum bile acids in a cholestatic infant are a red flag, not reassurance (enzymatic kits miss atypical 3β species); non-excreting HIDA and giant-cell hepatitis occur in synthesis defects — 2/10 Japanese cases had an open cholangiogram first (Nittono 2024 — TODO(verify)). Keep the pale-stool rule: atresia work-up is never delayed for urine results; the urine is sent in parallel.

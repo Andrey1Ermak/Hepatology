@@ -1,7 +1,7 @@
 # ast_isolated — Isolated AST Elevation (draft)
 
 Card 8 · cat `labs` · acu `rt` · ages all · entry `lab` · plan block 1 (days 1, 14) · → next: 7 (`alt_elevated`); 30 (`systemic`) not built yet · calc `c_uln` · ref A (`ref_norms`).
-Sources: lessons 01-01 (slides 2, 9, 10, 19) and 01-14 (case 2, pearl 2, quiz); Dufour 2000; Caropreso 2009; Kulecka 2017; McMillan 2011; Pettersson 2008; Korman 2008; ACG 2017; BSG 2018; ESPGHAN 2026.
+Sources: lessons 01-01 (slides 2, 9, 10, 19) and 01-14 (case 2, pearl 2, quiz); Dufour 2000; Caropreso 2009; Kulecka 2017; McMillan 2011; Pettersson 2008; Korman 2008; ACG 2017; BSG 2018; ESPGHAN SIG 2026.
 Status: built 2026-11-02 (day 17); clinical review: 4 blocking + 9 non-blocking fixed (cardiac and Wilson triage raised to ED / PICU; step-1 exit for liver disease; TSH in the CK-raised arm; case 3 ALT; McMillan "6 boys" verified in abstract and restored).
 
 ## 1. Red flags
@@ -36,7 +36,7 @@ Duchenne/Becker; rhabdomyolysis; myocarditis; hemolysis incl. acute Wilson; hypo
 AST lives in cytosol and mitochondria of liver, heart, skeletal muscle, red cells (Dufour 2000); t½ ≈ 17 h vs ALT ≈ 47 h. Macro-AST: AST bound to immunoglobulin, not cleared. Dystrophy: ALT to 1,220 and AST to 801 (McMillan 2011).
 
 ## 7. Pearls & pitfalls — see JSON.
-## 8. Guidelines — ACG 2017, BSG 2018, ESPGHAN 2026 (lesson slide 18: ALIGNED).
+## 8. Guidelines — ACG 2017, BSG 2018, ESPGHAN SIG 2026 (lesson slide 18: ALIGNED).
 ## 9. Test yourself — 3 cases (01-14 case 2; 01-01 question 5; athlete after weight training).
 
 ## Inbox

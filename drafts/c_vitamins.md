@@ -63,3 +63,7 @@
 
 ### 05-09 · PFIC IX: Surgery in PFIC (synced 2026-11-29)
 - **Before and after biliary diversion (slide 18; synthesis, Expert opinion):** vitamins A, D, E, K and INR before surgery and on follow-up; external stoma also loses water, sodium and bicarbonate — this is fluid/electrolyte care, not a vitamin dose → no new doses.
+
+### 05-11 · PFIC XI: Bile acid synthesis disorders (synced 2026-12-01)
+- Synthesis defects: fat-soluble vitamin deficiency early and out of proportion to jaundice; replace A, D, E, K from day one until levels normalize on cholic acid; vitamin E deficiency before diagnosis can leave lifelong areflexia (Gonzales 2018, 4/15 — TODO(verify)). Amidation defects (BAAT, SLC27A5): vitamin deficiency dominates.
+- Cholic acid interactions: separate from bile acid resins and aluminium antacids (1 h before or 4–6 h after — Cholbam label, TODO(verify)).

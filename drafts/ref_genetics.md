@@ -84,6 +84,15 @@
 - **Functional evidence → "Resolving a VUS":** BSEP/MDR3 immunostaining, EM (Byler bile for ATP8B1) and a fitting GGT/bile acid profile count as functional evidence in ACMG classification (Richards 2015 per lesson; EM line → ref_biopsy). Already partly published ("Tissue and biochemistry"); add EM only at the next ref_genetics pass.
 - **Logistics pearl:** send parental samples with the child's sample; phase is the step most often missing when a report reaches clinic (lesson slide 10; expert practice).
 
+### 05-10 · PFIC X: Transplantation in PFIC (synced 2026-12-01)
+- Published AIBD line is consistent with the lesson (EASL 2024; Jara 2009). Candidate additions at the next pass: risk concentrated in biallelic truncating ABCB11 (Stindt 2016: 7/7; Gardin 2026: 8/15 vs 0/7 mild — TODO(verify) citation); onset often > 5 years after LT → antibodies with any low-GGT cholestasis for life.
+- MDR3 parent donor is a carrier → long-term UDCA for the recipient (EASL 2024 LoE 4, strong — TODO(verify) wording).
+
+### 05-11 · PFIC XI: Bile acid synthesis disorders (synced 2026-12-01)
+- **Panel content check:** a "low-GGT cholestasis" panel must include HSD3B7, AKR1D1, CYP7B1, BAAT, SLC27A5 (and CYP27A1, AMACR); check that the ordered panel does (lesson slide 16). → publish (row "Low or normal GGT" could add "bile acid synthesis genes: HSD3B7, AKR1D1, CYP7B1").
+- Published row "Low GGT with normal or low serum bile acids: send urine bile acids; oral cholic acid treats it" — accurate for single-enzyme defects; caveat for build: AMACR and Zellweger raise GGT; for CTX chenodiol is the specific therapy (FDA 2025); cholic acid also has label data (Cholbam label §14: CTX and AMACR 3 of 3 responders).
+- Re-analysis of negative NGS at least every 3 years (EASL 2024 — verified in the full text, see build notes).
+- Zellweger: PEX1 ~70%, ≥ 12 other PEX genes.
 
 ## Build notes (day 24, 2026-11-09)
 - Sources read: lessons 01-11, 02-12 (+ Inbox 02-14, 03-02, 04-01, 04-02); EASL 2024 full text (general recommendations: NGS early in infants/children; Sanger discouraged except ABCB4 in small-duct PSC; WGS if WES negative; reanalyse ≥ every 3 years; counselling before testing; incidental findings agreed in advance; VUS upgrade via family testing, in vitro data; ALGS biopsy useful with a VUS).

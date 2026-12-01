@@ -1,7 +1,7 @@
 {
  "id": "ref_elasto",
  "title": "Elastography & Fibrosis Scores",
- "code": "AASLD 2025 · WFUMB 2024 · ESPGHAN 2026 · CFF 2024",
+ "code": "AASLD 2025 · WFUMB 2024 · ESPGHAN SIG 2026 · CFF 2024",
  "cat": "ref",
  "acu": "ref",
  "tags": [
@@ -235,7 +235,7 @@
      "t": "MASLD",
      "sub": [
       "Advanced fibrosis: AUROC 0.67, PPV 40%, NPV 90% (Nichols 2026, NASH CRN, 92 children). A rule-out test at best.",
-      "ESPGHAN 2026: < 5.5 kPa may help exclude significant fibrosis; > 10 kPa suggests advanced chronic liver disease (MASLD only, low evidence). AASLD 2025: adult thresholds not validated in children."
+      "ESPGHAN SIG 2026: < 5.5 kPa may help exclude significant fibrosis; > 10 kPa suggests advanced chronic liver disease (MASLD only, low evidence). AASLD 2025: adult thresholds not validated in children."
      ]
     },
     {
@@ -249,7 +249,7 @@
   {
    "t": "text",
    "h": "CAP and MRE",
-   "text": "CAP (fat on VCTE) did not separate steatosis grades in pediatric MASLD: medians 325, 310 and 323 dB/m for grades 1–3 (Nichols 2026). AASLD 2025 advises against diagnostic CAP in children; ESPGHAN 2026 accepts it as an adjunct. MRE samples the whole liver and is least affected by obesity and ascites, but its kPa is shear stiffness: never compare it with ultrasound kPa. Use MRE when an MRI is needed anyway or ultrasound fails."
+   "text": "CAP (fat on VCTE) did not separate steatosis grades in pediatric MASLD: medians 325, 310 and 323 dB/m for grades 1–3 (Nichols 2026). AASLD 2025 advises against diagnostic CAP in children; ESPGHAN SIG 2026 accepts it as an adjunct. MRE samples the whole liver and is least affected by obesity and ascites, but its kPa is shear stiffness: never compare it with ultrasound kPa. Use MRE when an MRI is needed anyway or ultrasound fails."
   },
   {
    "t": "list",
@@ -284,7 +284,7 @@
     {
      "t": "Where they fail",
      "sub": [
-      "MASLD: APRI AUROC 0.76, FIB-4 0.61 for F ≥ 3; none beat ALT > 50 U/L (Kalveram 2024, 457 children). AASLD 2025 and ESPGHAN 2026: do not use."
+      "MASLD: APRI AUROC 0.76, FIB-4 0.61 for F ≥ 3; none beat ALT > 50 U/L (Kalveram 2024, 457 children). AASLD 2025 and ESPGHAN SIG 2026: do not use."
      ]
     }
    ]
@@ -351,7 +351,7 @@
       "espghan_2026_masld": "May help: < 5.5 kPa to exclude significant fibrosis, > 10 kPa suggests advanced chronic liver disease"
      },
      "verdict": "material",
-     "note": "Between 5.5 and 10 kPa ESPGHAN gives no answer and AASLD gives no threshold: decide on the whole picture, not the number."
+     "note": "Between 5.5 and 10 kPa the ESPGHAN SIG gives no answer and AASLD gives no threshold: decide on the whole picture, not the number."
     },
     {
      "topic": "CAP in pediatric MASLD",

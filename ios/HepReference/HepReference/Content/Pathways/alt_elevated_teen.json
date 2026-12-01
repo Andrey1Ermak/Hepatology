@@ -117,7 +117,7 @@
               "cond": "Obesity and ALT ≥ 80 U/L",
               "pill": {
                 "kind": "dc",
-                "text": "Do not repeat — tier 1 at this visit (ESPGHAN 2026)"
+                "text": "Do not repeat — tier 1 at this visit (ESPGHAN SIG 2026)"
               }
             },
             {
@@ -247,7 +247,7 @@
           "cond": "Suspected MASLD with ALT ≥ 150 U/L or GGT ≥ 60 U/L",
           "pill": {
             "kind": "step",
-            "text": "Full tier 1 now and pediatric hepatology — not MASLD until proven (ESPGHAN 2026)"
+            "text": "Full tier 1 now and pediatric hepatology — not MASLD until proven (ESPGHAN SIG 2026)"
           }
         },
         {
