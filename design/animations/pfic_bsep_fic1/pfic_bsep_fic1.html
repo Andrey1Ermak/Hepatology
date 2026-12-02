@@ -196,8 +196,20 @@ const hurt = t => E(t, 30.6, 32.4) * REC(t);
 const ALIP = (r, a, c, o = 1, outer = true) => { const [x, y] = P(r, a); return SLIP(x, y, c, o, outer ? a - 90 : a + 90); };
 const ACHOL = (r, a, o = 1) => { const [x, y] = P(r, a); return G(o, `<g transform="translate(${r2(x)},${r2(y)}) rotate(${r2(a - 90)})"><rect x="-1.5" y="-4.5" width="3" height="9" rx="1.4" fill="${C.cst}"/></g>`); };
 // while FIC1 is not in the membrane its place is simply bilayer (same spacing as the rest of the arc)
-const SLOT = [220, 225, 230], SLOT_CH = [217.5, 227.5];
-const slotLipids = op => op <= 0 ? '' : SLOT.map(a => ALIP(RO, a, C.sm, op, true) + ALIP(RI, a, C.pc, op, false)).join('') + SLOT_CH.map(a => ACHOL(103, a, op)).join('');
+// a protein's place when it is not in the membrane: plain bilayer (FIC1 mirrored by BSEP about the top of the arc)
+const SLOT_F = [[220, 225, 230], [217.5, 227.5]], SLOT_B = [[310, 315, 320], [312.5, 322.5]];
+const slotLipids = (slot, op) => op <= 0 ? '' : slot[0].map(a => ALIP(RO, a, C.sm, op, true) + ALIP(RI, a, C.pc, op, false)).join('') + slot[1].map(a => ACHOL(103, a, op)).join('');
+// uptake through NTCP: the same stream in both parts (one process)
+const NTCP_SRC = (t, s, to) => { const p = E(t, s, s + 1.1); return p < .3 ? along([[NX, 52], [NX, 86]], p / .3 * .999) : [L(NX, to[0], (p - .3) / .7), L(86, to[1], (p - .3) / .7)]; };
+function ntcpStream(t, until) {
+  let o = '';
+  for (let k = 0; k < 16; k++) {
+    const s = 11.8 + k * 1.6; if (s > until) break;
+    const [x, y] = NTCP_SRC(t, s, [266 - (k % 3) * 18, 150 + (k % 2) * 16]);
+    o += BA(x, y, E(t, s - .2, s) * (1 - E(t, s + 1.0, s + 1.4)));
+  }
+  return o;
+}
 const BSEPG = (fill) => `<rect x="-9" y="-16" width="18" height="32" rx="6" fill="${fill}"/><rect x="-2" y="-16" width="4" height="32" fill="${C.canal}"/>`;
 function onArc(a, inner, o = 1) { const [x, y] = P(RM, a); return G(o, `<g transform="translate(${r2(x)},${r2(y)}) rotate(${r2(a - 90)})">${inner}</g>`); }
 // bile-acid parking spots spread evenly over the cytoplasm (jittered hex grid, shuffled so they fill in everywhere at once)
@@ -226,7 +238,8 @@ function stage(t) {
   ANG.forEach(a => o += ALIP(RO, a, C.sm, 1, true) + ALIP(RI, a, C.pc, 1, false));
   CHA.forEach(a => o += ACHOL(103, a));
   // no FIC1 in this part: its place in the membrane is filled with lipids
-  o += slotLipids(1);
+  o += slotLipids(SLOT_F, 1);
+  o += slotLipids(SLOT_B, 1 - E(t, 9.9, 10.3));   // lipids make way for BSEP
   // BSEP: arrives in phase 1; in phase 3 it stays in the membrane but no longer works (grey, crossed), as FIC1 does in its part
   { const b2 = brkB(t), bc = mix(C.accent, C.gap, b2), [bx, by] = P(RM, BA_[0]);
     o += G(bsepOn(t), onArc(BA_[0], BSEPG(bc)) + G(b2, cross(bx, by, 10, C.bad, 2.6)));
@@ -265,14 +278,11 @@ function p1(t) {
 }
 
 /* ============ Phase 2 · NTCP brings bile acids in, BSEP pumps them into the lumen (11.5–24) ============ */
-const ntcpIn = (t, s, to) => { const p = E(t, s, s + 1.1); return p < .3 ? along([[NX, 52], [NX, 86]], p / .3 * .999) : [L(NX, to[0], (p - .3) / .7), L(86, to[1], (p - .3) / .7)]; };
+const ntcpIn = NTCP_SRC;
 function p2(t) {
   let o = '';
   // uptake from blood through NTCP
-  for (let k = 0; k < 7; k++) {
-    const s = 11.8 + k * 1.6, [x, y] = ntcpIn(t, s, [266 - (k % 3) * 18, 150 + (k % 2) * 16]);
-    o += BA(x, y, E(t, s - .2, s) * (1 - E(t, s + 1.0, s + 1.4)));
-  }
+  o += ntcpStream(t, 24.6);
   // export through BSEP, drawn exactly as in the FIC1 part
   for (let k = 0; k < 8; k++) {
     const s = 14.0 + k * 1.15, p = E(t, s, s + .8), q = E(t, s + .8, s + 1.3);
@@ -334,15 +344,28 @@ const brk = t => E(t, 24.4, 25.0) * REC(t);
 const loose = t => E(t, 25.4, 26.4) * REC(t);
 const ficOn = t => E(t, 10.3, 10.6) * (1 - E(t, 35.6, 36.4));   // leaves at the end: the BSEP part has no FIC1
 const slotOn = t => (1 - E(t, 9.9, 10.3)) + E(t, 35.6, 36.4);     // lipids make way for FIC1, and return
-const bsepB = t => 1 - E(t, 35.6, 36.4);             // fades: the BSEP part delivers it again
+const bsepB = t => 1 - E(t, 35.6, 36.4);             // leaves at the end: the BSEP part delivers it again
+const slotB = t => E(t, 35.6, 36.4);                 // …and lipids take its place
 const NX = 250, NY = 74;
 
 // lipid on the arc: outer leaflet has tails pointing out of the lumen, inner leaflet tails point toward it
 const ALIP = (r, a, c, o = 1, outer = true) => { const [x, y] = P(r, a); return SLIP(x, y, c, o, outer ? a - 90 : a + 90); };
 const ACHOL = (r, a, o = 1) => { const [x, y] = P(r, a); return G(o, `<g transform="translate(${r2(x)},${r2(y)}) rotate(${r2(a - 90)})"><rect x="-1.5" y="-4.5" width="3" height="9" rx="1.4" fill="${C.cst}"/></g>`); };
 // while FIC1 is not in the membrane its place is simply bilayer (same spacing as the rest of the arc)
-const SLOT = [220, 225, 230], SLOT_CH = [217.5, 227.5];
-const slotLipids = op => op <= 0 ? '' : SLOT.map(a => ALIP(RO, a, C.sm, op, true) + ALIP(RI, a, C.pc, op, false)).join('') + SLOT_CH.map(a => ACHOL(103, a, op)).join('');
+// a protein's place when it is not in the membrane: plain bilayer (FIC1 mirrored by BSEP about the top of the arc)
+const SLOT_F = [[220, 225, 230], [217.5, 227.5]], SLOT_B = [[310, 315, 320], [312.5, 322.5]];
+const slotLipids = (slot, op) => op <= 0 ? '' : slot[0].map(a => ALIP(RO, a, C.sm, op, true) + ALIP(RI, a, C.pc, op, false)).join('') + slot[1].map(a => ACHOL(103, a, op)).join('');
+// uptake through NTCP: the same stream in both parts (one process)
+const NTCP_SRC = (t, s, to) => { const p = E(t, s, s + 1.1); return p < .3 ? along([[NX, 52], [NX, 86]], p / .3 * .999) : [L(NX, to[0], (p - .3) / .7), L(86, to[1], (p - .3) / .7)]; };
+function ntcpStream(t, until) {
+  let o = '';
+  for (let k = 0; k < 16; k++) {
+    const s = 11.8 + k * 1.6; if (s > until) break;
+    const [x, y] = NTCP_SRC(t, s, [266 - (k % 3) * 18, 150 + (k % 2) * 16]);
+    o += BA(x, y, E(t, s - .2, s) * (1 - E(t, s + 1.0, s + 1.4)));
+  }
+  return o;
+}
 function protein(a, kind, col, o = 1, broken = 0) {
   const [x, y] = P(RM, a);
   let g = `<rect x="-9" y="-16" width="18" height="32" rx="6" fill="${col}"/>`;
@@ -386,7 +409,7 @@ function stage(t) {
     if (pk >= 0 && t > 27.0 + pk * .5 && t < 36.4) return;
     o += ACHOL(103, a, 1 - .35 * L2);
   });
-  o += slotLipids(slotOn(t));
+  o += slotLipids(SLOT_F, slotOn(t)) + slotLipids(SLOT_B, slotB(t));
   // proteins
   const bc = mix(C.accent, C.gap, E(t, 29.4, 30.0) * REC(t));
   BA_.forEach(a => o += protein(a, 'bsep', bc, bsepB(t)));
@@ -461,6 +484,8 @@ function p2(t) {
     const { a, r } = flipPos(t, 15.4, FA[0]), [x, y] = P(r, a);
     o += callout(128, 196, 'phosphatidylserine', x, y, E(t, 13.4, 13.8) * (1 - E(t, 19.6, 20.0)), 'middle', [128, 201], 5.5);
   }
+  // uptake from blood through NTCP (same stream as in the BSEP part)
+  o += ntcpStream(t, 28.6);
   // BSEP pumps bile acids into the lumen
   for (let k = 0; k < 8; k++) {
     const s = 14.0 + k * 1.15, p = E(t, s, s + .8), q = E(t, s + .8, s + 1.3);
@@ -495,7 +520,12 @@ function p3(t) {
     o += BA(x, y, E(t, 29.5, 29.8) * (1 - E(t, 33, 33.5)));
   });
   // bile acids back up in the cell, then spill into blood
-  SPOTS.forEach(([x, y], i) => o += BA(x, y, E(t, 30.8 + i * .07, 31.2 + i * .07) * end, 3));
+  // NTCP keeps importing; now every bile acid stays, spread through the whole cell
+  SPOTS.forEach((sp, i) => {
+    const s = 29.8 + i * .09; if (t < s - .2) return;
+    const [x, y] = NTCP_SRC(t, s, sp);
+    o += BA(x, y, E(t, s - .2, s) * end, 3);
+  });
   const sp = E(t, 32.2, 32.8) * end;
   for (let i = 0; i < 9; i++) o += BA(((i * 41 + 20 + t * 11) % 380) - 10, 53 + (i % 3) * 5, sp, 3);
   // duct: CFTR (proposed down-regulation)
