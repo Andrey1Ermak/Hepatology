@@ -116,11 +116,11 @@ function pill(cx, y, label, c, op = 1) {
 
 /* ============ Extra tokens (derived from §12.2, same values as bile_secretion / bile_pfic_map) ============ */
 Object.assign(THEMES.light, {
-  ba:'#9DB52A', baS:'#6E8418', pc:'#D97A0B', sm:'#2E5A88', cst:'#BFA36F', hepF:'#FBF4E8', cholF:'#E6F1F2',
+  ba:'#9DB52A', baS:'#6E8418', pc:'#D97A0B', pcm:'#8C1C1C', sm:'#2E5A88', cst:'#BFA36F', hepF:'#FBF4E8', cholF:'#E6F1F2',
   canal:'#F3F6E2', film:'#DCE6F1', blood:'#F6E0E2', critT:'#F6D2D2', urg:'#D97A0B', gap:'#8A939B', onBright:'#1A1A1A', ggt:'#8C1C1C',
 });
 Object.assign(THEMES.dark, {
-  ba:'#B5CC3A', baS:'#8AA022', pc:'#F0A04B', sm:'#8FB0DA', cst:'#8C7650', hepF:'#241E16', cholF:'#152629',
+  ba:'#B5CC3A', baS:'#8AA022', pc:'#F0A04B', pcm:'#D88A8A', sm:'#8FB0DA', cst:'#8C7650', hepF:'#241E16', cholF:'#152629',
   canal:'#20251A', film:'#1C2A3F', blood:'#3A2226', critT:'#3A1F21', urg:'#F0A04B', gap:'#8A939B', onBright:'#121417', ggt:'#D88A8A',
 });
 
@@ -153,7 +153,7 @@ function along(pts, u) {
 const fadeEnds = u => { u = ((u % 1) + 1) % 1; return Math.min(1, u * 6, (1 - u) * 6); };
 function micelle(x, y, o = 1, s = 1) {
   let m = `<circle cx="${r2(x)}" cy="${r2(y)}" r="${r2(7 * s)}" fill="${C.bg}" fill-opacity=".55" stroke="${C.baS}" stroke-width=".5"/>`;
-  for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; m += `<circle cx="${r2(x + 4.6 * s * Math.cos(a))}" cy="${r2(y + 4.6 * s * Math.sin(a))}" r="${r2(1.8 * s)}" fill="${i % 2 ? C.pc : C.ba}"/>`; }
+  for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; m += `<circle cx="${r2(x + 4.6 * s * Math.cos(a))}" cy="${r2(y + 4.6 * s * Math.sin(a))}" r="${r2(1.8 * s)}" fill="${i % 2 ? C.pcm : C.ba}"/>`; }   // micelle phospholipid = phosphatidylcholine
   return G(o, m + `<rect x="${r2(x - 2 * s)}" y="${r2(y - 1.1 * s)}" width="${r2(4 * s)}" height="${r2(2.2 * s)}" rx="1" fill="${C.cst}"/>`);
 }
 const GGT = (x, y, o = 1) => G(o, `<path d="M${x},${y} V${y - 5} M${x},${y - 5} L${x - 3.4},${y - 9.5} M${x},${y - 5} L${x + 3.4},${y - 9.5}" stroke="${C.ggt}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`);
@@ -506,10 +506,10 @@ const PART_MDR3 = (() => {
 // in MDR3 deficiency bile acid secretion is normal, phospholipid secretion is not.
 const CX = 180, CY = 330, RO = 96, RI = 118, RM = 107;
 const P = (r, deg) => [CX + r * Math.cos(deg * Math.PI / 180), CY + r * Math.sin(deg * Math.PI / 180)];
-const MA = 225, BA_ = 315;                                 // MDR3 (FIC1's place) and BSEP, mirrored about the top of the arc
+const MA = 270, BA_ = 315;                                 // MDR3 at the top of the arc (its own place, between FIC1's 225 and BSEP's 315)
 const ANG = []; for (let k = -17; k <= 17; k++) { const a = 270 + 5 * k; if ([MA, BA_].every(p => Math.abs(a - p) > 8)) ANG.push(a); }
 const CHA = ANG.filter(a => ANG.includes(a + 5)).map(a => a + 2.5).filter(m => Math.abs(Math.abs(m - 270) % 10 - 2.5) < .01);
-const SLOT_M = [[220, 225, 230], [217.5, 227.5]], SLOT_B = [[310, 315, 320], [312.5, 322.5]];
+const SLOT_M = [[265, 270, 275], [267.5, 272.5]], SLOT_B = [[310, 315, 320], [312.5, 322.5]];
 const NX = 250, NY = 74, CORNER = [56, 108];
 const LUMEN = [[180, 292], [180, 346], [372, 346]];
 const [BXo, BYo] = P(RM, BA_);
@@ -570,7 +570,7 @@ function stage(t) {
   // MDR3: arrives in phase 1, grey and crossed when it fails
   { const b = brkM(t), mc = mix(C.accent, C.gap, b), [x, y] = P(RM, MA);
     o += G(mdrOn(t), onArc(MA, PROT(mc)) + G(b, cross(x, y, 10, C.bad, 2.6)));
-    const [lx, ly] = P(142, MA - 15); o += tx(lx, ly + 3, 'MDR3', { size: 8.5, anchor: 'middle', weight: 700, fill: mc, d: true, op: mdrOn(t) }); }
+    const [lx, ly] = P(142, MA - 17); o += tx(lx, ly + 3, 'MDR3', { size: 8.5, anchor: 'middle', weight: 700, fill: mc, d: true, op: mdrOn(t) }); }
   // NTCP
   o += `<rect x="${NX - 9}" y="${NY - 16}" width="18" height="32" rx="6" fill="${C.accent}"/><rect x="${NX - 2}" y="${NY - 16}" width="4" height="32" fill="${C.hepF}"/>`;
   o += tx(NX + 15, NY + 26, 'NTCP', { size: 8.5, weight: 700, fill: C.accent, d: true });
@@ -597,7 +597,7 @@ function stage(t) {
 function p1(t) {
   let o = '';
   const go = E(t, 6.6, 8.0), [x0, y0] = CORNER, [xT, yT] = P(RM, MA);
-  const q = g => [(1 - g) * (1 - g) * x0 + 2 * g * (1 - g) * 50 + g * g * xT, (1 - g) * (1 - g) * y0 + 2 * g * (1 - g) * 210 + g * g * yT];
+  const q = g => [(1 - g) * (1 - g) * x0 + 2 * g * (1 - g) * 110 + g * g * xT, (1 - g) * (1 - g) * y0 + 2 * g * (1 - g) * 190 + g * g * yT];
   const [x, y] = q(go), rot = L(0, MA - 90, E(t, 7.3, 8.0));
   if (go < 1) o += G(E(t, 6.1, 6.4), `<g transform="translate(${r2(x)},${r2(y)}) rotate(${r2(rot)})">${PROT(C.accent)}</g>`);
   o += flash(xT, yT, lin(t, 7.9, 8.4));
@@ -617,8 +617,8 @@ function p2(t) {
   o += ntcpStream(t, 7.0, 15.4);
   // the phosphatidylcholine MDR3 moves
   { const { a, r, rot } = flopPos(t), [x, y] = P(r, a);
-    o += SLIP(x, y, C.pc, E(t, 8.0, 8.3) * (1 - E(t, 9.9, 10.2)), a + rot);
-    o += callout(126, 196, 'phosphatidylcholine', x, y, E(t, 8.2, 8.5) * (1 - E(t, 9.5, 9.8)), 'middle', [126, 201], 5.5); }
+    o += SLIP(x, y, C.pcm, E(t, 8.0, 8.3) * (1 - E(t, 9.9, 10.2)), a + rot);
+    o += callout(246, 182, 'phosphatidylcholine', x, y, E(t, 8.2, 8.5) * (1 - E(t, 9.5, 9.8)), 'middle', [238, 187], 5.5); }
   // …which a bile acid from BSEP takes into a mixed micelle
   { const [mx, my] = micPos(t), op = E(t, 9.8, 10.2) * (1 - E(t, 11.0, 11.3));
     o += micelle(mx, my, op, .8);
