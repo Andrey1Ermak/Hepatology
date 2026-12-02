@@ -651,8 +651,6 @@ function p2(t) {
   o += ntcpStream(t, 7.0, 15.4);
   // BSEP and MDR3 secrete together: bile acid + phosphatidylcholine → mixed micelle (as in the other parts)
   for (let k = 0; k < 2; k++) o += secretion(t, 8.5 + k * .8, k);
-  { const z = secState(t, 8.5);
-    o += callout(z.mic[0] - 32, z.mic[1] + 24, 'mixed micelle', z.mic[0] - 5, z.mic[1] + 4, E(t, 9.75, 9.95) * (1 - E(t, 10.35, 10.55)), 'middle', [z.mic[0] - 24, z.mic[1] + 13]); }
   return o;
 }
 
@@ -666,9 +664,7 @@ function p3(t) {
     const r = q > 0 ? L(RI + 2, 82, q) : L(162, RI + 2, p), [x, y] = P(r, BA_ + (q > 0 ? 0 : off * (1 - p)));
     o += BA(x, y, op) + flash(BXo, BYo, lin(t, s + .5, s + .85));
   }
-  // callouts: one free bile acid in the duct, one crystal
-  { const u = t / 5 + 4 / 9, [x, y] = along(LUMEN, u);
-    o += callout(x + 2, y - 26, 'free bile acids', x + 4, y - 3, E(t, 12.8, 13.1) * (1 - E(t, 14.2, 14.5)), 'middle', [x + 3, y - 20]); }
+  // callout: one crystal
   { const [x, y] = CRYST[1]; o += callout(x + 34, y - 22, 'cholesterol crystal', x + 6, y - 4, E(t, 14.4, 14.7) * (1 - E(t, 15.6, 15.9)), 'middle', [x + 26, y - 16]); }
   return o;
 }
