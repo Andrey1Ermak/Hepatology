@@ -247,7 +247,6 @@ function stage(t) {
   o += tx(NX + 15, NY + 26, 'NTCP', { size: 8.5, weight: 700, fill: C.accent, d: true });
   // cholangiocyte (spared: little bile acid reaches it)
   { const p = 'M20,364 H340 Q348,364 348,372 V384 Q348,392 340,392 H20 Q12,392 12,384 V372 Q12,364 20,364Z'; o += `<path d="${p}" fill="${C.cholF}"/>` + memb(p); }
-  o += `<rect x="171" y="348" width="18" height="32" rx="6" fill="${C.accent}"/><rect x="178" y="348" width="4" height="32" fill="${C.cholF}"/>` + tx(195, 382, 'CFTR', { size: 8.5, weight: 700, fill: C.accent, d: true });   // same size as the other proteins
   // bile flow: lumen → duct (BSEP-driven; stops without it)
   const f = L(.3, 1, E(t, 8.1, 8.8)) * flow(t);
   for (let k = 0; k < 10; k++) {
@@ -413,8 +412,6 @@ function stage(t) {
   o += tx(NX + 15, NY + 26, 'NTCP', { size: 8.5, weight: 700, fill: C.accent, d: true });
   // cholangiocytes
   { const p = 'M20,364 H340 Q348,364 348,372 V384 Q348,392 340,392 H20 Q12,392 12,384 V372 Q12,364 20,364Z'; o += `<path d="${p}" fill="${C.cholF}"/>` + memb(p); }
-  const cf = mix(C.accent, C.gap, E(t, 15.6, 16) * REC(t));
-  o += `<rect x="171" y="348" width="18" height="32" rx="6" fill="${cf}"/><rect x="178" y="348" width="4" height="32" fill="${C.cholF}"/>` + tx(195, 382, 'CFTR', { size: 8.5, weight: 700, fill: cf, d: true });   // same size as the other proteins
   // bile flow: lumen → duct
   const f = flow(t);
   for (let k = 0; k < 8; k++) {
@@ -496,8 +493,6 @@ function p3(t) {
   });
   const sp = E(t, 15.4, 15.9) * end;
   for (let i = 0; i < 9; i++) o += BA(((i * 41 + 20 + t * 11) % 380) - 10, 53 + (i % 3) * 5, sp, 3);
-  // duct: CFTR (proposed down-regulation)
-  o += G(E(t, 15.8, 16.2) * end, tx(223, 382, '↓ (proposed)', { size: 8, anchor: 'start', fill: C.ink2, italic: true }));
   return o;
 }
 
