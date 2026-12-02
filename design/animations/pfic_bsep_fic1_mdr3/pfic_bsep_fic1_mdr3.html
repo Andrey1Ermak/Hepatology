@@ -19,9 +19,9 @@
 </head>
 <body>
 <div id="wrap"><svg id="s" viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg"></svg></div>
-<div id="ctl"><button id="pp">Pause</button><button id="th">Dark</button><input id="sc" type="range" min="0" max="33.4" step="0.05" value="0"><span id="tm">0.0</span></div>
+<div id="ctl"><button id="pp">Pause</button><button id="th">Dark</button><input id="sc" type="range" min="0" max="32.4" step="0.05" value="0"><span id="tm">0.0</span></div>
 <script>
-const T = 33.4;
+const T = 32.4;
 const FD = "'Avenir Next', Avenir, -apple-system, sans-serif";       // hepKicker / hepTag / hepTitle
 const FB = "'Avenir Next', Avenir, -apple-system, sans-serif";       // hepBody / hepTakeaway
 // Colors follow CLAUDE.md §12.2 "Clinical Editorial" (ink, navy, blue, muted, surface, rule, crit, urg, ok, gap, onSolid).
@@ -230,6 +230,12 @@ function cholOnly(t, s) {
   const m = E(t, s + .9, s + 1.6), z = cholPath(t, s, 1, [secP(66, AG + 4)], m);
   return cholGlyph(z.x, z.y, z.rot, E(t, s - .25, s) * (1 - E(t, s + 1.2, s + 1.6))) + flash(...secP(107, AG), lin(t, s + .55, s + .9));
 }
+// FIC1 as it sits in the membrane (shared drawing, so every part shows it the same way)
+function ficDraw(op, col, broken = 0) {
+  const [x, y] = secP(107, POS.F), [lx, ly] = labelAt(POS.F);
+  return G(op, `<g transform="translate(${r2(x)},${r2(y)}) rotate(${POS.F - 90})"><rect x="-9" y="-16" width="18" height="32" rx="6" fill="${col}"/></g>` +
+    G(broken, cross(x, y, 10, C.bad, 2.6)) + tx(lx, ly + 3, 'FIC1', { size: 8.5, anchor: 'middle', weight: 700, fill: col, d: true }));
+}
 /* ===== Part 1 · BSEP deficiency, PFIC2 (lesson 05-03) ===== */
 const PART_BSEP = (() => {
 /* ============ Fixed stage: blood · one hepatocyte with a concave canalicular face · duct with a cholangiocyte ============ */
@@ -256,10 +262,10 @@ const [BXo, BYo] = P(RM, BA_[0]);
 const IN_PATH = [[NX, 52], [NX, 86], [276, 168], P(160, BA_[0])];   // blood → NTCP → cytoplasm → BSEP
 const OUT_PATH = [P(160, BA_[0]), P(RI + 2, BA_[0]), P(80, BA_[0])];  // through BSEP into the lumen
 
-const REC = t => 1 - E(t, 18.2, 18.8);   // BSEP part ends at u 18.8 (12.8 s)
+const REC = t => 1 - E(t, 19.2, 19.8);   // BSEP part ends at u 19.8 (13.8 s)
 const bsepOn = t => E(t, 8.0, 8.3);                 // arrives in phase 1 and stays (broken in phase 3)
-const brkB = t => E(t, 14.8, 15.2) * REC(t);
-const flow = t => E(t, 13.6, 14.2) * (1 - E(t, 15, 15.6));   // micelles only between the first one reaching the lumen (≈ 12.6) and BSEP failing (13.8)
+const brkB = t => E(t, 15.8, 16.2) * REC(t);
+const flow = t => E(t, 14.6, 15.2) * (1 - E(t, 16, 16.6));   // micelles only between the first one reaching the lumen (≈ 12.6) and BSEP failing (13.8)
 
 const ALIP = (r, a, c, o = 1, outer = true) => { const [x, y] = P(r, a); return SLIP(x, y, c, o, outer ? a - 90 : a + 90); };
 const ACHOL = (r, a, o = 1) => { const [x, y] = P(r, a); return G(o, `<g transform="translate(${r2(x)},${r2(y)}) rotate(${r2(a - 90)})"><rect x="-1.5" y="-4.5" width="3" height="9" rx="1.4" fill="${C.cst}"/></g>`); };
@@ -305,8 +311,8 @@ function stage(t) {
   // bilayer (canalicular face only)
   ANG.forEach(a => o += ALIP(RO, a, C.sm, 1, true) + ALIP(RI, a, innerCol(a), 1, false));
   CHA.forEach(a => o += ACHOL(103, a));
-  // no FIC1 in this part: its place in the membrane is filled with lipids
-  o += slotLipids(SLOT_F, 1);
+  // FIC1: arrives 4th, from the same corner, and then stays in the membrane for the whole loop
+  o += slotLipids(SLOT_F, 1 - E(t, 10.6, 11.0)) + ficDraw(E(t, 11.0, 11.3), C.accent);
   o += slotLipids(SLOT_B, 1 - E(t, 7.6, 8.0));   // lipids make way for BSEP
   // BSEP: arrives in phase 1; in phase 3 it stays in the membrane but no longer works (grey, crossed), as FIC1 does in its part
   { const b2 = brkB(t), bc = mix(C.accent, C.gap, b2), [bx, by] = P(RM, BA_[0]);
@@ -351,6 +357,11 @@ function p1(t) {
     const x = (1 - g) * (1 - g) * x0 + 2 * g * (1 - g) * 300 + g * g * xT, y = (1 - g) * (1 - g) * y0 + 2 * g * (1 - g) * 150 + g * g * yT;
     if (g < 1) o += G(E(t, 8.1, 8.4), `<g transform="translate(${r2(x)},${r2(y)}) rotate(${r2(L(0, AG - 90, E(t, 9.3, 10.0)))})">${ABCG(C.accent)}</g>`);
     o += flash(xT, yT, lin(t, 9.9, 10.4)); }
+  // …and FIC1 last
+  { const g = E(t, 9.6, 11.0), [xT, yT] = secP(107, POS.F);
+    const x = (1 - g) * (1 - g) * x0 + 2 * g * (1 - g) * 40 + g * g * xT, y = (1 - g) * (1 - g) * y0 + 2 * g * (1 - g) * 200 + g * g * yT;
+    if (g < 1) o += G(E(t, 9.1, 9.4), `<g transform="translate(${r2(x)},${r2(y)}) rotate(${r2(L(0, POS.F - 90, E(t, 10.3, 11.0)))})"><rect x="-9" y="-16" width="18" height="32" rx="6" fill="${C.accent}"/></g>`);
+    o += flash(xT, yT, lin(t, 10.9, 11.4)); }
   return o;
 }
 
@@ -359,35 +370,35 @@ const ntcpIn = NTCP_SRC;
 function p2(t) {
   let o = '';
   // uptake from blood through NTCP
-  o += ntcpStream(t, 7.6, 14.6, 1.0);
+  o += ntcpStream(t, 7.6, 15.6, 1.0);
   // BSEP and MDR3 secrete together: bile acid + phosphatidylcholine → mixed micelle
-  o += secretion(t, 10.3, 0, 2) + secretion(t, 12.8, 1);   // the first cycle runs at the pace of FIC1's flip, so it can be followed
+  o += secretion(t, 11.3, 0, 2) + secretion(t, 13.8, 1);   // the first cycle runs at the pace of FIC1's flip, so it can be followed
   // the opening labels, once, while everything is still normal: what the membrane and the bile are made of
-  { const z = secState(t, 10.3, 0, 2); o += callout(180, 168, 'phosphatidylcholine', z.pc[0], z.pc[1], E(t, 10, 10.2) * (1 - E(t, 11.9, 12.2)), 'middle', [176, 173], 5.5); }
-  { const lab = E(t, 13.3, 13.6);   // held ≈ 3 s
-    { const [x, y] = P(RO, 200); o += callout(164, 327, 'sphingomyelin', x, y, E(t, 10.0, 10.3) * (1 - lab), 'end', [132, 318], 5.5); }
-    { const [x, y] = P(103, 342.5); o += callout(214, 327, 'cholesterol', x, y, E(t, 10.2, 10.5) * (1 - lab), 'start', [250, 318], 6); }
-    { const [x, y] = P(RI, 230); o += callout(78, 184, 'phosphatidylserine', x, y, E(t, 10.4, 10.7) * (1 - lab), 'middle', [84, 189], 5.5); } }
+  { const z = secState(t, 11.3, 0, 2); o += callout(180, 168, 'phosphatidylcholine', z.pc[0], z.pc[1], E(t, 11, 11.2) * (1 - E(t, 12.9, 13.2)), 'middle', [176, 173], 5.5); }
+  { const lab = E(t, 14.3, 14.6);   // held ≈ 3 s
+    { const [x, y] = P(RO, 200); o += callout(164, 327, 'sphingomyelin', x, y, E(t, 11, 11.3) * (1 - lab), 'end', [132, 318], 5.5); }
+    { const [x, y] = P(103, 342.5); o += callout(214, 327, 'cholesterol', x, y, E(t, 11.2, 11.5) * (1 - lab), 'start', [250, 318], 6); }
+    { const [x, y] = P(RI, 230); o += callout(78, 184, 'phosphatidylserine', x, y, E(t, 11.4, 11.7) * (1 - lab), 'middle', [84, 189], 5.5); } }
   return o;
 }
 
 /* ============ Phase 3 · BSEP does not work: bile acids are trapped (24–36.5) ============ */
 function p3(t) {
   let o = '';
-  const end = 1 - E(t, 18.2, 18.6);
+  const end = 1 - E(t, 19.2, 19.6);
   // MDR3 still works: phosphatidylcholine keeps going out, but no micelles form without bile acids
-  for (let k = 0; k < 3; k++) o += flopOnly(t, 15.4 + k * .9) + cholOnly(t, 15.4 + k * .9);   // MDR3 and ABCG5/G8 still work
+  for (let k = 0; k < 3; k++) o += flopOnly(t, 16.4 + k * .9) + cholOnly(t, 16.4 + k * .9);   // MDR3 and ABCG5/G8 still work
   // a bile acid reaches the broken pump, stalls and falls back (as in the FIC1 part)
-  { const p = E(t, 15.1, 15.7), q = E(t, 15.8, 16.3), a = BA_[0];
+  { const p = E(t, 16.1, 16.7), q = E(t, 16.8, 17.3), a = BA_[0];
     const r = q > 0 ? L(RI + 4, 150, q) : L(162, RI + 4, p), [x, y] = P(r, a);
-    o += BA(x, y, E(t, 14.9, 15.1) * (1 - E(t, 16.6, 17))); }
+    o += BA(x, y, E(t, 15.9, 16.1) * (1 - E(t, 17.6, 18))); }
   // NTCP keeps importing; every bile acid stays, spread through the whole cell
   SPOTS.forEach((sp, i) => {
-    const s = 15.4 + i * .03; if (t < s - .2) return;
+    const s = 16.4 + i * .03; if (t < s - .2) return;
     const [x, y] = ntcpIn(t, s, sp);
     o += BA(x, y, E(t, s - .2, s) * end, 3);
   });
-  const spill = E(t, 16.8, 17.3) * end;
+  const spill = E(t, 17.8, 18.3) * end;
   for (let i = 0; i < 9; i++) o += BA(((i * 41 + 20 + t * 11) % 380) - 10, 53 + (i % 3) * 5, spill, 3);
   return o;
 }
@@ -421,8 +432,8 @@ const REC = t => 1 - E(t, 17, 17.8);                  // everything returns to t
 const flow = t => E(t, 10.5, 11.1) * (1 - E(t, 13.6, 14.2));   // micelles only between the first one reaching the lumen (≈ 10.5) and BSEP failing (13.6)
 const brk = t => E(t, 12.2, 12.6) * REC(t);
 const loose = t => E(t, 12.6, 13.2) * REC(t);
-const ficOn = t => E(t, 8.0, 8.3) * (1 - E(t, 17, 17.8));   // leaves at the end: the BSEP part has no FIC1
-const slotOn = t => (1 - E(t, 7.6, 8.0)) + E(t, 17, 17.8);     // lipids make way for FIC1, and return
+const ficOn = t => 1;                                  // in the membrane all along
+const slotOn = t => 0;
 const bsepB = t => 1;                                 // stays: the MDR3 part opens with BSEP working
 const slotB = t => 0;
 const NX = 250, NY = 74;
@@ -490,7 +501,7 @@ function stage(t) {
   o += slotLipids(SLOT_F, slotOn(t)) + slotLipids(SLOT_B, slotB(t));
   // proteins
   const bc = mix(C.accent, C.gap, E(t, 13.6, 14) * REC(t));
-  BA_.forEach(a => o += protein(a, 'bsep', bc, bsepB(t)));
+  BA_.forEach(a => o += protein(a, 'bsep', bc, bsepB(t), E(t, 13.6, 14) * REC(t)));   // grey and crossed once it stops
   const fo = ficOn(t), fc = mix(C.accent, C.gap, b2);
   FA.forEach(a => o += protein(a, 'fic1', fc, fo, b2));
   { const [x, y] = labelAt(BA_[0]); o += tx(x, y + 3, 'BSEP', { size: 8.5, anchor: 'middle', weight: 700, fill: bc, d: true, op: bsepB(t) }); }
@@ -515,15 +526,7 @@ function stage(t) {
 
 /* ============ Phase 1 · FIC1 appears in the corner of the cell and moves to the canalicular membrane ============ */
 const CORNER = [56, 108];   // where new proteins appear (top-left of the cell); drawn at their membrane size
-function p1(t) {
-  let o = '';
-  const go = E(t, 6.6, 8.0), [x0, y0] = CORNER, [fxT, fyT] = P(RM, FA[0]);
-  const q = g => [(1 - g) * (1 - g) * x0 + 2 * g * (1 - g) * 50 + g * g * fxT, (1 - g) * (1 - g) * y0 + 2 * g * (1 - g) * 210 + g * g * fyT];
-  const [x, y] = q(go), rot = L(0, FA[0] - 90, E(t, 7.3, 8.0));
-  if (go < 1) o += G(E(t, 6.1, 6.4), `<g transform="translate(${r2(x)},${r2(y)}) rotate(${r2(rot)})"><rect x="-9" y="-16" width="18" height="32" rx="6" fill="${C.accent}"/></g>`);
-  o += flash(fxT, fyT, lin(t, 7.9, 8.4));
-  return o;
-}
+function p1(t) { return ''; }   // FIC1 is already in the membrane
 
 /* ============ Phase 2 · flippase at work, BSEP pumps (11.5–24) ============ */
 function p2(t) {
@@ -590,7 +593,7 @@ const PART_MDR3 = (() => {
 const CX = 180, CY = 330, RO = 96, RI = 118, RM = 107;
 const P = (r, deg) => [CX + r * Math.cos(deg * Math.PI / 180), CY + r * Math.sin(deg * Math.PI / 180)];
 const MA = POS.M, BA_ = POS.B;                             // MDR3 and BSEP, mirror pair about the top of the arc
-const ANG = []; for (let k = -17; k <= 17; k++) { const a = 270 + 5 * k; if ([MA, BA_, POS.G].every(p => Math.abs(a - p) > 8)) ANG.push(a); }
+const ANG = []; for (let k = -17; k <= 17; k++) { const a = 270 + 5 * k; if ([MA, BA_, POS.G, POS.F].every(p => Math.abs(a - p) > 8)) ANG.push(a); }
 const CHA = ANG.filter(a => ANG.includes(a + 5)).map(a => a + 2.5).filter(m => Math.abs(Math.abs(m - 270) % 10 - 2.5) < .01);
 const SLOT_M = slotFor(POS.M), SLOT_B = slotFor(POS.B);
 const NX = 250, NY = 74, CORNER = [56, 108];
@@ -655,6 +658,7 @@ function stage(t) {
     o += G(mdrOn(t), onArc(MA, PROT(mc)) + G(b, cross(x, y, 10, C.bad, 2.6)));
     const [lx, ly] = labelAt(MA); o += tx(lx, ly + 3, 'MDR3', { size: 8.5, anchor: 'middle', weight: 700, fill: mc, d: true, op: mdrOn(t) }); }
   o += abcgDraw(1 - END(t)) + slotLipids(SLOT_G, END(t));   // ABCG5/G8 leaves with the others at the end
+  o += ficDraw(1 - END(t), C.accent) + slotLipids(slotFor(POS.F), END(t));   // …and so does FIC1
   // NTCP
   o += `<rect x="${NX - 9}" y="${NY - 16}" width="18" height="32" rx="6" fill="${C.accent}"/><rect x="${NX - 2}" y="${NY - 16}" width="4" height="32" fill="${C.hepF}"/>`;
   o += tx(NX + 15, NY + 26, 'NTCP', { size: 8.5, weight: 700, fill: C.accent, d: true });
@@ -718,9 +722,9 @@ return { stage, p1, p2, p3 };
 
 function draw(t) {
   t = clamp(t, 0, T - 1e-6);
-  // Three stories on one fixed stage: BSEP (0–12.8 s, internal 6 → 18.8; BSEP, MDR3 and ABCG5/G8 arrive), FIC1 (12.8–24.6 s, internal 6 → 17.8),
-  // MDR3 (24.6–33.4 s, internal 8 → 16.8: the proteins are already in place). Each part ends in the state the next one opens with.
-  const [part, t0, u0] = t < 12.8 ? [PART_BSEP, 0, 6] : t < 24.6 ? [PART_FIC1, 12.8, 6] : [PART_MDR3, 24.6, 8], u = t - t0 + u0;
+  // Three stories on one fixed stage: BSEP (0–13.8 s, internal 6 → 19.8; BSEP, MDR3, ABCG5/G8 and FIC1 arrive), FIC1 (13.8–23.6 s, internal 8 → 17.8),
+  // MDR3 (23.6–32.4 s, internal 8 → 16.8). The proteins stay in place until the end of the loop.
+  const [part, t0, u0] = t < 13.8 ? [PART_BSEP, 0, 6] : t < 23.6 ? [PART_FIC1, 13.8, 8] : [PART_MDR3, 23.6, 8], u = t - t0 + u0;
   document.getElementById('s').innerHTML = `<rect width="360" height="360" fill="${C.bg}"/><g transform="translate(0,-40)">` + part.stage(u) + part.p1(u) + part.p2(u) + part.p3(u) + `</g>`;
 }
 function setTheme(name) { C = THEMES[name]; document.body.classList.toggle('dark', name === 'dark'); }
