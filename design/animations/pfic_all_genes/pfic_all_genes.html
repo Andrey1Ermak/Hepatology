@@ -250,6 +250,34 @@ function ficFlip(t, s) {
   return SLIP(x, y, C.pc, E(t, s - .25, s) * (1 - E(t, s + 1.0, s + 1.4)), a + L(-90, 90, c2)) + flash(...secP(107, POS.F), lin(t, s + .3, s + .65));
 }
 const others = (t, s) => flopOnly(t, s) + cholOnly(t, s) + ficFlip(t, s + .15);   // MDR3, ABCG5/G8 and FIC1 keep working
+/* ---- cholangiocyte: concave lumen-facing half-circle (centre 180,364) with a bilayer; CFTR, AE2 and the cilium with ZFYVE19 ---- */
+Object.assign(THEMES.light, { pC:'#5F6B1F', pA:'#8E2C8E' });   // CFTR olive · AE2 magenta
+Object.assign(THEMES.dark,  { pC:'#B9C66B', pA:'#DA8FDA' });
+const CC = [180, 364], CRO = 60, CRI = 82, CRM = 71, A_CFTR = 45, A_AE2 = 135, A_CIL = 90;
+const cP = (r, a) => [CC[0] + r * Math.cos(a * Math.PI / 180), CC[1] + r * Math.sin(a * Math.PI / 180)];
+const CANG = []; for (let a = 7.5; a <= 172.5; a += 7.5) if ([A_CFTR, A_AE2, A_CIL].every(p => Math.abs(a - p) > 9)) CANG.push(a);
+// state of the cholangiocyte (set by the ZFYVE19 part): broken basal body, cilium length, bending
+let CHOL_STATE = { zb: 0, len: 1, bend: .3 };
+function cholangio(t) {
+  const { zb, len, bend } = CHOL_STATE;
+  let o = `<path d="M20,364 H120 A60,60 0 0,0 240,364 H340 Q348,364 348,372 V464 Q348,472 340,472 H20 Q12,472 12,464 V372 Q12,364 20,364Z" fill="${C.cholF}"/>`;
+  o += memb('M120,364 H20 Q12,364 12,372 V464 Q12,472 20,472 H340 Q348,472 348,464 V372 Q348,364 340,364 H240');
+  o += `<path d="M120,364 A60,60 0 0,0 240,364Z" fill="${C.canal}"/>`;
+  CANG.forEach(a => { const [x1, y1] = cP(CRO, a), [x2, y2] = cP(CRI, a); o += SLIP(x1, y1, C.sm, 1, a - 90) + SLIP(x2, y2, C.pc, 1, a + 90); });
+  const on = (a, inner) => { const [x, y] = cP(CRM, a); return `<g transform="translate(${r2(x)},${r2(y)}) rotate(${r2(a - 90)})">${inner}</g>`; };
+  // CFTR: chloride channel (a slit down the middle); AE2: Cl⁻/HCO₃⁻ exchanger (two halves, crossed paths)
+  o += on(A_CFTR, `<rect x="-9" y="-14" width="18" height="28" rx="6" fill="${C.pC}"/><rect x="-1.6" y="-14" width="3.2" height="28" fill="${C.cholF}"/>`);
+  o += on(A_AE2, `<rect x="-9" y="-14" width="18" height="28" rx="6" fill="${C.pA}"/><path d="M-5,-8 L5,8 M5,-8 L-5,8" stroke="${C.cholF}" stroke-width="1.6" stroke-linecap="round"/>`);
+  { const [x, y] = cP(98, A_CFTR); o += tx(x, y + 6, 'CFTR', { size: 8.5, anchor: 'start', weight: 700, fill: C.pC, d: true }); }
+  { const [x, y] = cP(98, A_AE2); o += tx(x, y + 6, 'AE2', { size: 8.5, anchor: 'end', weight: 700, fill: C.pA, d: true }); }
+  // primary cilium from the bottom of the half-circle into the lumen; ZFYVE19 at its basal body
+  const bc = mix(C.pZ, C.gap, zb), [bx, by] = cP(CRM + 2, A_CIL), [mx, my] = cP(CRO - 2, A_CIL);
+  if (len > .02) { const tipY = my - 34 * len, tipX = mx + bend * 22 * len;
+    o += `<path d="M${r2(mx)},${r2(by - 6)} L${r2(mx)},${r2(my)} Q${r2(mx)},${r2(my - 20 * len)} ${r2(tipX)},${r2(tipY)}" stroke="${C.ink2}" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="${r2(tipX)}" cy="${r2(tipY)}" r="2" fill="${C.ink2}"/>`; }
+  o += `<rect x="${r2(bx - 6)}" y="${r2(by - 5)}" width="12" height="10" rx="3" fill="${bc}"/>` + G(zb, cross(bx, by, 9, C.bad, 2.2));
+  o += tx(bx, by + 22, 'ZFYVE19', { size: 8.5, anchor: 'middle', weight: 700, fill: bc, d: true });
+  return o;
+}
 /* ===== Part 1 · BSEP deficiency, PFIC2 (lesson 05-03) ===== */
 const PART_BSEP = (() => {
 /* ============ Fixed stage: blood · one hepatocyte with a concave canalicular face · duct with a cholangiocyte ============ */
@@ -261,7 +289,7 @@ const FA = [POS.F], BA_ = [POS.B];                           // FIC1 and BSEP po
 const PROT = [...FA, ...BA_, POS.M, POS.G];   // + MDR3 and ABCG5/G8
 const ANG = []; for (let k = -17; k <= 17; k++) { const a = 270 + 5 * k; if (PROT.every(p => Math.abs(a - p) > 8)) ANG.push(a); }
 const CHA = ANG.filter(a => ANG.includes(a + 5)).map(a => a + 2.5).filter(m => Math.abs(Math.abs(m - 270) % 10 - 2.5) < .01);
-const NX = 180, NY = -46;                                 // NTCP on the blood-facing membrane
+const NX = 180, NY = 34;                                 // NTCP on the blood-facing membrane
 const near = (arr, v) => arr.reduce((b, a) => Math.abs(a - v) < Math.abs(b - v) ? a : b);
 function callout(lx, ly, label, x, y, op, anchor = 'middle', from, ring = 0) {
   if (op <= 0.002) return '';
@@ -288,7 +316,7 @@ const ACHOL = (r, a, o = 1) => { const [x, y] = P(r, a); return G(o, `<g transfo
 const SLOT_F = slotFor(POS.F), SLOT_B = slotFor(POS.B);
 const slotLipids = (slot, op) => op <= 0 ? '' : slot[0].map(a => ALIP(RO, a, C.sm, op, true) + ALIP(RI, a, innerCol(a), op, false)).join('') + slot[1].map(a => ACHOL(103, a, op)).join('');
 // uptake through NTCP: the same stream in both parts (one process)
-const NTCP_SRC = (t, s, to) => { const p = E(t, s, s + .8); return p < .3 ? along([[NX, -68], [NX, -34]], p / .3 * .999) : [L(NX, to[0], (p - .3) / .7), L(-34, to[1], (p - .3) / .7)]; };
+const NTCP_SRC = (t, s, to) => { const p = E(t, s, s + .8); return p < .3 ? along([[NX, 12], [NX, 46]], p / .3 * .999) : [L(NX, to[0], (p - .3) / .7), L(46, to[1], (p - .3) / .7)]; };
 function ntcpStream(t, from, until, step = 1.6) {
   let o = '';
   for (let k = 0; k < 16; k++) {
@@ -303,24 +331,24 @@ function onArc(a, inner, o = 1) { const [x, y] = P(RM, a); return G(o, `<g trans
 // bile-acid parking spots spread evenly over the cytoplasm (jittered hex grid, shuffled so they fill in everywhere at once)
 function evenSpots(block) {
   const pts = []; let row = 0;
-  for (let y = -22; y <= 318; y += 24, row++) for (let x = 30 + (row % 2) * 14; x <= 332; x += 28) {
+  for (let y = 58; y <= 318; y += 24, row++) for (let x = 30 + (row % 2) * 14; x <= 332; x += 28) {
     const X = x + hm(x * .37 + y, -4, 4), Y = y + hm(y * .53 + x, -4, 4);
-    if (Math.hypot(X - 180, Y - 330) > 134 && X > 24 && X < 314 && Y > -30 && Y < 320 && !block(X, Y)) pts.push([X, Y]);
+    if (Math.hypot(X - 180, Y - 330) > 134 && X > 24 && X < 314 && Y > 50 && Y < 320 && !block(X, Y)) pts.push([X, Y]);
   }
   return pts.map(p => [hm(p[0] * 1.7 + p[1] * .9, 0, 1), p]).sort((a, b) => a[0] - b[0]).map(q => q[1]);
 }
-const spotBlock = (x, y) => (x < 104 && y < 74) || (x > 150 && x < 240 && y < -10) ||
+const spotBlock = (x, y) => (x < 104 && y < 114) || (x > 150 && x < 240 && y < 70) ||
   [POS.F, POS.M, POS.B, POS.G].some(a => { const [lx, ly] = labelAt(a); return Math.hypot(x - lx - (a < 270 ? -20 : 20), y - ly) < 28; });   // keep the protein names readable
 const SPOTS = evenSpots(spotBlock);
 
 function stage(t) {
   let o = '';
-  o += `<rect x="-5" y="-72" width="370" height="19" fill="${C.blood}"/>`;
-  for (let i = 0; i < 5; i++) o += BA(((i * 79 + t * 9) % 380) - 10, -62, 1, 3);
+  o += `<rect x="-5" y="8" width="370" height="19" fill="${C.blood}"/>`;
+  for (let i = 0; i < 5; i++) o += BA(((i * 79 + t * 9) % 380) - 10, 18, 1, 3);
   // hepatocyte
-  o += `<path d="M32,-46 H312 Q330,-46 330,-28 V312 Q330,330 312,330 H274 A94,94 0 0,0 86,330 H32 Q14,330 14,312 V-28 Q14,-46 32,-46Z" fill="${C.hepF}"/>`;
-  o += memb('M274,330 H312 Q330,330 330,312 V-28 Q330,-46 312,-46 H32 Q14,-46 14,-28 V312 Q14,330 32,330 H86');
-  o += `<path d="M356,-46 H380 V330 H356 Q338,330 338,312 V-28 Q338,-46 356,-46Z" fill="${C.hepF}"/>` + memb('M380,330 H356 Q338,330 338,312 V-28 Q338,-46 356,-46 H380');   // the neighbouring hepatocyte
+  o += `<path d="M32,34 H312 Q330,34 330,52 V312 Q330,330 312,330 H274 A94,94 0 0,0 86,330 H32 Q14,330 14,312 V52 Q14,34 32,34Z" fill="${C.hepF}"/>`;
+  o += memb('M274,330 H312 Q330,330 330,312 V52 Q330,34 312,34 H32 Q14,34 14,52 V312 Q14,330 32,330 H86');
+  o += `<path d="M356,34 H380 V330 H356 Q338,330 338,312 V52 Q338,34 356,34Z" fill="${C.hepF}"/>` + memb('M380,330 H356 Q338,330 338,312 V52 Q338,34 356,34 H380');   // the neighbouring hepatocyte
   o += `<path d="M86,330 A94,94 0 0,1 274,330Z" fill="${C.canal}"/><rect x="-5" y="330" width="370" height="32" fill="${C.canal}"/>`;
   // bilayer (canalicular face only)
   ANG.forEach(a => o += ALIP(RO, a, C.sm, 1, true) + ALIP(RI, a, innerCol(a), 1, false));
@@ -342,7 +370,7 @@ function stage(t) {
   o += `<rect x="${NX - 9}" y="${NY - 16}" width="18" height="32" rx="6" fill="${C.pN}"/><rect x="${NX - 2}" y="${NY - 16}" width="4" height="32" fill="${C.hepF}"/>`;   // same size as FIC1 and BSEP
   o += tx(NX + 15, NY + 26, 'NTCP', { size: 8.5, weight: 700, fill: C.pN, d: true });
   // cholangiocyte (spared: little bile acid reaches it)
-  { const p = 'M20,364 H340 Q348,364 348,372 V384 Q348,392 340,392 H20 Q12,392 12,384 V372 Q12,364 20,364Z'; o += `<path d="${p}" fill="${C.cholF}"/>` + memb(p); }
+  o += cholangio(t);
   // bile flow: lumen → duct (BSEP-driven; stops without it)
   const f = flow(t);
   for (let k = 0; k < 10; k++) {
@@ -353,7 +381,7 @@ function stage(t) {
 }
 
 /* ============ Phase 1 · BSEP appears in the corner of the cell and moves to the canalicular membrane ============ */
-const CORNER = [56, 48];   // where new proteins appear (top-left of the cell)
+const CORNER = [56, 88];   // where new proteins appear (top-left of the cell)
 function p1(t) { return ''; }   // no arrivals here any more
 function p1_unused(t) {
   let o = '';
@@ -410,7 +438,7 @@ function p3(t) {
     o += BA(x, y, E(t, s - .2, s) * end, 3);
   });
   const spill = E(t, 17.8, 18.3) * end;
-  for (let i = 0; i < 9; i++) o += BA(((i * 41 + 20 + t * 11) % 380) - 10, -67 + (i % 3) * 5, spill, 3);
+  for (let i = 0; i < 9; i++) o += BA(((i * 41 + 20 + t * 11) % 380) - 10, 13 + (i % 3) * 5, spill, 3);
   return o;
 }
 
@@ -447,7 +475,7 @@ const ficOn = t => 1;                                  // in the membrane all al
 const slotOn = t => 0;
 const bsepB = t => 1;                                 // stays: the MDR3 part opens with BSEP working
 const slotB = t => 0;
-const NX = 180, NY = -46;
+const NX = 180, NY = 34;
 
 // lipid on the arc: outer leaflet has tails pointing out of the lumen, inner leaflet tails point toward it
 const ALIP = (r, a, c, o = 1, outer = true) => { const [x, y] = P(r, a); return SLIP(x, y, c, o, outer ? a - 90 : a + 90); };
@@ -457,7 +485,7 @@ const ACHOL = (r, a, o = 1) => { const [x, y] = P(r, a); return G(o, `<g transfo
 const SLOT_F = slotFor(POS.F), SLOT_B = slotFor(POS.B);
 const slotLipids = (slot, op) => op <= 0 ? '' : slot[0].map(a => ALIP(RO, a, C.sm, op, true) + ALIP(RI, a, innerCol(a), op, false)).join('') + slot[1].map(a => ACHOL(103, a, op)).join('');
 // uptake through NTCP: the same stream in both parts (one process)
-const NTCP_SRC = (t, s, to) => { const p = E(t, s, s + .8); return p < .3 ? along([[NX, -68], [NX, -34]], p / .3 * .999) : [L(NX, to[0], (p - .3) / .7), L(-34, to[1], (p - .3) / .7)]; };
+const NTCP_SRC = (t, s, to) => { const p = E(t, s, s + .8); return p < .3 ? along([[NX, 12], [NX, 46]], p / .3 * .999) : [L(NX, to[0], (p - .3) / .7), L(46, to[1], (p - .3) / .7)]; };
 function ntcpStream(t, from, until, step = 1.6) {
   let o = '';
   for (let k = 0; k < 16; k++) {
@@ -476,24 +504,24 @@ function protein(a, kind, col, o = 1, broken = 0) {
 // bile-acid parking spots spread evenly over the cytoplasm (jittered hex grid, shuffled so they fill in everywhere at once)
 function evenSpots(block) {
   const pts = []; let row = 0;
-  for (let y = -22; y <= 318; y += 24, row++) for (let x = 30 + (row % 2) * 14; x <= 332; x += 28) {
+  for (let y = 58; y <= 318; y += 24, row++) for (let x = 30 + (row % 2) * 14; x <= 332; x += 28) {
     const X = x + hm(x * .37 + y, -4, 4), Y = y + hm(y * .53 + x, -4, 4);
-    if (Math.hypot(X - 180, Y - 330) > 134 && X > 24 && X < 314 && Y > -30 && Y < 320 && !block(X, Y)) pts.push([X, Y]);
+    if (Math.hypot(X - 180, Y - 330) > 134 && X > 24 && X < 314 && Y > 50 && Y < 320 && !block(X, Y)) pts.push([X, Y]);
   }
   return pts.map(p => [hm(p[0] * 1.7 + p[1] * .9, 0, 1), p]).sort((a, b) => a[0] - b[0]).map(q => q[1]);
 }
-const spotBlock = (x, y) => (x < 104 && y < 74) || (x > 150 && x < 240 && y < -10) ||
+const spotBlock = (x, y) => (x < 104 && y < 114) || (x > 150 && x < 240 && y < 70) ||
   [POS.F, POS.M, POS.B, POS.G].some(a => { const [lx, ly] = labelAt(a); return Math.hypot(x - lx - (a < 270 ? -20 : 20), y - ly) < 28; });   // keep the protein names readable
 const SPOTS = evenSpots(spotBlock);
 
 function stage(t) {
   let o = '';
-  o += `<rect x="-5" y="-72" width="370" height="19" fill="${C.blood}"/>`;
-  for (let i = 0; i < 5; i++) o += BA(((i * 79 + t * 9) % 380) - 10, -62, 1, 3);
+  o += `<rect x="-5" y="8" width="370" height="19" fill="${C.blood}"/>`;
+  for (let i = 0; i < 5; i++) o += BA(((i * 79 + t * 9) % 380) - 10, 18, 1, 3);
   // hepatocyte: its bile-facing side is a concave half-circle
-  o += `<path d="M32,-46 H312 Q330,-46 330,-28 V312 Q330,330 312,330 H274 A94,94 0 0,0 86,330 H32 Q14,330 14,312 V-28 Q14,-46 32,-46Z" fill="${C.hepF}"/>`;
-  o += memb('M274,330 H312 Q330,330 330,312 V-28 Q330,-46 312,-46 H32 Q14,-46 14,-28 V312 Q14,330 32,330 H86');
-  o += `<path d="M356,-46 H380 V330 H356 Q338,330 338,312 V-28 Q338,-46 356,-46Z" fill="${C.hepF}"/>` + memb('M380,330 H356 Q338,330 338,312 V-28 Q338,-46 356,-46 H380');   // the neighbouring hepatocyte
+  o += `<path d="M32,34 H312 Q330,34 330,52 V312 Q330,330 312,330 H274 A94,94 0 0,0 86,330 H32 Q14,330 14,312 V52 Q14,34 32,34Z" fill="${C.hepF}"/>`;
+  o += memb('M274,330 H312 Q330,330 330,312 V52 Q330,34 312,34 H32 Q14,34 14,52 V312 Q14,330 32,330 H86');
+  o += `<path d="M356,34 H380 V330 H356 Q338,330 338,312 V52 Q338,34 356,34Z" fill="${C.hepF}"/>` + memb('M380,330 H356 Q338,330 338,312 V52 Q338,34 356,34 H380');   // the neighbouring hepatocyte
   // lumen + duct
   o += `<path d="M86,330 A94,94 0 0,1 274,330Z" fill="${C.canal}"/><rect x="-5" y="330" width="370" height="32" fill="${C.canal}"/>`;
   // bilayer (only on the canalicular face)
@@ -525,7 +553,7 @@ function stage(t) {
   o += `<rect x="${NX - 9}" y="${NY - 16}" width="18" height="32" rx="6" fill="${C.pN}"/><rect x="${NX - 2}" y="${NY - 16}" width="4" height="32" fill="${C.hepF}"/>`;   // same size as FIC1 and BSEP
   o += tx(NX + 15, NY + 26, 'NTCP', { size: 8.5, weight: 700, fill: C.pN, d: true });
   // cholangiocytes
-  { const p = 'M20,364 H340 Q348,364 348,372 V384 Q348,392 340,392 H20 Q12,392 12,384 V372 Q12,364 20,364Z'; o += `<path d="${p}" fill="${C.cholF}"/>` + memb(p); }
+  o += cholangio(t);
   // bile flow: lumen → duct
   const f = flow(t);
   for (let k = 0; k < 8; k++) {
@@ -536,7 +564,7 @@ function stage(t) {
 }
 
 /* ============ Phase 1 · FIC1 appears in the corner of the cell and moves to the canalicular membrane ============ */
-const CORNER = [56, 48];   // where new proteins appear (top-left of the cell); drawn at their membrane size
+const CORNER = [56, 88];   // where new proteins appear (top-left of the cell); drawn at their membrane size
 function p1(t) { return ''; }   // FIC1 is already in the membrane
 
 /* ============ Phase 2 · flippase at work, BSEP pumps (11.5–24) ============ */
@@ -589,7 +617,7 @@ function p3(t) {
     o += BA(x, y, E(t, s - .2, s) * end, 3);
   });
   const sp = E(t, 15.4, 15.9) * end;
-  for (let i = 0; i < 9; i++) o += BA(((i * 41 + 20 + t * 11) % 380) - 10, -67 + (i % 3) * 5, sp, 3);
+  for (let i = 0; i < 9; i++) o += BA(((i * 41 + 20 + t * 11) % 380) - 10, 13 + (i % 3) * 5, sp, 3);
   return o;
 }
 
@@ -607,7 +635,7 @@ const MA = POS.M, BA_ = POS.B;                             // MDR3 and BSEP, mir
 const ANG = []; for (let k = -17; k <= 17; k++) { const a = 270 + 5 * k; if ([MA, BA_, POS.G, POS.F].every(p => Math.abs(a - p) > 8)) ANG.push(a); }
 const CHA = ANG.filter(a => ANG.includes(a + 5)).map(a => a + 2.5).filter(m => Math.abs(Math.abs(m - 270) % 10 - 2.5) < .01);
 const SLOT_M = slotFor(POS.M), SLOT_B = slotFor(POS.B);
-const NX = 180, NY = -46, CORNER = [56, 48];
+const NX = 180, NY = 34, CORNER = [56, 88];
 const LUMEN = [[180, 292], [180, 346], [372, 346]];
 const [BXo, BYo] = P(RM, BA_);
 
@@ -628,7 +656,7 @@ const BSEPG = fill => PROT(fill) + `<rect x="-2" y="-16" width="4" height="32" f
 const crystal = (x, y, s, o, rot = -18) => G(o, `<g transform="translate(${r2(x)},${r2(y)}) rotate(${rot}) scale(${r2(s)})"><path d="M-8,-3 L5,-5 L8,3 L-5,5Z" fill="${C.cst}" stroke="${C.ink2}" stroke-width=".7" stroke-linejoin="round"/><path d="M-5,0 L6,-1.5" stroke="${C.ink2}" stroke-width=".5" opacity=".6"/></g>`);
 
 // NTCP uptake: the same stream as in the other PFIC animations (here it never backs up)
-const NTCP_SRC = (t, s, to) => { const p = E(t, s, s + .8); return p < .3 ? along([[NX, -68], [NX, -34]], p / .3 * .999) : [L(NX, to[0], (p - .3) / .7), L(-34, to[1], (p - .3) / .7)]; };
+const NTCP_SRC = (t, s, to) => { const p = E(t, s, s + .8); return p < .3 ? along([[NX, 12], [NX, 46]], p / .3 * .999) : [L(NX, to[0], (p - .3) / .7), L(46, to[1], (p - .3) / .7)]; };
 function ntcpStream(t, from, until, step = 1.0) {
   let o = '';
   for (let k = 0; k < 20; k++) {
@@ -647,33 +675,33 @@ const brkM = t => E(t, 11.6, 12.0) * (1 - END(t));
 const flow = t => E(t, 10.0, 10.6) * (1 - E(t, 15.4, 16.0));  // bile in the lumen once the first micelle has formed (≈ 10.0)
 const free = t => E(t, 12.0, 12.8);                          // micelles give way to free bile acids
 const CRYST = [[92, 345, -10], [114, 347, 8], [136, 344, -6], [158, 347, 10]];   // one tidy row in the left part of the lumen, clear of the bile stream
-const SCARS = [105, 180, 255];   // between the cilia
+const SCARS = [60, 92, 268, 300];   // on the flat part of the cholangiocyte's luminal membrane
 
 function stage(t) {
   let o = '';
-  o += `<rect x="-5" y="-72" width="370" height="19" fill="${C.blood}"/>`;
-  for (let i = 0; i < 5; i++) o += BA(((i * 79 + t * 9) % 380) - 10, -62, 1, 3);
-  o += `<path d="M32,-46 H312 Q330,-46 330,-28 V312 Q330,330 312,330 H274 A94,94 0 0,0 86,330 H32 Q14,330 14,312 V-28 Q14,-46 32,-46Z" fill="${C.hepF}"/>`;
-  o += memb('M274,330 H312 Q330,330 330,312 V-28 Q330,-46 312,-46 H32 Q14,-46 14,-28 V312 Q14,330 32,330 H86');
-  o += `<path d="M356,-46 H380 V330 H356 Q338,330 338,312 V-28 Q338,-46 356,-46Z" fill="${C.hepF}"/>` + memb('M380,330 H356 Q338,330 338,312 V-28 Q338,-46 356,-46 H380');   // the neighbouring hepatocyte
+  o += `<rect x="-5" y="8" width="370" height="19" fill="${C.blood}"/>`;
+  for (let i = 0; i < 5; i++) o += BA(((i * 79 + t * 9) % 380) - 10, 18, 1, 3);
+  o += `<path d="M32,34 H312 Q330,34 330,52 V312 Q330,330 312,330 H274 A94,94 0 0,0 86,330 H32 Q14,330 14,312 V52 Q14,34 32,34Z" fill="${C.hepF}"/>`;
+  o += memb('M274,330 H312 Q330,330 330,312 V52 Q330,34 312,34 H32 Q14,34 14,52 V312 Q14,330 32,330 H86');
+  o += `<path d="M356,34 H380 V330 H356 Q338,330 338,312 V52 Q338,34 356,34Z" fill="${C.hepF}"/>` + memb('M380,330 H356 Q338,330 338,312 V52 Q338,34 356,34 H380');   // the neighbouring hepatocyte
   o += `<path d="M86,330 A94,94 0 0,1 274,330Z" fill="${C.canal}"/><rect x="-5" y="330" width="370" height="32" fill="${C.canal}"/>`;
   // bilayer
   ANG.forEach(a => o += ALIP(RO, a, C.sm, 1, true) + ALIP(RI, a, innerCol(a), 1, false));
   CHA.forEach(a => o += ACHOL(103, a));
   o += slotLipids(SLOT_M, slotOn(t));
   // BSEP: present and working throughout
-  o += onArc(BA_, BSEPG(C.pT), 1);   // BSEP stays for the TJP2 part
+  o += onArc(BA_, BSEPG(C.pB), 1);   // BSEP stays for the TJP2 part
   { const [x, y] = labelAt(BA_); o += tx(x, y + 3, 'BSEP', { size: 8.5, anchor: labelAnchor(BA_), weight: 700, fill: C.pB, d: true }); }
   // MDR3: arrives in phase 1, grey and crossed when it fails
   { const b = brkM(t), mc = mix(C.pM, C.gap, b), [x, y] = P(RM, MA);
     o += G(mdrOn(t), onArc(MA, PROT(mc)) + G(b, cross(x, y, 10, C.bad, 2.6)));
     const [lx, ly] = labelAt(MA); o += tx(lx, ly + 3, 'MDR3', { size: 8.5, anchor: labelAnchor(MA), weight: 700, fill: mc, d: true, op: mdrOn(t) }); }
-  o += abcgDraw(1) + ficDraw(1, C.pT);   // all stay for the TJP2 part
+  o += abcgDraw(1) + ficDraw(1, C.pF);   // all stay for the TJP2 part
   // NTCP
   o += `<rect x="${NX - 9}" y="${NY - 16}" width="18" height="32" rx="6" fill="${C.pN}"/><rect x="${NX - 2}" y="${NY - 16}" width="4" height="32" fill="${C.hepF}"/>`;
   o += tx(NX + 15, NY + 26, 'NTCP', { size: 8.5, weight: 700, fill: C.pN, d: true });
   // cholangiocyte; free bile acids injure its luminal membrane
-  { const p = 'M20,364 H340 Q348,364 348,372 V384 Q348,392 340,392 H20 Q12,392 12,384 V372 Q12,364 20,364Z'; o += `<path d="${p}" fill="${C.cholF}"/>` + memb(p); }
+  o += cholangio(t);
   SCARS.forEach((x, i) => {
     const s = 13.0 + i * .3, op = E(t, s, s + .4) * (1 - END(t));
     o += G(op, `<path d="M${x - 9},364 l4,4 l4,-4 l4,4 l4,-4" fill="none" stroke="${C.bad}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`);
@@ -741,7 +769,7 @@ const P = (r, deg) => [CX + r * Math.cos(deg * Math.PI / 180), CY + r * Math.sin
 const ANG = []; for (let k = -17; k <= 17; k++) { const a = 270 + 5 * k; if ([POS.F, POS.G, POS.B, POS.M].every(p => Math.abs(a - p) > 8)) ANG.push(a); }
 const CHA = ANG.filter(a => ANG.includes(a + 5)).map(a => a + 2.5).filter(m => Math.abs(Math.abs(m - 270) % 10 - 2.5) < .01);
 const SLOT_B = slotFor(POS.B);
-const NX = 180, NY = -46, CORNER = [56, 48];
+const NX = 180, NY = 34, CORNER = [56, 88];
 const LUMEN = [[180, 292], [180, 346], [372, 346]];
 const [BXo, BYo] = P(RM, POS.B);
 const ALIP = (r, a, c, o = 1, outer = true) => { const [x, y] = P(r, a); return SLIP(x, y, c, o, outer ? a - 90 : a + 90); };
@@ -755,7 +783,7 @@ const lab = (x, y, s, c, op = 1, anchor = 'middle') => tx(x, y, s, { size: 8.5, 
 const bez = (a, c, b, g) => [(1 - g) * (1 - g) * a[0] + 2 * g * (1 - g) * c[0] + g * g * b[0], (1 - g) * (1 - g) * a[1] + 2 * g * (1 - g) * c[1] + g * g * b[1]];
 
 // uptake through NTCP: the same stream in every part
-const NTCP_SRC = (t, s, to) => { const p = E(t, s, s + .8); return p < .3 ? along([[NX, -68], [NX, -34]], p / .3 * .999) : [L(NX, to[0], (p - .3) / .7), L(-34, to[1], (p - .3) / .7)]; };
+const NTCP_SRC = (t, s, to) => { const p = E(t, s, s + .8); return p < .3 ? along([[NX, 12], [NX, 46]], p / .3 * .999) : [L(NX, to[0], (p - .3) / .7), L(46, to[1], (p - .3) / .7)]; };
 function ntcpStream(t, from, until, step = 1.0) {
   let o = '';
   for (let k = 0; k < 20; k++) {
@@ -768,25 +796,25 @@ function ntcpStream(t, from, until, step = 1.0) {
 // trapped bile acids: parking spots spread evenly over the cytoplasm, clear of the labelled objects
 function evenSpots(block) {
   const pts = []; let row = 0;
-  for (let y = -22; y <= 318; y += 24, row++) for (let x = 30 + (row % 2) * 14; x <= 332; x += 28) {
+  for (let y = 58; y <= 318; y += 24, row++) for (let x = 30 + (row % 2) * 14; x <= 332; x += 28) {
     const X = x + hm(x * .37 + y, -4, 4), Y = y + hm(y * .53 + x, -4, 4);
-    if (Math.hypot(X - 180, Y - 330) > 134 && X > 24 && X < 314 && Y > -30 && Y < 320 && !block(X, Y)) pts.push([X, Y]);
+    if (Math.hypot(X - 180, Y - 330) > 134 && X > 24 && X < 314 && Y > 50 && Y < 320 && !block(X, Y)) pts.push([X, Y]);
   }
   return pts.map(p => [hm(p[0] * 1.7 + p[1] * .9, 0, 1), p]).sort((a, b) => a[0] - b[0]).map(q => q[1]);
 }
-const labBlock = (x, y) => (x > 150 && x < 240 && y < -10) || [POS.F, POS.M, POS.B, POS.G].some(a => { const [lx, ly] = labelAt(a); return Math.hypot(x - lx - (a < 270 ? -20 : 20), y - ly) < 28; });
-const NUC = [72, 64, 44, 30];                                      // nucleus with FXR, top-left of the cell
-const SPOTS_FXR = evenSpots((x, y) => labBlock(x, y) || ((x - NUC[0]) / (NUC[2] + 12)) ** 2 + ((y - NUC[1]) / (NUC[3] + 12)) ** 2 < 1 || (x > 104 && x < 214 && y > 48 && y < 118));
-const HOME = [156, 100], EM = [126, 80];                           // MYO5B waits here (always in the cell); new BSEP leaves the nucleus here
+const labBlock = (x, y) => (x > 150 && x < 240 && y < 70) || [POS.F, POS.M, POS.B, POS.G].some(a => { const [lx, ly] = labelAt(a); return Math.hypot(x - lx - (a < 270 ? -20 : 20), y - ly) < 28; });
+const NUC = [72, 104, 44, 30];                                      // nucleus with FXR, top-left of the cell
+const SPOTS_FXR = evenSpots((x, y) => labBlock(x, y) || ((x - NUC[0]) / (NUC[2] + 12)) ** 2 + ((y - NUC[1]) / (NUC[3] + 12)) ** 2 < 1 || (x > 104 && x < 214 && y > 88 && y < 158));
+const HOME = [156, 140], EM = [126, 120];                           // MYO5B waits here (always in the cell); new BSEP leaves the nucleus here
 const inNuc = (x, y) => ((x - NUC[0]) / (NUC[2] + 12)) ** 2 + ((y - NUC[1]) / (NUC[3] + 12)) ** 2 < 1;
-const motorBlock = (x, y) => (x > 104 && x < 214 && y > 48 && y < 118);
+const motorBlock = (x, y) => (x > 104 && x < 214 && y > 88 && y < 158);
 const SPOTS_MYO = evenSpots((x, y) => labBlock(x, y) || inNuc(x, y) || motorBlock(x, y));
 function trapped(t, spots, s0, end) {                               // NTCP keeps importing; every bile acid stays, spread through the cell
   let o = '';
   spots.forEach((sp, i) => { const s = s0 + i * .022; if (t < s - .2) return; const [x, y] = NTCP_SRC(t, s, sp); o += BA(x, y, E(t, s - .2, s) * end, 3); });
   return o;
 }
-const spillBlood = (op, t) => { let o = ''; for (let i = 0; i < 9; i++) o += BA(((i * 41 + 20 + t * 11) % 380) - 10, -67 + (i % 3) * 5, op, 3); return o; };
+const spillBlood = (op, t) => { let o = ''; for (let i = 0; i < 9; i++) o += BA(((i * 41 + 20 + t * 11) % 380) - 10, 13 + (i % 3) * 5, op, 3); return o; };
 
 function callout(lx, ly, label, x, y, op, anchor = 'middle', from, ring = 0) {
   if (op <= 0.002) return '';
@@ -843,16 +871,16 @@ function flow(t) {
 }
 const motorAt = (x, y, rot, brk, op = 1) => at(x, y, rot, MOTOR(mix(C.pY, C.gap, brk)), op) + G(brk * op, cross(x, y + 4, 10, C.bad, 2.4));
 // a bile acid from NTCP to FXR (the sensor)
-const toFXR = (t, s) => { const p = E(t, s, s + 1.2); return p < .3 ? along([[NX, -68], [NX, -34]], p / .3 * .999) : [L(NX, NUC[0] - 10, (p - .3) / .7), L(-34, NUC[1] - 9, (p - .3) / .7)]; };
+const toFXR = (t, s) => { const p = E(t, s, s + 1.2); return p < .3 ? along([[NX, 12], [NX, 46]], p / .3 * .999) : [L(NX, NUC[0] - 10, (p - .3) / .7), L(46, NUC[1] - 9, (p - .3) / .7)]; };
 
 function stage(t) {
   let o = '';
   const v = t - S1, w = t - S2, z = t - S3;
-  o += `<rect x="-5" y="-72" width="370" height="19" fill="${C.blood}"/>`;
-  for (let i = 0; i < 5; i++) o += BA(((i * 79 + t * 9) % 380) - 10, -62, 1, 3);
-  o += `<path d="M32,-46 H312 Q330,-46 330,-28 V312 Q330,330 312,330 H274 A94,94 0 0,0 86,330 H32 Q14,330 14,312 V-28 Q14,-46 32,-46Z" fill="${C.hepF}"/>`;
-  o += memb('M274,330 H312 Q330,330 330,312 V-28 Q330,-46 312,-46 H32 Q14,-46 14,-28 V312 Q14,330 32,330 H86');
-  o += `<path d="M356,-46 H380 V330 H356 Q338,330 338,312 V-28 Q338,-46 356,-46Z" fill="${C.hepF}"/>` + memb('M380,330 H356 Q338,330 338,312 V-28 Q338,-46 356,-46 H380');   // the neighbouring hepatocyte
+  o += `<rect x="-5" y="8" width="370" height="19" fill="${C.blood}"/>`;
+  for (let i = 0; i < 5; i++) o += BA(((i * 79 + t * 9) % 380) - 10, 18, 1, 3);
+  o += `<path d="M32,34 H312 Q330,34 330,52 V312 Q330,330 312,330 H274 A94,94 0 0,0 86,330 H32 Q14,330 14,312 V52 Q14,34 32,34Z" fill="${C.hepF}"/>`;
+  o += memb('M274,330 H312 Q330,330 330,312 V52 Q330,34 312,34 H32 Q14,34 14,52 V312 Q14,330 32,330 H86');
+  o += `<path d="M356,34 H380 V330 H356 Q338,330 338,312 V52 Q338,34 356,34Z" fill="${C.hepF}"/>` + memb('M380,330 H356 Q338,330 338,312 V52 Q338,34 356,34 H380');   // the neighbouring hepatocyte
   o += `<path d="M86,330 A94,94 0 0,1 274,330Z" fill="${C.canal}"/><rect x="-5" y="330" width="370" height="32" fill="${C.canal}"/>`;
   // tight junction between this hepatocyte and its neighbour (TJP2); broken in the TJP2 part
   { const brk = t >= S2 && t < S3 ? E(w, 3.0, 3.4) * (1 - E(w, 7.2, 7.8)) : 0, lo = t >= S2 && t < S3 ? E(w, 0, .4) * (1 - E(w, 7.4, 7.8)) : 0;
@@ -871,7 +899,7 @@ function stage(t) {
     const sl = (key, a, k) => slotLipids(slotFor(a), t < OPEN ? 1 - E(t, ARR[key][1] - .4, ARR[key][1]) : 1 - k);
     o += sl('M', POS.M, kM) + sl('G', POS.G, kG) + sl('F', POS.F, kF); }
   // FXR deficiency: the BSEP that is never made, faded and crossed, behind the nucleus
-  o += G(ghostOp(t), at(118, 78, 0, BSEPG(C.gap)) + cross(118, 78, 10, C.bad, 2.4));
+  o += G(ghostOp(t), at(118, 118, 0, BSEPG(C.gap)) + cross(118, 118, 10, C.bad, 2.4));
   // nucleus with FXR (parts 1–2)
   { const b = fxrBrk(t), fc = mix(C.pX, C.gap, b), [nx, ny, rx, ry] = NUC;
     const np = `M${nx - rx},${ny} A${rx},${ry} 0 1,0 ${nx + rx},${ny} A${rx},${ry} 0 1,0 ${nx - rx},${ny}Z`;
@@ -881,15 +909,13 @@ function stage(t) {
   // NTCP
   o += `<rect x="${NX - 9}" y="${NY - 16}" width="18" height="32" rx="6" fill="${C.pN}"/><rect x="${NX - 2}" y="${NY - 16}" width="4" height="32" fill="${C.hepF}"/>`;
   o += tx(NX + 15, NY + 26, 'NTCP', { size: 8.5, weight: 700, fill: C.pN, d: true });
-  // cholangiocyte with primary cilia; in the ZFYVE19 part the basal bodies fail, the cilia are lost and the duct is injured
-  { const p = 'M20,364 H340 Q348,364 348,372 V384 Q348,392 340,392 H20 Q12,392 12,384 V372 Q12,364 20,364Z'; o += `<path d="${p}" fill="${C.cholF}"/>` + memb(p); }
+  // cholangiocyte (drawn below, after its state is set); in the ZFYVE19 part the basal body fails, the cilium is lost and the duct is injured
+  const cholAt = o.length;
   { const zb = t >= S3 ? E(z, 2.4, 2.8) * (1 - E(z, 6.6, 7.2)) : 0, len = t >= S3 ? 1 - E(z, 2.8, 3.6) * (1 - E(z, 6.6, 7.4)) : 1, f = flow(t);
-    const bc = mix(C.pZ, C.gap, zb);
-    CILIA.forEach((x, i) => o += cilium(x, len, f * (.35 + .12 * Math.sin(t * 2.2 + i * 1.3)), bc));
-    const lo = t >= S3 ? E(z, 0, .4) * (1 - E(z, 6.6, 7.0)) : 0;
-    o += lab(150, 384, 'ZFYVE19', bc, lo, 'start') + G(zb * lo, cross(140, 369, 7, C.bad, 2));
-    [105, 180, 255].forEach((x, i) => { const s = 3.6 + i * .3, op = t >= S3 ? E(z, s, s + .4) * (1 - E(z, 6.6, 7.2)) : 0;
+    CHOL_STATE = { zb, len, bend: f * (.35 + .12 * Math.sin(t * 2.2)) };
+    [60, 92, 268, 300].forEach((x, i) => { const s = 3.6 + i * .3, op = t >= S3 ? E(z, s, s + .4) * (1 - E(z, 6.6, 7.2)) : 0;
       o += G(op, `<path d="M${x - 9},364 l4,4 l4,-4 l4,4 l4,-4" fill="none" stroke="${C.bad}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`); }); }
+  o = o.slice(0, cholAt) + cholangio(t) + o.slice(cholAt);
   // bile in the lumen
   const f = flow(t);
   for (let k = 0; k < 9; k++) { const u = t / 5 + k / 9, [x, y] = along(LUMEN, u); o += micelle(x, y, f * fadeEnds(u), .62); }
@@ -957,7 +983,7 @@ function partTJP(t) {
   // TJP2 fails: bile acids leak back from the lumen between the cells into the blood
   for (let k = 0; k < 10; k++) {
     const s = 3.5 + k * .36, x0 = 200 + (k % 3) * 18;   // through the leaky junction, up the space between the hepatocytes, into the blood
-    const p = E(w, s, s + 1.8), [x, y] = along([[x0, 342], [TJX, 336], [TJX, -30], [TJX, -60]], p * .999);
+    const p = E(w, s, s + 1.8), [x, y] = along([[x0, 342], [TJX, 336], [TJX, 50], [TJX, 20]], p * .999);
     o += BA(x, y, E(w, s - .2, s) * (1 - E(w, s + 1.6, s + 1.8)) * (1 - E(w, 7.2, 7.6)), 3);
   }
   o += spillBlood(E(w, 4.8, 5.4) * (1 - E(w, 7.2, 7.8)), t);
@@ -976,7 +1002,7 @@ function scene(t) {
   return stage(t) + (t < S1 ? partFXR(t) : t < S2 ? partMYO(t) : t < S3 ? partTJP(t) : partZF(t));
 }
 
-return { scene, junction, cilium, CILIA, S2, neighbour: () => `<path d="M356,-46 H380 V330 H356 Q338,330 338,312 V-28 Q338,-46 356,-46Z" fill="${C.hepF}"/>` + memb('M380,330 H356 Q338,330 338,312 V-28 Q338,-46 356,-46 H380') };
+return { scene, junction, cilium, CILIA, S2, neighbour: () => `<path d="M356,34 H380 V330 H356 Q338,330 338,312 V52 Q338,34 356,34Z" fill="${C.hepF}"/>` + memb('M380,330 H356 Q338,330 338,312 V52 Q338,34 356,34 H380') };
 })();
 
 function draw(t) {
@@ -989,10 +1015,11 @@ function draw(t) {
   if (t < 24.4) inner = PART_NEW.scene(t);
   else if (t < 51.8) {
     const [part, t0, u0] = t < 33.2 ? [PART_BSEP, 24.4, 11] : t < 43.0 ? [PART_FIC1, 33.2, 8] : [PART_MDR3, 43.0, 8], u = t - t0 + u0;
-    const cil = PART_NEW.CILIA.map((x, i) => PART_NEW.cilium(x, 1, .3 + .1 * Math.sin(t * 2.2 + i * 1.3), C.pZ)).join('');
+    CHOL_STATE = { zb: 0, len: 1, bend: .3 + .1 * Math.sin(t * 2.2) };
+    const cil = '';
     inner = part.stage(u) + PART_NEW.junction(0) + cil + part.p1(u) + part.p2(u) + part.p3(u);
   } else inner = PART_NEW.scene(t - 51.8 + PART_NEW.S2);
-  document.getElementById('s').innerHTML = `<rect width="360" height="480" fill="${C.bg}"/><g transform="translate(0,80)">` + inner + `</g>`;
+  document.getElementById('s').innerHTML = `<rect width="360" height="480" fill="${C.bg}"/><g transform="translate(0,0)">` + inner + `</g>`;
 }
 function setTheme(name) { C = THEMES[name]; document.body.classList.toggle('dark', name === 'dark'); }
 window.draw = draw; window.setTheme = setTheme;
