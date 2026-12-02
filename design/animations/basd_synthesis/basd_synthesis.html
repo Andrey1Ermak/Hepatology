@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bile acid synthesis disorders: from cholesterol to bile salt, and where each disorder stops</title>
+<style>
+  html, body { margin: 0; background: #F2F2F7; font-family: "Avenir Next", Avenir, -apple-system, sans-serif; }
+  #wrap { max-width: 360px; margin: 16px auto; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,.08); }
+  svg { display: block; width: 100%; height: auto; }
+  #ctl { max-width: 360px; margin: 0 auto; display: flex; gap: 8px; align-items: center; padding: 0 16px; font-size: 13px; color: #6E6E73; }
+  #ctl input { flex: 1; min-width: 0; }
+  #ctl button { font: inherit; padding: 4px 12px; border-radius: 9px; border: 1px solid #D1D1D6; background: #fff; }
+  body.dark { background: #000; }
+  body.render { background: transparent; }
+  body.render #wrap { margin: 0; border-radius: 0; box-shadow: none; max-width: none; width: 360px; }
+  body.render #ctl { display: none; }
+</style>
+</head>
+<body>
+<div id="wrap"><svg id="s" viewBox="0 0 360 480" xmlns="http://www.w3.org/2000/svg"></svg></div>
+<div id="ctl"><button id="pp">Pause</button><button id="th">Dark</button><input id="sc" type="range" min="0" max="110.8" step="0.05" value="0"><span id="tm">0.0</span></div>
+<script>
+const T = 110.8;   // 79 s of story + a 3 s hold + a 3.6 s card before each of the 8 disorders
+const FD = "'Avenir Next', Avenir, -apple-system, sans-serif";       // hepKicker / hepTag / hepTitle
+const FB = "'Avenir Next', Avenir, -apple-system, sans-serif";       // hepBody / hepTakeaway
+// Colors follow CLAUDE.md §12.2 "Clinical Editorial" (ink, navy, blue, muted, surface, rule, crit, urg, ok, gap, onSolid).
+// Biology-only hues (bile, cholangiocyte, hepatocyte, vein) are derived to sit quietly next to those tokens.
+const THEMES = {
+  light: {
+    bg:'#FFFFFF', ink:'#1A1A1A', ink2:'#555555', sep:'#D4D7DB', fill2:'#F2F2F2', accent:'#1B355E', blue:'#2E5A88', onSolid:'#FFFFFF',
+    jag:'#D97A0B', jagL:'#F9DDB8', jagM:'#EFAE5C', jagT:'#A85A00',
+    notch:'#2E5A88', notchL:'#DCE6F1', nicd:'#1B355E', glow:'#5B7FB3',
+    enz:'#8A939B', enzT:'#555555', nuc:'#8C1C1C', nucL:'#FAF1F1', nucT:'#8C1C1C', genesOff:'#DCC5C5', maml:'#B5524F', cor:'#8A939B',
+    ok:'#1E7A33', bad:'#B22222', bile:'#9DB52A', bileT:'#5A6B0E',
+    chol:'#0E7C86', cholD:'#0A5960', hep:'#EFE3C9', hepS:'#BFA36F',
+    vein:'#B5525A', veinL:'#F6E0E2', veinT:'#8F3640',
+    mem:'#C9C2B4', memIn:'#F7F4EE', sendFill:'#FDF4E8', recvFill:'#EEF3F9',
+    chr:'#ECE9E2', chrS:'#8F887C', chrB:'#BDB6A8', mhead:'#D6CDBB', mfill:'#F0EBE0', ghost:'#C4C8CC', track:'#E4E6E9', barBad:'#9FB3CF',
+  },
+  dark: {
+    bg:'#121417', ink:'#ECEEF1', ink2:'#A3A8AE', sep:'#3A4048', fill2:'#1E2227', accent:'#9DB7DE', blue:'#8FB0DA', onSolid:'#121417',
+    jag:'#F0A04B', jagL:'#4A3218', jagM:'#9A6420', jagT:'#F0A04B',
+    notch:'#8FB0DA', notchL:'#1C2A3F', nicd:'#9DB7DE', glow:'#4E6E9E',
+    enz:'#8A939B', enzT:'#A3A8AE', nuc:'#D88A8A', nucL:'#2A1C1E', nucT:'#D88A8A', genesOff:'#4A3436', maml:'#C27373', cor:'#8A939B',
+    ok:'#5CB874', bad:'#E06666', bile:'#B5CC3A', bileT:'#C8DD5A',
+    chol:'#4FC1CB', cholD:'#8ADDE3', hep:'#3F3627', hepS:'#8C7650',
+    vein:'#E07A82', veinL:'#3A2226', veinT:'#F0A3A9',
+    mem:'#4E4A43', memIn:'#24221E', sendFill:'#221C15', recvFill:'#18202B',
+    chr:'#33302B', chrS:'#7D766A', chrB:'#55504A', mhead:'#57503F', mfill:'#2C2924', ghost:'#4A5058', track:'#2A2F36', barBad:'#3C5272',
+  }
+};
+let C = THEMES.light;
+
+const clamp = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x;
+const lin = (t, a, b) => clamp((t - a) / (b - a));
+const ease = x => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+const E = (t, a, b) => ease(lin(t, a, b));
+const L = (a, b, p) => a + (b - a) * p;
+const env = (t, a, b, f = .35) => Math.min(E(t, a, a + f), 1 - E(t, b - f, b));
+const r2 = n => Math.round(n * 100) / 100;
+const hx = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const mix = (a, b, p) => { const A = hx(a), B = hx(b); return '#' + A.map((v, i) => Math.round(L(v, B[i], p)).toString(16).padStart(2, '0')).join(''); };
+const I = s => `<tspan font-style="italic">${s}</tspan>`;
+
+function tx(x, y, s, o = {}) {
+  const { size = 12, fill = C.ink, anchor = 'start', weight = 400, op = 1, italic = false, ls = 0, d = false, filter = '' } = o;
+  if (op <= 0.002) return '';
+  return `<text x="${r2(x)}" y="${r2(y)}" font-family="${d ? FD : FB}" font-size="${size}" fill="${fill}" text-anchor="${anchor}" font-weight="${weight}" opacity="${r2(op)}"${italic ? ' font-style="italic"' : ''}${ls ? ` letter-spacing="${ls}"` : ''}${filter ? ` filter="url(#${filter})"` : ''}>${s}</text>`;
+}
+const G = (op, inner, extra = '') => op <= 0.002 ? '' : `<g opacity="${r2(op)}" ${extra}>${inner}</g>`;
+const check = (x, y, s, c, w = 2.5) => `<path d="M${x - s * .5},${y} l${s * .35},${s * .38} l${s * .65},-${s * .8}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const cross = (x, y, s, c, w = 2.5) => { const h = s / 2; return `<path d="M${x - h},${y - h} L${x + h},${y + h} M${x + h},${y - h} L${x - h},${y + h}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`; };
+function arrow(x1, y1, x2, y2, c, w = 2) {
+  const a = Math.atan2(y2 - y1, x2 - x1), h = 7;
+  const p1 = [x2 - h * Math.cos(a - .5), y2 - h * Math.sin(a - .5)], p2 = [x2 - h * Math.cos(a + .5), y2 - h * Math.sin(a + .5)];
+  return `<line x1="${x1}" y1="${y1}" x2="${r2(x2 - 4 * Math.cos(a))}" y2="${r2(y2 - 4 * Math.sin(a))}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/><polygon points="${x2},${y2} ${r2(p1[0])},${r2(p1[1])} ${r2(p2[0])},${r2(p2[1])}" fill="${c}"/>`;
+}
+function flash(x, y, p) {
+  if (p <= 0 || p >= 1) return '';
+  let s = '';
+  for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, ra = 5 + 4 * p, rb = 10 + 6 * p; s += `<line x1="${r2(x + ra * Math.cos(a))}" y1="${r2(y + ra * Math.sin(a))}" x2="${r2(x + rb * Math.cos(a))}" y2="${r2(y + rb * Math.sin(a))}" stroke="#FFCC00" stroke-width="2" stroke-linecap="round"/>`; }
+  return G(Math.sin(Math.PI * p), s);
+}
+function scissors(x, y, open, rot, c) {
+  const a = open * 22;
+  const blade = `<path d="M0,0 C-3.5,-7 -3,-17 0,-24 C3,-17 3.5,-7 0,0Z" fill="${c}"/>`;
+  const half = sgn => `<g transform="rotate(${r2(sgn * a)})">${blade}<line x1="0" y1="0" x2="${sgn * 3.5}" y2="5" stroke="${c}" stroke-width="2.4"/><circle cx="${sgn * 5}" cy="9.5" r="4.6" fill="none" stroke="${c}" stroke-width="2.4"/></g>`;
+  return `<g transform="translate(${r2(x)},${r2(y)}) rotate(${rot})">${half(-1)}${half(1)}<circle r="2" fill="${C.bg}" stroke="${c}" stroke-width="1.4"/></g>`;
+}
+function blob(cx, cy, rx, ry, dent) {
+  const pts = [], N = 180;
+  for (let i = 0; i < N; i++) {
+    const a = i / N * 2 * Math.PI; let x = cx + rx * Math.cos(a), y = cy + ry * Math.sin(a);
+    if (dent && dent.depth) { const s = Math.sin(a) * dent.side; if (s > 0) y -= dent.side * dent.depth * Math.exp(-(((x - dent.x) / dent.w) ** 2)); }
+    pts.push(r2(x) + ',' + r2(y));
+  }
+  return 'M' + pts.join(' L') + 'Z';
+}
+const block = (x, y, w, h, stripe) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="${C.fill2}"/><rect x="${x}" y="${y}" width="${w}" height="10" rx="9" fill="${stripe}"/><rect x="${x}" y="${y + 4}" width="${w}" height="7" fill="${C.fill2}"/>`;
+const memb = p => `<path d="${p}" fill="none" stroke="${C.mem}" stroke-width="6"/><path d="${p}" fill="none" stroke="${C.memIn}" stroke-width="2"/>`;
+function caption(t, list) {
+  let o = '';
+  for (const [a, b, s] of list) {
+    const e = env(t, a, b, .25); if (e <= 0) continue;
+    const lines = s.split('\n');
+    let txt = lines.map((l, i) => tx(180, (lines.length === 1 ? 452 : 443) + i * 18, l, { size: 14, anchor: 'middle', weight: 700, italic: true })).join('');
+    o += G(e, block(12, 420, 336, 50, C.accent) + txt);
+  }
+  return o;
+}
+function pill(cx, y, label, c, op = 1) {
+  const w = label.length * 7 + 16;
+  return G(op, `<rect x="${r2(cx - w / 2)}" y="${y - 12}" width="${r2(w)}" height="17" rx="8.5" fill="${c}"/>` + tx(cx, y + 0.5, label, { size: 10.5, anchor: 'middle', weight: 700, fill: C.onSolid, d: true, ls: .5 }));
+}
+
+/* ============ Extra tokens (derived from §12.2, same values as bile_secretion / bile_pfic_map) ============ */
+Object.assign(THEMES.light, {
+  ba:'#9DB52A', baS:'#6E8418', pc:'#D97A0B', pcm:'#7A3EA8', sm:'#2E5A88', cst:'#BFA36F', hepF:'#FBF4E8', cholF:'#E6F1F2',
+  canal:'#F3F6E2', film:'#DCE6F1', blood:'#F6E0E2', critT:'#F6D2D2', urg:'#D97A0B', gap:'#8A939B', onBright:'#1A1A1A', ggt:'#8C1C1C',
+});
+Object.assign(THEMES.dark, {
+  ba:'#B5CC3A', baS:'#8AA022', pc:'#F0A04B', pcm:'#C49BEB', sm:'#8FB0DA', cst:'#8C7650', hepF:'#241E16', cholF:'#152629',
+  canal:'#20251A', film:'#1C2A3F', blood:'#3A2226', critT:'#3A1F21', urg:'#F0A04B', gap:'#8A939B', onBright:'#121417', ggt:'#D88A8A',
+});
+
+/* ============ One colour per protein (all built from muted, editorial hues; distinct from the lipid heads, bile acid and the red cross) ============ */
+Object.assign(THEMES.light, { pB:'#1B355E', pN:'#0E7C86', pM:'#A3325E', pF:'#2F7D4F', pG:'#8A5A12', pX:'#5E3C99', pY:'#2F6EB5', pT:'#A0522D', pZ:'#3949AB' });
+Object.assign(THEMES.dark,  { pB:'#9DB7DE', pN:'#4FC1CB', pM:'#E88AB0', pF:'#74C994', pG:'#D9A85A', pX:'#B39DDB', pY:'#8DBBEA', pT:'#E0A07A', pZ:'#9FA8DA' });
+// BSEP navy · NTCP teal · MDR3 rose · FIC1 green · ABCG5/G8 bronze · FXR violet · MYO5B blue · TJP2 sienna · ZFYVE19 indigo
+
+/* ============ Glyphs ============ */
+const BA = (x, y, o = 1, r = 3.4) => G(o, `<circle cx="${r2(x)}" cy="${r2(y)}" r="${r}" fill="${C.ba}" stroke="${C.baS}" stroke-width=".7"/>`);
+const kick = (x, y, s, c, o = {}) => tx(x, y, s, Object.assign({ size: 9, weight: 700, fill: c, d: true, ls: 1 }, o));
+function pillL(x, y, label, c, txtc, op = 1) {
+  const w = label.length * 6.6 + 16;
+  return G(op, `<rect x="${r2(x)}" y="${y - 12}" width="${r2(w)}" height="17" rx="8.5" fill="${c}"/>` + tx(x + w / 2, y + 0.5, label, { size: 10, anchor: 'middle', weight: 700, fill: txtc || C.onSolid, d: true, ls: .5 }));
+}
+function stepChip(t, steps, total) {
+  let o = '';
+  steps.forEach(([a, b, n, name]) => {
+    const e = env(t, a, b, .2); if (e <= 0) return;
+    const w = name.length * 6.6 + 58, x0 = 180 - w / 2;
+    o += G(e, `<rect x="${r2(x0)}" y="10" width="${r2(w)}" height="26" rx="13" fill="${C.bg}" stroke="${C.sep}"/><rect x="${r2(x0 + 4)}" y="14" width="30" height="18" rx="9" fill="${C.accent}"/>` +
+      tx(x0 + 19, 27, `${n}/${total}`, { size: 10.5, anchor: 'middle', weight: 700, fill: C.onSolid, d: true }) +
+      tx(x0 + 42, 27.5, name, { size: 12.5, weight: 600 }));
+  });
+  return o;
+}
+const hm = (s, lo, hi) => lo + (hi - lo) * (((Math.sin(s * 12.9898) * 43758.5453) % 1 + 1) % 1); // deterministic pseudo-random
+function along(pts, u) {
+  const seg = []; let tot = 0;
+  for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); seg.push(d); tot += d; }
+  let s = (((u % 1) + 1) % 1) * tot;
+  for (let i = 0; i < seg.length; i++) { if (s <= seg[i]) { const p = s / seg[i]; return [L(pts[i][0], pts[i + 1][0], p), L(pts[i][1], pts[i + 1][1], p)]; } s -= seg[i]; }
+  return pts[pts.length - 1];
+}
+const fadeEnds = u => { u = ((u % 1) + 1) % 1; return Math.min(1, u * 6, (1 - u) * 6); };
+function micelle(x, y, o = 1, s = 1) {
+  let m = `<circle cx="${r2(x)}" cy="${r2(y)}" r="${r2(7 * s)}" fill="${C.bg}" fill-opacity=".55" stroke="${C.baS}" stroke-width=".5"/>`;
+  for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; m += `<circle cx="${r2(x + 4.6 * s * Math.cos(a))}" cy="${r2(y + 4.6 * s * Math.sin(a))}" r="${r2(1.8 * s)}" fill="${i % 2 ? C.pcm : C.ba}"/>`; }   // micelle phospholipid = phosphatidylcholine
+  return G(o, m + `<rect x="${r2(x - 2 * s)}" y="${r2(y - 1.1 * s)}" width="${r2(4 * s)}" height="${r2(2.2 * s)}" rx="1" fill="${C.cst}"/>`);
+}
+const GGT = (x, y, o = 1) => G(o, `<path d="M${x},${y} V${y - 5} M${x},${y - 5} L${x - 3.4},${y - 9.5} M${x},${y - 5} L${x + 3.4},${y - 9.5}" stroke="${C.ggt}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`);
+// small phospholipid: rot 90 = tails to the left, -90 = tails to the right
+const SLIP = (x, y, c, o = 1, rot = 0) => G(o, `<g transform="translate(${r2(x)},${r2(y)}) rotate(${r2(rot)})"><line x1="-1.1" y1="2" x2="-1.1" y2="12" stroke="${C.ink2}" stroke-opacity=".5" stroke-width="1.1" stroke-linecap="round"/><line x1="1.1" y1="2" x2="1.1" y2="12" stroke="${C.ink2}" stroke-opacity=".5" stroke-width="1.1" stroke-linecap="round"/><circle r="2.7" fill="${c}"/></g>`);
+const CHOL = (x, y, o = 1) => G(o, `<rect x="${r2(x - 4.5)}" y="${r2(y - 1.5)}" width="9" height="3" rx="1.4" fill="${C.cst}"/>`);
+function callout2(lx, ly, lines, x, y, op, ring = 5.5) {
+  if (op <= 0.002) return '';
+  const w = Math.max(...lines.map(q => q.length)) * 5.4, h = lines.length * 11, cx = lx, cy = ly - 3.5 + (lines.length - 1) * 5.5;
+  const dx = x - cx, dy = y - cy, k = Math.min(1, 1 / Math.max(Math.abs(dx) / (w / 2 + 3), Math.abs(dy) / (h / 2 + 3), 1e-6));
+  const fx = cx + dx * k, fy = cy + dy * k, d = Math.hypot(x - fx, y - fy), kk = (ring + 2.5) / Math.max(d, 1e-6), ex = x - (x - fx) * kk, ey = y - (y - fy) * kk;
+  return G(op, lines.map((q, i) => tx(lx, ly + i * 11, q, { size: 9.5, anchor: 'middle', weight: 700, fill: C.ink })).join('') +
+    (d > ring + 6 ? arrow(r2(fx), r2(fy), r2(ex), r2(ey), C.ink, 1.2) : '') + `<circle cx="${r2(x)}" cy="${r2(y)}" r="${r2(ring)}" fill="none" stroke="${C.ink}" stroke-width="1.2"/>`);
+}
+const wrapText = (s, n) => { const out = []; let line = ''; s.split(' ').forEach(w => { if ((line + ' ' + w).trim().length > n) { out.push(line.trim()); line = w; } else line += ' ' + w; }); if (line.trim()) out.push(line.trim()); return out; };
+function cardSVG(card, op) {
+  const x = 22, w = 316, lx = x + 16, vx = x + 108;
+  let rowsY = [], y = 0, body = '';
+  card.rows.forEach(([k, v]) => { const lines = wrapText(v, 32); rowsY.push([k, lines, y]); y += 15 * Math.max(lines.length, k.split('\n').length) + 9; });
+  const h = 62 + y, y0 = 240 - h / 2;
+  body += `<rect x="${x}" y="${r2(y0)}" width="${w}" height="${r2(h)}" rx="12" fill="${C.bg}" stroke="${C.sep}"/><rect x="${x}" y="${r2(y0)}" width="${w}" height="6" rx="3" fill="${C[card.c]}"/>`;
+  body += tx(lx, y0 + 34, card.t, { size: 17, weight: 700, fill: C[card.c], d: true });
+  rowsY.forEach(([k, lines, ry]) => {
+    const yy = y0 + 60 + ry;
+    body += `<line x1="${lx}" y1="${r2(yy - 13)}" x2="${x + w - 16}" y2="${r2(yy - 13)}" stroke="${C.sep}" stroke-width=".8"/>`;
+    k.split('\n').forEach((kk, i) => body += tx(lx, yy + i * 15, kk, { size: 9.5, weight: 600, fill: C.ink2 }));
+    lines.forEach((l, i) => body += tx(vx, yy + i * 15, l, { size: 11, weight: k === 'Gene' ? 700 : 500, fill: C.ink, italic: k === 'Gene' }));
+  });
+  return G(op, body);
+}
+Object.assign(THEMES.light, { e1:'#2F6EB5', e2:'#0E7C86', e3:'#A3325E', e4:'#2F7D4F', e5:'#8A5A12', e6:'#8E2C8E', e7:'#5F6B1F', e8:'#A0522D', e9:'#3949AB', eB:'#1B355E', eX:'#5E3C99',
+  atyp:'#C2410C', vit:'#B08600', vlc:'#555555', kid:'#B5525A', urine:'#F3E7B0', erF:'#EEF3F9', mitoF:'#FBEFE0', peroxF:'#F3ECF7', gut:'#F3F6E2', ent:'#E6F1F2' });
+Object.assign(THEMES.dark,  { e1:'#8DBBEA', e2:'#4FC1CB', e3:'#E88AB0', e4:'#74C994', e5:'#D9A85A', e6:'#DA8FDA', e7:'#B9C66B', e8:'#E0A07A', e9:'#9FA8DA', eB:'#9DB7DE', eX:'#B39DDB',
+  atyp:'#F08A5D', vit:'#E8C547', vlc:'#A3A8AE', kid:'#E07A82', urine:'#3A3420', erF:'#18202B', mitoF:'#2A2117', peroxF:'#251C2B', gut:'#20251A', ent:'#152629' });
+
+const EPIS = [
+  { key: 'hsd',   block: 'hsd',   brake: 0, serum: 'low',  tx: 'ca',   c: 'e3', t: '3β-HSD deficiency',
+    rows: [['Gene', 'HSD3B7'], ['Step', 'ER · first ring step'], ['Blood', 'GGT normal · serum bile acids low or normal'], ['Urine MS', '3β-hydroxy-Δ5 bile acids, sulfated'], ['Treatment', 'cholic acid']] },
+  { key: 'akr',   block: 'akr',   brake: 0, serum: 'low',  tx: 'ca',   c: 'e4', t: '5β-reductase deficiency',
+    rows: [['Gene', 'AKR1D1'], ['Step', 'cytosol · second ring step (5β shape)'], ['Blood', 'GGT normal · serum bile acids low or normal'], ['Urine MS', '3-oxo-Δ4 bile acids (also in any liver failure: confirm the gene)'], ['Treatment', 'cholic acid']] },
+  { key: 'c7b1',  block: 'c7b1',  brake: 0, serum: 'low',  tx: 'ca',   c: 'e2', t: 'Oxysterol 7α-hydroxylase deficiency',
+    rows: [['Gene', 'CYP7B1'], ['Step', 'ER · acidic pathway (the main route in early infancy)'], ['Blood', 'severe neonatal cholestasis · GGT normal'], ['Urine MS', '3β-hydroxy-Δ5-cholenoic acid, sulfated'], ['Treatment', 'primary bile acid']] },
+  { key: 'c27',   block: 'c27',   brake: 0, serum: 'low',  tx: 'cdca', c: 'e5', t: 'Cerebrotendinous xanthomatosis',
+    rows: [['Gene', 'CYP27A1'], ['Step', 'mitochondrion · side chain'], ['Blood', 'plasma cholestanol high'], ['Urine MS', 'bile alcohol glucuronides'], ['Treatment', 'chenodiol (CDCA)']] },
+  { key: 'amacr', block: 'amacr', brake: 0, serum: 'high', tx: 'ca',   c: 'e6', t: 'AMACR deficiency',
+    rows: [['Gene', 'AMACR'], ['Step', 'peroxisome · side chain'], ['Blood', 'GGT high · serum bile acids high'], ['Urine MS', 'C27 intermediates (DHCA, THCA)'], ['Treatment', 'cholic acid']] },
+  { key: 'bacs',  block: 'bacs',  brake: 1, serum: 'high', tx: 'vit',  c: 'e8', t: 'BACS deficiency',
+    rows: [['Gene', 'SLC27A5'], ['Step', 'conjugation · CoA ligation'], ['Blood', 'GGT normal · serum bile acids high, unconjugated'], ['Urine MS', 'unconjugated primary bile acids'], ['Treatment', 'vitamins A, D, E, K (± bile acid)']] },
+  { key: 'baat',  block: 'baat',  brake: 1, serum: 'high', tx: 'vit',  c: 'e9', t: 'BAAT deficiency',
+    rows: [['Gene', 'BAAT'], ['Step', 'conjugation · glycine or taurine'], ['Blood', 'GGT normal · serum bile acids high, unconjugated'], ['Urine MS', 'unconjugated primary bile acids'], ['Treatment', 'vitamins A, D, E, K (± bile acid)']] },
+  { key: 'zsd',   block: 'amacr', brake: 0, serum: 'low',  tx: 'ca',   c: 'e7', t: 'Zellweger spectrum',
+    rows: [['Gene', 'PEX genes (PEX1 ≈ 70 %)'], ['Step', 'the whole peroxisome'], ['Blood', 'GGT often high · very-long-chain fatty acids high'], ['Urine MS', 'C27 intermediates (DHCA, THCA)'], ['Treatment', 'supportive; cholic acid only as an adjunct (urine improves, the child does not)']] },
+];
+function molecule(F, hi, hc, flashP, zsd) {
+  // local frame; rings A B C (hexagons) + D (pentagon); side chain to the right
+  const ink = C.ink, a = 7.5, hex = (cx, cy) => { let d = ''; for (let i = 0; i < 6; i++) { const t = -Math.PI / 2 + i * Math.PI / 3; d += (i ? 'L' : 'M') + r2(cx + a * Math.cos(t)) + ',' + r2(cy + a * Math.sin(t)); } return d + 'Z'; };
+  const col = f => f === hi ? hc : ink, sw = 1.3;
+  let o = '';
+  const ringA = '<g>';
+  o += ringA + `<path d="${hex(-26, 4)}" fill="none" stroke="${F.b5 && hi === 'b5' ? hc : ink}" stroke-width="${sw}"/>`;
+  // C3: 3β-OH (wedge), 3-oxo (=O) or 3α-OH (hashed)
+  if (F.oxo && !F.b5) o += `<g stroke="${col('oxo')}" stroke-width="${sw}"><line x1="-32.5" y1="7.75" x2="-38.5" y2="11.2"/><line x1="-31.6" y1="9.5" x2="-37.6" y2="12.9"/></g>` + tx(-41.5, 15, 'O', { size: 6.5, anchor: 'middle', weight: 700, fill: col('oxo'), d: true });
+  else if (F.b5) o += `<line x1="-32.5" y1="7.75" x2="-38.5" y2="11.2" stroke="${col('b5')}" stroke-width="${sw}" stroke-dasharray="1.4 1.2"/>` + tx(-39.5, 16, 'HO', { size: 6.5, anchor: 'end', weight: 700, fill: col('b5'), d: true });
+  else o += `<path d="M-32.5,7.75 L-38.5,9.6 L-37.6,12.6Z" fill="${ink}"/>` + tx(-39.5, 15, 'HO', { size: 6.5, anchor: 'end', weight: 700, fill: ink, d: true });
+  if (F.oxo && !F.b5) o += `<line x1="-24.4" y1="9.2" x2="-19.8" y2="6.6" stroke="${col('oxo')}" stroke-width="${sw}" transform="translate(-1.2,-1.6)"/>`;   // Δ4
+  o += '</g>';
+  o += `<path d="${hex(-13, 4)}" fill="none" stroke="${ink}" stroke-width="${sw}"/><path d="${hex(-6.5, -7.25)}" fill="none" stroke="${ink}" stroke-width="${sw}"/>`;
+  o += `<path d="M0,-11 L7,-13.3 L11.3,-7.25 L7,-1.2 L0,-3.5" fill="none" stroke="${ink}" stroke-width="${sw}"/>`;
+  if (!F.oxo) o += `<line x1="-18.2" y1="6.4" x2="-13.6" y2="9" stroke="${ink}" stroke-width="${sw}" transform="translate(.6,-1.8)"/>`;   // Δ5
+  if (F.b5) o += `<line x1="-19.5" y1="7.75" x2="-19.5" y2="13" stroke="${col('b5')}" stroke-width="${sw}"/>` + tx(-19.5, 19.5, 'H', { size: 6.5, anchor: 'middle', weight: 700, fill: col('b5'), d: true });
+  if (F.oh7) o += `<line x1="-6.5" y1="7.75" x2="-2.5" y2="12.5" stroke="${col('oh7')}" stroke-width="${sw}" stroke-dasharray="1.4 1.2"/>` + tx(-1.5, 16, 'OH', { size: 6.5, weight: 700, fill: col('oh7'), d: true });
+  // side chain
+  const cut = F.c24 ? 1 : 0, chainC = hi === 'c24' ? hc : ink;
+  o += `<polyline points="11.3,-7.25 17,-11 23,-7 29,-11 35,-7" fill="none" stroke="${ink}" stroke-width="${sw}"/>`;
+  if (!cut) { const up = F.s25 ? 5 : -17, cS = hi === 's25' ? hc : ink;
+    o += `<polyline points="35,-7 41,-11 47,-7" fill="none" stroke="${ink}" stroke-width="${sw}"/><line x1="41" y1="-11" x2="41" y2="${up > 0 ? -5 : -17}" stroke="${cS}" stroke-width="${sw}"/>`;
+    if (F.s25) o += tx(44, -2, '25S', { size: 5.5, weight: 700, fill: cS, d: true });
+    if (F.cooh) o += tx(48, -4.5, 'COOH', { size: 6.5, weight: 700, fill: col('cooh'), d: true });
+    else if (F.oh27) o += tx(48, -4.5, 'OH', { size: 6.5, weight: 700, fill: ink, d: true });
+  } else {
+    const end = F.gly ? 'CO–Gly/Tau' : F.coa ? 'CO–SCoA' : 'COOH', ec = F.gly ? (hi === 'gly' ? hc : ink) : F.coa ? (hi === 'coa' ? hc : ink) : chainC;
+    o += tx(36.5, -3.5, end, { size: 6.5, weight: 700, fill: ec, d: true });
+    if (hi === 'c24') o += G(1 - flashP, tx(40, -14 - 6 * flashP, '− C3', { size: 5.5, weight: 700, fill: hc, d: true }));
+  }
+  return o;
+}
+const EP0 = 23.0, EPD = 7.0, STORY_END = EP0 + EPIS.length * EPD;
+const X0 = 120, RY = i => 72 + 45.5 * i, NX = 216, CX = 206, CW = 148;
+function header() {
+  return tx(16, 17, 'LESSON 05-11 · BILE ACID SYNTHESIS', { size: 7, weight: 700, fill: C.blue, ls: 1, d: true }) +
+    tx(16, 33, 'FROM CHOLESTEROL TO BILE SALT', { size: 12.5, weight: 800, fill: C.accent, ls: .5, d: true }) +
+    `<line x1="16" y1="40" x2="344" y2="40" stroke="${C.ink}" stroke-width="1.6"/><line x1="16" y1="43" x2="344" y2="43" stroke="${C.ink}" stroke-width=".5"/>`;
+}
+// a name card: surface panel with a stripe in the colour of the enzyme that made the molecule
+function nameCard(y, h, stripe, inner, op) {
+  return G(op, `<rect x="${CX}" y="${r2(y)}" width="${CW}" height="${h}" rx="5" fill="${C.fill2}"/><rect x="${CX}" y="${r2(y)}" width="3" height="${h}" rx="1.5" fill="${stripe}"/>` + inner);
+}
+
+/* ---- the compact molecule: a circle for the four-ring core, stubs for the groups that change ---- */
+// M = { core: 'Δ5'|'Δ4'|'5β', c3, c7, len: 27|24, end, tag, col: {core, c3, c7, end, tag}, bad: {…} }
+function glyph(M, x, y, s = 1, op = 1, hi = null, hp = 0) {
+  const k = M.col || {}, cc = f => (M.bad && M.bad[f]) ? C.bad : (k[f] ? C[k[f]] : C.ink), sw = 1.3;
+  let o = `<circle r="9" fill="${C.fill2}" stroke="${C.ink}" stroke-width="${sw}"/>` + tx(0, 2.4, M.core, { size: 6.5, anchor: 'middle', weight: 700, fill: cc('core'), d: true });
+  o += `<line x1="-9" y1="0" x2="-15" y2="0" stroke="${C.ink}" stroke-width="${sw}"/>` + tx(-17, 2.6, M.c3, { size: 7.5, anchor: 'end', weight: 700, fill: cc('c3'), d: true });
+  if (M.c7) o += `<line x1="6.4" y1="6.4" x2="10.5" y2="10.5" stroke="${C.ink}" stroke-width="${sw}"/>` + tx(11.5, 16.5, M.c7, { size: 7.5, weight: 700, fill: cc('c7'), d: true });
+  const base = [[9, 0], [14, -4], [19, 0], [24, -4], [29, 0]];
+  if (M.len === 24) {
+    o += `<polyline points="${base.join(' ')}" fill="none" stroke="${C.ink}" stroke-width="${sw}"/>`;
+    if (M.end) o += tx(31, 2.6, M.end, { size: 7.5, weight: 700, fill: cc('end'), d: true });
+  } else {
+    o += `<polyline points="${[...base, [34, -4], [39, 0], [44, -4]].join(' ')}" fill="none" stroke="${C.ink}" stroke-width="${sw}"/><line x1="39" y1="0" x2="39" y2="6" stroke="${C.ink}" stroke-width="${sw}"/>`;
+    if (M.end) o += tx(46, -1.4, M.end, { size: 7.5, weight: 700, fill: cc('end'), d: true });
+    if (M.tag) o += tx(39, -8, M.tag, { size: 6.5, anchor: 'middle', weight: 700, fill: cc('tag'), d: true });
+  }
+  if (hi && hp > 0 && hp < 1) { const p = { core: [0, 0], c3: [-26, 0], c7: [22, 13], end: [M.len === 24 ? 44 : 60, -4], tag: [39, -11] }[hi]; if (p) o += flash(p[0], p[1], hp); }
+  return `<g transform="translate(${r2(x)},${r2(y)}) scale(${r2(s)})" opacity="${r2(op)}">${o}</g>`;
+}
+
+/* ---- the pathway: what each enzyme changes ---- */
+const M0 = { core: 'Δ5', c3: '3β-OH', c7: null, len: 27, end: '', col: {} };
+const STEPS = [
+  { e: 'CYP7A1', c: 'e1', ch: { c7: '7α-OH' }, f: 'c7', n: '7α-hydroxycholesterol', s: 'rate-limiting step' },
+  { e: 'HSD3B7', c: 'e3', ch: { core: 'Δ4', c3: '3-oxo' }, f: 'c3', also: 'core', n: '7α-hydroxy-4-cholesten-3-one', s: 'CYP8B1 adds 12α-OH here → cholic acid' },
+  { e: 'AKR1D1', c: 'e4', sub: 'then AKR1C4', ch: { core: '5β', c3: '3α-OH' }, f: 'core', also: 'c3', n: '5β-cholestane-3α,7α-diol', s: 'ring A bends: 5β' },
+  { e: 'CYP27A1', c: 'e5', ch: { end: 'COOH', tag: '25R' }, f: 'end', also: 'tag', n: 'DHCA', s: 'C27 bile acid' },
+  { e: '+ CoA', c: 'ink2', sub: 'acyl-CoA ligase', ch: { end: 'CoA' }, f: 'end', n: 'DHCA-CoA' },
+  { e: 'AMACR', c: 'e6', ch: { tag: '25S' }, f: 'tag', n: '(25S)-DHCA-CoA', s: 'the only form peroxisomes use' },
+  { e: 'ACOX2 · DBP', c: 'e7', sub: 'β-oxidation, −3 C', ch: { len: 24, end: 'CoA', tag: null }, f: 'end', n: 'CDCA-CoA', s: 'C24 bile acid' },
+  { e: 'BAAT', c: 'e9', ch: { end: 'Gly / Tau' }, f: 'end', n: 'glyco- / tauro-CDCA', s: 'bile salt → BSEP → bile' } ];
+const MOLS = [M0];
+STEPS.forEach(st => { const p = MOLS[MOLS.length - 1], col = { ...p.col }; Object.keys(st.ch).forEach(f => col[f] = st.c); MOLS.push({ ...p, ...st.ch, col }); });
+const BUILD0 = 8.4, BSTEP = 1.7;
+const stepAt = j => BUILD0 + (j - 1) * BSTEP;   // step j (1…8) starts
+
+/* ---- disorders: which arrow stops, and what builds up instead ---- */
+const BLOCK = {
+  hsd:   { arrows: [2], up: 1, M: { core: 'Δ5', c3: '3β-OH·SO₄', c7: '7α-OH', len: 24, end: 'COOH', bad: { core: 1, c3: 1 } }, n: '3β,7α-dihydroxy-5-cholenoic acid', s: 'sulfated · urine' },
+  akr:   { arrows: [3], up: 2, M: { core: 'Δ4', c3: '3-oxo', c7: '7α-OH', len: 24, end: 'COOH', bad: { core: 1, c3: 1 } }, n: '7α-hydroxy-3-oxo-4-cholenoic acid', s: 'urine · also in any liver failure' },
+  c7b1:  { arrows: ['b'], up: 'a', M: { core: 'Δ5', c3: '3β-OH·SO₄', c7: null, len: 24, end: 'COOH', bad: { c3: 1, core: 1 } }, n: '3β-hydroxy-5-cholenoic acid', s: 'sulfated · urine; 27-OH-cholesterol ↑' },
+  c27:   { arrows: [4], up: 3, M: { core: '5β', c3: '3α-OH', c7: '7α-OH', len: 27, end: '', tag: '25-OH', bad: { tag: 1 } }, n: 'bile alcohols (glucuronides)', s: 'urine · cholestanol ↑ in plasma' },
+  amacr: { arrows: [6], up: 5, M: { core: '5β', c3: '3α-OH', c7: '7α-OH', len: 27, end: 'COOH', tag: '25R', bad: { tag: 1 } }, n: '(25R)-DHCA, THCA', s: 'C27 bile acids · serum, urine' },
+  bacs:  { arrows: ['r'], up: 'r', M: { core: '5β', c3: '3α-OH', c7: '7α-OH', len: 24, end: 'COOH', bad: { end: 1 } }, n: 'unconjugated CDCA, CA', s: 'serum, bile · GGT normal' },
+  baat:  { arrows: [8], up: 7, M: { core: '5β', c3: '3α-OH', c7: '7α-OH', len: 24, end: 'COOH', bad: { end: 1 } }, n: 'unconjugated CDCA, CA', s: 'serum, bile · GGT normal' },
+  zsd:   { arrows: [6, 7], up: 5, M: { core: '5β', c3: '3α-OH', c7: '7α-OH', len: 27, end: 'COOH', tag: '25R', bad: { tag: 1, end: 1 } }, n: 'C27 bile acids (DHCA, THCA)', s: 'serum, urine · VLCFA ↑' } };
+
+function chem(u) {
+  let o = '';
+  const z = epAt(u), B = z ? BLOCK[z.e.key] : null;
+  const bOn = z ? E(z.ph, .5, 1.0) * (1 - E(z.ph, 6.0, 6.6)) : 0;          // block shown
+  const boxOn = z ? E(z.ph, 1.1, 1.7) * (1 - E(z.ph, 5.8, 6.4)) : 0;      // what builds up
+  const acid = z && z.e.key === 'c7b1' ? E(z.ph, 0, .5) * (1 - E(z.ph, 6.3, 6.9)) : 0;
+  const firstDown = B ? Math.min(...B.arrows.map(a => typeof a === 'number' ? a : (a === 'b' ? 99 : 99))) : 99;
+  // header
+  o += header();
+  const built = E(u, 8.0, 8.4);
+  // arrows, enzymes, molecules, names
+  for (let j = 0; j <= 8; j++) {
+    const y = RY(j), t0 = j ? stepAt(j) : 0;
+    const dim = B ? (j >= firstDown ? 1 - .8 * bOn : 1) : 1;
+    if (j > 0) {
+      const st = STEPS[j - 1], ga = E(u, t0, t0 + .5), y1 = RY(j - 1) + 13, y2 = y1 + (y - 13 - y1) * ga;
+      const adim = B ? (j >= firstDown ? 1 - .8 * bOn : 1) : 1, low = j === 1 ? .35 * acid : 0;
+      const lc = st.c === 'ink2' ? C.ink2 : C[st.c];
+      if (ga > 0) o += G(adim * (1 - low), arrow(X0, y1, X0, r2(y2), lc, 1.5));
+      o += G(E(u, t0 + .2, t0 + .5) * adim * (1 - low), tx(X0 - 9, (RY(j - 1) + y) / 2 + 3, st.e, { size: 8.5, anchor: 'end', weight: 700, fill: lc, d: true }) +
+        (st.sub ? tx(X0 - 9, (RY(j - 1) + y) / 2 + 12, st.sub, { size: 6.5, anchor: 'end', italic: true, fill: C.ink2 }) : ''));
+      if (j === 1) o += G(acid, tx(X0 - 9, (RY(0) + y) / 2 + 12, 'low in early infancy', { size: 6.5, anchor: 'end', italic: true, fill: C.ink2 }));
+      if (B && B.arrows.includes(j)) o += G(bOn, `<circle cx="${X0}" cy="${(RY(j - 1) + y) / 2}" r="8" fill="${C.bg}"/>` + cross(X0, (RY(j - 1) + y) / 2, 10, C.bad, 2.4));
+    }
+    const mo = j === 0 ? E(u, 8.0, 8.01) : E(u, t0 + .45, t0 + .8);
+    const st = j ? STEPS[j - 1] : null, hp = j ? (u - t0 - .5) / .6 : 0;
+    if (mo > 0) o += glyph(MOLS[j], X0, y, 1, mo * dim, st ? st.f : null, hp);
+    // stuck molecule halo
+    if (B && B.up === j) o += G(bOn, `<circle cx="${X0}" cy="${y}" r="13" fill="none" stroke="${C.bad}" stroke-width="1.4"/>`);
+    const keep = j === 7 && B && B.up === 'r' ? 1 : 0, no = (j === 0 ? built : E(u, t0 + .6, t0 + 1.0)) * (1 - .93 * boxOn * (1 - keep)) * (1 - acid);
+    { const hasS = st && st.s, h = j === 7 ? 36 : 26, y0 = y - 13, stc = j ? (st.c === 'ink2' ? C.ink2 : C[st.c]) : C.cst;
+      o += nameCard(y0, h, stc, tx(NX, y0 + (hasS || j === 7 ? 11.5 : 16.5), j ? st.n : 'cholesterol', { size: 8.5, weight: 700, fill: C.ink, d: true }) + (hasS ? tx(NX, y0 + 21.5, st.s, { size: 6.8, italic: true, fill: C.ink2 }) : ''), no * dim); }
+  }
+  // recycling: bile acids back from the gut get CoA again from BACS (third line of the CDCA-CoA card)
+  { const rb = B && B.up === 'r' ? bOn : 0, ro = E(u, stepAt(8) + 1.2, stepAt(8) + 1.8) * (1 - .93 * boxOn * (B && B.up === 'r' ? 0 : 1)) * (1 - acid), y = RY(7) + 18.5;
+    o += G(ro, tx(NX, y, 'BACS', { size: 7.5, weight: 700, fill: mix(C.e8, C.bad, rb), d: true }) + tx(NX + 23, y, '+ CoA to CDCA back from gut', { size: 6.8, italic: true, fill: C.ink2 }) +
+      G(rb, `<line x1="${NX - 1}" y1="${y - 2.6}" x2="${NX + 20}" y2="${y - 2.6}" stroke="${C.bad}" stroke-width="1.6"/>`));
+  }
+  // the acidic (alternative) pathway: CYP27A1 first, then CYP7B1; joins before HSD3B7
+  if (acid > 0) {
+    const ax = 284, ay = 100, by = 144, ma = { ...M0, end: '27-OH', col: { end: 'e5' } }, mb = { ...ma, c7: '7α-OH', col: { end: 'e5', c7: 'e2' } };
+    const bb = B && B.arrows.includes('b') ? bOn : 0;
+    o += G(acid, `<rect x="224" y="50" width="132" height="116" rx="8" fill="none" stroke="${C.e2}" stroke-width="1" stroke-dasharray="3 3"/>` +
+      tx(348, 62, 'ACIDIC PATHWAY', { size: 7, anchor: 'end', weight: 700, ls: .8, fill: C.e2, d: true }) + tx(348, 72, 'main route in early infancy', { size: 6.8, anchor: 'end', italic: true, fill: C.ink2 }) +
+      arrow(172, 74, ax - 48, ay - 3, C.e5, 1.3) + tx(196, 70, 'CYP27A1', { size: 8, anchor: 'middle', weight: 700, fill: C.e5, d: true }));
+    o += glyph(ma, ax, ay, 1, acid);
+    o += G(acid, arrow(ax, ay + 13, ax, by - 13, C.e2, 1.3) + tx(ax + 11, (ay + by) / 2 + 3, 'CYP7B1', { size: 8, weight: 700, fill: C.e2, d: true }));
+    if (bb) o += G(bb, `<circle cx="${ax}" cy="${(ay + by) / 2}" r="7" fill="${C.bg}"/>` + cross(ax, (ay + by) / 2, 9, C.bad, 2.2) + `<circle cx="${ax}" cy="${ay}" r="13" fill="none" stroke="${C.bad}" stroke-width="1.4"/>`);
+    o += glyph(mb, ax, by, 1, acid * (1 - .8 * bb));
+    o += G(acid * (1 - .8 * bb), arrow(ax - 50, by, X0 + 3, (RY(1) + RY(2)) / 2, C.e3, 1.3));
+  }
+  // what builds up instead
+  if (B && boxOn > 0) {
+    const L1 = wrapText(B.n, 30), W = CW, H = 72 + 10 * L1.length, ref = B.up === 'a' ? 196 : B.up === 'r' ? RY(7) - 13 - 8 - H - 34 : RY(B.up);
+    const bx = CX, by = clamp(ref + 34, 46, 474 - H), dy = (1 - boxOn) * 8;
+    let b = `<rect x="${bx}" y="${by + dy}" width="${W}" height="${H}" rx="7" fill="${mix(C.bad, C.bg, .88)}"/><path d="M${bx},${by + dy + 4} Q${bx},${by + dy} ${bx + 4},${by + dy} H${bx + W - 4} Q${bx + W},${by + dy} ${bx + W},${by + dy + 4}Z" fill="${C.bad}"/>`;
+    b += tx(bx + 10, by + dy + 17, 'BUILDS UP', { size: 7, weight: 700, ls: 1, fill: C.bad, d: true });
+    b += glyph(B.M, bx + 66, by + dy + 35, .95, 1);
+    L1.forEach((l, i) => b += tx(bx + 10, by + dy + 62 + i * 10, l, { size: 7.8, weight: 700, fill: C.ink }));
+    b += tx(bx + 10, by + dy + 63 + L1.length * 10, B.s, { size: 6.8, italic: true, fill: C.ink2 });
+    o += G(boxOn, b);
+  }
+  return o;
+}
+
+/* ---- the opening: cholesterol in full, then the shorthand ---- */
+function opening(u) {
+  if (u >= 8.0) return '';
+  let o = '';
+  const big = E(u, 0, .6) * (1 - E(u, 4.4, 5.2)), cx = 176, cy = 206, S = 2.5;
+  const F = { oh27: 0 };
+  if (big > 0) {
+    o += G(big, `<g transform="translate(${cx},${cy}) scale(${S})">${molecule(F, null, C.ink, 1)}</g>`);
+    const lo = big * E(u, 1.0, 1.6);
+    o += G(lo, tx(cx - 6, cy + 84, 'cholesterol', { size: 13, anchor: 'middle', weight: 700, fill: C.ink, d: true }) +
+      tx(cx - 6, cy + 98, 'four rings (the core) + a C27 side chain', { size: 8.5, anchor: 'middle', italic: true, fill: C.ink2 }) +
+      tx(cx - 112, cy + 56, '3β-OH', { size: 8.5, anchor: 'middle', weight: 700, fill: C.blue, d: true }) + `<line x1="${cx - 112}" y1="${cy + 47}" x2="${cx - 112}" y2="${cy + 40}" stroke="${C.blue}" stroke-width="1"/>` +
+      tx(cx - 30, cy + 56, 'Δ5 double bond', { size: 8.5, anchor: 'middle', weight: 700, fill: C.blue, d: true }) + `<line x1="${cx - 30}" y1="${cy + 47}" x2="${cx - 33}" y2="${cy + 22}" stroke="${C.blue}" stroke-width="1"/>` +
+      tx(cx + 90, cy - 50, 'side chain', { size: 8.5, anchor: 'middle', weight: 700, fill: C.blue, d: true }) + `<line x1="${cx + 90}" y1="${cy - 45}" x2="${cx + 90}" y2="${cy - 32}" stroke="${C.blue}" stroke-width="1"/>`);
+  }
+  // shorthand: grows in the middle, then moves to the top of the pathway
+  const so = E(u, 4.6, 5.4);
+  if (so > 0) {
+    const m = E(u, 6.9, 8.0), x = L(cx - 20, X0, m), y = L(cy, RY(0), m), s = L(3.2, 1, m);
+    o += glyph(M0, x, y, s, so);
+    o += G(so * (1 - E(u, 6.6, 7.0)), tx(180, cy + 70, 'the four-ring core becomes a circle;', { size: 9, anchor: 'middle', italic: true, fill: C.ink2 }) +
+      tx(180, cy + 83, 'only the groups that change are drawn', { size: 9, anchor: 'middle', italic: true, fill: C.ink2 }));
+  }
+  return o;
+}
+function scene(u) { return chem(u); }
+const epAt = u => { const i = Math.floor((u - EP0) / EPD); return i >= 0 && i < EPIS.length ? { i, e: EPIS[i], ph: u - EP0 - i * EPD } : null; };
+
+/* ---- timeline: a 3 s hold on the finished pathway, then a title card before each disorder ---- */
+const CARDS = EPIS.map((e, i) => ({ at: EP0 + i * EPD, c: e.c, t: e.t, rows: e.rows }));
+const CARD_D = 3.6, CARD_IN = .17, HOLD_AT = 22.4, HOLD_D = 3.0;
+const PAUSES = [{ at: HOLD_AT, d: HOLD_D }, ...CARDS.map(c => ({ at: c.at, d: CARD_D, card: c }))].sort((a, b) => a.at - b.at);
+function storyAt(r) {
+  let off = 0;
+  for (const p of PAUSES) {
+    if (r < p.at + off) break;
+    if (r < p.at + off + p.d) return { u: p.at, card: p.card, k: r - p.at - off, d: p.d };
+    off += p.d;
+  }
+  return { u: Math.min(r - off, STORY_END - 1e-6) };
+}
+
+function draw(t) {
+  t = clamp(t, 0, T - 1e-6);
+  const st = storyAt(t);
+  let svg = scene(st.u) + opening(st.u);
+  if (st.card) {
+    const e = Math.min(E(st.k, 0, CARD_IN), 1 - E(st.k, st.d - CARD_IN, st.d));
+    svg = `<defs><filter id="cardBlur" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="${r2(5 * e)}"/></filter></defs>` +
+      `<g filter="url(#cardBlur)">${svg}</g><rect width="360" height="480" fill="${C.bg}" opacity="${r2(.45 * e)}"/>` + cardSVG(st.card, e);
+  }
+  document.getElementById('s').innerHTML = `<rect width="360" height="480" fill="${C.bg}"/>` + svg;
+}
+function setTheme(name) { C = THEMES[name]; document.body.classList.toggle('dark', name === 'dark'); }
+window.draw = draw; window.setTheme = setTheme;
+
+const q = new URLSearchParams(location.search);
+const isR = q.has('render');
+setTheme(q.get('theme') === 'dark' ? 'dark' : 'light');
+if (isR) document.body.classList.add('render');
+const pp = document.getElementById('pp'), th = document.getElementById('th'), scb = document.getElementById('sc'), tm = document.getElementById('tm');
+let playing = !isR, cur = 0, t0 = performance.now();
+const show = v => { cur = v; draw(v); scb.value = v; tm.textContent = v.toFixed(1); };
+function loop(now) { if (playing) show(((now - t0) / 1000) % T); requestAnimationFrame(loop); }
+pp.onclick = () => { playing = !playing; if (playing) t0 = performance.now() - cur * 1000; pp.textContent = playing ? 'Pause' : 'Play'; };
+th.onclick = () => { const dk = C === THEMES.light; setTheme(dk ? 'dark' : 'light'); th.textContent = dk ? 'Light' : 'Dark'; draw(cur); };
+scb.oninput = () => { show(+scb.value); t0 = performance.now() - cur * 1000; };
+document.addEventListener('keydown', e => {
+  if (e.code === 'Space') { e.preventDefault(); pp.click(); }
+  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { show(clamp(cur + (e.key === 'ArrowRight' ? 1 : -1), 0, T - .01)); t0 = performance.now() - cur * 1000; }
+});
+window.ready = document.fonts.ready;
+window.ready.then(() => draw(cur));
+draw(0);
+if (!isR) requestAnimationFrame(loop);
+</script>
+</body>
+</html>
