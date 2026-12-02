@@ -19,9 +19,9 @@
 </head>
 <body>
 <div id="wrap"><svg id="s" viewBox="0 0 360 480" xmlns="http://www.w3.org/2000/svg"></svg></div>
-<div id="ctl"><button id="pp">Pause</button><button id="th">Dark</button><input id="sc" type="range" min="0" max="82.7" step="0.05" value="0"><span id="tm">0.0</span></div>
+<div id="ctl"><button id="pp">Pause</button><button id="th">Dark</button><input id="sc" type="range" min="0" max="115.1" step="0.05" value="0"><span id="tm">0.0</span></div>
 <script>
-const T = 82.7;
+const T = 82.7 + 9 * 3.6;
 const FD = "'Avenir Next', Avenir, -apple-system, sans-serif";       // hepKicker / hepTag / hepTitle
 const FB = "'Avenir Next', Avenir, -apple-system, sans-serif";       // hepBody / hepTakeaway
 // Colors follow CLAUDE.md §12.2 "Clinical Editorial" (ink, navy, blue, muted, surface, rule, crit, urg, ok, gap, onSolid).
@@ -1082,6 +1082,47 @@ return { scene, junction, cilium, CILIA, S2,
       lab(nx + 4, ny + 3, 'FXR', C.pX, 1, 'start') + motorAt(...HOME, 0, 0) + lab(HOME[0], HOME[1] + 27, 'MYO5B', C.pY, 1); }, unused_neighbour: () => `<path d="M356,74 H380 V330 H356 Q338,330 338,312 V92 Q338,74 356,74Z" fill="${C.hepF}"/>` + memb('M380,330 H356 Q338,330 338,312 V92 Q338,74 356,74 H380') };
 })();
 
+/* ---- title cards (data: OMIM numbering; variants from Strautnieks 2008, Gomez-Ospina 2016, Luan 2021, GeneReviews) ---- */
+const CARDS = [
+  { at: 13.0, c: 'pB', t: 'BSEP deficiency', rows: [['Gene', 'ABCB11'], ['Protein', 'BSEP · bile salt export pump'], ['PFIC', 'PFIC2'], ['Best-known\nvariants', 'p.E297G, p.D482G (≈ 58 % of European families)']] },
+  { at: 19.2, c: 'pX', t: 'FXR deficiency', rows: [['Gene', 'NR1H4'], ['Protein', 'FXR · farnesoid X receptor'], ['PFIC', 'PFIC5'], ['Best-known\nvariants', 'p.R176*, p.Y139_N140insK']] },
+  { at: 23.6, c: 'pY', t: 'MYO5B deficiency', rows: [['Gene', 'MYO5B'], ['Protein', 'myosin Vb · recycling motor'], ['PFIC', 'PFIC10 (OMIM; PFIC6 in some lists)'], ['Best-known\nvariants', 'hypomorphic missense; two null alleles cause MVID']] },
+  { at: 30.6, c: 'pF', t: 'FIC1 deficiency', rows: [['Gene', 'ATP8B1'], ['Protein', 'FIC1 · aminophospholipid flippase'], ['PFIC', 'PFIC1'], ['Best-known\nvariants', 'p.G308V (Amish), p.D554N (Inuit), p.I661T (BRIC1)']] },
+  { at: 40.4, c: 'pM', t: 'MDR3 deficiency', rows: [['Gene', 'ABCB4'], ['Protein', 'MDR3 · phosphatidylcholine floppase'], ['PFIC', 'PFIC3'], ['Best-known\nvariants', 'no founder variant; two truncating alleles = severe']] },
+  { at: 49.2, c: 'pT', t: 'TJP2 deficiency', rows: [['Gene', 'TJP2'], ['Protein', 'TJP2 (ZO-2) · tight-junction scaffold'], ['PFIC', 'PFIC4'], ['Best-known\nvariants', 'mostly truncating, private to each family']] },
+  { at: 57.2, c: 'pC', t: 'CFTR deficiency', rows: [['Gene', 'CFTR'], ['Protein', 'CFTR · Cl⁻ channel'], ['PFIC', 'not PFIC · cystic fibrosis liver disease'], ['Best-known\nvariants', 'p.F508del']] },
+  { at: 64.7, c: 'pA', t: 'AE2 deficiency', rows: [['Gene', 'SLC4A2'], ['Protein', 'AE2 · Cl⁻/HCO₃⁻ exchanger'], ['PFIC', 'not PFIC · AE2 is reduced in PBC'], ['Best-known\nvariants', 'no Mendelian cholestasis variant known']] },
+  { at: 72.2, c: 'pZ', t: 'ZFYVE19 deficiency', rows: [['Gene', 'ZFYVE19'], ['Protein', 'ZFYVE19 · centriole and cilium protein'], ['PFIC', 'PFIC9'], ['Best-known\nvariants', 'p.S105* (recurrent), p.R172*, p.R183*']] },
+];
+const CARD_D = 3.6, CARD_IN = .17;
+// pauses on the story clock: the labelled opening (3 s) and one card per disorder
+const PAUSES = [{ at: 10.25, d: 3.0 }, ...CARDS.map(c => ({ at: c.at, d: CARD_D, card: c }))].sort((a, b) => a.at - b.at);
+function storyAt(r) {   // real time → story time (+ the card being shown)
+  let off = 0;
+  for (const p of PAUSES) {
+    if (r < p.at + off) break;
+    if (r < p.at + off + p.d) return { u: p.at, card: p.card, k: r - p.at - off, d: p.d };
+    off += p.d;
+  }
+  return { u: r - off };
+}
+const wrapText = (s, n) => { const out = []; let line = ''; s.split(' ').forEach(w => { if ((line + ' ' + w).trim().length > n) { out.push(line.trim()); line = w; } else line += ' ' + w; }); if (line.trim()) out.push(line.trim()); return out; };
+function cardSVG(card, op) {
+  const x = 22, w = 316, lx = x + 16, vx = x + 108;
+  let rowsY = [], y = 0, body = '';
+  card.rows.forEach(([k, v]) => { const lines = wrapText(v, 32); rowsY.push([k, lines, y]); y += 15 * Math.max(lines.length, k.split('\n').length) + 9; });
+  const h = 62 + y, y0 = 240 - h / 2;
+  body += `<rect x="${x}" y="${r2(y0)}" width="${w}" height="${r2(h)}" rx="12" fill="${C.bg}" stroke="${C.sep}"/><rect x="${x}" y="${r2(y0)}" width="${w}" height="6" rx="3" fill="${C[card.c]}"/>`;
+  body += tx(lx, y0 + 34, card.t, { size: 17, weight: 700, fill: C[card.c], d: true });
+  rowsY.forEach(([k, lines, ry]) => {
+    const yy = y0 + 60 + ry;
+    body += `<line x1="${lx}" y1="${r2(yy - 13)}" x2="${x + w - 16}" y2="${r2(yy - 13)}" stroke="${C.sep}" stroke-width=".8"/>`;
+    k.split('\n').forEach((kk, i) => body += tx(lx, yy + i * 15, kk, { size: 9.5, weight: 600, fill: C.ink2 }));
+    lines.forEach((l, i) => body += tx(vx, yy + i * 15, l, { size: 11, weight: k === 'Gene' ? 700 : 500, fill: C.ink, italic: k === 'Gene' }));
+  });
+  return G(op, body);
+}
+
 function draw(t) {
   t = clamp(t, 0, T - 1e-6);
   // One loop on one stage:
@@ -1091,8 +1132,8 @@ function draw(t) {
   const classic = (part, u, helpers) => { CHOL_STATE = { bend: .3 + .1 * Math.sin(t * 2.2) };
     return part.stage(u) + PART_NEW.junction(0) + (helpers ? PART_NEW.helpersStatic() : '') + part.p1(u) + part.p2(u) + part.p3(u); };
   // the picture holds still for FRZ s once every label of the opening is on screen, so it can be read
-  const F0 = 10.25, FRZ = 3.0;
-  t = t < F0 ? t : t < F0 + FRZ ? F0 : t - FRZ;
+  const st = storyAt(t);
+  t = st.u;
   ION_T = t;
   let inner;
   if (t < 13.0) inner = PART_NEW.scene(t);
@@ -1101,7 +1142,13 @@ function draw(t) {
   else if (t < 40.4) inner = classic(PART_FIC1, t - 30.6 + 8);
   else if (t < 49.2) inner = classic(PART_MDR3, t - 40.4 + 8);
   else inner = PART_NEW.scene(t - 49.2 + PART_NEW.S2);
-  document.getElementById('s').innerHTML = `<rect width="360" height="480" fill="${C.bg}"/><g transform="translate(0,-34)">` + inner + `</g>`;
+  let svg = `<g transform="translate(0,-34)">` + inner + `</g>`;
+  if (st.card) {   // the picture stops, blurs and fades back; the card sits on top
+    const e = Math.min(E(st.k, 0, CARD_IN), 1 - E(st.k, st.d - CARD_IN, st.d));
+    svg = `<defs><filter id="cardBlur" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="${r2(5 * e)}"/></filter></defs>` +
+      `<g filter="url(#cardBlur)">${svg}</g><rect width="360" height="480" fill="${C.bg}" opacity="${r2(.45 * e)}"/>` + cardSVG(st.card, e);
+  }
+  document.getElementById('s').innerHTML = `<rect width="360" height="480" fill="${C.bg}"/>` + svg;
 }
 function setTheme(name) { C = THEMES[name]; document.body.classList.toggle('dark', name === 'dark'); }
 window.draw = draw; window.setTheme = setTheme;
