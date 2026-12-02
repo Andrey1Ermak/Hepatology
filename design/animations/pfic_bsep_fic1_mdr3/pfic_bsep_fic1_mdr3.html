@@ -308,7 +308,6 @@ function stage(t) {
   o += `<path d="M32,74 H328 Q346,74 346,92 V312 Q346,330 328,330 H274 A94,94 0 0,0 86,330 H32 Q14,330 14,312 V92 Q14,74 32,74Z" fill="${C.hepF}"/>`;
   o += memb('M274,330 H328 Q346,330 346,312 V92 Q346,74 328,74 H32 Q14,74 14,92 V312 Q14,330 32,330 H86');
   o += `<path d="M86,330 A94,94 0 0,1 274,330Z" fill="${C.canal}"/><rect x="-5" y="330" width="370" height="32" fill="${C.canal}"/>`;
-  o += arrow(322, 354, 350, 354, C.bileT, 1.3);
   // bilayer (canalicular face only)
   ANG.forEach(a => o += ALIP(RO, a, C.sm, 1, true) + ALIP(RI, a, innerCol(a), 1, false));
   CHA.forEach(a => o += ACHOL(103, a));
@@ -485,7 +484,6 @@ function stage(t) {
   o += memb('M274,330 H328 Q346,330 346,312 V92 Q346,74 328,74 H32 Q14,74 14,92 V312 Q14,330 32,330 H86');
   // lumen + duct
   o += `<path d="M86,330 A94,94 0 0,1 274,330Z" fill="${C.canal}"/><rect x="-5" y="330" width="370" height="32" fill="${C.canal}"/>`;
-  o += arrow(322, 354, 350, 354, C.bileT, 1.3);
   // bilayer (only on the canalicular face)
   const L2 = loose(t), b2 = brk(t);
   ANG.forEach((a, i) => {
@@ -636,8 +634,8 @@ const slotOn = t => END(t);
 const brkM = t => E(t, 11.6, 12.0) * (1 - END(t));
 const flow = t => E(t, 10.0, 10.6) * (1 - E(t, 15.4, 16.0));  // bile in the lumen once the first micelle has formed (≈ 10.0)
 const free = t => E(t, 12.0, 12.8);                          // micelles give way to free bile acids
-const CRYST = [[146, 318, -22], [214, 322, 14], [64, 352, -8], [262, 352, 20]];
-const SCARS = [44, 96, 148, 212, 264, 316];
+const CRYST = [[92, 345, -10], [114, 347, 8], [136, 344, -6], [158, 347, 10]];   // one tidy row in the left part of the lumen, clear of the bile stream
+const SCARS = [70, 180, 290];
 
 function stage(t) {
   let o = '';
@@ -646,7 +644,6 @@ function stage(t) {
   o += `<path d="M32,74 H328 Q346,74 346,92 V312 Q346,330 328,330 H274 A94,94 0 0,0 86,330 H32 Q14,330 14,312 V92 Q14,74 32,74Z" fill="${C.hepF}"/>`;
   o += memb('M274,330 H328 Q346,330 346,312 V92 Q346,74 328,74 H32 Q14,74 14,92 V312 Q14,330 32,330 H86');
   o += `<path d="M86,330 A94,94 0 0,1 274,330Z" fill="${C.canal}"/><rect x="-5" y="330" width="370" height="32" fill="${C.canal}"/>`;
-  o += arrow(322, 354, 350, 354, C.bileT, 1.3);
   // bilayer
   ANG.forEach(a => o += ALIP(RO, a, C.sm, 1, true) + ALIP(RI, a, innerCol(a), 1, false));
   CHA.forEach(a => o += ACHOL(103, a));
@@ -674,8 +671,7 @@ function stage(t) {
   for (let k = 0; k < 9; k++) {
     const u = t / 5 + k / 9, [x, y] = along(LUMEN, u), op = f * fadeEnds(u);
     o += micelle(x, y, op * (1 - fr), .62);
-    const dip = fr * (y > 340 ? 6 * Math.max(0, Math.sin(u * 40 + k)) : 0);   // free bile acids hit the duct wall
-    o += BA(x + (k % 2 ? 4 : -4), y + dip, op * fr, 3) + BA(x + (k % 2 ? -5 : 5), y + 4 + dip, op * fr, 3);
+    o += BA(x, y, op * fr, 3);   // one free bile acid in place of each micelle: same amount, same flow
   }
   // cholesterol no longer held in micelles crystallises
   CRYST.forEach(([x, y, r], i) => { const s = 13.2 + [1, 0, 3, 2].indexOf(i) * .45; o += crystal(x, y, L(.3, 1, E(t, s, s + .6)), E(t, s, s + .3) * (1 - END(t)), r); });
@@ -714,7 +710,8 @@ function p3(t) {
     o += BA(x, y, op) + flash(BXo, BYo, lin(t, s + .5, s + .85));
   }
   // callout: one crystal
-  { const [x, y] = CRYST[1]; o += callout(x + 34, y - 22, 'cholesterol crystal', x + 6, y - 4, E(t, 14.4, 14.7) * (1 - E(t, 15.6, 15.9)), 'middle', [x + 26, y - 16]); }
+  { const op = E(t, 14.7, 15.0) * (1 - E(t, 15.8, 16.0));
+    if (op > .002) o += G(op, tx(43, 343, 'cholesterol', { size: 9.5, anchor: 'middle', weight: 700, fill: C.ink }) + tx(43, 354, 'crystals', { size: 9.5, anchor: 'middle', weight: 700, fill: C.ink }) + arrow(70, 346, 79, 346, C.ink, 1.2)); }
   return o;
 }
 
