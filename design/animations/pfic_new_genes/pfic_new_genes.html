@@ -283,7 +283,8 @@ const labBlock = (x, y) => (x > 150 && x < 240 && y < 110) || [POS.F, POS.M, POS
 const NUC = [72, 124, 44, 30];                                      // nucleus (FXR part only), top-left of the cell
 const SPOTS_FXR = evenSpots((x, y) => labBlock(x, y) || ((x - NUC[0]) / (NUC[2] + 12)) ** 2 + ((y - NUC[1]) / (NUC[3] + 12)) ** 2 < 1);
 const MOTOR_HOME = [312, 186], STUCK = [272, 204];                 // MYO5B waits here; BSEP ends up here when MYO5B fails
-const SPOTS_MYO = evenSpots((x, y) => labBlock(x, y) || (x > 250 && y > 150 && y < 230));
+const inNuc = (x, y) => ((x - NUC[0]) / (NUC[2] + 12)) ** 2 + ((y - NUC[1]) / (NUC[3] + 12)) ** 2 < 1;
+const SPOTS_MYO = evenSpots((x, y) => labBlock(x, y) || inNuc(x, y) || (x > 250 && y > 150 && y < 230));
 function trapped(t, spots, s0, end) {                               // NTCP keeps importing; every bile acid stays, spread through the cell
   let o = '';
   spots.forEach((sp, i) => { const s = s0 + i * .022; if (t < s - .2) return; const [x, y] = NTCP_SRC(t, s, sp); o += BA(x, y, E(t, s - .2, s) * end, 3); });
@@ -311,8 +312,7 @@ const CILIA = [70, 140, 220, 290];
 
 /* ---- part schedules (global time t) ---- */
 // FXR part (0–10): nucleus, FXR senses a bile acid → BSEP is made and goes to the membrane → FXR fails → BSEP is turned over and not replaced
-const nucOp = t => E(t, 0, .4) * (1 - E(t, 9.3, 9.8));
-const fxrBrk = t => E(t, 5.6, 6.0);
+const fxrBrk = t => t < S1 ? E(t, 5.6, 6.0) * (1 - E(t, 9.3, 9.8)) : 0;   // the nucleus and FXR are always there; FXR fails only in its part
 // BSEP in the canalicular membrane, whole loop
 function bsepIn(t) {
   if (t < S1) return E(t, 3.4, 3.6) * (1 - E(t, 6.4, 6.6));
@@ -348,6 +348,10 @@ function stage(t) {
   // MDR3, ABCG5/G8 and FIC1 stay in the membrane and keep working throughout
   { const [lx, ly] = labelAt(POS.M); o += onArc(POS.M, PROT(C.accent)) + tx(lx, ly + 3, 'MDR3', { size: 8.5, anchor: labelAnchor(POS.M), weight: 700, fill: C.accent, d: true }); }
   o += abcgDraw(1) + ficDraw(1, C.accent);
+  // nucleus with FXR (always there)
+  { const b = fxrBrk(t), fc = mix(C.accent, C.gap, b), [nx, ny, rx, ry] = NUC;
+    const np = `M${nx - rx},${ny} A${rx},${ry} 0 1,0 ${nx + rx},${ny} A${rx},${ry} 0 1,0 ${nx - rx},${ny}Z`;
+    o += `<path d="${np}" fill="${C.fill2}"/>` + memb(np) + at(nx - 10, ny, 0, PROT(fc)) + G(b, cross(nx - 10, ny, 10, C.bad, 2.6)) + lab(nx + 6, ny + 3, 'FXR', fc, 1, 'start'); }
   // NTCP
   o += `<rect x="${NX - 9}" y="${NY - 16}" width="18" height="32" rx="6" fill="${C.accent}"/><rect x="${NX - 2}" y="${NY - 16}" width="4" height="32" fill="${C.hepF}"/>`;
   o += tx(NX + 15, NY + 26, 'NTCP', { size: 8.5, weight: 700, fill: C.accent, d: true });
@@ -369,9 +373,7 @@ function stage(t) {
 /* ============ Part 1 · FXR: the sensor that switches BSEP on (0–10 s) ============ */
 function partFXR(t) {
   let o = '';
-  const no = nucOp(t), b = fxrBrk(t), fc = mix(C.accent, C.gap, b), [nx, ny, rx, ry] = NUC;
-  const np = `M${nx - rx},${ny} A${rx},${ry} 0 1,0 ${nx + rx},${ny} A${rx},${ry} 0 1,0 ${nx - rx},${ny}Z`;
-  o += G(no, `<path d="${np}" fill="${C.fill2}"/>` + memb(np) + at(nx - 10, ny, 0, PROT(fc)) + G(b, cross(nx - 10, ny, 10, C.bad, 2.6)) + lab(nx + 6, ny + 3, 'FXR', fc, 1, 'start'));
+  const [nx, ny] = NUC;
   // a bile acid comes in through NTCP and binds FXR → FXR switches the BSEP gene on
   { const p = E(t, .4, 1.6), [x, y] = p < .3 ? along([[NX, 52], [NX, 86]], p / .3 * .999) : [L(NX, nx + 1, (p - .3) / .7), L(86, ny - 18, (p - .3) / .7)];
     o += BA(x, y, E(t, .2, .4) * (1 - E(t, 3.0, 3.4))) + flash(nx - 10, ny, lin(t, 1.6, 2.1)); }
@@ -395,8 +397,8 @@ function partFXR(t) {
 function partMYO(t) {
   let o = '';
   const v = t - S1, b = E(v, 4.9, 5.3), mc = mix(C.blue, C.gap, b), out = 1 - E(v, 8.8, 9.3);
-  // myosin Vb brings BSEP from the corner of the cell to the membrane, then waits nearby
-  { const g = E(v, .3, 1.8), [x, y] = bez(CORNER, [262, 112], [BXo, BYo], g);
+  // myosin Vb brings BSEP from the nucleus (where it is made, as in the FXR part) to the membrane, then waits nearby
+  { const g = E(v, .3, 1.8), [x, y] = bez([NUC[0] + 30, NUC[1] + 22], [190, 150], [BXo, BYo], g);
     const d = Math.hypot(x - CX, y - CY), mx = x + (x - CX) / d * 24, my = y + (y - CY) / d * 24, rot = L(0, POS.B - 90, E(v, 1.1, 1.8));
     if (g < 1) o += at(x, y, rot, BSEPG(C.accent), E(v, 0, .3));
     o += flash(BXo, BYo, lin(v, 1.7, 2.2));
