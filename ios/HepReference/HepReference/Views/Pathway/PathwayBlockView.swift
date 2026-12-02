@@ -32,11 +32,22 @@ struct PathwayNodeView: View {
         return (style.tier?.tint ?? Color.hepSurface, style.tier?.solid ?? Color.hepNavy, boxChildren)
     }
 
+    /// Debug builds only: `-hepExpandSections` (`HEP_EXPAND_SECTIONS=1` in
+    /// `tools/screenshot.sh`) opens every pathway section, so a screenshot
+    /// can show a branch's content. Always collapsed otherwise.
+    static let launchExpanded: Bool = {
+        #if DEBUG
+        return ProcessInfo.processInfo.arguments.contains("-hepExpandSections")
+        #else
+        return false
+        #endif
+    }()
+
     var body: some View {
         switch node {
         case .section(let heading, let children):
             let (background, stripe, innerChildren) = Self.unwrapSingleBox(children)
-            CollapsibleSection(title: heading, background: background, stripe: stripe) {
+            CollapsibleSection(title: heading, background: background, stripe: stripe, startsExpanded: Self.launchExpanded) {
                 VStack(alignment: .leading, spacing: Spacing.xs) {
                     ForEach(Array(innerChildren.enumerated()), id: \.offset) { _, child in
                         PathwayNodeView(node: child)

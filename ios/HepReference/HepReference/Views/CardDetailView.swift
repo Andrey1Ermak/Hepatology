@@ -5,8 +5,9 @@ struct CardDetailView: View {
     /// Per-card choices (age branch); a linked card pushed on top gets its own.
     @State private var session = CardSession()
     @Environment(CardHistory.self) private var history: CardHistory?
-    /// The launch scroll (`-hepScrollToBlock`) runs once, not on every return.
-    @State private var didLaunchScroll = false
+    /// The launch arguments (`-hepAge`, `-hepScrollToBlock`) apply once,
+    /// not on every return.
+    @State private var didApplyLaunchArguments = false
 
     var body: some View {
         ScrollViewReader { proxy in
@@ -20,7 +21,7 @@ struct CardDetailView: View {
                 }
                 .padding(Spacing.l)
             }
-            .onAppear { scrollToLaunchBlock(proxy) }
+            .onAppear { applyLaunchArguments(proxy) }
         }
         .environment(session)
         .background(Color.hepBackground.ignoresSafeArea())
@@ -39,20 +40,28 @@ struct CardDetailView: View {
         .onAppear { history?.recordVisit(card.id) }
     }
 
-    /// Debug builds only: with `-hepOpenCard <id>`, `-hepScrollToBlock <n>`
-    /// opens that card scrolled to block n (0-based), once, so
-    /// `tools/screenshot.sh` can show blocks below the fold
-    /// (`HEP_SCROLL_BLOCK`). Other cards are left alone.
-    private func scrollToLaunchBlock(_ proxy: ScrollViewProxy) {
+    /// Debug builds only, for `tools/screenshot.sh`, and only on the card
+    /// named by `-hepOpenCard <id>` (other cards are left alone), once:
+    /// `-hepAge <neo|infant|child|teen>` picks that `age_switch` branch
+    /// (`HEP_AGE`), and `-hepScrollToBlock <n>` opens the card scrolled to
+    /// block n, 0-based (`HEP_SCROLL_BLOCK`), so blocks below the fold can
+    /// be shown.
+    private func applyLaunchArguments(_ proxy: ScrollViewProxy) {
         #if DEBUG
-        guard !didLaunchScroll else { return }
-        didLaunchScroll = true
+        guard !didApplyLaunchArguments else { return }
+        didApplyLaunchArguments = true
         let args = ProcessInfo.processInfo.arguments
-        guard let c = args.firstIndex(of: "-hepOpenCard"), args.indices.contains(c + 1),
-              args[c + 1] == card.id,
-              let i = args.firstIndex(of: "-hepScrollToBlock"), args.indices.contains(i + 1),
-              let index = Int(args[i + 1]), card.blocks.indices.contains(index) else { return }
-        DispatchQueue.main.async { proxy.scrollTo(index, anchor: .top) }
+        func value(_ flag: String) -> String? {
+            guard let i = args.firstIndex(of: flag), args.indices.contains(i + 1) else { return nil }
+            return args[i + 1]
+        }
+        guard value("-hepOpenCard") == card.id else { return }
+        if let age = value("-hepAge").flatMap(AgeBand.init(rawValue:)) {
+            session.age = age
+        }
+        if let index = value("-hepScrollToBlock").flatMap(Int.init), card.blocks.indices.contains(index) {
+            DispatchQueue.main.async { proxy.scrollTo(index, anchor: .top) }
+        }
         #endif
     }
 

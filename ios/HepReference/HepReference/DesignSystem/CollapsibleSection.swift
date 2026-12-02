@@ -16,8 +16,9 @@ struct CollapsibleSection<Content: View>: View {
     @State private var isExpanded: Bool
     @ViewBuilder var content: () -> Content
 
-    /// Collapsed is the default; only the DEBUG design sample passes
-    /// `startsExpanded` (for screenshots).
+    /// Collapsed is the default; only screenshot hooks pass `startsExpanded`
+    /// as true (the DEBUG design sample, and pathway sections under the
+    /// DEBUG `-hepExpandSections` launch argument).
     init(
         title: String,
         background: Color = Color.hepSurface,
