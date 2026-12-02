@@ -19,9 +19,9 @@
 </head>
 <body>
 <div id="wrap"><svg id="s" viewBox="0 0 360 480" xmlns="http://www.w3.org/2000/svg"></svg></div>
-<div id="ctl"><button id="pp">Pause</button><button id="th">Dark</button><input id="sc" type="range" min="0" max="64.7" step="0.05" value="0"><span id="tm">0.0</span></div>
+<div id="ctl"><button id="pp">Pause</button><button id="th">Dark</button><input id="sc" type="range" min="0" max="67.7" step="0.05" value="0"><span id="tm">0.0</span></div>
 <script>
-const T = 64.7;
+const T = 67.7;
 const FD = "'Avenir Next', Avenir, -apple-system, sans-serif";       // hepKicker / hepTag / hepTitle
 const FB = "'Avenir Next', Avenir, -apple-system, sans-serif";       // hepBody / hepTakeaway
 // Colors follow CLAUDE.md §12.2 "Clinical Editorial" (ink, navy, blue, muted, surface, rule, crit, urg, ok, gap, onSolid).
@@ -285,6 +285,7 @@ function cholangio(t) {
   // ions (CFTR, AE2)
   { const z = ions(t);
     if (z.c && z.c[2] > 0) o += G(z.c[2], `<circle cx="${r2(z.c[0])}" cy="${r2(z.c[1])}" r="2.6" fill="${C.pC}" stroke="${C.cholF}" stroke-width=".6"/>`);
+    if (z.ci && z.ci[2] > 0) o += G(z.ci[2], `<circle cx="${r2(z.ci[0])}" cy="${r2(z.ci[1])}" r="2.6" fill="${C.pC}" stroke="${C.cholF}" stroke-width=".6"/>`);
     if (z.h && z.h[2] > 0) o += G(z.h[2], `<rect x="${r2(z.h[0] - 2.3)}" y="${r2(z.h[1] - 2.3)}" width="4.6" height="4.6" transform="rotate(45 ${r2(z.h[0])} ${r2(z.h[1])})" fill="${C.pA}"/>`);
     o += flash(...cP(107, A_CFTR), z.fC) + flash(...cP(107, A_AE2), z.fA); }
   return o;
@@ -300,14 +301,20 @@ function callout2(lx, ly, lines, x, y, op, ring = 5.5) {
 // cholangiocyte at work, all the time: CFTR lets Cl⁻ out; AE2 takes Cl⁻ back in and puts HCO₃⁻ out (the bicarbonate umbrella)
 const ION_P = 2.4;
 function ions(t) {
-  const p = ((t % ION_P) + ION_P) % ION_P / ION_P, cl = cP, a1 = 45, a2 = 135;
-  let c = null, h = null;
-  if (p < .3) { const q = E(p, 0, .3); c = [L(cl(134, a1)[0], cl(80, a1)[0], q), L(cl(134, a1)[1], cl(80, a1)[1], q), Math.min(1, p / .05)]; }
-  else if (p < .6) { const a = L(a1, a2, E(p, .3, .6)); c = [...cl(80, a), 1]; }
-  else if (p < .95) { const q = E(p, .6, .85); c = [L(cl(80, a2)[0], cl(134, a2)[0], q), L(cl(80, a2)[1], cl(134, a2)[1], q), 1 - lin(p, .85, .95)]; }
-  if (p >= .6) { const q = E(p, .6, .85), r = E(p, .85, 1); const [x0, y0] = cl(134, a2), [x1, y1] = cl(80, a2), [x2, y2] = cl(40, 112);
-    h = r > 0 ? [L(x1, x2, r), L(y1, y2, r), 1 - lin(p, .92, 1)] : [L(x0, x1, q), L(y0, y1, q), Math.min(1, (p - .6) / .05)]; }
-  return { c, h, p, fC: lin(p, .1, .22), fA: lin(p, .66, .8) };
+  const cl = cP, a1 = 45, a2 = 135;
+  // CFTR: a Cl⁻ goes out into the lumen
+  const pc = (((t - .05) % ION_P) + ION_P) % ION_P / ION_P;
+  let c = null;
+  if (pc < .35) { const q = E(pc, 0, .35); c = [L(cl(134, a1)[0], cl(78, a1)[0], q), L(cl(134, a1)[1], cl(78, a1)[1], q), Math.min(1, pc / .06)]; }
+  else if (pc < .75) { const q = E(pc, .35, .75), [x0, y0] = cl(78, a1), [x1, y1] = cl(52, 70); c = [L(x0, x1, q), L(y0, y1, q), 1 - lin(pc, .6, .75)]; }
+  // AE2: a Cl⁻ comes in from the lumen while a HCO₃⁻ goes out
+  const pa = (((t + .07) % ION_P) + ION_P) % ION_P / ION_P;
+  let h = null, ci = null;
+  if (pa < .35) { const q = E(pa, 0, .35), [xi, yi] = cl(134, a2), [xo, yo] = cl(78, a2);
+    h = [L(xi, xo, q), L(yi, yo, q), Math.min(1, pa / .06)]; const [xl, yl] = cl(62, a2 - 14); ci = [L(xl, xi, q), L(yl, yi, q) + 6 * Math.sin(q * Math.PI), Math.min(1, pa / .06)]; }
+  else if (pa < .75) { const q = E(pa, .35, .75), [x0, y0] = cl(78, a2), [x1, y1] = cl(50, 112); h = [L(x0, x1, q), L(y0, y1, q), 1 - lin(pa, .6, .75)];
+    const [xi, yi] = cl(134, a2); ci = [xi, yi, 1 - lin(pa, .35, .45)]; }
+  return { c, h, ci, fC: lin(pc, .14, .26), fA: lin(pa, .14, .26) };
 }
 const freeAmong = (x, y, op, k) => k % 3 === 1 ? BA(x + 8, y - 5, op, 2.6) : '';   // a few free bile acids travel with the micelles
 /* ===== Part 1 · BSEP deficiency, PFIC2 (lesson 05-03) ===== */
@@ -980,7 +987,7 @@ function partFXR(T0) {
     o += callout2(222, 276, ['bile acid'], ...conv(z.ba), on * hold * E(t, 5.4, 5.7), Rg);
     o += callout2(126, 326, ['sphingomyelin'], ...P(RO, 190), on * off);
     o += callout2(68, 168, ['phosphatidylserine'], ...P(RI, 230), on * off);
-    { const iz = ions(T0); if (iz.c) o += callout2(318, 412, ['Cl⁻'], iz.c[0], iz.c[1], on * off * iz.c[2] * (1 - lin(iz.p, .3, .36)), 4.5); if (iz.h) o += callout2(42, 412, ['HCO₃⁻'], iz.h[0], iz.h[1], on * off * iz.h[2], 4.5); } }
+    { const iz = ions(T0); if (iz.c) o += callout2(318, 412, ['Cl⁻'], iz.c[0], iz.c[1], on * off * iz.c[2], 4.5); if (iz.h) o += callout2(42, 412, ['HCO₃⁻'], iz.h[0], iz.h[1], on * off * iz.h[2], 4.5); } }
   // FXR fails: the next bile acid reaches it and nothing happens; BSEP is turned over and no new BSEP is made
   { const [x, y] = toFXR(t, 9.4); o += BA(x, y, E(t, 9.2, 9.4) * (1 - E(t, 11.2, 11.6))); }
   { const q = E(t, 10.0, 10.7), [x, y] = P(L(RM, 150, q), POS.B); if (q > 0 && q < 1) o += at(x, y, POS.B - 90, BSEPG(C.pB), 1 - q); }
@@ -1047,6 +1054,9 @@ function draw(t) {
   //   30.6–40.4  FIC1 deficiency · 40.4–49.2 MDR3 deficiency · 49.2–57.2 TJP2 deficiency · 57.2–64.7 ZFYVE19 deficiency
   const classic = (part, u, helpers) => { CHOL_STATE = { zb: 0, len: 1, bend: .3 + .1 * Math.sin(t * 2.2) };
     return part.stage(u) + PART_NEW.junction(0) + (helpers ? PART_NEW.helpersStatic() : '') + part.p1(u) + part.p2(u) + part.p3(u); };
+  // the picture holds still for FRZ s once every label of the opening is on screen, so it can be read
+  const F0 = 10.25, FRZ = 3.0;
+  t = t < F0 ? t : t < F0 + FRZ ? F0 : t - FRZ;
   let inner;
   if (t < 13.0) inner = PART_NEW.scene(t);
   else if (t < 19.2) inner = classic(PART_BSEP, t - 13.0 + 13.6, true);
