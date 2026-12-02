@@ -19,9 +19,9 @@
 </head>
 <body>
 <div id="wrap"><svg id="s" viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg"></svg></div>
-<div id="ctl"><button id="pp">Pause</button><button id="th">Dark</button><input id="sc" type="range" min="0" max="35" step="0.05" value="0"><span id="tm">0.0</span></div>
+<div id="ctl"><button id="pp">Pause</button><button id="th">Dark</button><input id="sc" type="range" min="0" max="33.3" step="0.05" value="0"><span id="tm">0.0</span></div>
 <script>
-const T = 35;
+const T = 33.3;
 const FD = "'Avenir Next', Avenir, -apple-system, sans-serif";       // hepKicker / hepTag / hepTitle
 const FB = "'Avenir Next', Avenir, -apple-system, sans-serif";       // hepBody / hepTakeaway
 // Colors follow CLAUDE.md §12.2 "Clinical Editorial" (ink, navy, blue, muted, surface, rule, crit, urg, ok, gap, onSolid).
@@ -240,7 +240,7 @@ function ficDraw(op, col, broken = 0) {
 /* ============ New PFIC genes (lesson 05-05): FXR → MYO5B → TJP2 → ZFYVE19, one loop on the same fixed stage ============ */
 // "The new genes break bile secretion around the pumps rather than in them": the receptor that switches BSEP on (FXR),
 // the motor that keeps BSEP in the canalicular membrane (MYO5B), the seal around the canaliculus (TJP2) and the cilia of the duct (ZFYVE19).
-const S1 = 10, S2 = 19.5, S3 = 27.5;                       // part boundaries (s); T = 35
+const S1 = 10.8, S2 = 17.8, S3 = 25.8;                     // part boundaries (s); T = 33.3
 const CX = 180, CY = 330, RO = 96, RI = 118, RM = 107;
 const P = (r, deg) => [CX + r * Math.cos(deg * Math.PI / 180), CY + r * Math.sin(deg * Math.PI / 180)];
 const ANG = []; for (let k = -17; k <= 17; k++) { const a = 270 + 5 * k; if ([POS.F, POS.G, POS.B, POS.M].every(p => Math.abs(a - p) > 8)) ANG.push(a); }
@@ -280,11 +280,12 @@ function evenSpots(block) {
   return pts.map(p => [hm(p[0] * 1.7 + p[1] * .9, 0, 1), p]).sort((a, b) => a[0] - b[0]).map(q => q[1]);
 }
 const labBlock = (x, y) => (x > 150 && x < 240 && y < 110) || [POS.F, POS.M, POS.B, POS.G].some(a => { const [lx, ly] = labelAt(a); return Math.hypot(x - lx - (a < 270 ? -20 : 20), y - ly) < 28; });
-const NUC = [72, 124, 44, 30];                                      // nucleus (FXR part only), top-left of the cell
-const SPOTS_FXR = evenSpots((x, y) => labBlock(x, y) || ((x - NUC[0]) / (NUC[2] + 12)) ** 2 + ((y - NUC[1]) / (NUC[3] + 12)) ** 2 < 1);
-const MOTOR_HOME = [312, 186], STUCK = [272, 204];                 // MYO5B waits here; BSEP ends up here when MYO5B fails
+const NUC = [72, 124, 44, 30];                                      // nucleus with FXR, top-left of the cell
+const SPOTS_FXR = evenSpots((x, y) => labBlock(x, y) || ((x - NUC[0]) / (NUC[2] + 12)) ** 2 + ((y - NUC[1]) / (NUC[3] + 12)) ** 2 < 1 || (x > 104 && x < 214 && y > 108 && y < 178));
+const HOME = [156, 160], EM = [126, 140];                           // MYO5B waits here (always in the cell); new BSEP leaves the nucleus here
 const inNuc = (x, y) => ((x - NUC[0]) / (NUC[2] + 12)) ** 2 + ((y - NUC[1]) / (NUC[3] + 12)) ** 2 < 1;
-const SPOTS_MYO = evenSpots((x, y) => labBlock(x, y) || inNuc(x, y) || (x > 250 && y > 150 && y < 230));
+const motorBlock = (x, y) => (x > 104 && x < 214 && y > 108 && y < 178);
+const SPOTS_MYO = evenSpots((x, y) => labBlock(x, y) || inNuc(x, y) || motorBlock(x, y));
 function trapped(t, spots, s0, end) {                               // NTCP keeps importing; every bile acid stays, spread through the cell
   let o = '';
   spots.forEach((sp, i) => { const s = s0 + i * .022; if (t < s - .2) return; const [x, y] = NTCP_SRC(t, s, sp); o += BA(x, y, E(t, s - .2, s) * end, 3); });
@@ -311,22 +312,27 @@ function cilium(x, len, bend, bodyCol) {
 const CILIA = [70, 140, 220, 290];
 
 /* ---- part schedules (global time t) ---- */
-// FXR part (0–10): nucleus, FXR senses a bile acid → BSEP is made and goes to the membrane → FXR fails → BSEP is turned over and not replaced
-const fxrBrk = t => t < S1 ? E(t, 5.6, 6.0) * (1 - E(t, 9.3, 9.8)) : 0;   // the nucleus and FXR are always there; FXR fails only in its part
+// Part 1 (0–10.8): normal — a bile acid binds FXR → BSEP is made → MYO5B carries it to the membrane → micelles; then FXR fails
+// Part 2 (10.8–17.8): FXR works and BSEP is made, but MYO5B has failed → BSEP never reaches the membrane
+const fxrBrk = t => t < S1 ? E(t, 6.6, 7.0) * (1 - E(t, 10.2, 10.7)) : 0;
+const myoBrk = t => t >= S1 && t < S2 ? E(t - S1, 0, .4) * (1 - E(t - S1, 6.4, 6.9)) : 0;
 // BSEP in the canalicular membrane, whole loop
 function bsepIn(t) {
-  if (t < S1) return E(t, 3.4, 3.6) * (1 - E(t, 6.4, 6.6));
-  if (t < S2) { const v = t - S1; return E(v, 1.7, 1.9) * (1 - E(v, 5.6, 5.8)) + E(v, 9.0, 9.4); }
+  if (t < S1) return E(t, 4.1, 4.3) * (1 - E(t, 7.4, 7.6));
+  if (t < S2) return E(t - S1, 6.5, 7.0);
   if (t < S3) return 1;
   return 1 - E(t - S3, 6.8, 7.2);
 }
 // bile in the lumen (mixed micelles): from the first micelle until BSEP leaves; weaker while the TJP2 seal leaks
 function flow(t) {
-  if (t < S1) return E(t, 5.5, 6.1) * (1 - E(t, 6.6, 7.2));
-  if (t < S2) { const v = t - S1; return E(v, 4.1, 4.7) * (1 - E(v, 6.0, 6.6)) + E(v, 9.2, 9.5); }
+  if (t < S1) return E(t, 6.2, 6.8) * (1 - E(t, 7.6, 8.2));
+  if (t < S2) return E(t - S1, 6.7, 7.0);
   if (t < S3) { const w = t - S2; return L(1, .3, E(w, 4.0, 5.0) * (1 - E(w, 7.2, 7.8))); }
   return 1 - E(t - S3, 6.6, 7.2);
 }
+const motorAt = (x, y, rot, brk, op = 1) => at(x, y, rot, MOTOR(mix(C.blue, C.gap, brk)), op) + G(brk * op, cross(x, y + 4, 10, C.bad, 2.4));
+// a bile acid from NTCP to FXR (the sensor)
+const toFXR = (t, s) => { const p = E(t, s, s + 1.2); return p < .3 ? along([[NX, 52], [NX, 86]], p / .3 * .999) : [L(NX, NUC[0] + 1, (p - .3) / .7), L(86, NUC[1] - 18, (p - .3) / .7)]; };
 
 function stage(t) {
   let o = '';
@@ -352,6 +358,9 @@ function stage(t) {
   { const b = fxrBrk(t), fc = mix(C.accent, C.gap, b), [nx, ny, rx, ry] = NUC;
     const np = `M${nx - rx},${ny} A${rx},${ry} 0 1,0 ${nx + rx},${ny} A${rx},${ry} 0 1,0 ${nx - rx},${ny}Z`;
     o += `<path d="${np}" fill="${C.fill2}"/>` + memb(np) + at(nx - 10, ny, 0, PROT(fc)) + G(b, cross(nx - 10, ny, 10, C.bad, 2.6)) + lab(nx + 6, ny + 3, 'FXR', fc, 1, 'start'); }
+  // MYO5B: always in the cell; waits at HOME (parts 1–2 move it themselves)
+  if (t >= S2) o += motorAt(...HOME, 0, 0);
+  o += lab(HOME[0], HOME[1] + 27, 'MYO5B', mix(C.blue, C.gap, myoBrk(t)), 1);
   // NTCP
   o += `<rect x="${NX - 9}" y="${NY - 16}" width="18" height="32" rx="6" fill="${C.accent}"/><rect x="${NX - 2}" y="${NY - 16}" width="4" height="32" fill="${C.hepF}"/>`;
   o += tx(NX + 15, NY + 26, 'NTCP', { size: 8.5, weight: 700, fill: C.accent, d: true });
@@ -370,49 +379,44 @@ function stage(t) {
   return o;
 }
 
-/* ============ Part 1 · FXR: the sensor that switches BSEP on (0–10 s) ============ */
+/* ============ Part 1 · normal BSEP supply (FXR + MYO5B), then FXR fails (0–10.8 s) ============ */
 function partFXR(t) {
   let o = '';
   const [nx, ny] = NUC;
-  // a bile acid comes in through NTCP and binds FXR → FXR switches the BSEP gene on
-  { const p = E(t, .4, 1.6), [x, y] = p < .3 ? along([[NX, 52], [NX, 86]], p / .3 * .999) : [L(NX, nx + 1, (p - .3) / .7), L(86, ny - 18, (p - .3) / .7)];
-    o += BA(x, y, E(t, .2, .4) * (1 - E(t, 3.0, 3.4))) + flash(nx - 10, ny, lin(t, 1.6, 2.1)); }
-  // BSEP is made and goes from the nucleus to the canalicular membrane
-  { const g = E(t, 2.0, 3.5), [x, y] = bez([nx + 30, ny + 22], [190, 150], [BXo, BYo], g);
-    if (g < 1) o += at(x, y, L(0, POS.B - 90, E(t, 2.8, 3.5)), BSEPG(C.accent), E(t, 1.9, 2.2));
-    o += flash(BXo, BYo, lin(t, 3.4, 3.9)); }
-  o += ntcpStream(t, 2.6, 5.4);
-  o += secretion(t, 3.7, 0) + secretion(t, 4.7, 1);
+  // a bile acid binds FXR → FXR switches the BSEP gene on
+  { const [x, y] = toFXR(t, .4); o += BA(x, y, E(t, .2, .4) * (1 - E(t, 2.4, 2.8))) + flash(nx - 10, ny, lin(t, 1.6, 2.1)); }
+  // BSEP leaves the nucleus; MYO5B picks it up and carries it to the canalicular membrane, then goes back
+  const g = E(t, 2.7, 4.2), [x, y] = bez(EM, [245, 151], [BXo, BYo], g);
+  const d = Math.hypot(x - CX, y - CY), ux = (x - CX) / d, uy = (y - CY) / d, rot = L(0, POS.B - 90, E(t, 3.75, 4.2));
+  if (g < 1) o += at(x, y, rot, BSEPG(C.accent), E(t, 1.9, 2.2));
+  o += flash(BXo, BYo, lin(t, 4.1, 4.6));
+  { const pick = E(t, 2.2, 2.7), back = E(t, 4.2, 4.9);
+    let mx = L(HOME[0], x + ux * 24, pick), my = L(HOME[1], y + uy * 24, pick), mr = L(0, rot, pick);
+    if (back > 0) { const bd = Math.hypot(BXo - CX, BYo - CY), bx = BXo + (BXo - CX) / bd * 24, by = BYo + (BYo - CY) / bd * 24;
+      mx = L(bx, HOME[0], back); my = L(by, HOME[1], back); mr = L(POS.B - 90, 0, back); }
+    o += motorAt(mx, my, mr, 0); }
+  o += ntcpStream(t, 3.4, 6.2);
+  o += secretion(t, 4.4, 0) + secretion(t, 5.4, 1);
   // FXR fails: the next bile acid reaches it and nothing happens; BSEP is turned over and no new BSEP is made
-  { const p = E(t, 5.9, 7.0), [x, y] = p < .3 ? along([[NX, 52], [NX, 86]], p / .3 * .999) : [L(NX, nx + 1, (p - .3) / .7), L(86, ny - 18, (p - .3) / .7)];
-    o += BA(x, y, E(t, 5.7, 5.9) * (1 - E(t, 7.6, 8.0))); }
-  { const g = E(t, 6.4, 7.1), [x, y] = P(L(RM, 150, g), POS.B); if (g > 0 && g < 1) o += at(x, y, POS.B - 90, BSEPG(C.accent), 1 - g); }
-  for (let k = 0; k < 2; k++) o += flopOnly(t, 7.2 + k * .9) + cholOnly(t, 7.2 + k * .9);   // MDR3 and ABCG5/G8 still work
-  const end = 1 - E(t, 9.3, 9.8);
-  o += trapped(t, SPOTS_FXR, 6.6, end) + spillBlood(E(t, 8.4, 8.9) * end, t);
+  { const [x, y] = toFXR(t, 6.8); o += BA(x, y, E(t, 6.6, 6.8) * (1 - E(t, 8.6, 9.0))); }
+  { const q = E(t, 7.4, 8.1), [x, y] = P(L(RM, 150, q), POS.B); if (q > 0 && q < 1) o += at(x, y, POS.B - 90, BSEPG(C.accent), 1 - q); }
+  for (let k = 0; k < 2; k++) o += flopOnly(t, 8.1 + k * .9) + cholOnly(t, 8.1 + k * .9);   // MDR3 and ABCG5/G8 still work
+  const end = 1 - E(t, 10.2, 10.7);
+  o += trapped(t, SPOTS_FXR, 7.6, end) + spillBlood(E(t, 9.3, 9.8) * end, t);
   return o;
 }
 
-/* ============ Part 2 · MYO5B: the motor that keeps BSEP at the canaliculus (10–19.5 s) ============ */
+/* ============ Part 2 · FXR works, MYO5B fails: BSEP is made but never reaches the membrane (10.8–17.8 s) ============ */
 function partMYO(t) {
   let o = '';
-  const v = t - S1, b = E(v, 4.9, 5.3), mc = mix(C.blue, C.gap, b), out = 1 - E(v, 8.8, 9.3);
-  // myosin Vb brings BSEP from the nucleus (where it is made, as in the FXR part) to the membrane, then waits nearby
-  { const g = E(v, .3, 1.8), [x, y] = bez([NUC[0] + 30, NUC[1] + 22], [190, 150], [BXo, BYo], g);
-    const d = Math.hypot(x - CX, y - CY), mx = x + (x - CX) / d * 24, my = y + (y - CY) / d * 24, rot = L(0, POS.B - 90, E(v, 1.1, 1.8));
-    if (g < 1) o += at(x, y, rot, BSEPG(C.accent), E(v, 0, .3));
-    o += flash(BXo, BYo, lin(v, 1.7, 2.2));
-    const h = E(v, 1.9, 2.6), [hx, hy] = [L(mx, MOTOR_HOME[0], h), L(my, MOTOR_HOME[1], h)];
-    o += at(hx, hy, L(rot, 0, h), MOTOR(mc), E(v, 0, .3) * out) + G(b * out, cross(hx, hy + 4, 10, C.bad, 2.4));
-    o += lab(MOTOR_HOME[0], MOTOR_HOME[1] - 13, 'MYO5B', mc, E(v, 2.4, 2.7) * out); }
-  o += ntcpStream(t, S1 + 1.0, S1 + 5.0);
-  o += secretion(t, S1 + 2.4, 0) + secretion(t, S1 + 3.4, 1);
-  // MYO5B fails: BSEP is taken up from the membrane as usual, but nothing brings it back; it stays stuck under the membrane
-  { const g = E(v, 5.6, 6.5), [x, y] = bez([BXo, BYo], [250, 196], STUCK, g);
-    if (g > 0) o += at(x, y, L(POS.B - 90, 14, g), BSEPG(C.accent), out);
-    o += lab(STUCK[0] + 2, STUCK[1] + 29, 'BSEP', C.accent, E(v, 6.4, 6.7) * out); }
-  for (let k = 0; k < 2; k++) o += flopOnly(t, S1 + 6.8 + k * .9) + cholOnly(t, S1 + 6.8 + k * .9);
-  o += trapped(t, SPOTS_MYO, S1 + 6.4, out) + spillBlood(E(v, 8.0, 8.5) * out, t);
+  const v = t - S1, [nx, ny] = NUC, out = 1 - E(v, 6.4, 6.9);
+  o += motorAt(...HOME, 0, myoBrk(t));
+  { const [x, y] = toFXR(v, .3); o += BA(x, y, E(v, .1, .3) * (1 - E(v, 2.2, 2.6))) + flash(nx - 10, ny, lin(v, 1.5, 2.0)); }
+  // BSEP is made and leaves the nucleus, but no motor takes it on: it stays beside the nucleus
+  o += at(...EM, 0, BSEPG(C.accent), E(v, 1.8, 2.2) * out) + lab(EM[0], EM[1] - 22, 'BSEP', C.accent, E(v, 2.2, 2.5) * out);
+  for (let k = 0; k < 2; k++) o += flopOnly(t, S1 + 3.0 + k * .9) + cholOnly(t, S1 + 3.0 + k * .9);
+  o += trapped(t, SPOTS_MYO, S1 + 2.6, out) + spillBlood(E(v, 4.4, 4.9) * out, t);
+  o += flash(BXo, BYo, lin(v, 6.6, 7.0));   // reset: BSEP back in the membrane for the next parts
   return o;
 }
 
@@ -446,7 +450,7 @@ function scene(t) {
 
 function draw(t) {
   t = clamp(t, 0, T - 1e-6);
-  // Four stories on one fixed stage: FXR (0–10 s), MYO5B (10–19.5 s), TJP2 (19.5–27.5 s), ZFYVE19 (27.5–35 s)
+  // Four stories on one fixed stage: normal BSEP supply + FXR (0–10.8 s), MYO5B (10.8–17.8 s), TJP2 (17.8–25.8 s), ZFYVE19 (25.8–33.3 s)
   document.getElementById('s').innerHTML = `<rect width="360" height="360" fill="${C.bg}"/><g transform="translate(0,-40)">` + scene(t) + `</g>`;
 }
 function setTheme(name) { C = THEMES[name]; document.body.classList.toggle('dark', name === 'dark'); }
