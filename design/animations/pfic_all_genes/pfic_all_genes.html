@@ -114,7 +114,7 @@ function pill(cx, y, label, c, op = 1) {
   return G(op, `<rect x="${r2(cx - w / 2)}" y="${y - 12}" width="${r2(w)}" height="17" rx="8.5" fill="${c}"/>` + tx(cx, y + 0.5, label, { size: 10.5, anchor: 'middle', weight: 700, fill: C.onSolid, d: true, ls: .5 }));
 }
 
-/* ============ Extra tokens (derived from §12.2, same values as bile_secretion / bile_pfic_map) ============ */
+/* ============ Extra tokens (derived from §12.2) ============ */
 Object.assign(THEMES.light, {
   ba:'#9DB52A', baS:'#6E8418', pc:'#D97A0B', pcm:'#7A3EA8', sm:'#2E5A88', cst:'#BFA36F', hepF:'#FBF4E8', cholF:'#E6F1F2',
   canal:'#F3F6E2', film:'#DCE6F1', blood:'#F6E0E2', critT:'#F6D2D2', urg:'#D97A0B', gap:'#8A939B', onBright:'#1A1A1A', ggt:'#8C1C1C',
@@ -685,7 +685,7 @@ return { stage, p1, p2, p3 };
 
 /* ===== Part 3 · MDR3 deficiency, PFIC3 (lesson 05-04) ===== */
 const PART_MDR3 = (() => {
-/* ============ PFIC3 · MDR3 deficiency (lesson 05-04) — same fixed stage as pfic_bsep_fic1 ============ */
+/* ============ PFIC3 · MDR3 deficiency (lesson 05-04) ============ */
 // Internal timeline u runs 6 → 16.8 (10.8 s). BSEP stays in the membrane and keeps working throughout:
 // in MDR3 deficiency bile acid secretion is normal, phospholipid secretion is not.
 const CX = 180, CY = 330, RO = 96, RI = 118, RM = 107;
