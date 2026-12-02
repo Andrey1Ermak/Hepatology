@@ -168,21 +168,23 @@ const secP = (r, a) => [180 + r * Math.cos(a * Math.PI / 180), 330 + r * Math.si
 const innerCol = a => ((Math.round((a - 270) / 5) % 3) + 3) % 3 === 0 ? C.pcm : C.pc;
 // one secretion cycle: a bile acid leaves through BSEP while MDR3 flops a phosphatidylcholine out; they meet in the lumen as a mixed micelle
 function secState(t, s, k = 0, sp = 1) {
-  const off = 6 * ((k % 3) - 1), M0 = [206, 282], d_ = v => s + v * sp;
-  const p = E(t, s, d_(.55)), q = E(t, d_(.55), d_(.9)), m = E(t, d_(.9), d_(1.2));
+  // the micelle forms below the row of membrane labels (y ≈ 280): the bile acid comes round on the right,
+  // the phosphatidylcholine drops through the gap between the "sphingomyelin" and "cholesterol" labels
+  const off = 6 * ((k % 3) - 1), M0 = [200, 312], d_ = v => s + v * sp;
+  const p = E(t, s, d_(.55)), q = E(t, d_(.55), d_(.9)), m = E(t, d_(.9), d_(1.3));
   let ba = q > 0 ? secP(L(120, 82, q), 315) : secP(L(162, 120, p), 315 + off * (1 - p));
   const c1 = E(t, s, d_(.3)), c2 = E(t, d_(.3), d_(.65)), c3 = E(t, d_(.65), d_(.9));
   const pa = 270 + 14 * (1 - c1);
   let pc = secP(c3 > 0 ? L(96, 80, c3) : L(118, 96, c2), pa);
-  if (m > 0) { ba = [L(ba[0], M0[0] + 4, m), L(ba[1], M0[1], m)]; pc = [L(pc[0], M0[0] - 4, m), L(pc[1], M0[1], m)]; }
-  const d = E(t, d_(1.25), d_(1.9));
-  return { ba, pc, pcRot: pa + L(90, -90, c2), mic: [L(M0[0], 180, d), L(M0[1], 300, d)],
-    baOp: E(t, s - .2, s) * (1 - E(t, d_(1.1), d_(1.25))), pcOp: E(t, s - .25, s) * (1 - E(t, d_(1.1), d_(1.25))),
-    micOp: E(t, d_(1.1), d_(1.25)) * (1 - E(t, d_(1.75), d_(1.95))) };
+  if (m > 0) { ba = along([secP(82, 315), [252, 298], [M0[0] + 4, M0[1]]], m * .999); pc = along([secP(80, 270), [181, 298], [M0[0] - 4, M0[1]]], m * .999); }
+  const d = E(t, d_(1.4), d_(2.0));
+  return { ba, pc, pcRot: pa + L(90, -90, c2), mic: [L(M0[0], 180, d), L(M0[1], 322, d)],
+    baOp: E(t, s - .2, s) * (1 - E(t, d_(1.2), d_(1.35))), pcOp: E(t, s - .25, s) * (1 - E(t, d_(1.2), d_(1.35))),
+    micOp: E(t, d_(1.2), d_(1.35)) * (1 - E(t, d_(1.85), d_(2.05))) };
 }
 function secretion(t, s, k = 0, sp = 1) {
   const z = secState(t, s, k, sp);
-  if (t < s - .3 || t > s + 2 * sp) return '';
+  if (t < s - .3 || t > s + 2.1 * sp) return '';
   return BA(z.ba[0], z.ba[1], z.baOp) + SLIP(z.pc[0], z.pc[1], C.pcm, z.pcOp, z.pcRot) + micelle(z.mic[0], z.mic[1], z.micOp, .62) +
     flash(...secP(107, 315), lin(t, s + .5 * sp, s + .85 * sp)) + flash(...secP(107, 270), lin(t, s + .55 * sp, s + .9 * sp));
 }
@@ -322,8 +324,8 @@ function p2(t) {
   // the opening labels, once, while everything is still normal: what the membrane and the bile are made of
   { const z = secState(t, 9.3, 0, 2); o += callout(246, 182, 'phosphatidylcholine', z.pc[0], z.pc[1], E(t, 9.0, 9.2) * (1 - E(t, 10.9, 11.2)), 'middle', [238, 187], 5.5); }
   { const lab = E(t, 12.3, 12.6);   // held ≈ 3 s
-    { const [x, y] = P(RO, near(ANG, 260)); o += callout(174, 280, 'sphingomyelin', x, y, E(t, 9.0, 9.3) * (1 - lab), 'end', [158, 269], 5.5); }
-    { const [x, y] = P(103, near(CHA, 290)); o += callout(186, 280, 'cholesterol', x, y, E(t, 9.2, 9.5) * (1 - lab), 'start', [212, 269], 6); }
+    { const [x, y] = P(RO, near(ANG, 260)); o += callout(174, 292, 'sphingomyelin', x, y, E(t, 9.0, 9.3) * (1 - lab), 'end', [158, 281], 5.5); }
+    { const [x, y] = P(103, near(CHA, 290)); o += callout(186, 292, 'cholesterol', x, y, E(t, 9.2, 9.5) * (1 - lab), 'start', [212, 281], 6); }
     { const [x, y] = P(RI, 245); o += callout(104, 194, 'phosphatidylserine', x, y, E(t, 9.4, 9.7) * (1 - lab), 'middle', [110, 199], 5.5); } }
   return o;
 }
@@ -650,7 +652,7 @@ function p2(t) {
   // BSEP and MDR3 secrete together: bile acid + phosphatidylcholine → mixed micelle (as in the other parts)
   for (let k = 0; k < 2; k++) o += secretion(t, 8.5 + k * .8, k);
   { const z = secState(t, 8.5);
-    o += callout(z.mic[0] - 32, z.mic[1] + 24, 'mixed micelle', z.mic[0] - 5, z.mic[1] + 4, E(t, 9.6, 9.8) * (1 - E(t, 10.25, 10.45)), 'middle', [z.mic[0] - 24, z.mic[1] + 13]); }
+    o += callout(z.mic[0] - 32, z.mic[1] + 24, 'mixed micelle', z.mic[0] - 5, z.mic[1] + 4, E(t, 9.75, 9.95) * (1 - E(t, 10.35, 10.55)), 'middle', [z.mic[0] - 24, z.mic[1] + 13]); }
   return o;
 }
 
