@@ -219,6 +219,12 @@ function cholOut(t, s, to) {
   const m = E(t, s + .9, s + 1.6), z = cholPath(t, s, 1, [to], m);
   return cholGlyph(z.x, z.y, z.rot, E(t, s - .25, s) * (1 - E(t, s + 1.45, s + 1.65))) + flash(...secP(107, AG), lin(t, s + .55, s + .9));
 }
+// ABCG5/G8 alone (no bile acids coming out): the cholesterol still goes out and drifts off, with no micelle to join
+function cholOnly(t, s) {
+  if (t < s - .3 || t > s + 2) return '';
+  const m = E(t, s + .9, s + 1.6), z = cholPath(t, s, 1, [secP(66, AG + 4)], m);
+  return cholGlyph(z.x, z.y, z.rot, E(t, s - .25, s) * (1 - E(t, s + 1.2, s + 1.6))) + flash(...secP(107, AG), lin(t, s + .55, s + .9));
+}
 /* ===== Part 1 · BSEP deficiency, PFIC2 (lesson 05-03) ===== */
 const PART_BSEP = (() => {
 /* ============ Fixed stage: blood · one hepatocyte with a concave canalicular face · duct with a cholangiocyte ============ */
@@ -367,7 +373,7 @@ function p3(t) {
   let o = '';
   const end = 1 - E(t, 18.2, 18.6);
   // MDR3 still works: phosphatidylcholine keeps going out, but no micelles form without bile acids
-  for (let k = 0; k < 3; k++) o += flopOnly(t, 15.4 + k * .9);
+  for (let k = 0; k < 3; k++) o += flopOnly(t, 15.4 + k * .9) + cholOnly(t, 15.4 + k * .9);   // MDR3 and ABCG5/G8 still work
   // a bile acid reaches the broken pump, stalls and falls back (as in the FIC1 part)
   { const p = E(t, 15.1, 15.7), q = E(t, 15.8, 16.3), a = BA_[0];
     const r = q > 0 ? L(RI + 4, 150, q) : L(162, RI + 4, p), [x, y] = P(r, a);
@@ -544,7 +550,7 @@ function p3(t) {
   let o = '';
   const end = 1 - E(t, 17, 17.4);
   // once BSEP has stopped, MDR3 still works: phosphatidylcholine goes out without forming micelles
-  for (let k = 0; k < 3; k++) o += flopOnly(t, 14.2 + k * .9);
+  for (let k = 0; k < 3; k++) o += flopOnly(t, 14.2 + k * .9) + cholOnly(t, 14.2 + k * .9);   // MDR3 and ABCG5/G8 still work
   // bile acids pull cholesterol out of the outer leaflet into the lumen
   PULL.forEach((a, k) => {
     const s = 12.8 + k * .3; if (t < s - .4) return;
