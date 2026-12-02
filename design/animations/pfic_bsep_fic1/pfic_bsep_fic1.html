@@ -189,7 +189,7 @@ const OUT_PATH = [P(160, BA_[0]), P(RI + 2, BA_[0]), P(80, BA_[0])];  // through
 const REC = t => 1 - E(t, 13.6, 14.2);   // BSEP part ends at u 14.2 (8.2 s)
 const bsepOn = t => E(t, 8.0, 8.3);                 // arrives in phase 1 and stays (broken in phase 3)
 const brkB = t => E(t, 10.2, 10.6) * REC(t);
-const flow = t => 1 - .9 * E(t, 10.6, 12.0) * REC(t);
+const flow = t => E(t, 9.0, 9.6) * (1 - .9 * E(t, 10.6, 12.0)) * (1 - E(t, 13.4, 14.0));   // first export at ≈ 8.9
 
 const ALIP = (r, a, c, o = 1, outer = true) => { const [x, y] = P(r, a); return SLIP(x, y, c, o, outer ? a - 90 : a + 90); };
 const ACHOL = (r, a, o = 1) => { const [x, y] = P(r, a); return G(o, `<g transform="translate(${r2(x)},${r2(y)}) rotate(${r2(a - 90)})"><rect x="-1.5" y="-4.5" width="3" height="9" rx="1.4" fill="${C.cst}"/></g>`); };
@@ -248,7 +248,7 @@ function stage(t) {
   // cholangiocyte (spared: little bile acid reaches it)
   { const p = 'M20,364 H340 Q348,364 348,372 V384 Q348,392 340,392 H20 Q12,392 12,384 V372 Q12,364 20,364Z'; o += `<path d="${p}" fill="${C.cholF}"/>` + memb(p); }
   // bile flow: lumen → duct (BSEP-driven; stops without it)
-  const f = L(.3, 1, E(t, 8.1, 8.8)) * flow(t);
+  const f = flow(t);
   for (let k = 0; k < 10; k++) {
     const u = t / 5 + k / 10, [x, y] = along(LUMEN, u), op = Math.min(1, f) * fadeEnds(u);
     o += k % 3 === 0 ? micelle(x, y, op, .62) : BA(x + (k % 2 ? 4 : -4), y, op, 3);
@@ -330,7 +330,7 @@ function callout(lx, ly, label, x, y, op, anchor = 'middle', from, ring = 0) {
 const LUMEN = [[180, 292], [180, 346], [372, 346]];
 
 const REC = t => 1 - E(t, 17, 17.8);                  // everything returns to the intact state before the loop
-const flow = t => 1 - .85 * E(t, 13, 14.4) * REC(t);
+const flow = t => E(t, 9.5, 10.1) * (1 - .85 * E(t, 13, 14.4)) * (1 - E(t, 17.0, 17.6));   // first export at ≈ 9.4
 const brk = t => E(t, 12.2, 12.6) * REC(t);
 const loose = t => E(t, 12.6, 13.2) * REC(t);
 const ficOn = t => E(t, 8.0, 8.3) * (1 - E(t, 17, 17.8));   // leaves at the end: the BSEP part has no FIC1
