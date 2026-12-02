@@ -12,3 +12,6 @@ Card not built yet (trigger: lesson 19-14). Inbox is filled by daily lesson sync
 ### 05-06 · PFIC VI: BRIC and intrahepatic cholestasis of pregnancy (synced 2026-11-26)
 - **Gallstones + recurrent low-GGT cholestasis in a teen/young adult → think BRIC2 (ABCB11):** gallstones in 7 of 11 patients with ABCB11 variants (van Mil, Gastroenterology 2004;127:379–84 — TODO(verify) by abstract). Mechanism: less bile salt with normal cholesterol and phospholipid output → lithogenic bile (lesson 05-06 slide 7). Add to the "no hemolysis, no obesity" list beside LPAC (ABCB4, Inbox 05-04).
 - **Imaging in an attack:** ultrasound once to exclude obstruction; normal ducts → do not repeat imaging or ERCP for each attack (lesson slide 18 trap).
+
+### 05-12 · PFIC XII: Unconjugated hyperbilirubinemias (synced 2026-12-02)
+- **Pigment stones in Crigler–Najjar on long-term phototherapy:** about half of one cohort had elective cholecystectomy (Strauss 2006 Eur J Pediatr 165:306–19 — TODO(verify)). Add to the "pigment stones" causes beside chronic hemolysis.

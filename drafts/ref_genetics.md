@@ -94,6 +94,11 @@
 - Re-analysis of negative NGS at least every 3 years (EASL 2024 — verified in the full text, see build notes).
 - Zellweger: PEX1 ~70%, ≥ 12 other PEX genes.
 
+### 05-12 · PFIC XII: Unconjugated hyperbilirubinemias (synced 2026-12-02)
+- **UGT1A1:** for suspected Crigler–Najjar sequence the coding exons, not only the promoter TA repeat (Gilbert test). CMA consensus (Zheng, JCTH 2026;14:83–95, doi 10.14218/JCTH.2025.00440): genetic analysis first-line or definitive for Crigler–Najjar, Dubin–Johnson and Rotor; supportive only for Gilbert.
+- **Genotype ≠ phenotype:** missense UGT1A1 variants do not reliably predict type I vs II; phenobarbital response is the functional readout. Homozygous c.115C>G p.(His39Asp): mild bilirubin, yet 7 of 14 had severe fibrosis or cirrhosis (Junge, Children 2023;10:1431 — VERIFIED full text).
+- **Pharmacogenetics:** reduced UGT1A1 (incl. Gilbert *28/*28) → irinotecan toxicity, atazanavir jaundice (already published on unconj_bili).
+
 ## Build notes (day 24, 2026-11-09)
 - Sources read: lessons 01-11, 02-12 (+ Inbox 02-14, 03-02, 04-01, 04-02); EASL 2024 full text (general recommendations: NGS early in infants/children; Sanger discouraged except ABCB4 in small-duct PSC; WGS if WES negative; reanalyse ≥ every 3 years; counselling before testing; incidental findings agreed in advance; VUS upgrade via family testing, in vitro data; ALGS biopsy useful with a VUS).
 - 20 primary citations checked against Europe PMC/Crossref abstracts (13 confirmed, 5 partly, 2 not in abstract) — see D-2026-11-09-2.
