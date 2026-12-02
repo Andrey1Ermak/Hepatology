@@ -19,9 +19,9 @@
 </head>
 <body>
 <div id="wrap"><svg id="s" viewBox="0 0 360 480" xmlns="http://www.w3.org/2000/svg"></svg></div>
-<div id="ctl"><button id="pp">Pause</button><button id="th">Dark</button><input id="sc" type="range" min="0" max="115.1" step="0.05" value="0"><span id="tm">0.0</span></div>
+<div id="ctl"><button id="pp">Pause</button><button id="th">Dark</button><input id="sc" type="range" min="0" max="149.09" step="0.05" value="0"><span id="tm">0.0</span></div>
 <script>
-const T = 82.7 + 9 * 3.6;
+const T = 149.09;   // 30 % slower except where bile acids accumulate
 const FD = "'Avenir Next', Avenir, -apple-system, sans-serif";       // hepKicker / hepTag / hepTitle
 const FB = "'Avenir Next', Avenir, -apple-system, sans-serif";       // hepBody / hepTakeaway
 // Colors follow CLAUDE.md §12.2 "Clinical Editorial" (ink, navy, blue, muted, surface, rule, crit, urg, ok, gap, onSolid).
@@ -1097,14 +1097,21 @@ const CARDS = [
 const CARD_D = 3.6, CARD_IN = .17;
 // pauses on the story clock: the labelled opening (3 s) and one card per disorder
 const PAUSES = [{ at: 10.25, d: 3.0 }, ...CARDS.map(c => ({ at: c.at, d: CARD_D, card: c }))].sort((a, b) => a.at - b.at);
+const SLOW = 1.3, STORY_END = 82.7;
+// story-clock stretches where bile acids accumulate (BSEP, FXR, MYO5B, FIC1 parts): these keep their pace
+const FAST = [[15.8, 19.2], [20.4, 23.6], [26.2, 30.6], [36.6, 40.4]];
+const STOPS = [...new Set([0, STORY_END, ...FAST.flat(), ...PAUSES.map(q => q.at)])].sort((a, b) => a - b);
 function storyAt(r) {   // real time → story time (+ the card being shown)
-  let off = 0;
-  for (const p of PAUSES) {
-    if (r < p.at + off) break;
-    if (r < p.at + off + p.d) return { u: p.at, card: p.card, k: r - p.at - off, d: p.d };
-    off += p.d;
+  let acc = 0;
+  for (let i = 0; i < STOPS.length; i++) {
+    const u = STOPS[i], p = PAUSES.find(q => q.at === u);
+    if (p) { const d = p.d * SLOW; if (r < acc + d) return { u, card: p.card, k: (r - acc) / SLOW, d: p.d }; acc += d; }
+    if (i === STOPS.length - 1) break;
+    const u2 = STOPS[i + 1], rate = FAST.some(([f0, f1]) => u >= f0 && u2 <= f1) ? 1 : SLOW, seg = (u2 - u) * rate;
+    if (r < acc + seg) return { u: u + (r - acc) / rate };
+    acc += seg;
   }
-  return { u: r - off };
+  return { u: STORY_END - 1e-6 };
 }
 const wrapText = (s, n) => { const out = []; let line = ''; s.split(' ').forEach(w => { if ((line + ' ' + w).trim().length > n) { out.push(line.trim()); line = w; } else line += ' ' + w; }); if (line.trim()) out.push(line.trim()); return out; };
 function cardSVG(card, op) {
