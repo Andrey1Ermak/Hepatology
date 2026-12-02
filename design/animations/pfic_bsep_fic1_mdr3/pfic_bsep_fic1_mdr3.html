@@ -19,9 +19,9 @@
 </head>
 <body>
 <div id="wrap"><svg id="s" viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg"></svg></div>
-<div id="ctl"><button id="pp">Pause</button><button id="th">Dark</button><input id="sc" type="range" min="0" max="28.8" step="0.05" value="0"><span id="tm">0.0</span></div>
+<div id="ctl"><button id="pp">Pause</button><button id="th">Dark</button><input id="sc" type="range" min="0" max="29.6" step="0.05" value="0"><span id="tm">0.0</span></div>
 <script>
-const T = 28.8;
+const T = 29.6;
 const FD = "'Avenir Next', Avenir, -apple-system, sans-serif";       // hepKicker / hepTag / hepTitle
 const FB = "'Avenir Next', Avenir, -apple-system, sans-serif";       // hepBody / hepTakeaway
 // Colors follow CLAUDE.md §12.2 "Clinical Editorial" (ink, navy, blue, muted, surface, rule, crit, urg, ok, gap, onSolid).
@@ -186,10 +186,10 @@ const [BXo, BYo] = P(RM, BA_[0]);
 const IN_PATH = [[NX, 52], [NX, 86], [276, 168], P(160, BA_[0])];   // blood → NTCP → cytoplasm → BSEP
 const OUT_PATH = [P(160, BA_[0]), P(RI + 2, BA_[0]), P(80, BA_[0])];  // through BSEP into the lumen
 
-const REC = t => 1 - E(t, 13.6, 14.2);   // BSEP part ends at u 14.2 (8.2 s)
+const REC = t => 1 - E(t, 14.4, 15);   // BSEP part ends at u 15.0 (9.0 s)
 const bsepOn = t => E(t, 8.0, 8.3);                 // arrives in phase 1 and stays (broken in phase 3)
-const brkB = t => E(t, 10.2, 10.6) * REC(t);
-const flow = t => E(t, 9.0, 9.6) * (1 - E(t, 10.4, 11.0));   // bile only between the first export (≈ 8.9) and BSEP failing (10.2)
+const brkB = t => E(t, 11, 11.4) * REC(t);
+const flow = t => E(t, 9.8, 10.4) * (1 - E(t, 11.2, 11.8));   // bile only between the first export (≈ 9.7) and BSEP failing (11.0)
 
 const ALIP = (r, a, c, o = 1, outer = true) => { const [x, y] = P(r, a); return SLIP(x, y, c, o, outer ? a - 90 : a + 90); };
 const ACHOL = (r, a, o = 1) => { const [x, y] = P(r, a); return G(o, `<g transform="translate(${r2(x)},${r2(y)}) rotate(${r2(a - 90)})"><rect x="-1.5" y="-4.5" width="3" height="9" rx="1.4" fill="${C.cst}"/></g>`); };
@@ -242,9 +242,10 @@ function stage(t) {
   { const b2 = brkB(t), bc = mix(C.accent, C.gap, b2), [bx, by] = P(RM, BA_[0]);
     o += G(bsepOn(t), onArc(BA_[0], BSEPG(bc)) + G(b2, cross(bx, by, 10, C.bad, 2.6)));
     const [x, y] = P(142, BA_[0] + 15); o += tx(x, y + 3, 'BSEP', { size: 8.5, anchor: 'middle', weight: 700, fill: bc, d: true, op: bsepOn(t) }); }
-  // MDR3: in the membrane and working from the start (it only fails in the MDR3 part)
-  { const [x, y] = P(107, 270); o += `<g transform="translate(${r2(x)},${r2(y)}) rotate(180)"><rect x="-9" y="-16" width="18" height="32" rx="6" fill="${C.accent}"/></g>`;
-    o += tx(180, 198, 'MDR3', { size: 8.5, anchor: 'middle', weight: 700, fill: C.accent, d: true }); }
+  // MDR3: arrives right after BSEP, from the same corner; its place is bilayer until then
+  o += slotLipids([[265, 270, 275], [267.5, 272.5]], 1 - E(t, 8.6, 9.0));
+  { const [x, y] = P(107, 270), mo = E(t, 9.0, 9.3); o += G(mo, `<g transform="translate(${r2(x)},${r2(y)}) rotate(180)"><rect x="-9" y="-16" width="18" height="32" rx="6" fill="${C.accent}"/></g>`);
+    o += tx(180, 198, 'MDR3', { size: 8.5, anchor: 'middle', weight: 700, fill: C.accent, d: true, op: mo }); }
   // NTCP on the sinusoidal membrane
   o += `<rect x="${NX - 9}" y="${NY - 16}" width="18" height="32" rx="6" fill="${C.accent}"/><rect x="${NX - 2}" y="${NY - 16}" width="4" height="32" fill="${C.hepF}"/>`;   // same size as FIC1 and BSEP
   o += tx(NX + 15, NY + 26, 'NTCP', { size: 8.5, weight: 700, fill: C.accent, d: true });
@@ -268,6 +269,11 @@ function p1(t) {
   const [x, y] = q(go), rot = L(0, BA_[0] - 90, E(t, 7.3, 8.0));
   if (go < 1) o += G(E(t, 6.1, 6.4), `<g transform="translate(${r2(x)},${r2(y)}) rotate(${r2(rot)})">${BSEPG(C.accent)}</g>`);
   o += flash(BXo, BYo, lin(t, 7.9, 8.4));
+  // MDR3 follows from the same corner
+  { const g = E(t, 7.6, 9.0), [xT, yT] = P(107, 270);
+    const x = (1 - g) * (1 - g) * x0 + 2 * g * (1 - g) * 120 + g * g * xT, y = (1 - g) * (1 - g) * y0 + 2 * g * (1 - g) * 190 + g * g * yT;
+    if (g < 1) o += G(E(t, 7.1, 7.4), `<g transform="translate(${r2(x)},${r2(y)}) rotate(${r2(L(0, 180, E(t, 8.3, 9.0)))})"><rect x="-9" y="-16" width="18" height="32" rx="6" fill="${C.accent}"/></g>`);
+    o += flash(xT, yT, lin(t, 8.9, 9.4)); }
   return o;
 }
 
@@ -276,10 +282,10 @@ const ntcpIn = NTCP_SRC;
 function p2(t) {
   let o = '';
   // uptake from blood through NTCP
-  o += ntcpStream(t, 7.6, 10.0, 1.0);
+  o += ntcpStream(t, 7.6, 10.8, 1.0);
   // export through BSEP, drawn exactly as in the FIC1 part
   for (let k = 0; k < 2; k++) {
-    const s = 8.5 + k * .8, p = E(t, s, s + .55), q = E(t, s + .55, s + .9);
+    const s = 9.3 + k * .8, p = E(t, s, s + .55), q = E(t, s + .55, s + .9);
     const op = E(t, s - .2, s) * (1 - E(t, s + .85, s + 1.0));
     const a = BA_[0], off = 6 * ((k % 3) - 1);
     const r = q > 0 ? L(RI + 2, 82, q) : L(162, RI + 2, p), [x, y] = P(r, a + (q > 0 ? 0 : off * (1 - p)));
@@ -291,18 +297,18 @@ function p2(t) {
 /* ============ Phase 3 · BSEP does not work: bile acids are trapped (24–36.5) ============ */
 function p3(t) {
   let o = '';
-  const end = 1 - E(t, 13.6, 14.0);
+  const end = 1 - E(t, 14.4, 14.8);
   // a bile acid reaches the broken pump, stalls and falls back (as in the FIC1 part)
-  { const p = E(t, 10.5, 11.1), q = E(t, 11.2, 11.7), a = BA_[0];
+  { const p = E(t, 11.3, 11.9), q = E(t, 12, 12.5), a = BA_[0];
     const r = q > 0 ? L(RI + 4, 150, q) : L(162, RI + 4, p), [x, y] = P(r, a);
-    o += BA(x, y, E(t, 10.3, 10.5) * (1 - E(t, 12.0, 12.4))); }
+    o += BA(x, y, E(t, 11.1, 11.3) * (1 - E(t, 12.8, 13.2))); }
   // NTCP keeps importing; every bile acid stays, spread through the whole cell
   SPOTS.forEach((sp, i) => {
-    const s = 10.8 + i * .03; if (t < s - .2) return;
+    const s = 11.6 + i * .03; if (t < s - .2) return;
     const [x, y] = ntcpIn(t, s, sp);
     o += BA(x, y, E(t, s - .2, s) * end, 3);
   });
-  const spill = E(t, 12.2, 12.7) * end;
+  const spill = E(t, 13, 13.5) * end;
   for (let i = 0; i < 9; i++) o += BA(((i * 41 + 20 + t * 11) % 380) - 10, 53 + (i % 3) * 5, spill, 3);
   return o;
 }
@@ -549,9 +555,9 @@ function ntcpStream(t, from, until, step = 1.0) {
 }
 
 /* ---- schedule ---- */
-const END = t => E(t, 16.0, 16.8);                          // back to the opening state (MDR3 intact, no BSEP, empty lumen, intact duct)
-const mdrOn = t => 1;                                        // present from the start
-const slotOn = t => 0;
+const END = t => E(t, 16.0, 16.8);                          // back to the opening state (no MDR3, no BSEP, empty lumen, intact duct)
+const mdrOn = t => 1 - END(t);                               // present from the start, leaves at the end
+const slotOn = t => END(t);
 const brkM = t => E(t, 11.6, 12.0) * (1 - END(t));
 const flow = t => E(t, 9.6, 10.2) * (1 - E(t, 15.4, 16.0));  // bile in the lumen only once BSEP has exported (≈ 9.5)
 const free = t => E(t, 12.0, 12.8);                          // micelles give way to free bile acids
@@ -576,7 +582,7 @@ function stage(t) {
   // MDR3: arrives in phase 1, grey and crossed when it fails
   { const b = brkM(t), mc = mix(C.accent, C.gap, b), [x, y] = P(RM, MA);
     o += G(mdrOn(t), onArc(MA, PROT(mc)) + G(b, cross(x, y, 10, C.bad, 2.6)));
-    o += tx(180, 198, 'MDR3', { size: 8.5, anchor: 'middle', weight: 700, fill: mc, d: true }); }
+    o += tx(180, 198, 'MDR3', { size: 8.5, anchor: 'middle', weight: 700, fill: mc, d: true, op: mdrOn(t) }); }
   // NTCP
   o += `<rect x="${NX - 9}" y="${NY - 16}" width="18" height="32" rx="6" fill="${C.accent}"/><rect x="${NX - 2}" y="${NY - 16}" width="4" height="32" fill="${C.hepF}"/>`;
   o += tx(NX + 15, NY + 26, 'NTCP', { size: 8.5, weight: 700, fill: C.accent, d: true });
@@ -653,9 +659,9 @@ return { stage, p1, p2, p3 };
 
 function draw(t) {
   t = clamp(t, 0, T - 1e-6);
-  // Three stories on one fixed stage: BSEP (0–8.2 s, internal 6 → 14.2), FIC1 (8.2–20 s, internal 6 → 17.8),
-  // MDR3 (20–28.8 s, internal 8 → 16.8: MDR3 is already in place). Each part ends in the state the next one opens with.
-  const [part, t0, u0] = t < 8.2 ? [PART_BSEP, 0, 6] : t < 20 ? [PART_FIC1, 8.2, 6] : [PART_MDR3, 20, 8], u = t - t0 + u0;
+  // Three stories on one fixed stage: BSEP (0–9 s, internal 6 → 15; BSEP then MDR3 arrive), FIC1 (9–20.8 s, internal 6 → 17.8),
+  // MDR3 (20.8–29.6 s, internal 8 → 16.8: MDR3 is already in place). Each part ends in the state the next one opens with.
+  const [part, t0, u0] = t < 9 ? [PART_BSEP, 0, 6] : t < 20.8 ? [PART_FIC1, 9, 6] : [PART_MDR3, 20.8, 8], u = t - t0 + u0;
   document.getElementById('s').innerHTML = `<rect width="360" height="360" fill="${C.bg}"/><g transform="translate(0,-40)">` + part.stage(u) + part.p1(u) + part.p2(u) + part.p3(u) + `</g>`;
 }
 function setTheme(name) { C = THEMES[name]; document.body.classList.toggle('dark', name === 'dark'); }
