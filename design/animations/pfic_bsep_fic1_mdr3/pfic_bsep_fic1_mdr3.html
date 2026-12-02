@@ -19,9 +19,9 @@
 </head>
 <body>
 <div id="wrap"><svg id="s" viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg"></svg></div>
-<div id="ctl"><button id="pp">Pause</button><button id="th">Dark</button><input id="sc" type="range" min="0" max="30.4" step="0.05" value="0"><span id="tm">0.0</span></div>
+<div id="ctl"><button id="pp">Pause</button><button id="th">Dark</button><input id="sc" type="range" min="0" max="31.2" step="0.05" value="0"><span id="tm">0.0</span></div>
 <script>
-const T = 30.4;
+const T = 31.2;
 const FD = "'Avenir Next', Avenir, -apple-system, sans-serif";       // hepKicker / hepTag / hepTitle
 const FB = "'Avenir Next', Avenir, -apple-system, sans-serif";       // hepBody / hepTakeaway
 // Colors follow CLAUDE.md §12.2 "Clinical Editorial" (ink, navy, blue, muted, surface, rule, crit, urg, ok, gap, onSolid).
@@ -205,6 +205,7 @@ const PROT = [...FA, ...BA_, 270];   // 270: MDR3, present from the start
 const ANG = []; for (let k = -17; k <= 17; k++) { const a = 270 + 5 * k; if (PROT.every(p => Math.abs(a - p) > 8)) ANG.push(a); }
 const CHA = ANG.filter(a => ANG.includes(a + 5)).map(a => a + 2.5).filter(m => Math.abs(Math.abs(m - 270) % 10 - 2.5) < .01);
 const NX = 250, NY = 74;                                 // NTCP on the blood-facing membrane
+const near = (arr, v) => arr.reduce((b, a) => Math.abs(a - v) < Math.abs(b - v) ? a : b);
 function callout(lx, ly, label, x, y, op, anchor = 'middle', from, ring = 0) {
   if (op <= 0.002) return '';
   const [fx, fy] = from || [lx, ly + (y > ly ? 5 : -12)];
@@ -218,10 +219,10 @@ const [BXo, BYo] = P(RM, BA_[0]);
 const IN_PATH = [[NX, 52], [NX, 86], [276, 168], P(160, BA_[0])];   // blood → NTCP → cytoplasm → BSEP
 const OUT_PATH = [P(160, BA_[0]), P(RI + 2, BA_[0]), P(80, BA_[0])];  // through BSEP into the lumen
 
-const REC = t => 1 - E(t, 15.2, 15.8);   // BSEP part ends at u 15.8 (9.8 s)
+const REC = t => 1 - E(t, 16, 16.6);   // BSEP part ends at u 16.6 (10.6 s)
 const bsepOn = t => E(t, 8.0, 8.3);                 // arrives in phase 1 and stays (broken in phase 3)
-const brkB = t => E(t, 11.8, 12.2) * REC(t);
-const flow = t => E(t, 10.8, 11.4) * (1 - E(t, 12, 12.6));   // micelles only between the first one reaching the lumen (≈ 10.8) and BSEP failing (11.8)
+const brkB = t => E(t, 12.6, 13) * REC(t);
+const flow = t => E(t, 10.8, 11.4) * (1 - E(t, 12.8, 13.4));   // micelles only between the first one reaching the lumen (≈ 10.8) and BSEP failing (12.6)
 
 const ALIP = (r, a, c, o = 1, outer = true) => { const [x, y] = P(r, a); return SLIP(x, y, c, o, outer ? a - 90 : a + 90); };
 const ACHOL = (r, a, o = 1) => { const [x, y] = P(r, a); return G(o, `<g transform="translate(${r2(x)},${r2(y)}) rotate(${r2(a - 90)})"><rect x="-1.5" y="-4.5" width="3" height="9" rx="1.4" fill="${C.cst}"/></g>`); };
@@ -314,30 +315,35 @@ const ntcpIn = NTCP_SRC;
 function p2(t) {
   let o = '';
   // uptake from blood through NTCP
-  o += ntcpStream(t, 7.6, 11.6, 1.0);
+  o += ntcpStream(t, 7.6, 12.4, 1.0);
   // BSEP and MDR3 secrete together: bile acid + phosphatidylcholine → mixed micelle
   for (let k = 0; k < 2; k++) o += secretion(t, 9.3 + k * .8, k);
+  // the opening labels, once, while everything is still normal: what the membrane and the bile are made of
   { const z = secState(t, 9.3); o += callout(246, 182, 'phosphatidylcholine', z.pc[0], z.pc[1], E(t, 9.0, 9.2) * (1 - E(t, 9.9, 10.15)), 'middle', [238, 187], 5.5); }
+  { const lab = E(t, 10.6, 10.9);
+    { const [x, y] = P(RO, near(ANG, 260)); o += callout(174, 280, 'sphingomyelin', x, y, E(t, 9.0, 9.3) * (1 - lab), 'end', [158, 269], 5.5); }
+    { const [x, y] = P(103, near(CHA, 290)); o += callout(186, 280, 'cholesterol', x, y, E(t, 9.2, 9.5) * (1 - lab), 'start', [212, 269], 6); }
+    { const [x, y] = P(RI, 245); o += callout(104, 194, 'phosphatidylserine', x, y, E(t, 9.4, 9.7) * (1 - lab), 'middle', [110, 199], 5.5); } }
   return o;
 }
 
 /* ============ Phase 3 · BSEP does not work: bile acids are trapped (24–36.5) ============ */
 function p3(t) {
   let o = '';
-  const end = 1 - E(t, 15.2, 15.6);
+  const end = 1 - E(t, 16, 16.4);
   // MDR3 still works: phosphatidylcholine keeps going out, but no micelles form without bile acids
-  for (let k = 0; k < 3; k++) o += flopOnly(t, 12.4 + k * .9);
+  for (let k = 0; k < 3; k++) o += flopOnly(t, 13.2 + k * .9);
   // a bile acid reaches the broken pump, stalls and falls back (as in the FIC1 part)
-  { const p = E(t, 12.1, 12.7), q = E(t, 12.8, 13.3), a = BA_[0];
+  { const p = E(t, 12.9, 13.5), q = E(t, 13.6, 14.1), a = BA_[0];
     const r = q > 0 ? L(RI + 4, 150, q) : L(162, RI + 4, p), [x, y] = P(r, a);
-    o += BA(x, y, E(t, 11.9, 12.1) * (1 - E(t, 13.6, 14))); }
+    o += BA(x, y, E(t, 12.7, 12.9) * (1 - E(t, 14.4, 14.8))); }
   // NTCP keeps importing; every bile acid stays, spread through the whole cell
   SPOTS.forEach((sp, i) => {
-    const s = 12.4 + i * .03; if (t < s - .2) return;
+    const s = 13.2 + i * .03; if (t < s - .2) return;
     const [x, y] = ntcpIn(t, s, sp);
     o += BA(x, y, E(t, s - .2, s) * end, 3);
   });
-  const spill = E(t, 13.8, 14.3) * end;
+  const spill = E(t, 14.6, 15.1) * end;
   for (let i = 0; i < 9; i++) o += BA(((i * 41 + 20 + t * 11) % 380) - 10, 53 + (i % 3) * 5, spill, 3);
   return o;
 }
@@ -477,8 +483,6 @@ function p1(t) {
 /* ============ Phase 2 · flippase at work, BSEP pumps (11.5–24) ============ */
 function p2(t) {
   let o = '';
-  { const [x, y] = P(RO, near(ANG, 260)); o += callout(174, 280, 'sphingomyelin', x, y, E(t, 8.4, 8.7) * (1 - E(t, 10.6, 10.9)), 'end', [158, 269], 5.5); }
-  { const [x, y] = P(103, near(CHA, 290)); o += callout(186, 280, 'cholesterol', x, y, E(t, 8.6, 8.9) * (1 - E(t, 10.6, 10.9)), 'start', [212, 269], 6); }
   // flips: a phosphatidylserine sitting in the outer leaflet beside FIC1 is carried straight into the inner leaflet
   const flipPos = (t, s, a0) => {
     const q1 = E(t, s, s + .5), q2 = E(t, s + .5, s + 1.2), q3 = E(t, s + 1.2, s + 1.8);
@@ -670,9 +674,9 @@ return { stage, p1, p2, p3 };
 
 function draw(t) {
   t = clamp(t, 0, T - 1e-6);
-  // Three stories on one fixed stage: BSEP (0–9.8 s, internal 6 → 15.8; BSEP then MDR3 arrive), FIC1 (9.8–21.6 s, internal 6 → 17.8),
-  // MDR3 (21.6–30.4 s, internal 8 → 16.8: MDR3 is already in place). Each part ends in the state the next one opens with.
-  const [part, t0, u0] = t < 9.8 ? [PART_BSEP, 0, 6] : t < 21.6 ? [PART_FIC1, 9.8, 6] : [PART_MDR3, 21.6, 8], u = t - t0 + u0;
+  // Three stories on one fixed stage: BSEP (0–10.6 s, internal 6 → 16.6; BSEP then MDR3 arrive), FIC1 (10.6–22.4 s, internal 6 → 17.8),
+  // MDR3 (22.4–31.2 s, internal 8 → 16.8: MDR3 is already in place). Each part ends in the state the next one opens with.
+  const [part, t0, u0] = t < 10.6 ? [PART_BSEP, 0, 6] : t < 22.4 ? [PART_FIC1, 10.6, 6] : [PART_MDR3, 22.4, 8], u = t - t0 + u0;
   document.getElementById('s').innerHTML = `<rect width="360" height="360" fill="${C.bg}"/><g transform="translate(0,-40)">` + part.stage(u) + part.p1(u) + part.p2(u) + part.p3(u) + `</g>`;
 }
 function setTheme(name) { C = THEMES[name]; document.body.classList.toggle('dark', name === 'dark'); }
