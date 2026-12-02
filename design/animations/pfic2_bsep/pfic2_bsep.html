@@ -163,8 +163,8 @@ const CHOL = (x, y, o = 1) => G(o, `<rect x="${r2(x - 4.5)}" y="${r2(y - 1.5)}" 
 
 /* ============ Fixed stage: blood · one hepatocyte with a concave canalicular face · duct with a cholangiocyte ============ */
 // Same stage as pfic1_fic1; here BSEP is the subject. Internal timeline runs 6 → 36.5.
-Object.assign(THEMES.light, { mito: '#FBEFBE', mitoS: '#D97A0B', water: '#8FB0DA' });
-Object.assign(THEMES.dark, { mito: '#3A2F17', mitoS: '#F0A04B', water: '#8FB0DA' });
+Object.assign(THEMES.light, { water: '#8FB0DA' });
+Object.assign(THEMES.dark, { water: '#8FB0DA' });
 
 const CX = 180, CY = 330, RO = 96, RI = 118, RM = 107;   // canalicular arc: outer (lumen) heads at RO, inner heads at RI
 const P = (r, deg) => [CX + r * Math.cos(deg * Math.PI / 180), CY + r * Math.sin(deg * Math.PI / 180)];
@@ -173,7 +173,6 @@ const PROT = [...FA, ...BA_];
 const ANG = []; for (let k = -17; k <= 17; k++) { const a = 270 + 5 * k; if (PROT.every(p => Math.abs(a - p) > 8)) ANG.push(a); }
 const CHA = ANG.filter(a => ANG.includes(a + 5)).map(a => a + 2.5).filter(m => Math.abs(Math.abs(m - 270) % 10 - 2.5) < .01);
 const NX = 250, NY = 74;                                 // NTCP on the blood-facing membrane
-const MX = 66, MY = 204;                                 // mitochondrion
 const ERX = 52, ERY = 152;                               // where new protein leaves the ER
 function callout(lx, ly, label, x, y, op, anchor = 'middle', from, ring = 0) {
   if (op <= 0.002) return '';
@@ -198,19 +197,12 @@ const ALIP = (r, a, c, o = 1, outer = true) => { const [x, y] = P(r, a); return 
 const ACHOL = (r, a, o = 1) => { const [x, y] = P(r, a); return G(o, `<g transform="translate(${r2(x)},${r2(y)}) rotate(${r2(a - 90)})"><rect x="-1.5" y="-4.5" width="3" height="9" rx="1.4" fill="${C.cst}"/></g>`); };
 const BSEPG = (fill) => `<rect x="-9" y="-16" width="18" height="32" rx="6" fill="${fill}"/><rect x="-2" y="-16" width="4" height="32" fill="${C.canal}"/>`;
 function onArc(a, inner, o = 1) { const [x, y] = P(RM, a); return G(o, `<g transform="translate(${r2(x)},${r2(y)}) rotate(${r2(a - 90)})">${inner}</g>`); }
-const freeBlock = (x, y) => (x < 116 && y < 172) || Math.hypot(x - MX, y - MY) < 34 || (x > 236 && y < 110) ||
+const freeBlock = (x, y) => (x < 116 && y < 172) || (x > 236 && y < 110) ||
   [P(142, FA[0] - 15), P(142, BA_[0] + 15)].some(([a, b]) => Math.hypot(x - a, y - b) < 24);   // keep protein names readable
 const inCell = (x, y) => x > 24 && x < 336 && y > 88 && y < 320 && Math.hypot(x - CX, y - CY) > 132;
 const FREE = []; for (let i = 0; FREE.length < 24 && i < 600; i++) {
   const x = hm(i + 3, 24, 336), y = hm(i + 91, 88, 320);
   if (inCell(x, y) && !freeBlock(x, y) && FREE.every(([a, b]) => Math.hypot(a - x, b - y) > 13)) FREE.push([x, y]);
-}
-function mito(t) {
-  const h = hurt(t), s = 1 + .14 * h;
-  const fill = mix(C.mito, C.critT, h), st = mix(C.mitoS, C.bad, h);
-  let g = `<ellipse cx="0" cy="0" rx="24" ry="12" fill="${fill}" stroke="${st}" stroke-width="1.6"/>`;
-  g += `<path d="M-17,0 q3,-8 6,0 t6,0 t6,0 t6,0 t6,0" fill="none" stroke="${st}" stroke-width="1.3" stroke-linecap="round" opacity="${r2(1 - .8 * h)}"/>`;
-  return `<g transform="translate(${MX},${MY}) rotate(-18) scale(${r2(s)})">${g}</g>`;
 }
 
 function stage(t) {
@@ -235,12 +227,11 @@ function stage(t) {
   // NTCP on the sinusoidal membrane
   o += `<rect x="${NX - 7}" y="${NY - 11}" width="14" height="22" rx="5" fill="${C.accent}"/><rect x="${NX - 1.5}" y="${NY - 11}" width="3" height="22" fill="${C.hepF}"/>`;
   o += tx(NX + 12, NY + 20, 'NTCP', { size: 8.5, weight: 700, fill: C.accent, d: true });
-  // ER and mitochondrion
+  // ER
   for (let k = 0; k < 3; k++) {
     const y = 100 + k * 11, a = 30 + k * 4, b = 92 - k * 4, d = `M${a},${y} Q${(a + b) / 2},${y - 7} ${b},${y}`;
     o += `<path d="${d}" fill="none" stroke="${C.mem}" stroke-width="7" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${C.memIn}" stroke-width="2.6" stroke-linecap="round"/>`;
   }
-  o += mito(t);
   // cholangiocyte (spared: little bile acid reaches it)
   { const p = 'M20,364 H340 Q348,364 348,372 V384 Q348,392 340,392 H20 Q12,392 12,384 V372 Q12,364 20,364Z'; o += `<path d="${p}" fill="${C.cholF}"/>` + memb(p); }
   // bile flow: lumen → duct (BSEP-driven; stops without it)
@@ -304,8 +295,7 @@ function p3(t) {
     const [x, y] = p < .35 ? along([[NX, 52], [NX, 86]], p / .35 * .999) : [L(NX, fx, (p - .35) / .65), L(86, fy, (p - .35) / .65)];
     o += BA(x, y, E(t, s - .2, s) * end, 3);
   });
-  // detergent injury to the mitochondrion, then spill into blood
-  o += callout(MX + 40, MY - 26, 'mitochondrion', MX + 14, MY - 10, E(t, 31.0, 31.4) * (1 - E(t, 34.6, 35.0)), 'start', [MX + 38, MY - 23]);
+  // trapped bile acids injure the hepatocyte, then spill into blood
   const sp = E(t, 32.4, 33.0) * end;
   for (let i = 0; i < 9; i++) o += BA(((i * 41 + 20 + t * 11) % 380) - 10, 53 + (i % 3) * 5, sp, 3);
   return o;
