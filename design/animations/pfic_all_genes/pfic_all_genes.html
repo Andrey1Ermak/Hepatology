@@ -19,9 +19,9 @@
 </head>
 <body>
 <div id="wrap"><svg id="s" viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg"></svg></div>
-<div id="ctl"><button id="pp">Pause</button><button id="th">Dark</button><input id="sc" type="range" min="0" max="64.7" step="0.05" value="0"><span id="tm">0.0</span></div>
+<div id="ctl"><button id="pp">Pause</button><button id="th">Dark</button><input id="sc" type="range" min="0" max="67.3" step="0.05" value="0"><span id="tm">0.0</span></div>
 <script>
-const T = 64.7;
+const T = 67.3;
 const FD = "'Avenir Next', Avenir, -apple-system, sans-serif";       // hepKicker / hepTag / hepTitle
 const FB = "'Avenir Next', Avenir, -apple-system, sans-serif";       // hepBody / hepTakeaway
 // Colors follow CLAUDE.md §12.2 "Clinical Editorial" (ink, navy, blue, muted, surface, rule, crit, urg, ok, gap, onSolid).
@@ -266,7 +266,7 @@ const OUT_PATH = [P(160, BA_[0]), P(RI + 2, BA_[0]), P(80, BA_[0])];  // through
 const REC = t => 1 - E(t, 19.2, 19.8);   // BSEP part ends at u 19.8 (13.8 s)
 const bsepOn = t => E(t, 8.0, 8.3);                 // arrives in phase 1 and stays (broken in phase 3)
 const brkB = t => E(t, 15.8, 16.2) * REC(t);
-const flow = t => E(t, 14.6, 15.2) * (1 - E(t, 16, 16.6));   // micelles only between the first one reaching the lumen (≈ 12.6) and BSEP failing (13.8)
+const flow = t => E(t, 13.0, 13.6) * (1 - E(t, 16, 16.6));   // micelles only between the first one reaching the lumen (≈ 12.6) and BSEP failing (13.8)
 
 const ALIP = (r, a, c, o = 1, outer = true) => { const [x, y] = P(r, a); return SLIP(x, y, c, o, outer ? a - 90 : a + 90); };
 const ACHOL = (r, a, o = 1) => { const [x, y] = P(r, a); return G(o, `<g transform="translate(${r2(x)},${r2(y)}) rotate(${r2(a - 90)})"><rect x="-1.5" y="-4.5" width="3" height="9" rx="1.4" fill="${C.cst}"/></g>`); };
@@ -373,13 +373,9 @@ function p2(t) {
   // uptake from blood through NTCP
   o += ntcpStream(t, 7.6, 15.6, 1.0);
   // BSEP and MDR3 secrete together: bile acid + phosphatidylcholine → mixed micelle
-  o += secretion(t, 11.3, 0, 2) + secretion(t, 13.8, 1);   // the first cycle runs at the pace of FIC1's flip, so it can be followed
+  o += secretion(t, 11.3, 0) + secretion(t, 12.4, 1);
   // the opening labels, once, while everything is still normal: what the membrane and the bile are made of
-  { const z = secState(t, 11.3, 0, 2); o += callout(286, 214, 'phosphatidylcholine', z.pc[0], z.pc[1], E(t, 11, 11.2) * (1 - E(t, 12.9, 13.2)), 'middle', [286, 219], 5.5);
-    o += callout(180, 170, 'cholesterol', z.ch.x, z.ch.y, E(t, 11, 11.2) * (1 - E(t, 12.9, 13.2)), 'middle', [178, 175], 6); }
-  { const lab = E(t, 14.3, 14.6);   // held ≈ 3 s
-    { const [x, y] = P(RO, 200); o += callout(164, 327, 'sphingomyelin', x, y, E(t, 11, 11.3) * (1 - lab), 'end', [132, 318], 5.5); }
-    { const [x, y] = P(RI, 230); o += callout(68, 168, 'phosphatidylserine', x, y, E(t, 11.4, 11.7) * (1 - lab), 'middle', [72, 173], 5.5); } }
+  // (membrane callouts: shown once, in the opening)
   return o;
 }
 
@@ -723,7 +719,7 @@ const PART_NEW = (() => {
 /* ============ New PFIC genes (lesson 05-05): FXR → MYO5B → TJP2 → ZFYVE19, one loop on the same fixed stage ============ */
 // "The new genes break bile secretion around the pumps rather than in them": the receptor that switches BSEP on (FXR),
 // the motor that keeps BSEP in the canalicular membrane (MYO5B), the seal around the canaliculus (TJP2) and the cilia of the duct (ZFYVE19).
-const OPEN = 4.0, S1 = 14.8, S2 = 21.8, S3 = 29.8;         // opening (FIC1, MDR3, ABCG5/G8 arrive), then the part boundaries (s, local)
+const OPEN = 4.0, S1 = 17.4, S2 = 24.4, S3 = 32.4;         // opening (FIC1, MDR3, ABCG5/G8 arrive), then the part boundaries (s, local)
 const CX = 180, CY = 330, RO = 96, RI = 118, RM = 107;
 const P = (r, deg) => [CX + r * Math.cos(deg * Math.PI / 180), CY + r * Math.sin(deg * Math.PI / 180)];
 const ANG = []; for (let k = -17; k <= 17; k++) { const a = 270 + 5 * k; if ([POS.F, POS.G, POS.B, POS.M].every(p => Math.abs(a - p) > 8)) ANG.push(a); }
@@ -776,6 +772,14 @@ function trapped(t, spots, s0, end) {                               // NTCP keep
 }
 const spillBlood = (op, t) => { let o = ''; for (let i = 0; i < 9; i++) o += BA(((i * 41 + 20 + t * 11) % 380) - 10, 53 + (i % 3) * 5, op, 3); return o; };
 
+function callout(lx, ly, label, x, y, op, anchor = 'middle', from, ring = 0) {
+  if (op <= 0.002) return '';
+  const [fx, fy] = from || [lx, ly + (y > ly ? 5 : -12)];
+  let ex = x, ey = y;
+  if (ring) { const d = Math.hypot(x - fx, y - fy), k = (ring + 2.5) / d; ex = x - (x - fx) * k; ey = y - (y - fy) * k; }
+  return G(op, tx(lx, ly, label, { size: 9.5, anchor, weight: 700, fill: C.ink }) + arrow(fx, fy, r2(ex), r2(ey), C.ink, 1.2) +
+    (ring ? `<circle cx="${r2(x)}" cy="${r2(y)}" r="${ring}" fill="none" stroke="${C.ink}" stroke-width="1.2"/>` : ''));
+}
 /* ---- glyphs of this lesson ---- */
 // myosin Vb: two heads on a lever, carrying its cargo by the tail
 const MOTOR = (c) => `<path d="M0,-6 V2 M0,2 L-5,8 M0,2 L5,8" stroke="${c}" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="-6.5" cy="10" rx="3.6" ry="2.6" fill="${c}"/><ellipse cx="6.5" cy="10" rx="3.6" ry="2.6" fill="${c}"/>`;
@@ -799,23 +803,23 @@ const CILIA = [70, 140, 220, 290];
 // Part 2 (10.8–17.8): FXR works and BSEP is made, but MYO5B has failed → BSEP never reaches the membrane
 // nucleus with FXR and MYO5B: only in parts 1–2 (fade in at the start of the loop, out once BSEP is back in the membrane)
 const helperOp = t => t < S1 ? E(t, OPEN - .2, OPEN + .2) : t < S2 ? 1 - E(t - S1, 6.4, 6.9) : 0;
-const fxrBrk = t => t < S1 ? E(t - OPEN, 6.6, 7.0) * (1 - E(t - OPEN, 10.2, 10.7)) : 0;
+const fxrBrk = t => t < S1 ? E(t - OPEN, 9.2, 9.6) * (1 - E(t - OPEN, 12.8, 13.3)) : 0;
 // FXR deficiency: no BSEP is made — a faded, crossed BSEP behind the nucleus
-const ghostOp = t => t < S1 ? E(t - OPEN, 8.0, 8.4) * (1 - E(t - OPEN, 10.2, 10.7)) : 0;
+const ghostOp = t => t < S1 ? E(t - OPEN, 10.6, 11.0) * (1 - E(t - OPEN, 12.8, 13.3)) : 0;
 // the opening: FIC1, MDR3 and ABCG5/G8 arrive from the top-left corner, one after another
 const ARR = { F: [.2, 1.4], M: [1.0, 2.2], G: [1.8, 3.0] };
 const arrOp = (t, k) => t < OPEN ? E(t, ARR[k][1], ARR[k][1] + .2) : 1;
 const myoBrk = t => t >= S1 && t < S2 ? E(t - S1, 0, .4) * (1 - E(t - S1, 6.4, 6.9)) : 0;
 // BSEP in the canalicular membrane, whole loop
 function bsepIn(t) {
-  if (t < S1) return E(t - OPEN, 4.1, 4.3) * (1 - E(t - OPEN, 7.4, 7.6));
+  if (t < S1) return E(t - OPEN, 4.1, 4.3) * (1 - E(t - OPEN, 10.0, 10.2));
   if (t < S2) return E(t - S1, 6.5, 7.0);
   if (t < S3) return 1;
   return 1 - E(t - S3, 6.8, 7.2);
 }
 // bile in the lumen (mixed micelles): from the first micelle until BSEP leaves; weaker while the TJP2 seal leaks
 function flow(t) {
-  if (t < S1) return E(t - OPEN, 6.2, 6.8) * (1 - E(t - OPEN, 7.6, 8.2));
+  if (t < S1) return E(t - OPEN, 8.0, 8.6) * (1 - E(t - OPEN, 10.2, 10.8));
   if (t < S2) return 0;                                        // the BSEP part that follows opens with an empty lumen
   if (t < S3) { const w = t - S2; return E(w, 1.8, 2.4) * L(1, .3, E(w, 4.0, 5.0) * (1 - E(w, 7.2, 7.8))); }
   return 1 - E(t - S3, 6.6, 7.2);
@@ -894,14 +898,20 @@ function partFXR(T0) {
     if (back > 0) { const bd = Math.hypot(BXo - CX, BYo - CY), bx = BXo + (BXo - CX) / bd * 24, by = BYo + (BYo - CY) / bd * 24;
       mx = L(bx, HOME[0], back); my = L(by, HOME[1], back); mr = L(POS.B - 90, 0, back); }
     o += motorAt(mx, my, mr, 0, helperOp(T0)); }
-  o += ntcpStream(t, 3.4, 6.2);
-  o += secretion(t, 4.4, 0) + secretion(t, 5.4, 1);
+  o += ntcpStream(t, 3.4, 8.8);
+  // the first cycle is slowed, and the membrane and bile components are named once, together (≈ 3 s)
+  o += secretion(t, 4.4, 0, 2) + secretion(t, 7.6, 1);
+  { const z = secState(t, 4.4, 0, 2), on = E(t, 4.1, 4.3), off = 1 - E(t, 7.4, 7.7);
+    o += callout(286, 214, 'phosphatidylcholine', z.pc[0], z.pc[1], on * (1 - E(t, 6.9, 7.1)), 'middle', [286, 219], 5.5);
+    o += callout(140, 288, 'cholesterol', z.ch.x, z.ch.y, on * (1 - E(t, 6.9, 7.1)), 'middle', [146, 279], 6);
+    { const [x, y] = P(RO, 200); o += callout(164, 327, 'sphingomyelin', x, y, on * off, 'end', [132, 318], 5.5); }
+    { const [x, y] = P(RI, 230); o += callout(68, 168, 'phosphatidylserine', x, y, on * off, 'middle', [72, 173], 5.5); } }
   // FXR fails: the next bile acid reaches it and nothing happens; BSEP is turned over and no new BSEP is made
-  { const [x, y] = toFXR(t, 6.8); o += BA(x, y, (t > 6.4 ? 1 : 0) * E(t, 6.6, 6.8) * (1 - E(t, 8.6, 9.0))); }
-  { const q = E(t, 7.4, 8.1), [x, y] = P(L(RM, 150, q), POS.B); if (q > 0 && q < 1) o += at(x, y, POS.B - 90, BSEPG(C.accent), 1 - q); }
-  for (let k = 0; k < 2; k++) o += flopOnly(t, 8.1 + k * .9) + cholOnly(t, 8.1 + k * .9);   // MDR3 and ABCG5/G8 still work
-  const end = 1 - E(t, 10.2, 10.7);
-  o += trapped(t, SPOTS_FXR, 7.6, end) + spillBlood(E(t, 9.3, 9.8) * end, t);
+  { const [x, y] = toFXR(t, 9.4); o += BA(x, y, E(t, 9.2, 9.4) * (1 - E(t, 11.2, 11.6))); }
+  { const q = E(t, 10.0, 10.7), [x, y] = P(L(RM, 150, q), POS.B); if (q > 0 && q < 1) o += at(x, y, POS.B - 90, BSEPG(C.accent), 1 - q); }
+  for (let k = 0; k < 2; k++) o += flopOnly(t, 10.7 + k * .9) + cholOnly(t, 10.7 + k * .9);   // MDR3 and ABCG5/G8 still work
+  const end = 1 - E(t, 12.8, 13.3);
+  o += trapped(t, SPOTS_FXR, 10.2, end) + spillBlood(E(t, 11.9, 12.4) * end, t);
   return o;
 }
 
@@ -954,16 +964,16 @@ return { scene, junction, cilium, CILIA, S2 };
 function draw(t) {
   t = clamp(t, 0, T - 1e-6);
   // One loop on one stage:
-  //   0–21.8 s   FIC1, MDR3, ABCG5/G8 arrive; FXR, BSEP and MYO5B — normal BSEP supply, then FXR deficiency, then MYO5B deficiency
-  //   21.8–30.6  BSEP deficiency · 30.6–40.4 FIC1 deficiency · 40.4–49.2 MDR3 deficiency
-  //   49.2–57.2  TJP2 deficiency · 57.2–64.7 ZFYVE19 deficiency (all proteins leave at the end; the loop reopens on an empty arc)
+  //   0–24.4 s   FIC1, MDR3, ABCG5/G8 arrive; FXR, BSEP and MYO5B — normal BSEP supply, then FXR deficiency, then MYO5B deficiency
+  //   24.4–33.2  BSEP deficiency · 33.2–43.0 FIC1 deficiency · 43.0–51.8 MDR3 deficiency
+  //   51.8–59.8  TJP2 deficiency · 59.8–67.3 ZFYVE19 deficiency (all proteins leave at the end; the loop reopens on an empty arc)
   let inner;
-  if (t < 21.8) inner = PART_NEW.scene(t);
-  else if (t < 49.2) {
-    const [part, t0, u0] = t < 30.6 ? [PART_BSEP, 21.8, 11] : t < 40.4 ? [PART_FIC1, 30.6, 8] : [PART_MDR3, 40.4, 8], u = t - t0 + u0;
+  if (t < 24.4) inner = PART_NEW.scene(t);
+  else if (t < 51.8) {
+    const [part, t0, u0] = t < 33.2 ? [PART_BSEP, 24.4, 11] : t < 43.0 ? [PART_FIC1, 33.2, 8] : [PART_MDR3, 43.0, 8], u = t - t0 + u0;
     const cil = PART_NEW.CILIA.map((x, i) => PART_NEW.cilium(x, 1, .3 + .1 * Math.sin(t * 2.2 + i * 1.3), C.accent)).join('');
     inner = part.stage(u) + PART_NEW.junction(5, 0) + PART_NEW.junction(355, 0) + cil + part.p1(u) + part.p2(u) + part.p3(u);
-  } else inner = PART_NEW.scene(t - 49.2 + PART_NEW.S2);
+  } else inner = PART_NEW.scene(t - 51.8 + PART_NEW.S2);
   document.getElementById('s').innerHTML = `<rect width="360" height="360" fill="${C.bg}"/><g transform="translate(0,-40)">` + inner + `</g>`;
 }
 function setTheme(name) { C = THEMES[name]; document.body.classList.toggle('dark', name === 'dark'); }
