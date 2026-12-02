@@ -227,7 +227,7 @@ const cholGlyph = (x, y, rot, op) => G(op, `<g transform="translate(${r2(x)},${r
 // MDR3 broken: cholesterol still leaves through ABCG5/G8, but with no micelle to hold it, it ends up in a crystal
 function cholOut(t, s, to) {
   if (t < s - .3 || t > s + 2) return '';
-  const m = E(t, s + .9, s + 1.6), z = cholPath(t, s, 1, [to], m);
+  const m = E(t, s + .9, s + 1.6), z = cholPath(t, s, 1, Array.isArray(to[0]) ? to : [to], m);
   return cholGlyph(z.x, z.y, z.rot, E(t, s - .25, s) * (1 - E(t, s + 1.45, s + 1.65))) + flash(...secP(107, AG), lin(t, s + .55, s + .9));
 }
 // ABCG5/G8 alone (no bile acids coming out): the cholesterol still goes out and drifts off, with no micelle to join
@@ -733,7 +733,8 @@ const slotOn = t => 0;
 const brkM = t => E(t, 11.6, 12.0) * (1 - END(t));
 const flow = t => E(t, 10.0, 10.6) * (1 - E(t, 15.4, 16.0));  // bile in the lumen once the first micelle has formed (≈ 10.0)
 const free = t => E(t, 12.0, 12.8);                          // micelles give way to free bile acids
-const CRYST = [[92, 340, -10], [114, 342, 8], [136, 339, -6], [158, 342, 10]];   // one tidy row in the left part of the lumen, clear of the bile stream
+const CRYST_VIA = [[168, 322], [166, 366]];   // ABCG5/G8's cholesterol drops down the canaliculus into the duct, left of the bile stream
+const CRYST = [[130, 386, -14], [154, 383, 10], [138, 404, 6], [160, 402, -8]];   // one tidy row in the left part of the lumen, clear of the bile stream
 const SCARS = [36, 64, 296, 324];   // on the flat part of the cholangiocyte's luminal membrane
 
 function stage(t) {
@@ -797,7 +798,7 @@ function p2(t) {
 function p3(t) {
   let o = '';
   // ABCG5/G8 keeps exporting cholesterol, but without micelles it crystallises
-  for (let k = 0; k < 4; k++) o += cholOut(t, 11.9 + k * .45, CRYST[[1, 0, 3, 2][k]].slice(0, 2));
+  for (let k = 0; k < 4; k++) o += cholOut(t, 11.9 + k * .45, [...CRYST_VIA, CRYST[[1, 0, 3, 2][k]].slice(0, 2)]);
   // BSEP keeps exporting: bile acid secretion is normal
   for (let k = 0; k < 3; k++) {
     const s = 12.0 + k * .9, p = E(t, s, s + .55), q = E(t, s + .55, s + .9);
@@ -807,7 +808,7 @@ function p3(t) {
   }
   // callout: one crystal
   { const op = E(t, 14.7, 15.0) * (1 - E(t, 15.8, 16.0));
-    if (op > .002) o += G(op, tx(43, 337, 'cholesterol', { size: 9.5, anchor: 'middle', weight: 700, fill: C.ink }) + tx(43, 348, 'crystals', { size: 9.5, anchor: 'middle', weight: 700, fill: C.ink }) + arrow(70, 341, 79, 341, C.ink, 1.2)); }
+    o += callout2(130, 350, ['cholesterol', 'crystals'], 145, 394, op, 24); }
   return o;
 }
 
