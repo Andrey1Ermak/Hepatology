@@ -19,9 +19,9 @@
 </head>
 <body>
 <div id="wrap"><svg id="s" viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg"></svg></div>
-<div id="ctl"><button id="pp">Pause</button><button id="th">Dark</button><input id="sc" type="range" min="0" max="30.8" step="0.05" value="0"><span id="tm">0.0</span></div>
+<div id="ctl"><button id="pp">Pause</button><button id="th">Dark</button><input id="sc" type="range" min="0" max="28.8" step="0.05" value="0"><span id="tm">0.0</span></div>
 <script>
-const T = 30.8;
+const T = 28.8;
 const FD = "'Avenir Next', Avenir, -apple-system, sans-serif";       // hepKicker / hepTag / hepTitle
 const FB = "'Avenir Next', Avenir, -apple-system, sans-serif";       // hepBody / hepTakeaway
 // Colors follow CLAUDE.md §12.2 "Clinical Editorial" (ink, navy, blue, muted, surface, rule, crit, urg, ok, gap, onSolid).
@@ -169,7 +169,7 @@ const PART_BSEP = (() => {
 const CX = 180, CY = 330, RO = 96, RI = 118, RM = 107;   // canalicular arc: outer (lumen) heads at RO, inner heads at RI
 const P = (r, deg) => [CX + r * Math.cos(deg * Math.PI / 180), CY + r * Math.sin(deg * Math.PI / 180)];
 const FA = [225], BA_ = [315];                           // FIC1 and BSEP positions (degrees on the arc)
-const PROT = [...FA, ...BA_];
+const PROT = [...FA, ...BA_, 270];   // 270: MDR3, present from the start
 const ANG = []; for (let k = -17; k <= 17; k++) { const a = 270 + 5 * k; if (PROT.every(p => Math.abs(a - p) > 8)) ANG.push(a); }
 const CHA = ANG.filter(a => ANG.includes(a + 5)).map(a => a + 2.5).filter(m => Math.abs(Math.abs(m - 270) % 10 - 2.5) < .01);
 const NX = 250, NY = 74;                                 // NTCP on the blood-facing membrane
@@ -242,6 +242,9 @@ function stage(t) {
   { const b2 = brkB(t), bc = mix(C.accent, C.gap, b2), [bx, by] = P(RM, BA_[0]);
     o += G(bsepOn(t), onArc(BA_[0], BSEPG(bc)) + G(b2, cross(bx, by, 10, C.bad, 2.6)));
     const [x, y] = P(142, BA_[0] + 15); o += tx(x, y + 3, 'BSEP', { size: 8.5, anchor: 'middle', weight: 700, fill: bc, d: true, op: bsepOn(t) }); }
+  // MDR3: in the membrane and working from the start (it only fails in the MDR3 part)
+  { const [x, y] = P(107, 270); o += `<g transform="translate(${r2(x)},${r2(y)}) rotate(180)"><rect x="-9" y="-16" width="18" height="32" rx="6" fill="${C.accent}"/></g>`;
+    o += tx(180, 198, 'MDR3', { size: 8.5, anchor: 'middle', weight: 700, fill: C.accent, d: true }); }
   // NTCP on the sinusoidal membrane
   o += `<rect x="${NX - 9}" y="${NY - 16}" width="18" height="32" rx="6" fill="${C.accent}"/><rect x="${NX - 2}" y="${NY - 16}" width="4" height="32" fill="${C.hepF}"/>`;   // same size as FIC1 and BSEP
   o += tx(NX + 15, NY + 26, 'NTCP', { size: 8.5, weight: 700, fill: C.accent, d: true });
@@ -251,7 +254,7 @@ function stage(t) {
   const f = flow(t);
   for (let k = 0; k < 10; k++) {
     const u = t / 5 + k / 10, [x, y] = along(LUMEN, u), op = Math.min(1, f) * fadeEnds(u);
-    o += k % 3 === 0 ? micelle(x, y, op, .62) : BA(x + (k % 2 ? 4 : -4), y, op, 3);
+    o += micelle(x, y, op, .62);   // normal bile: mixed micelles only
   }
   return o;
 }
@@ -313,7 +316,7 @@ const PART_FIC1 = (() => {
 const CX = 180, CY = 330, RO = 96, RI = 118, RM = 107;   // canalicular arc: outer (lumen) heads at RO, inner heads at RI
 const P = (r, deg) => [CX + r * Math.cos(deg * Math.PI / 180), CY + r * Math.sin(deg * Math.PI / 180)];
 const FA = [225], BA_ = [315];                  // FIC1 and BSEP positions (degrees on the arc)
-const PROT = [...FA, ...BA_];
+const PROT = [...FA, ...BA_, 270];   // 270: MDR3, present from the start
 const ANG = []; for (let k = -17; k <= 17; k++) { const a = 270 + 5 * k; if (PROT.every(p => Math.abs(a - p) > 8)) ANG.push(a); }   // symmetric about the top
 const CHA = ANG.filter(a => ANG.includes(a + 5)).map(a => a + 2.5).filter(m => Math.abs(Math.abs(m - 270) % 10 - 2.5) < .01);   // cholesterol slots, mirror-symmetric
 const PULL = [CHA[1], CHA[4], CHA[8]];                               // cholesterol pulled out in phase 3
@@ -407,6 +410,9 @@ function stage(t) {
   FA.forEach(a => o += protein(a, 'fic1', fc, fo, b2));
   { const [x, y] = P(142, BA_[0] + 15); o += tx(x, y + 3, 'BSEP', { size: 8.5, anchor: 'middle', weight: 700, fill: bc, d: true, op: bsepB(t) }); }
   { const [x, y] = P(142, FA[0] - 15); o += tx(x, y + 3, 'FIC1', { size: 8.5, anchor: 'middle', weight: 700, fill: fc, d: true, op: fo }); }
+  // MDR3: in the membrane and working from the start (it only fails in the MDR3 part)
+  { const [x, y] = P(107, 270); o += `<g transform="translate(${r2(x)},${r2(y)}) rotate(180)"><rect x="-9" y="-16" width="18" height="32" rx="6" fill="${C.accent}"/></g>`;
+    o += tx(180, 198, 'MDR3', { size: 8.5, anchor: 'middle', weight: 700, fill: C.accent, d: true }); }
   // NTCP on the sinusoidal membrane
   o += `<rect x="${NX - 9}" y="${NY - 16}" width="18" height="32" rx="6" fill="${C.accent}"/><rect x="${NX - 2}" y="${NY - 16}" width="4" height="32" fill="${C.hepF}"/>`;   // same size as FIC1 and BSEP
   o += tx(NX + 15, NY + 26, 'NTCP', { size: 8.5, weight: 700, fill: C.accent, d: true });
@@ -416,7 +422,7 @@ function stage(t) {
   const f = flow(t);
   for (let k = 0; k < 8; k++) {
     const u = t / 5 + k / 8, [x, y] = along(LUMEN, u), op = f * fadeEnds(u);
-    o += k % 3 === 0 ? micelle(x, y, op, .62) : BA(x + (k % 2 ? 4 : -4), y, op, 3);
+    o += micelle(x, y, op, .62);   // normal bile: mixed micelles only
   }
   return o;
 }
@@ -447,7 +453,7 @@ function p2(t) {
     if (op > 0) { const { a, r, q2 } = flipPos(t, s, FA[0]), [x, y] = P(r, a); o += SLIP(x, y, C.pc, op, a + L(-90, 90, q2)); } }
   { // the callout follows that first phosphatidylserine all the way in
     const { a, r } = flipPos(t, 9.4, FA[0]), [x, y] = P(r, a);
-    o += callout(128, 196, 'phosphatidylserine', x, y, E(t, 8.8, 9.1) * (1 - E(t, 11.8, 12.2)), 'middle', [128, 201], 5.5);
+    o += callout(104, 194, 'phosphatidylserine', x, y, E(t, 8.8, 9.1) * (1 - E(t, 11.8, 12.2)), 'middle', [110, 199], 5.5);
   }
   // uptake from blood through NTCP (same stream as in the BSEP part)
   o += ntcpStream(t, 8.2, 13.4, 1.0);
@@ -543,9 +549,9 @@ function ntcpStream(t, from, until, step = 1.0) {
 }
 
 /* ---- schedule ---- */
-const END = t => E(t, 16.0, 16.8);                          // back to the opening state (no MDR3, empty lumen, intact duct)
-const mdrOn = t => E(t, 8.0, 8.3) * (1 - END(t));
-const slotOn = t => (1 - E(t, 7.6, 8.0)) + END(t);
+const END = t => E(t, 16.0, 16.8);                          // back to the opening state (MDR3 intact, no BSEP, empty lumen, intact duct)
+const mdrOn = t => 1;                                        // present from the start
+const slotOn = t => 0;
 const brkM = t => E(t, 11.6, 12.0) * (1 - END(t));
 const flow = t => E(t, 9.6, 10.2) * (1 - E(t, 15.4, 16.0));  // bile in the lumen only once BSEP has exported (≈ 9.5)
 const free = t => E(t, 12.0, 12.8);                          // micelles give way to free bile acids
@@ -570,7 +576,7 @@ function stage(t) {
   // MDR3: arrives in phase 1, grey and crossed when it fails
   { const b = brkM(t), mc = mix(C.accent, C.gap, b), [x, y] = P(RM, MA);
     o += G(mdrOn(t), onArc(MA, PROT(mc)) + G(b, cross(x, y, 10, C.bad, 2.6)));
-    const [lx, ly] = P(142, MA - 17); o += tx(lx, ly + 3, 'MDR3', { size: 8.5, anchor: 'middle', weight: 700, fill: mc, d: true, op: mdrOn(t) }); }
+    o += tx(180, 198, 'MDR3', { size: 8.5, anchor: 'middle', weight: 700, fill: mc, d: true }); }
   // NTCP
   o += `<rect x="${NX - 9}" y="${NY - 16}" width="18" height="32" rx="6" fill="${C.accent}"/><rect x="${NX - 2}" y="${NY - 16}" width="4" height="32" fill="${C.hepF}"/>`;
   o += tx(NX + 15, NY + 26, 'NTCP', { size: 8.5, weight: 700, fill: C.accent, d: true });
@@ -594,15 +600,7 @@ function stage(t) {
 }
 
 /* ============ Phase 1 · MDR3 appears in the corner of the cell and moves to the canalicular membrane (6–8.3) ============ */
-function p1(t) {
-  let o = '';
-  const go = E(t, 6.6, 8.0), [x0, y0] = CORNER, [xT, yT] = P(RM, MA);
-  const q = g => [(1 - g) * (1 - g) * x0 + 2 * g * (1 - g) * 110 + g * g * xT, (1 - g) * (1 - g) * y0 + 2 * g * (1 - g) * 190 + g * g * yT];
-  const [x, y] = q(go), rot = L(0, MA - 90, E(t, 7.3, 8.0));
-  if (go < 1) o += G(E(t, 6.1, 6.4), `<g transform="translate(${r2(x)},${r2(y)}) rotate(${r2(rot)})">${PROT(C.accent)}</g>`);
-  o += flash(xT, yT, lin(t, 7.9, 8.4));
-  return o;
-}
+function p1(t) { return ''; }   // MDR3 is already in the membrane
 
 /* ============ Phase 2 · MDR3 flops phosphatidylcholine out; BSEP's bile acids pick it up into mixed micelles (8.3–11.6) ============ */
 // one phosphatidylcholine: inner leaflet beside MDR3 → through MDR3 → outer leaflet → out into the lumen, where it ends up in a micelle
@@ -656,8 +654,8 @@ return { stage, p1, p2, p3 };
 function draw(t) {
   t = clamp(t, 0, T - 1e-6);
   // Three stories on one fixed stage: BSEP (0–8.2 s, internal 6 → 14.2), FIC1 (8.2–20 s, internal 6 → 17.8),
-  // MDR3 (20–30.8 s, internal 6 → 16.8). Each part ends in the state the next one opens with.
-  const [part, t0] = t < 8.2 ? [PART_BSEP, 0] : t < 20 ? [PART_FIC1, 8.2] : [PART_MDR3, 20], u = t - t0 + 6;
+  // MDR3 (20–28.8 s, internal 8 → 16.8: MDR3 is already in place). Each part ends in the state the next one opens with.
+  const [part, t0, u0] = t < 8.2 ? [PART_BSEP, 0, 6] : t < 20 ? [PART_FIC1, 8.2, 6] : [PART_MDR3, 20, 8], u = t - t0 + u0;
   document.getElementById('s').innerHTML = `<rect width="360" height="360" fill="${C.bg}"/><g transform="translate(0,-40)">` + part.stage(u) + part.p1(u) + part.p2(u) + part.p3(u) + `</g>`;
 }
 function setTheme(name) { C = THEMES[name]; document.body.classList.toggle('dark', name === 'dark'); }
