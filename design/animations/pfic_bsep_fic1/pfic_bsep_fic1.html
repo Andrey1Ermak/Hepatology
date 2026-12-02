@@ -19,9 +19,9 @@
 </head>
 <body>
 <div id="wrap"><svg id="s" viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg"></svg></div>
-<div id="ctl"><button id="pp">Pause</button><button id="th">Dark</button><input id="sc" type="range" min="0" max="50.5" step="0.05" value="0"><span id="tm">0.0</span></div>
+<div id="ctl"><button id="pp">Pause</button><button id="th">Dark</button><input id="sc" type="range" min="0" max="39" step="0.05" value="0"><span id="tm">0.0</span></div>
 <script>
-const T = 50.5;
+const T = 39;
 const FD = "'Avenir Next', Avenir, -apple-system, sans-serif";       // hepKicker / hepTag / hepTitle
 const FB = "'Avenir Next', Avenir, -apple-system, sans-serif";       // hepBody / hepTakeaway
 // Colors follow CLAUDE.md §12.2 "Clinical Editorial" (ink, navy, blue, muted, surface, rule, crit, urg, ok, gap, onSolid).
@@ -187,11 +187,11 @@ const [BXo, BYo] = P(RM, BA_[0]);
 const IN_PATH = [[NX, 52], [NX, 86], [276, 168], P(160, BA_[0])];   // blood → NTCP → cytoplasm → BSEP
 const OUT_PATH = [P(160, BA_[0]), P(RI + 2, BA_[0]), P(80, BA_[0])];  // through BSEP into the lumen
 
-const REC = t => 1 - E(t, 25.2, 26.0);   // BSEP part ends at u 26 (20 s)
+const REC = t => 1 - E(t, 21.8, 22.6);   // BSEP part ends at u 22.6 (16.6 s)
 const bsepOn = t => E(t, 10.3, 10.6);                 // arrives in phase 1 and stays (broken in phase 3)
-const brkB = t => E(t, 16.0, 16.6) * REC(t);
-const flow = t => 1 - .9 * E(t, 17.0, 19.6) * REC(t);
-const hurt = t => E(t, 20.4, 22.0) * REC(t);
+const brkB = t => E(t, 14.8, 15.4) * REC(t);
+const flow = t => 1 - .9 * E(t, 15.8, 18.4) * REC(t);
+const hurt = t => E(t, 18.4, 20.0) * REC(t);
 
 const ALIP = (r, a, c, o = 1, outer = true) => { const [x, y] = P(r, a); return SLIP(x, y, c, o, outer ? a - 90 : a + 90); };
 const ACHOL = (r, a, o = 1) => { const [x, y] = P(r, a); return G(o, `<g transform="translate(${r2(x)},${r2(y)}) rotate(${r2(a - 90)})"><rect x="-1.5" y="-4.5" width="3" height="9" rx="1.4" fill="${C.cst}"/></g>`); };
@@ -282,10 +282,10 @@ const ntcpIn = NTCP_SRC;
 function p2(t) {
   let o = '';
   // uptake from blood through NTCP
-  o += ntcpStream(t, 10.8, 16.4);
+  o += ntcpStream(t, 10.8, 15.2);
   // export through BSEP, drawn exactly as in the FIC1 part
-  for (let k = 0; k < 4; k++) {
-    const s = 11.4 + k * 1.15, p = E(t, s, s + .8), q = E(t, s + .8, s + 1.3);
+  for (let k = 0; k < 3; k++) {
+    const s = 11.2 + k * 1.15, p = E(t, s, s + .8), q = E(t, s + .8, s + 1.3);
     const op = E(t, s - .3, s) * (1 - E(t, s + 1.2, s + 1.4));
     const a = BA_[0], off = 6 * ((k % 3) - 1);
     const r = q > 0 ? L(RI + 2, 82, q) : L(162, RI + 2, p), [x, y] = P(r, a + (q > 0 ? 0 : off * (1 - p)));
@@ -297,18 +297,18 @@ function p2(t) {
 /* ============ Phase 3 · BSEP does not work: bile acids are trapped (24–36.5) ============ */
 function p3(t) {
   let o = '';
-  const end = 1 - E(t, 25.2, 25.8);
+  const end = 1 - E(t, 21.8, 22.4);
   // a bile acid reaches the broken pump, stalls and falls back (as in the FIC1 part)
-  { const p = E(t, 16.8, 17.8), q = E(t, 17.9, 18.7), a = BA_[0];
+  { const p = E(t, 15.6, 16.6), q = E(t, 16.7, 17.5), a = BA_[0];
     const r = q > 0 ? L(RI + 4, 150, q) : L(162, RI + 4, p), [x, y] = P(r, a);
-    o += BA(x, y, E(t, 16.5, 16.8) * (1 - E(t, 19.6, 20.1))); }
+    o += BA(x, y, E(t, 15.3, 15.6) * (1 - E(t, 18.4, 18.9))); }
   // NTCP keeps importing; every bile acid stays, spread through the whole cell
   SPOTS.forEach((sp, i) => {
-    const s = 17.0 + i * .075; if (t < s - .2) return;
+    const s = 15.8 + i * .06; if (t < s - .2) return;
     const [x, y] = ntcpIn(t, s, sp);
     o += BA(x, y, E(t, s - .2, s) * end, 3);
   });
-  const spill = E(t, 21.8, 22.4) * end;
+  const spill = E(t, 19.2, 19.8) * end;
   for (let i = 0; i < 9; i++) o += BA(((i * 41 + 20 + t * 11) % 380) - 10, 53 + (i % 3) * 5, spill, 3);
   return o;
 }
@@ -338,14 +338,14 @@ function callout(lx, ly, label, x, y, op, anchor = 'middle', from, ring = 0) {
 }
 const LUMEN = [[180, 292], [180, 346], [372, 346]];
 
-const REC = t => 1 - E(t, 35.6, 36.4);                  // everything returns to the intact state before the loop
-const flow = t => 1 - .85 * E(t, 27, 31) * REC(t);
-const brk = t => E(t, 24.4, 25.0) * REC(t);
-const loose = t => E(t, 25.4, 26.4) * REC(t);
-const ficOn = t => E(t, 10.3, 10.6) * (1 - E(t, 35.6, 36.4));   // leaves at the end: the BSEP part has no FIC1
-const slotOn = t => (1 - E(t, 9.9, 10.3)) + E(t, 35.6, 36.4);     // lipids make way for FIC1, and return
-const bsepB = t => 1 - E(t, 35.6, 36.4);             // leaves at the end: the BSEP part delivers it again
-const slotB = t => E(t, 35.6, 36.4);                 // …and lipids take its place
+const REC = t => 1 - E(t, 27.6, 28.4);                  // everything returns to the intact state before the loop
+const flow = t => 1 - .85 * E(t, 19, 23) * REC(t);
+const brk = t => E(t, 16.4, 17) * REC(t);
+const loose = t => E(t, 17.4, 18.4) * REC(t);
+const ficOn = t => E(t, 10.3, 10.6) * (1 - E(t, 27.6, 28.4));   // leaves at the end: the BSEP part has no FIC1
+const slotOn = t => (1 - E(t, 9.9, 10.3)) + E(t, 27.6, 28.4);     // lipids make way for FIC1, and return
+const bsepB = t => 1 - E(t, 27.6, 28.4);             // leaves at the end: the BSEP part delivers it again
+const slotB = t => E(t, 27.6, 28.4);                 // …and lipids take its place
 const NX = 250, NY = 74;
 
 // lipid on the arc: outer leaflet has tails pointing out of the lumen, inner leaflet tails point toward it
@@ -400,18 +400,18 @@ function stage(t) {
   const L2 = loose(t), b2 = brk(t);
   ANG.forEach((a, i) => {
     let oc = C.sm;
-    if (i % 3 === 1) oc = mix(C.sm, C.pc, E(t, 25.4 + i * .05, 26.2 + i * .05) * REC(t));
+    if (i % 3 === 1) oc = mix(C.sm, C.pc, E(t, 17.4 + i * .05, 18.2 + i * .05) * REC(t));
     const j = L2 * 1.8 * Math.sin(t * 5 + i * 1.7);
     o += ALIP(RO - j, a + L2 * .8 * Math.sin(t * 4.1 + i * 2.3), oc, 1, true) + ALIP(RI, a, C.pc, 1, false);
   });
   CHA.forEach((a, k) => {
     const pk = PULL.indexOf(a);
-    if (pk >= 0 && t > 27.0 + pk * .5 && t < 36.4) return;
+    if (pk >= 0 && t > 19.0 + pk * .5 && t < 28.4) return;
     o += ACHOL(103, a, 1 - .35 * L2);
   });
   o += slotLipids(SLOT_F, slotOn(t)) + slotLipids(SLOT_B, slotB(t));
   // proteins
-  const bc = mix(C.accent, C.gap, E(t, 29.4, 30.0) * REC(t));
+  const bc = mix(C.accent, C.gap, E(t, 21.4, 22) * REC(t));
   BA_.forEach(a => o += protein(a, 'bsep', bc, bsepB(t)));
   const fo = ficOn(t), fc = mix(C.accent, C.gap, b2);
   FA.forEach(a => o += protein(a, 'fic1', fc, fo, b2));
@@ -427,7 +427,7 @@ function stage(t) {
   }
   // cholangiocytes
   { const p = 'M20,364 H340 Q348,364 348,372 V384 Q348,392 340,392 H20 Q12,392 12,384 V372 Q12,364 20,364Z'; o += `<path d="${p}" fill="${C.cholF}"/>` + memb(p); }
-  const cf = mix(C.accent, C.gap, E(t, 33.0, 33.6) * REC(t));
+  const cf = mix(C.accent, C.gap, E(t, 25, 25.6) * REC(t));
   o += `<rect x="173" y="355" width="14" height="18" rx="7" fill="${cf}"/>` + tx(180, 386, 'CFTR', { size: 8.5, anchor: 'middle', weight: 700, fill: cf, d: true });
   // bile flow: lumen → duct
   const f = flow(t);
@@ -466,29 +466,24 @@ function p1(t) {
 /* ============ Phase 2 · flippase at work, BSEP pumps (11.5–24) ============ */
 function p2(t) {
   let o = '';
-  { const [x, y] = P(RO, near(ANG, 260)); o += callout(174, 280, 'sphingomyelin', x, y, E(t, 12.0, 12.4) * (1 - E(t, 15.0, 15.4)), 'end', [158, 269], 5.5); }
-  { const [x, y] = P(103, near(CHA, 290)); o += callout(186, 280, 'cholesterol', x, y, E(t, 12.6, 13.0) * (1 - E(t, 15.0, 15.4)), 'start', [212, 269], 6); }
+  { const [x, y] = P(RO, near(ANG, 260)); o += callout(174, 280, 'sphingomyelin', x, y, E(t, 11.0, 11.4) * (1 - E(t, 13.4, 13.8)), 'end', [158, 269], 5.5); }
+  { const [x, y] = P(103, near(CHA, 290)); o += callout(186, 280, 'cholesterol', x, y, E(t, 11.4, 11.8) * (1 - E(t, 13.4, 13.8)), 'start', [212, 269], 6); }
   // flips: a phosphatidylserine sitting in the outer leaflet beside FIC1 is carried straight into the inner leaflet
   const flipPos = (t, s, a0) => {
     const q1 = E(t, s, s + .5), q2 = E(t, s + .5, s + 1.2), q3 = E(t, s + 1.2, s + 1.8);
     return { a: q3 > 0 ? a0 + 14 * q3 : a0 + 14 * (1 - q1), r: L(RO, RI, q2), q2 };   // in through FIC1, then along the inner leaflet
   };
-  for (let k = 0; k < 3; k++) {
-    const s = 15.4 + k * 2.4;
-    const op = (k === 0 ? E(t, 13.0, 13.3) : E(t, s - .4, s)) * (1 - E(t, s + (k === 0 ? 4.2 : 1.6), s + (k === 0 ? 4.6 : 2.0)));
-    if (op <= 0) continue;
-    const { a, r, q2 } = flipPos(t, s, FA[0]), [x, y] = P(r, a);
-    o += SLIP(x, y, C.pc, op, a + L(-90, 90, q2));
-  }
+  { const s = 13.4, op = E(t, 11.8, 12.1) * (1 - E(t, 16.2, 16.6));   // one flip is enough
+    if (op > 0) { const { a, r, q2 } = flipPos(t, s, FA[0]), [x, y] = P(r, a); o += SLIP(x, y, C.pc, op, a + L(-90, 90, q2)); } }
   { // the callout follows that first phosphatidylserine all the way in
-    const { a, r } = flipPos(t, 15.4, FA[0]), [x, y] = P(r, a);
-    o += callout(128, 196, 'phosphatidylserine', x, y, E(t, 13.4, 13.8) * (1 - E(t, 19.6, 20.0)), 'middle', [128, 201], 5.5);
+    const { a, r } = flipPos(t, 13.4, FA[0]), [x, y] = P(r, a);
+    o += callout(128, 196, 'phosphatidylserine', x, y, E(t, 12.0, 12.4) * (1 - E(t, 15.8, 16.2)), 'middle', [128, 201], 5.5);
   }
   // uptake from blood through NTCP (same stream as in the BSEP part)
-  o += ntcpStream(t, 11.8, 28.6);
+  o += ntcpStream(t, 10.8, 20.6);
   // BSEP pumps bile acids into the lumen
-  for (let k = 0; k < 8; k++) {
-    const s = 14.0 + k * 1.15, p = E(t, s, s + .8), q = E(t, s + .8, s + 1.3);
+  for (let k = 0; k < 3; k++) {
+    const s = 12.0 + k * 1.15, p = E(t, s, s + .8), q = E(t, s + .8, s + 1.3);
     const op = E(t, s - .3, s) * (1 - E(t, s + 1.2, s + 1.4));
     BA_.forEach((a, side) => {
       const off = (side ? 6 : -6) * ((k % 3) - 1);
@@ -503,33 +498,33 @@ function p2(t) {
 /* ============ Phase 3 · FIC1 lost: the membrane fails (24–36.5) ============ */
 function p3(t) {
   let o = '';
-  const end = 1 - E(t, 35.6, 36.2);
+  const end = 1 - E(t, 27.6, 28.2);
   // bile acids pull cholesterol out of the outer leaflet into the lumen
   PULL.forEach((a, k) => {
-    const s = 27.0 + k * .5; if (t < s - .4) return;
+    const s = 19.0 + k * .5; if (t < s - .4) return;
     const p = E(t, s, s + .9), d = E(t, s + 1.0, s + 3.0);
     const [x0, y0] = P(103, a), [x1, y1] = P(72, a);
     const x = L(x0, x1, p), y = L(y0, y1, p) + 50 * d;
-    const op = E(t, s - .4, s) * (1 - E(t, 31.0, 31.8)) * end;
+    const op = E(t, s - .4, s) * (1 - E(t, 23, 23.8)) * end;
     o += G(op, `<g transform="translate(${r2(x)},${r2(y)}) rotate(${r2(a - 90)})"><rect x="-1.5" y="-4.5" width="3" height="9" rx="1.4" fill="${C.cst}"/></g>`) + BA(x + 5, y - 3, op, 3);
   });
   // BSEP present but failing: a bile acid stalls and falls back
   BA_.forEach(a => {
-    const p = E(t, 29.8, 30.8), q = E(t, 30.9, 31.7);
+    const p = E(t, 21.8, 22.8), q = E(t, 22.9, 23.7);
     const r = q > 0 ? L(RI + 4, 150, q) : L(162, RI + 4, p), [x, y] = P(r, a);
-    o += BA(x, y, E(t, 29.5, 29.8) * (1 - E(t, 33, 33.5)));
+    o += BA(x, y, E(t, 21.5, 21.8) * (1 - E(t, 25, 25.5)));
   });
   // bile acids back up in the cell, then spill into blood
   // NTCP keeps importing; now every bile acid stays, spread through the whole cell
   SPOTS.forEach((sp, i) => {
-    const s = 29.8 + i * .09; if (t < s - .2) return;
+    const s = 21.8 + i * .06; if (t < s - .2) return;
     const [x, y] = NTCP_SRC(t, s, sp);
     o += BA(x, y, E(t, s - .2, s) * end, 3);
   });
-  const sp = E(t, 32.2, 32.8) * end;
+  const sp = E(t, 24.2, 24.8) * end;
   for (let i = 0; i < 9; i++) o += BA(((i * 41 + 20 + t * 11) % 380) - 10, 53 + (i % 3) * 5, sp, 3);
   // duct: CFTR (proposed down-regulation)
-  o += G(E(t, 33.2, 33.6) * end, tx(196, 386, '↓ (proposed)', { size: 8, anchor: 'start', fill: C.ink2, italic: true }));
+  o += G(E(t, 25.2, 25.6) * end, tx(196, 386, '↓ (proposed)', { size: 8, anchor: 'start', fill: C.ink2, italic: true }));
   return o;
 }
 
@@ -538,8 +533,8 @@ return { stage, p1, p2, p3 };
 
 function draw(t) {
   t = clamp(t, 0, T - 1e-6);
-  // Two stories on one fixed stage: BSEP (0–20 s, internal 6 → 26), then FIC1 (20–50.5 s, internal 6 → 36.5).
-  const part = t < 20 ? PART_BSEP : PART_FIC1, u = (t < 20 ? t : t - 20) + 6;
+  // Two stories on one fixed stage: BSEP (0–16.6 s, internal 6 → 22.6), then FIC1 (16.6–39 s, internal 6 → 28.4).
+  const part = t < 16.6 ? PART_BSEP : PART_FIC1, u = (t < 16.6 ? t : t - 16.6) + 6;
   document.getElementById('s').innerHTML = `<rect width="360" height="360" fill="${C.bg}"/><g transform="translate(0,-40)">` + part.stage(u) + part.p1(u) + part.p2(u) + part.p3(u) + `</g>`;
 }
 function setTheme(name) { C = THEMES[name]; document.body.classList.toggle('dark', name === 'dark'); }
