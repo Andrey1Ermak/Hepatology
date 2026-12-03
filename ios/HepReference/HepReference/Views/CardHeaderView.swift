@@ -10,13 +10,32 @@ struct CardHeaderView: View {
     let card: Card
     @Environment(Registry.self) private var registry: Registry?
 
+    /// Sources named before "+N more"; the rest open on tap (D-2026-12-03-1).
+    static let sourceLimit = 3
+
+    @State private var showsAllSources = false
+
     private var guidelines: [Guideline] { registry?.guidelines ?? [] }
 
-    /// "NASPGHAN/ESPGHAN 2017 · AAP 2022 · Checked 10/2026" — freshness
-    /// stays visible (§3.2) on the same line as the sources it dates.
-    private var sourceText: String? {
-        let parts = [card.sourceLine(in: guidelines), card.checkedLabel(in: guidelines)].compactMap { $0 }
-        return parts.isEmpty ? nil : parts.joined(separator: " · ")
+    /// "NASPGHAN/ESPGHAN 2017 · AAP 2022 · EASL 2024 +5 more · Checked 10/2026"
+    /// — freshness stays visible (§3.2) on the same line as the sources it
+    /// dates, collapsed or not. `checkedLabel` needs a resolved source, so
+    /// it never appears without a summary.
+    private var sourceLine: (text: Text, spoken: String, hidden: Int)? {
+        guard let summary = card.sourceSummary(in: guidelines, limit: showsAllSources ? nil : Self.sourceLimit)
+        else { return nil }
+        let checked = card.checkedLabel(in: guidelines)
+        var text = Text(summary.shown)
+        var spoken = summary.shown.replacingOccurrences(of: " · ", with: ", ")
+        if summary.hidden > 0 {
+            text = text + Text(" +\(summary.hidden) more").foregroundStyle(Color.hepBlue)
+            spoken += ", and \(summary.hidden) more source\(summary.hidden == 1 ? "" : "s")"
+        }
+        if let checked {
+            text = text + Text(" · \(checked)")
+            spoken += ". \(checked)"
+        }
+        return (text, spoken, summary.hidden)
     }
 
     var body: some View {
@@ -26,15 +45,40 @@ struct CardHeaderView: View {
                 .hepTitleStyle()
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
-            if let sourceText {
-                Text(sourceText)
-                    .font(.hepSubtitle)
-                    .foregroundStyle(Color.hepMuted)
+            if let sourceLine {
+                sourceLineView(sourceLine.text, spoken: sourceLine.spoken, collapsed: sourceLine.hidden > 0)
             }
             metaRow
         }
         .padding(.vertical, Spacing.s)
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    /// A collapsed line is a button that opens the full list in place;
+    /// once open it stays open for this visit to the card. The whole row,
+    /// at least 44 pt tall, is the tap target.
+    @ViewBuilder
+    private func sourceLineView(_ text: Text, spoken: String, collapsed: Bool) -> some View {
+        let styled = text
+            .font(.hepSubtitle)
+            .foregroundStyle(Color.hepMuted)
+            .multilineTextAlignment(.leading)
+            .fixedSize(horizontal: false, vertical: true)
+        if collapsed {
+            Button {
+                withAnimation(.easeInOut(duration: 0.2)) { showsAllSources = true }
+            } label: {
+                styled
+                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(spoken)
+            .accessibilityHint("Shows all sources")
+            .accessibilityAddTraits(.isButton)
+        } else {
+            styled.accessibilityLabel(spoken)
+        }
     }
 
     /// Age chips (pale info tint) then the status badge. Draft shows too:

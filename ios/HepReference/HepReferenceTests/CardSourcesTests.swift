@@ -26,6 +26,32 @@ final class CardSourcesTests: XCTestCase {
         XCTAssertNil(card(code: "  ", guidelines: nil).sourceLine(in: registry))
     }
 
+    func testSourceSummaryCutsAfterTheLimitAndCountsDistinctLabels() throws {
+        let many = registry + [
+            Guideline(id: "easl", title: "", society: "EASL", year: 2024, citation: "", url: nil, checked: "2026-11", supersedes: nil),
+            Guideline(id: "bsg", title: "", society: "BSG", year: 2018, citation: "", url: nil, checked: "2026-11", supersedes: nil),
+        ]
+        let c = card(guidelines: ["aap_2022", "nc_2017", "nc_2017_b", "easl", "bsg"])
+        let cut = try XCTUnwrap(c.sourceSummary(in: many, limit: 2))
+        XCTAssertEqual(cut.shown, "AAP 2022 · NASPGHAN/ESPGHAN 2017")
+        XCTAssertEqual(cut.hidden, 2, "the duplicate NASPGHAN/ESPGHAN 2017 is not counted")
+        let full = try XCTUnwrap(c.sourceSummary(in: many, limit: nil))
+        XCTAssertEqual(full.shown, "AAP 2022 · NASPGHAN/ESPGHAN 2017 · EASL 2024 · BSG 2018")
+        XCTAssertEqual(full.hidden, 0)
+        XCTAssertEqual(c.sourceLine(in: many), full.shown)
+    }
+
+    func testSourceSummaryKeepsShortListsAndTheCodeFallbackWhole() throws {
+        let fits = try XCTUnwrap(card(guidelines: ["aap_2022", "nc_2017"]).sourceSummary(in: registry, limit: 2))
+        XCTAssertEqual(fits.hidden, 0)
+        let fallback = try XCTUnwrap(card(code: "A · B · C · D", guidelines: nil).sourceSummary(in: registry, limit: 1))
+        XCTAssertEqual(fallback.shown, "A · B · C · D")
+        XCTAssertEqual(fallback.hidden, 0)
+        let zero = try XCTUnwrap(card(guidelines: ["aap_2022", "nc_2017"]).sourceSummary(in: registry, limit: 0))
+        XCTAssertEqual(zero.shown, "AAP 2022", "a limit below 1 still names one source")
+        XCTAssertEqual(zero.hidden, 1)
+    }
+
     func testCheckedIsTheOldestSourceMonth() {
         XCTAssertEqual(card(guidelines: ["nc_2017", "aap_2022", "nc_2017_b"]).checkedLabel(in: registry), "Checked 09/2026")
     }

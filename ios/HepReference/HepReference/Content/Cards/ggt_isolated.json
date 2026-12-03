@@ -32,7 +32,12 @@
     "espghan_2025_psc_ibd",
     "berhane_2025_ggt_ibd",
     "easl_2024_genetic_cholestasis",
-    "colantonio_2012_caliper"
+    "aasld_2025_masld_peds",
+    "espghan_2026_masld",
+    "colantonio_2012_caliper",
+    "deneau_2018_ggt_psc",
+    "cepelak_1998_aed",
+    "hadzagic_2017_aed"
   ],
   "plan": [
     {

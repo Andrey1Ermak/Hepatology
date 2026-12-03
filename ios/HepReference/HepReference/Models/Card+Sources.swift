@@ -14,9 +14,20 @@ extension Card {
     /// back to the hand-written `code` while a card cites no registered
     /// guideline (e.g. About).
     func sourceLine(in guidelines: [Guideline]) -> String? {
-        let resolved = sources(in: guidelines)
-        guard !resolved.isEmpty else { return subtitle }
-        return resolved.map { "\($0.society) \($0.year)" }.uniquedInOrder().joined(separator: " · ")
+        sourceSummary(in: guidelines, limit: nil)?.shown
+    }
+
+    /// The header's source line cut to its first `limit` distinct labels,
+    /// with the number left out ("+N more" in the header, tap to expand).
+    /// Cards on genetics or biopsy cite 10+ sources; the full run would push
+    /// the first block below the fold (D-2026-12-03-1). `limit` nil or a
+    /// list that fits → everything, `hidden` 0. The `code` fallback is never cut.
+    func sourceSummary(in guidelines: [Guideline], limit: Int?) -> (shown: String, hidden: Int)? {
+        let labels = sources(in: guidelines).map { "\($0.society) \($0.year)" }.uniquedInOrder()
+        guard !labels.isEmpty else { return subtitle.map { ($0, 0) } }
+        guard let limit, labels.count > max(limit, 1) else { return (labels.joined(separator: " · "), 0) }
+        let kept = max(limit, 1)
+        return (labels.prefix(kept).joined(separator: " · "), labels.count - kept)
     }
 
     /// "Checked 10/2026" — the *oldest* `checked` month among the card's

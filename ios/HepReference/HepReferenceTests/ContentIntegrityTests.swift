@@ -207,6 +207,19 @@ final class ContentIntegrityTests: XCTestCase {
         }
     }
 
+    /// D-2026-12-03-1: collapsed, the header names at most
+    /// `CardHeaderView.sourceLimit` sources, and the long lists really collapse.
+    func testHeaderSourceLineCollapsesOnRealContent() throws {
+        let guidelines = try registry("guidelines", as: [Guideline].self)
+        for card in try allCards() {
+            guard let s = card.sourceSummary(in: guidelines, limit: CardHeaderView.sourceLimit), s.hidden > 0 else { continue }
+            XCTAssertEqual(s.shown.components(separatedBy: " · ").count, CardHeaderView.sourceLimit, "\(card.id): collapsed header source count")
+        }
+        let genetics = try XCTUnwrap(try allCards().first { $0.id == "ref_genetics" })
+        XCTAssertGreaterThan(try XCTUnwrap(genetics.sourceSummary(in: guidelines, limit: CardHeaderView.sourceLimit)).hidden, 0,
+                             "ref_genetics cites 10+ sources and must collapse")
+    }
+
     func testRegistryLinksResolve() throws {
         let cardIDs = Set(try allCards().map(\.id))
         let guidelines = try registry("guidelines", as: [Guideline].self)
