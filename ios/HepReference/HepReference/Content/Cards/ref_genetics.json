@@ -45,7 +45,10 @@
   "bull_2018_fic1_bsep_surgery",
   "van_wessel_2020_napped",
   "felzen_2023_bsep_compound",
-  "jara_2009_bsep_recurrence"
+  "jara_2009_bsep_recurrence",
+  "togawa_2018_neonatal_djs",
+  "gissen_2004_vps33b",
+  "cullinane_2010_vipar"
  ],
  "plan": [
   {
@@ -75,7 +78,8 @@
    "days": [
     1,
     2,
-    3
+    3,
+    13
    ]
   }
  ],
@@ -238,7 +242,7 @@
    "t": "list",
    "h": "Use GGT to read the panel",
    "items": [
-    "Low or normal GGT: ATP8B1, ABCB11, TJP2, NR1H4, MYO5B, USP53; bile acid synthesis defects.",
+    "Low or normal GGT: ATP8B1, ABCB11, TJP2, NR1H4, MYO5B, USP53, VPS33B and VIPAS39 (ARC; Gissen 2004, Cullinane 2010); bile acid synthesis defects.",
     "A normal ABCB11 gene does not prove BSEP is present: in NR1H4 (FXR) deficiency liver BSEP was undetectable (Gomez-Ospina 2016).",
     "High GGT: JAG1, NOTCH2, ABCB4, CFTR, SERPINA1.",
     "Limiting ATP8B1/ABCB11 sequencing to low peak GGT doubled the yield (18.8% to 35.1%) and missed no case (Wang 2016; one center in China).",
@@ -342,7 +346,7 @@
     {
      "t": "ABCC2, both copies",
      "sub": [
-      "Neonatal Dubin–Johnson syndrome: high conjugated bilirubin, near-normal transaminases; no surgery."
+      "Neonatal Dubin–Johnson syndrome: high conjugated bilirubin, near-normal transaminases. It can mimic biliary atresia: pale stools and raised GGT or bile acids in some (Togawa 2018). Skip the cholangiogram only if the gene explains the whole picture; pale stools → cholangiogram on the atresia timetable anyway (expert opinion)."
      ]
     },
     {

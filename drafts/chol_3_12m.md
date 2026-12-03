@@ -297,3 +297,6 @@ Card not built yet (trigger: lesson 05-14). Inbox is filled by daily lesson sync
 
 ### 05-11 · PFIC XI: Bile acid synthesis disorders (synced 2026-12-01)
 - Late-presenting 3β-HSD deficiency: chronic hepatitis, rickets, vitamin K bleeding, malabsorption beyond infancy → urine bile acids at any age (lesson slide 8). CYP7B1 — severe infantile cholestasis/liver failure. Normal-GGT + low serum bile acids + no itch triad → urine MS before UDCA. Details → chol_low_ggt Inbox 05-11.
+
+### 05-13 · PFIC XIII: Dubin–Johnson, Rotor and the rare — normal-GGT cholestasis in the adolescent, ARC (synced 2026-12-03)
+- **Low-GGT infant beyond 3 months:** panel must include VPS33B/VIPAS39 (attenuated ARC without contractures — Qiu 2019) and USP53; DJ in infancy is cholestatic and settles slowly (direct bilirubin 7.4 → 1.0 mg/dL over 4 y; Kim 2020 — TODO(verify)). Detail → Inbox chol_low_ggt (05-13).

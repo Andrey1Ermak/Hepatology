@@ -99,6 +99,13 @@
 - **Genotype ≠ phenotype:** missense UGT1A1 variants do not reliably predict type I vs II; phenobarbital response is the functional readout. Homozygous c.115C>G p.(His39Asp): mild bilirubin, yet 7 of 14 had severe fibrosis or cirrhosis (Junge, Children 2023;10:1431 — VERIFIED full text).
 - **Pharmacogenetics:** reduced UGT1A1 (incl. Gilbert *28/*28) → irinotecan toxicity, atazanavir jaundice (already published on unconj_bili).
 
+### 05-13 · PFIC XIII: Dubin–Johnson, Rotor and the rare — normal-GGT cholestasis in the adolescent, ARC (synced 2026-12-03)
+- **Panel for normal-GGT conjugated jaundice (slide 16; lesson synthesis of EASL 2024 + CMA):** must contain ABCC2, SLCO1B1, SLCO1B3, ATP8B1, ABCB11, TJP2, USP53, MYO5B, NR1H4, VPS33B, VIPAS39 and bile acid synthesis genes. **Published 2026-12-03:** VPS33B and VIPAS39 added to the low/normal-GGT gene line (Gissen 2004, Cullinane 2010 — abstracts verified); ABCC2 line conditioned — neonatal DJ can mimic atresia (Togawa 2018), pale stools → cholangiogram anyway (D-2026-12-03-2). Attenuated ARC (Qiu 2019) — TODO(verify), at chol_low_ggt build.
+- **Short-read blind spot:** the Japanese founder SLCO1B3 LINE-1 insertion (6.5 kb, allele frequency ~0.054 — lesson cites Kagawa, Hepatology 2017;65:1065–8; reviewer suspects the frequency is from an earlier Kagawa paper (Hum Mutat 2015) — TODO(verify) the reference) is missed by many short-read pipelines → candidate for the "negative panel" list next to CNV.
+- **Rotor is digenic:** complete loss of both OATP1B1 and OATP1B3 (van de Steeg 2012); one gene alone does not cause it → a single SLCO1B1 or SLCO1B3 finding is not a diagnosis.
+- **DJ/Rotor genetics first-line, biopsy not routine, no treatment** (CMA consensus, Zheng JCTH 2026 — 99.1% agreement = consensus grade, not evidence grade). Coproporphyrin isomers only for ambiguous genetics.
+- **Yield:** exome diagnostic in 5/19 (26%) adults with idiopathic liver disease (lesson slide 16, source not named — TODO(verify) before publishing).
+
 ## Build notes (day 24, 2026-11-09)
 - Sources read: lessons 01-11, 02-12 (+ Inbox 02-14, 03-02, 04-01, 04-02); EASL 2024 full text (general recommendations: NGS early in infants/children; Sanger discouraged except ABCB4 in small-duct PSC; WGS if WES negative; reanalyse ≥ every 3 years; counselling before testing; incidental findings agreed in advance; VUS upgrade via family testing, in vitro data; ALGS biopsy useful with a VUS).
 - 20 primary citations checked against Europe PMC/Crossref abstracts (13 confirmed, 5 partly, 2 not in abstract) — see D-2026-11-09-2.

@@ -48,3 +48,6 @@
 
 ### 05-12 · PFIC XII: Unconjugated hyperbilirubinemias (synced 2026-12-02)
 - **Unconjugated jaundice that will not settle:** a well term infant still > 15 mg/dL at 2 weeks needs fractionation and a plan, not "prolonged breast-milk jaundice" (lesson slides 8, 21 — expert opinion; published card already fractionates at 2 weeks). Low direct + no hemolysis + normal ALT/GGT → UGT1A1 sequencing in parallel with hemolysis screen and thyroid; record baseline before any phenobarbital → route to unconj_bili.
+
+### 05-13 · PFIC XIII: Dubin–Johnson, Rotor and the rare — normal-GGT cholestasis in the adolescent, ARC (synced 2026-12-03)
+- **Conjugated fraction with normal bile acids, no itch, normal enzymes** in an older child or teen = likely transport disorder (DJ/Rotor), not cholestasis — confirm by genes (a synthesis defect can look the same) — out of neonatal scope, but the fractionation step should not stop at "conjugated → cholestasis" beyond infancy. Neonates with DJ are cholestatic (→ chol_0_3m pathway as usual). Lesson 05-13 slides 3, 8.
