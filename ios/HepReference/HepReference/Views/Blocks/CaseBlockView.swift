@@ -6,6 +6,7 @@ import SwiftUI
 /// fellow commits to an answer first. Reveals live in view state and reset
 /// when the card is left. Cases come from `Registry/cases.json`.
 struct CaseBlockView: View {
+    @Environment(\.numbersAnatomySections) private var numbersSections
     let block: CaseBlock
     /// Injected by previews and the design sample; nil reads the app's registry.
     var cases: [ClinicalCase]?
@@ -18,12 +19,14 @@ struct CaseBlockView: View {
 
     private var items: [ClinicalCase] { block.clinicalCases(in: cases ?? registry?.cases ?? []) }
 
+    private var title: String { block.h ?? "Test yourself" }
+
     var body: some View {
         let items = items
         // Unreachable in shipped content (the integrity gate requires every
         // case_id to resolve), but never render an empty section.
         if !items.isEmpty {
-            CollapsibleSection(title: block.h ?? "Test yourself", startsExpanded: startsExpanded) {
+            CollapsibleSection(title: title, number: numbersSections ? CardAnatomy.numeral(for: title) : nil, startsExpanded: startsExpanded) {
                 VStack(alignment: .leading, spacing: Spacing.m) {
                     ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
                         if index > 0 {

@@ -37,7 +37,12 @@ struct BlockView: View {
             }
         case .pathway(let b):
             if let pathway = Pathway.load(pathId: b.pathId) {
-                PathwayBlockView(pathway: pathway)
+                // The tree's sections are cards of their own, so the heading
+                // ("Algorithm", §3.3 III) sits above them, not inside one.
+                VStack(alignment: .leading, spacing: Spacing.s) {
+                    BlockHeading(text: b.h)
+                    PathwayBlockView(pathway: pathway)
+                }
             } else {
                 PlaceholderBlockView(kind: "Pathway", label: b.pathId)
             }

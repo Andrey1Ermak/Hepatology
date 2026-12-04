@@ -24,6 +24,7 @@ struct CardDetailView: View {
             .onAppear { applyLaunchArguments(proxy) }
         }
         .environment(session)
+        .environment(\.numbersAnatomySections, card.cat != .ref)
         .background(Color.hepBackground.ignoresSafeArea())
         // Replaces the system nav bar's plain-font title entirely: the
         // card's own styled `CardHeaderView` now sits in a `safeAreaInset`

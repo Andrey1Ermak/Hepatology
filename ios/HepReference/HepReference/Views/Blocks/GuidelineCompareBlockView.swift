@@ -6,6 +6,7 @@ import SwiftUI
 /// document's position under its society and year from `guidelines.json`,
 /// then the clinical note. Full citations sit under a thin rule.
 struct GuidelineCompareBlockView: View {
+    @Environment(\.numbersAnatomySections) private var numbersSections
     let block: GuidelineCompareBlock
     /// Injected by previews and the design sample; nil reads the app's registry.
     var guidelines: [Guideline]?
@@ -20,8 +21,10 @@ struct GuidelineCompareBlockView: View {
         Dictionary(registryGuidelines.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
     }
 
+    private var title: String { block.h ?? "Guidelines" }
+
     var body: some View {
-        CollapsibleSection(title: block.h ?? "Guidelines", startsExpanded: startsExpanded) {
+        CollapsibleSection(title: title, number: numbersSections ? CardAnatomy.numeral(for: title) : nil, startsExpanded: startsExpanded) {
             VStack(alignment: .leading, spacing: Spacing.m) {
                 VStack(spacing: 0) {
                     ForEach(Array(block.rows.enumerated()), id: \.offset) { index, row in

@@ -108,6 +108,21 @@ final class DesignSystemTests: XCTestCase {
         XCTAssertNil(RomanNumeral.string(40))
     }
 
+    /// §3.3/§12.3: the nine anatomy headings carry I–IX by section, not by
+    /// position on the card; any other heading stays unnumbered.
+    func testCardAnatomyNumerals() {
+        XCTAssertEqual(CardAnatomy.numeral(for: "Red flags"), "I")
+        XCTAssertEqual(CardAnatomy.numeral(for: "Age"), "II")
+        XCTAssertEqual(CardAnatomy.numeral(for: "First contact"), "IV")
+        XCTAssertEqual(CardAnatomy.numeral(for: "don't miss"), "V")
+        XCTAssertEqual(CardAnatomy.numeral(for: "Pearls & pitfalls"), "VII")
+        XCTAssertEqual(CardAnatomy.numeral(for: "Guidelines"), "VIII")
+        XCTAssertEqual(CardAnatomy.numeral(for: "Test yourself"), "IX")
+        XCTAssertNil(CardAnatomy.numeral(for: nil))
+        XCTAssertNil(CardAnatomy.numeral(for: "Which child, which test"))
+        XCTAssertEqual(CardAnatomy.sections.count, 9)
+    }
+
     /// Every home tile's icon exists on the deployment target.
     func testEveryCategorySymbolResolves() {
         for category in CardCategory.allCases {

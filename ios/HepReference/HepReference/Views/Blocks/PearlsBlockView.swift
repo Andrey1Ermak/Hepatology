@@ -5,14 +5,17 @@ import SwiftUI
 /// tile for a pearl, an amber warning tile for a pitfall. Glyphs sit on a
 /// solid fill so they keep contrast in both themes.
 struct PearlsBlockView: View {
+    @Environment(\.numbersAnatomySections) private var numbersSections
     let block: PearlsBlock
     /// Open on appear — the DEBUG design sample only.
     var startsExpanded = false
     /// Side of the kind marker; scales with Dynamic Type like its glyph.
     @ScaledMetric(relativeTo: .caption2) private var tile: CGFloat = 22
 
+    private var title: String { block.h ?? "Pearls & pitfalls" }
+
     var body: some View {
-        CollapsibleSection(title: block.h ?? "Pearls & pitfalls", startsExpanded: startsExpanded) {
+        CollapsibleSection(title: title, number: numbersSections ? CardAnatomy.numeral(for: title) : nil, startsExpanded: startsExpanded) {
             VStack(alignment: .leading, spacing: Spacing.s) {
                 ForEach(Array(block.items.enumerated()), id: \.offset) { _, item in
                     row(item)

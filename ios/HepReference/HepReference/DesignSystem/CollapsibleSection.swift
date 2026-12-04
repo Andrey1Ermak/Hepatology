@@ -13,6 +13,9 @@ struct CollapsibleSection<Content: View>: View {
     /// Top stripe color — navy (a neutral block) unless the caller passes
     /// the tier of what's inside.
     var stripe: Color = Color.hepNavy
+    /// Anatomy section numeral (CLAUDE.md §12.3), e.g. "VII" — passed only by
+    /// card-level blocks; pathway sections leave it `nil`.
+    var number: String? = nil
     @State private var isExpanded: Bool
     @ViewBuilder var content: () -> Content
 
@@ -23,12 +26,14 @@ struct CollapsibleSection<Content: View>: View {
         title: String,
         background: Color = Color.hepSurface,
         stripe: Color = Color.hepNavy,
+        number: String? = nil,
         startsExpanded: Bool = false,
         @ViewBuilder content: @escaping () -> Content
     ) {
         self.title = title
         self.background = background
         self.stripe = stripe
+        self.number = number
         self._isExpanded = State(initialValue: startsExpanded)
         self.content = content
     }
@@ -57,7 +62,11 @@ struct CollapsibleSection<Content: View>: View {
         Button {
             withAnimation(.easeInOut(duration: 0.2)) { isExpanded.toggle() }
         } label: {
-            HStack {
+            HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
+                if let number {
+                    SectionNumberBadge(text: number)
+                        .accessibilityHidden(true)
+                }
                 Text(title)
                     .font(.hepSectionHeading)
                     .foregroundStyle(Color.hepInk)

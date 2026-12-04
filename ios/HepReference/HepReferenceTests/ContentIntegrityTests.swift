@@ -63,6 +63,48 @@ final class ContentIntegrityTests: XCTestCase {
 
     // MARK: Card metadata (§5.1)
 
+    /// §3.3/§12.3: on an algorithm card each anatomy section carries its
+    /// exact title on the right block type, so it gets its I–IX numeral — a
+    /// typo such as "Red Flags " or "Dont miss" would silently drop it.
+    func testAlgorithmCardAnatomyHeadingsAreSectionTitles() throws {
+        // heading → block types allowed to carry it
+        let expected: [String: Set<String>] = [
+            "Red flags": ["note", "chip_screen"], "Age": ["age_switch"], "Algorithm": ["pathway"],
+            "First contact": ["workup"], "Don't miss": ["list"], "Why": ["text"],
+            "Pearls & pitfalls": ["pearls"], "Guidelines": ["guideline_compare"], "Test yourself": ["case"],
+        ]
+        let required = ["Red flags", "First contact", "Don't miss", "Why", "Pearls & pitfalls", "Guidelines", "Test yourself"]
+        for card in try allCards() where card.cat != .ref {
+            var found: Set<String> = []
+            for block in card.blocks {
+                let typed: (type: String, h: String?)
+                switch block {
+                case .note(let b): typed = ("note", b.h)
+                case .list(let b): typed = ("list", b.h)
+                case .text(let b): typed = ("text", b.h)
+                case .pathway(let b): typed = ("pathway", b.h)
+                case .ageSwitch(let b): typed = ("age_switch", b.h)
+                case .workup(let b): typed = ("workup", b.h)
+                case .pearls(let b): typed = ("pearls", b.h)
+                case .guidelineCompare(let b): typed = ("guideline_compare", b.h)
+                case .cases(let b): typed = ("case", b.h)
+                default: continue
+                }
+                guard let h = typed.h else { continue }
+                if let title = CardAnatomy.sections.first(where: { $0.caseInsensitiveCompare(h.trimmingCharacters(in: .whitespaces)) == .orderedSame }) {
+                    XCTAssertEqual(h, title, "\(card.id): heading \"\(h)\" should read exactly \"\(title)\"")
+                    XCTAssertTrue(expected[title]?.contains(typed.type) ?? false,
+                                  "\(card.id): \"\(title)\" on a \(typed.type) block")
+                    found.insert(title)
+                }
+            }
+            for title in required where !found.contains(title) {
+                XCTFail("\(card.id): no \"\(title)\" section (§3.3)")
+            }
+            XCTAssertFalse(found.isDisjoint(with: ["Age", "Algorithm"]), "\(card.id): neither Age nor Algorithm section")
+        }
+    }
+
     /// Legacy `done`/`reviewed` booleans were replaced by `status`; a card
     /// still carrying them would decode silently and lose its badge.
     func testNoCardUsesLegacyStatusKeys() throws {

@@ -112,6 +112,12 @@ struct DesignSampleView: View {
     }()
 
     var body: some View {
+        sample
+            // Shows the §3.3 numerals, as on an algorithm card.
+            .environment(\.numbersAnatomySections, true)
+    }
+
+    private var sample: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.l) {
                 // Every home tile, including categories that have no
