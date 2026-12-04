@@ -1766,5 +1766,13 @@
    "citation": "Cullinane AR et al. Nat Genet 2010;42:303-312",
    "url": "https://doi.org/10.1038/ng.538",
    "checked": "2026-12",
+   "supersedes": null},
+  {"id": "gardin_2026_aibd",
+   "title": "Post-transplant alloimmune liver disease in bile salt export pump deficiency: a multicenter study",
+   "society": "Study",
+   "year": 2026,
+   "citation": "Gardin A et al. JHEP Rep 2026;8:101969",
+   "url": "https://doi.org/10.1016/j.jhepr.2026.101969",
+   "checked": "2026-12",
    "supersedes": null}
 ]

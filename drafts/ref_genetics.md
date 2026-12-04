@@ -131,3 +131,8 @@
 
 ### 05-09 · PFIC IX: Surgery in PFIC (synced 2026-11-29)
 - **Genotype before any diversion (slides 16, 20):** BSEP3 and one common + one truncating allele gain little from surgery (Felzen 2023: after diversion NLS at 10 y 27% BSEP1/3, 92% BSEP1/1, 14% BSEP3/3 — abstract; the published line gives NLS at age 10, consistent); published low-GGT line corrected 2026-11-29: "no surgery" → "no Kasai" (diversion is surgery); NAPPED FIC1: number of truncating variants does not predict outcome (van Wessel 2021 — already published) → no change needed. Supports "phase alleles before surgery" at build of chol_low_ggt.
+
+### 05-14 · Block 5 synthesis (synced 2026-12-04)
+- **First clinic letter (slide 19):** gene, phase (parents tested), variant class and NAPPED group (BSEP1–3); re-analyze old negative panels (EASL 2024: at least every 3 years — already published). → candidate line in "When the gene changes the plan" at the next ref_genetics touch (→ publish; not a safety change).
+- **Cascade testing (slide 19):** parents and siblings; adult carriers (ABCB4, ABCB11) → ICP and LPAC risk, handover to adult care (→ publish with chol_older).
+- **DGVS S3 2026 (AWMF 021-027bl; Z Gastroenterol 2026;64:795–851):** early NGS in suspected childhood genetic cholestasis; biopsy mostly unnecessary — ALIGNED with the published card; add to `guidelines` of ref_genetics when cited (guideline watch 2026-12-07).

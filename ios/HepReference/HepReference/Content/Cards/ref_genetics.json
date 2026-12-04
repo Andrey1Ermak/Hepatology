@@ -48,8 +48,9 @@
   "jara_2009_bsep_recurrence",
   "togawa_2018_neonatal_djs",
   "gissen_2004_vps33b",
-  "cullinane_2010_vipar"
- ],
+  "cullinane_2010_vipar",
+  "gardin_2026_aibd"
+],
  "plan": [
   {
    "block": 1,
@@ -367,7 +368,7 @@
       "Severe bile salt export pump (BSEP) deficiency: median native liver survival 3.5 years and hepatocellular carcinoma (HCC) in 34% by age 15, vs 20.4 years and 4% with at least one p.E297G or p.D482G variant (BSEP1; van Wessel 2020). That BSEP1 group mixed two mild variants with one mild plus one truncating; only two mild variants carry the good outlook (next line).",
       "One p.E297G or p.D482G variant plus one truncating variant behaves like two truncating variants: native liver survival at age 10 21%, vs 75% with two p.E297G or p.D482G variants and 23% with two truncating; poor response to diversion, and an IBAT inhibitor is unlikely to help (Felzen 2023). EASL 2024: may need the same approach as two truncating variants.",
       "EASL 2024: ultrasound and alpha-fetoprotein (AFP) from diagnosis, every 3 months with two truncating variants (every 3–6 months with missense variants, even after a good response to diversion); no surgical biliary diversion; consider early transplant.",
-      "After transplant in a child with no native BSEP, the donor pump can trigger alloantibodies that recreate the disease: new itch and low-GGT cholestasis without rejection or biliary complication → anti-BSEP antibodies in plasma, or anti-canalicular IgG on liver immunofluorescence; first intensify immunosuppression, then consider rituximab with plasmapheresis (EASL 2024; Jara 2009)."
+      "After transplant in a child with no native BSEP, the donor pump can trigger alloantibodies that recreate the disease: new itch and low-GGT cholestasis without rejection or biliary complication → anti-BSEP antibodies in plasma, or anti-canalicular IgG on liver immunofluorescence; first intensify immunosuppression, then consider rituximab with plasmapheresis (EASL 2024; Jara 2009). Two truncating variants are the main risk factor: screen these recipients for anti-BSEP antibodies after transplant; antibody disease affected 10 of 35 recipients transplanted for severe BSEP deficiency, at a median of 5 years (Gardin 2026)."
      ]
     },
     {

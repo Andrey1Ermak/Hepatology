@@ -77,7 +77,7 @@
     {"day": 11, "topic": "Bile-acid synthesis and peroxisomal disorders", "cards": [], "lesson": "2026-12-01"},
     {"day": 12, "topic": "Unconjugated hyperbilirubinemias", "cards": ["unconj_bili"], "lesson": "2026-12-02"},
     {"day": 13, "topic": "Dubin–Johnson, Rotor and rarities", "cards": ["ref_genetics"], "lesson": "2026-12-03"},
-    {"day": 14, "topic": "Synthesis and self-test", "cards": []}
+    {"day": 14, "topic": "Synthesis and self-test", "cards": [], "lesson": "2026-12-04"}
   ]},
   {"block": 6, "title": "Alpha-1 antitrypsin deficiency", "start": "2026-12-07", "days": [
     {"day": 1, "topic": "SERPINA1 biology", "cards": []},
