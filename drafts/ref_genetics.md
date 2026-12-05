@@ -106,6 +106,10 @@
 - **DJ/Rotor genetics first-line, biopsy not routine, no treatment** (CMA consensus, Zheng JCTH 2026 — 99.1% agreement = consensus grade, not evidence grade). Coproporphyrin isomers only for ambiguous genetics.
 - **Yield:** exome diagnostic in 5/19 (26%) adults with idiopathic liver disease (lesson slide 16, source not named — TODO(verify) before publishing).
 
+### 06-01 · AATD I: SERPINA1 biology (synced 2026-12-05)
+- A1AT note: add that phenotyping misses Mmalton/Siiyama and null alleles; genotype (targeted S/Z PCR checked against the level, sequence if discordant) is definitive (Fromme 2025). → publish at card 28 build, TODO(verify) against EASL 2024.
+- Pi*MZ is a modifier, not a "pure carrier": counts with MASLD, alcohol, CF (UK Biobank, Fromme 2025).
+
 ## Build notes (day 24, 2026-11-09)
 - Sources read: lessons 01-11, 02-12 (+ Inbox 02-14, 03-02, 04-01, 04-02); EASL 2024 full text (general recommendations: NGS early in infants/children; Sanger discouraged except ABCB4 in small-duct PSC; WGS if WES negative; reanalyse ≥ every 3 years; counselling before testing; incidental findings agreed in advance; VUS upgrade via family testing, in vitro data; ALGS biopsy useful with a VUS).
 - 20 primary citations checked against Europe PMC/Crossref abstracts (13 confirmed, 5 partly, 2 not in abstract) — see D-2026-11-09-2.

@@ -413,3 +413,7 @@ Mostly Learn layer for this card (ages neo/infant): the long-term picture behind
 
 ### 05-13 · PFIC XIII: Dubin–Johnson, Rotor and the rare — normal-GGT cholestasis in the adolescent, ARC (synced 2026-12-03)
 - **Neonatal Dubin–Johnson mimics biliary atresia (slide 8):** cholestatic in the neonate — raised GGT or bile acids, all neonates cholestatic, raised GGT or bile acids, with or without acholic stools (Togawa 2018 — abstract verified); pale stools in 2/6 Korean infants, median GGT 149 (33–209) (Kim 2020 — TODO(verify)); higher total bilirubin, lower ALT, lower direct:total ratio than idiopathic cholestasis (Fu, Pediatr Res 2022;91:1571–8 — TODO(verify)). Pigment absent in most neonatal biopsies → MRP2 stain or ABCC2. **Never delays the atresia pathway: pale stools → atresia work-up the same day** (published rule). → pearl at chol_0_3m synthesis.
+
+### 06-01 · AATD I: SERPINA1 biology (synced 2026-12-05)
+- A1AT level in the febrile/septic infant can be falsely normal (acute-phase reactant) → Pi type/genotype, not the level, closes the question. Already covered in ref_genetics ("repeat with CRP"); consider one line in workup at next synthesis.
+- An early biopsy (< 12 weeks) reported "no storage disease" does not exclude PiZZ.

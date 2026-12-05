@@ -39,6 +39,10 @@ Reference card C (task: day 22). Inbox is filled by daily lesson sync (§3.4).
 - **Do not biopsy for suspected Dubin–Johnson or Rotor:** sequence first (CMA consensus, Zheng JCTH 2026); reserve biopsy for discordant or progressive disease. Neonatal DJ: pigment in only 3/8 biopsies, MRP2 staining absent in all 8 (Togawa 2018 — TODO(verify)) → if biopsied, ask for MRP2 immunostaining (candidate line for "what to ask the pathologist").
 - **ARC / attenuated ARC (VPS33B, VIPAS39):** platelet dysfunction with a normal count — already published; add that attenuated VPS33B disease can look like isolated PFIC without contractures (Qiu 2019 — TODO(verify)), so a low-GGT child with "gene unknown" needs the panel checked before the needle.
 
+### 06-01 · AATD I: SERPINA1 biology (synced 2026-12-05)
+- Wording "Phenotype decides" (A1AT pearl and "When biopsy helps"): lesson and Fromme 2025 say **genotype** is definitive — phenotyping (IEF) misses Mmalton and null alleles. → publish at card 28 build: "Pi type or genotype decides; sequence SERPINA1 if the level and the Pi type or S/Z genotype disagree". TODO(verify) against EASL 2024.
+- Globules found with a reported MM phenotype → sequence SERPINA1 (polymerising rare variant).
+
 ## Build notes (day 22, 2026-11-07)
 - Card built from lessons 01-04, 01-05, 01-06 (slides + chapters) and the 03-03 Inbox above; JSON is the source of truth (`Content/Cards/ref_biopsy.json`).
 - **Not published:** the "1.7% complication rate" from the 03-03 Inbox (attributed by the lesson to Fawaz 2017; source not confirmed) — replaced by the primary pediatric series (Matos 2012, Westheim 2012, Cohen 1992, Short 2013).

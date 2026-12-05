@@ -80,7 +80,7 @@
     {"day": 14, "topic": "Synthesis and self-test", "cards": [], "lesson": "2026-12-04"}
   ]},
   {"block": 6, "title": "Alpha-1 antitrypsin deficiency", "start": "2026-12-07", "days": [
-    {"day": 1, "topic": "SERPINA1 biology", "cards": []},
+    {"day": 1, "topic": "SERPINA1 biology", "cards": [], "lesson": "2026-12-05"},
     {"day": 2, "topic": "Phenotypes and genotypes", "cards": []},
     {"day": 3, "topic": "Neonatal cholestasis in PiZZ", "cards": []},
     {"day": 4, "topic": "Histology", "cards": []},
