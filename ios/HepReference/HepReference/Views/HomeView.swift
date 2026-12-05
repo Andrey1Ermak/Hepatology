@@ -36,8 +36,13 @@ struct HomeView: View {
                 VStack(alignment: .leading, spacing: Spacing.l) {
                     masthead
                     if let history {
-                        CardShortcutRow(title: "Favorites", symbol: "star.fill", cards: library.cards(ids: history.favorites))
-                        CardShortcutRow(title: "Recent", symbol: "clock", cards: library.cards(ids: history.recents))
+                        // Both rows hidden for now (`FeatureFlags`); the data is kept.
+                        if FeatureFlags.showsFavorites {
+                            CardShortcutRow(title: "Favorites", symbol: "star.fill", cards: library.cards(ids: history.favorites))
+                        }
+                        if FeatureFlags.showsRecents {
+                            CardShortcutRow(title: "Recent", symbol: "clock", cards: library.cards(ids: history.recents))
+                        }
                     }
                     if !sections.problems.isEmpty {
                         // One column at accessibility sizes, so no category name is cut.

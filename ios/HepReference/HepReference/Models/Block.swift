@@ -358,3 +358,41 @@ struct CaseBlock: Decodable {
         caseIds.compactMap { id in cases.first { $0.id == id } }
     }
 }
+
+extension Block {
+    /// The heading the block shows: its `h`, or the fixed title a Learn
+    /// section falls back to when `h` is absent (keep in step with the
+    /// `title` of PearlsBlockView, GuidelineCompareBlockView, CaseBlockView).
+    var displayHeading: String? {
+        switch self {
+        case .note(let b): b.h
+        case .list(let b): b.h
+        case .dose(let b): b.h
+        case .branch(let b): b.h
+        case .kv(let b): b.h
+        case .table(let b): b.h
+        case .text(let b): b.h
+        // Calculator blocks draw their `label`, never `h`, so `h` there
+        // is no visible heading and must not take a section number.
+        case .chipScreen, .scoreCalc, .numericCalc: nil
+        case .pathway(let b): b.h
+        case .ageSwitch(let b): b.h
+        case .workup(let b): b.h
+        case .labNorms(let b): b.h
+        case .pearls(let b): b.h ?? "Pearls & pitfalls"
+        case .guidelineCompare(let b): b.h ?? "Guidelines"
+        case .cases(let b): b.h ?? "Test yourself"
+        }
+    }
+
+    /// False for a block type the interface hides for now
+    /// (`FeatureFlags`, F-2026-12-04-4). Its JSON is still decoded and
+    /// checked by the integrity tests; only the rendering is skipped.
+    var isShown: Bool {
+        switch self {
+        case .guidelineCompare: FeatureFlags.showsGuidelineCompare
+        case .cases: FeatureFlags.showsCases
+        default: true
+        }
+    }
+}

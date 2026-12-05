@@ -13,18 +13,25 @@ struct CardDetailView: View {
         ScrollViewReader { proxy in
             ScrollView {
                 VStack(alignment: .leading, spacing: Spacing.l) {
+                    // Hidden block types (`FeatureFlags`) are skipped; the
+                    // id stays the block's index in the JSON.
                     ForEach(Array(card.blocks.enumerated()), id: \.offset) { index, block in
-                        BlockView(block: block)
-                            .id(index)
+                        if block.isShown {
+                            BlockView(block: block)
+                                .id(index)
+                        }
                     }
-                    CardLinksView(card: card)
+                    if FeatureFlags.showsCardLinks {
+                        CardLinksView(card: card)
+                    }
                 }
                 .padding(Spacing.l)
             }
             .onAppear { applyLaunchArguments(proxy) }
         }
         .environment(session)
-        .environment(\.numbersAnatomySections, card.cat != .ref)
+        // Gapless I, II, III… over the sections this card shows.
+        .environment(\.anatomyNumbering, AnatomyNumbering(card: card))
         .background(Color.hepBackground.ignoresSafeArea())
         // Replaces the system nav bar's plain-font title entirely: the
         // card's own styled `CardHeaderView` now sits in a `safeAreaInset`
@@ -60,7 +67,7 @@ struct CardDetailView: View {
         if let age = value("-hepAge").flatMap(AgeBand.init(rawValue:)) {
             session.age = age
         }
-        if let index = value("-hepScrollToBlock").flatMap(Int.init), card.blocks.indices.contains(index) {
+        if let index = value("-hepScrollToBlock").flatMap(Int.init), card.blocks.indices.contains(index), card.blocks[index].isShown {
             DispatchQueue.main.async { proxy.scrollTo(index, anchor: .top) }
         }
         #endif
@@ -73,8 +80,10 @@ struct CardDetailView: View {
             HStack(alignment: .top, spacing: 0) {
                 HeaderBackButton()
                 CardHeaderView(card: card)
-                FavoriteButton(cardID: card.id)
-                    .padding(.trailing, Spacing.s)
+                if FeatureFlags.showsFavorites {
+                    FavoriteButton(cardID: card.id)
+                        .padding(.trailing, Spacing.s)
+                }
             }
             DoubleRule()
                 .padding(.horizontal, Spacing.l)

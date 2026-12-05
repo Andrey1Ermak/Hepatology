@@ -13,43 +13,67 @@ enum RomanNumeral {
 }
 
 /// The nine anatomy sections of an algorithm card (CLAUDE.md §3.3), numbered
-/// I–IX like the sections of a lesson deck (§12.3). The number belongs to the
-/// section, not to its position on a given card: a card without an Age switch
-/// still shows "III" on its Algorithm, so the same section always carries the
-/// same numeral across cards. An age-switch card has no separate Algorithm
-/// heading (its trees sit under "Age"), so it reads I, II, IV… — the tree
-/// is part of section II there (D-2026-12-04-2).
+/// like the sections of a lesson deck (§12.3).
 enum CardAnatomy {
     static let sections = [
         "Red flags", "Age", "Algorithm", "First contact", "Don't miss",
         "Why", "Pearls & pitfalls", "Guidelines", "Test yourself",
     ]
 
-    /// Numeral for a block heading that names an anatomy section exactly
-    /// (case-insensitive); `nil` for any other heading, including no heading —
-    /// reference cards and sub-headings stay unnumbered.
-    static func numeral(for heading: String?) -> String? {
-        guard let heading = heading?.trimmingCharacters(in: .whitespaces),
-              let index = sections.firstIndex(where: {
-                  $0.caseInsensitiveCompare(heading) == .orderedSame
-              })
-        else { return nil }
-        return RomanNumeral.string(index + 1)
+    /// The canonical section title a heading names exactly
+    /// (case-insensitive); `nil` for any other heading, including no heading.
+    static func section(named heading: String?) -> String? {
+        guard let heading = heading?.trimmingCharacters(in: .whitespaces) else { return nil }
+        return sections.first { $0.caseInsensitiveCompare(heading) == .orderedSame }
     }
 }
 
-private struct NumbersAnatomySectionsKey: EnvironmentKey {
-    static let defaultValue = false
+/// Which numeral each anatomy section carries on one card. Numbers run
+/// I, II, III… over the sections the card actually shows, in display order,
+/// with no gaps: a card without an Age switch, or with Guidelines hidden,
+/// simply has fewer numbers (F-2026-12-04-6, D-2026-12-05-2). The empty
+/// numbering — reference cards, any view outside a card — numbers nothing.
+struct AnatomyNumbering: Equatable {
+    /// Canonical section title → numeral.
+    private(set) var numerals: [String: String] = [:]
+
+    init() {}
+
+    /// Numbers the anatomy sections among `headings`, in order; other
+    /// headings (and repeats of a section already numbered) are skipped.
+    init(headings: [String?]) {
+        for heading in headings {
+            guard let section = CardAnatomy.section(named: heading), numerals[section] == nil,
+                  let numeral = RomanNumeral.string(numerals.count + 1)
+            else { continue }
+            numerals[section] = numeral
+        }
+    }
+
+    /// The numbering of a card as shown: algorithm cards only, hidden
+    /// blocks skipped (`Block.isShown`).
+    init(card: Card) {
+        guard card.cat != .ref else { self.init(); return }
+        self.init(headings: card.blocks.filter(\.isShown).map(\.displayHeading))
+    }
+
+    /// The numeral for a heading that names a numbered section; `nil` otherwise.
+    func numeral(for heading: String?) -> String? {
+        CardAnatomy.section(named: heading).flatMap { numerals[$0] }
+    }
+}
+
+private struct AnatomyNumberingKey: EnvironmentKey {
+    static let defaultValue = AnatomyNumbering()
 }
 
 extension EnvironmentValues {
-    /// True inside an algorithm card (CardDetailView, any category but
-    /// Reference): only there do the §3.3 headings carry I–IX. Reference
-    /// cards reuse headings like "Guidelines" freely, and a lone "VIII" on a
-    /// reference card would number nothing.
-    var numbersAnatomySections: Bool {
-        get { self[NumbersAnatomySectionsKey.self] }
-        set { self[NumbersAnatomySectionsKey.self] = newValue }
+    /// Set by CardDetailView for the card on screen: only an algorithm
+    /// card's §3.3 headings carry numerals. Reference cards reuse headings
+    /// like "Guidelines" freely, and a lone numeral there would number nothing.
+    var anatomyNumbering: AnatomyNumbering {
+        get { self[AnatomyNumberingKey.self] }
+        set { self[AnatomyNumberingKey.self] = newValue }
     }
 }
 

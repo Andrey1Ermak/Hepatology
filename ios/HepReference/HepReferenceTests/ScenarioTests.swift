@@ -14,7 +14,8 @@ import XCTest
 /// fellow sees only that `age_switch` branch, so `.card`, `.calc` and
 /// `.outcome` must come from that branch's pathway (`.card` may also open
 /// a reference card from the Links footer, `.calc` a calculator block on
-/// the card itself).
+/// the card itself). While the Links footer is hidden
+/// (`FeatureFlags.showsCardLinks`, D-2026-12-05-1) only pathway links count.
 struct Scenario {
     enum Step: Equatable {
         /// Open a card linked from the current one (pathway `link_card_id`,
@@ -51,7 +52,8 @@ struct Scenario {
     /// report its consequences.
     func violations(
         cardsByID: [String: Card], homeCardIDs: Set<String>, links: LinkIndex,
-        pathway: (String) -> Pathway? = { _ in nil }
+        pathway: (String) -> Pathway? = { _ in nil },
+        showsLinksFooter: Bool = FeatureFlags.showsCardLinks
     ) -> [String] {
         guard homeCardIDs.contains(start), cardsByID[start] != nil else {
             return ["\(name): start '\(start)' is not on the home screen"]
@@ -67,8 +69,14 @@ struct Scenario {
             let location = "\(name), step \(i + 1) on '\(current)'"
             switch step {
             case .card(let id):
-                // The Links footer (refs) stays visible whatever age is chosen.
-                let tappable = branch.map { $0.cardLinks + here.refs } ?? (here.next + here.refs)
+                // The Links footer (refs) stays visible whatever age is
+                // chosen — but only while it is shown at all
+                // (`FeatureFlags.showsCardLinks`); hidden, only the
+                // pathway steps in view can be tapped.
+                let footer = showsLinksFooter ? here.refs : []
+                let tappable = showsLinksFooter
+                    ? (branch.map { $0.cardLinks + footer } ?? (here.next + footer))
+                    : inView.flatMap(\.cardLinks)
                 guard tappable.contains(id), cardsByID[id] != nil else {
                     return ["\(location): no link to card '\(id)'"]
                 }
@@ -82,7 +90,9 @@ struct Scenario {
                     default: nil
                     }
                 } ?? []
-                let pathCalcs = branch.map(\.calcLinks) ?? here.calcs.map(\.id)
+                let pathCalcs = showsLinksFooter
+                    ? (branch.map(\.calcLinks) ?? here.calcs.map(\.id))
+                    : inView.flatMap(\.calcLinks)
                 guard pathCalcs.contains(id) || blockCalcs.contains(id) else {
                     return ["\(location): no calculator '\(id)'"]
                 }
@@ -195,7 +205,18 @@ final class ScenarioTests: XCTestCase {
         let scenario = Scenario(name: "ok", start: "a", steps: [
             .card("b"), .back, .calc("c_kasai_clock"), .calc("c_inline"), .card("ref_x"),
         ])
-        XCTAssertEqual(scenario.violations(cardsByID: f.cards, homeCardIDs: ["a", "b"], links: f.links), [])
+        XCTAssertEqual(scenario.violations(cardsByID: f.cards, homeCardIDs: ["a", "b"], links: f.links, showsLinksFooter: true), [])
+    }
+
+    /// With the Links footer hidden, `related` and reference links stop
+    /// counting: only what a pathway in view links to can be tapped.
+    func testWalkerIgnoresTheHiddenLinksFooter() throws {
+        let f = try fixture()
+        XCTAssertEqual(
+            Scenario(name: "s", start: "b", steps: [.card("a")])
+                .violations(cardsByID: f.cards, homeCardIDs: ["b"], links: f.links, showsLinksFooter: false),
+            ["s, step 1 on 'b': no link to card 'a'"]
+        )
     }
 
     func testWalkerReportsTheFirstBrokenStep() throws {
@@ -203,20 +224,20 @@ final class ScenarioTests: XCTestCase {
         let home: Set<String> = ["a", "island"]
         XCTAssertEqual(
             Scenario(name: "s", start: "a", steps: [.card("island"), .card("b")])
-                .violations(cardsByID: f.cards, homeCardIDs: home, links: f.links),
+                .violations(cardsByID: f.cards, homeCardIDs: home, links: f.links, showsLinksFooter: true),
             ["s, step 1 on 'a': no link to card 'island'"]
         )
         XCTAssertEqual(
-            Scenario(name: "s", start: "b", steps: []).violations(cardsByID: f.cards, homeCardIDs: home, links: f.links),
+            Scenario(name: "s", start: "b", steps: []).violations(cardsByID: f.cards, homeCardIDs: home, links: f.links, showsLinksFooter: true),
             ["s: start 'b' is not on the home screen"]
         )
         XCTAssertEqual(
             Scenario(name: "s", start: "a", steps: [.card("b"), .calc("c_kasai_clock")])
-                .violations(cardsByID: f.cards, homeCardIDs: home, links: f.links),
+                .violations(cardsByID: f.cards, homeCardIDs: home, links: f.links, showsLinksFooter: true),
             ["s, step 2 on 'b': no calculator 'c_kasai_clock'"]
         )
         XCTAssertEqual(
-            Scenario(name: "s", start: "a", steps: [.back]).violations(cardsByID: f.cards, homeCardIDs: home, links: f.links),
+            Scenario(name: "s", start: "a", steps: [.back]).violations(cardsByID: f.cards, homeCardIDs: home, links: f.links, showsLinksFooter: true),
             ["s, step 1 on 'a': nothing to go back to"]
         )
     }

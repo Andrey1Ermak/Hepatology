@@ -108,19 +108,46 @@ final class DesignSystemTests: XCTestCase {
         XCTAssertNil(RomanNumeral.string(40))
     }
 
-    /// §3.3/§12.3: the nine anatomy headings carry I–IX by section, not by
-    /// position on the card; any other heading stays unnumbered.
-    func testCardAnatomyNumerals() {
-        XCTAssertEqual(CardAnatomy.numeral(for: "Red flags"), "I")
-        XCTAssertEqual(CardAnatomy.numeral(for: "Age"), "II")
-        XCTAssertEqual(CardAnatomy.numeral(for: "First contact"), "IV")
-        XCTAssertEqual(CardAnatomy.numeral(for: "don't miss"), "V")
-        XCTAssertEqual(CardAnatomy.numeral(for: "Pearls & pitfalls"), "VII")
-        XCTAssertEqual(CardAnatomy.numeral(for: "Guidelines"), "VIII")
-        XCTAssertEqual(CardAnatomy.numeral(for: "Test yourself"), "IX")
-        XCTAssertNil(CardAnatomy.numeral(for: nil))
-        XCTAssertNil(CardAnatomy.numeral(for: "Which child, which test"))
+    /// F-2026-12-04-6: numerals run I, II, III… over the sections a card
+    /// shows, with no gap for a missing section; any other heading, and a
+    /// repeat of a numbered section, stays unnumbered.
+    func testAnatomyNumberingIsGapless() {
+        let numbering = AnatomyNumbering(headings: ["Red flags", "Which child", nil, "Algorithm", "first contact", "Algorithm", "Why"])
+        XCTAssertEqual(numbering.numeral(for: "Red flags"), "I")
+        XCTAssertEqual(numbering.numeral(for: "Algorithm"), "II")
+        XCTAssertEqual(numbering.numeral(for: "First contact"), "III")
+        XCTAssertEqual(numbering.numeral(for: "why"), "IV")
+        XCTAssertNil(numbering.numeral(for: "Age"))
+        XCTAssertNil(numbering.numeral(for: "Which child"))
+        XCTAssertNil(numbering.numeral(for: nil))
+        XCTAssertEqual(numbering.numerals.count, 4)
+        XCTAssertTrue(AnatomyNumbering().numerals.isEmpty)
+        XCTAssertEqual(AnatomyNumbering(headings: CardAnatomy.sections).numeral(for: "Test yourself"), "IX")
         XCTAssertEqual(CardAnatomy.sections.count, 9)
+    }
+
+    /// D-2026-12-05-1: while Guidelines and Test yourself are hidden, their
+    /// blocks are not shown and take no number; a card with all nine
+    /// sections then stops at VII.
+    func testHiddenSectionsTakeNoNumber() throws {
+        let json = """
+        {"id": "x", "title": "X", "code": "", "cat": "labs", "acu": "rt", "tags": [], "blocks": [
+          {"t": "note", "k": "crit", "h": "Red flags", "text": "a"},
+          {"t": "age_switch", "h": "Age", "options": []},
+          {"t": "pathway", "h": "Algorithm", "path_id": "p"},
+          {"t": "workup", "h": "First contact", "groups": []},
+          {"t": "list", "h": "Don't miss", "items": []},
+          {"t": "text", "h": "Why", "text": "b"},
+          {"t": "pearls", "items": []},
+          {"t": "guideline_compare", "rows": []},
+          {"t": "case", "case_ids": []}]}
+        """
+        let card = try JSONDecoder().decode(Card.self, from: Data(json.utf8))
+        let numbering = AnatomyNumbering(card: card)
+        XCTAssertEqual(numbering.numeral(for: "Pearls & pitfalls"), "VII")
+        XCTAssertEqual(numbering.numeral(for: "Guidelines"), FeatureFlags.showsGuidelineCompare ? "VIII" : nil)
+        XCTAssertEqual(card.blocks.filter(\.isShown).count,
+                       7 + (FeatureFlags.showsGuidelineCompare ? 1 : 0) + (FeatureFlags.showsCases ? 1 : 0))
     }
 
     /// Every home tile's icon exists on the deployment target.

@@ -114,7 +114,7 @@ struct DesignSampleView: View {
     var body: some View {
         sample
             // Shows the §3.3 numerals, as on an algorithm card.
-            .environment(\.numbersAnatomySections, true)
+            .environment(\.anatomyNumbering, AnatomyNumbering(headings: CardAnatomy.sections))
     }
 
     private var sample: some View {

@@ -267,7 +267,7 @@
         },
         {
           "t": "out",
-          "cond": "Early loss of baby teeth with the root intact, rickets, poor growth, craniosynostosis",
+          "cond": "Early loss of baby teeth (usually by age 4) with the root intact, rickets, poor growth, craniosynostosis",
           "pill": {
             "kind": "dc",
             "text": "Hypophosphatasia: PLP (vitamin B6), ALPL gene — endocrinology or metabolic bone"

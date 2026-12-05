@@ -69,7 +69,7 @@ final class ContentIntegrityTests: XCTestCase {
     func testAlgorithmCardAnatomyHeadingsAreSectionTitles() throws {
         // heading → block types allowed to carry it
         let expected: [String: Set<String>] = [
-            "Red flags": ["note", "chip_screen"], "Age": ["age_switch"], "Algorithm": ["pathway"],
+            "Red flags": ["note"], "Age": ["age_switch"], "Algorithm": ["pathway"],
             "First contact": ["workup"], "Don't miss": ["list"], "Why": ["text"],
             "Pearls & pitfalls": ["pearls"], "Guidelines": ["guideline_compare"], "Test yourself": ["case"],
         ]
@@ -102,6 +102,31 @@ final class ContentIntegrityTests: XCTestCase {
                 XCTFail("\(card.id): no \"\(title)\" section (§3.3)")
             }
             XCTAssertFalse(found.isDisjoint(with: ["Age", "Algorithm"]), "\(card.id): neither Age nor Algorithm section")
+        }
+    }
+
+    /// F-2026-12-04-6: on every algorithm card the sections actually shown
+    /// read I, II, III… in display order — no gap for a missing or hidden
+    /// section, no section shown twice, no anatomy heading left unnumbered.
+    func testEveryCardNumbersItsShownSectionsWithoutGaps() throws {
+        for card in try allCards() where card.cat != .ref {
+            let numbering = AnatomyNumbering(card: card)
+            let shown = card.blocks.filter(\.isShown).map(\.displayHeading)
+                .compactMap { CardAnatomy.section(named: $0) }
+            XCTAssertEqual(Set(shown).count, shown.count, "\(card.id): a section is shown twice")
+            let numerals = shown.map { numbering.numeral(for: $0) }
+            let expected = (0..<shown.count).map { RomanNumeral.string($0 + 1) }
+            XCTAssertEqual(numerals, expected, "\(card.id): section numbers are not I, II, III… without gaps")
+            XCTAssertFalse(shown.isEmpty, "\(card.id): no numbered section")
+            // Independent of the numbering code: shown sections follow the
+            // §3.3 order, so numeral I always lands on the first section.
+            let order = shown.compactMap { CardAnatomy.sections.firstIndex(of: $0) }
+            XCTAssertEqual(order, order.sorted(), "\(card.id): sections out of §3.3 order")
+            XCTAssertEqual(numbering.numerals.count, shown.count, "\(card.id): a numbered section is not shown")
+        }
+        // Reference cards are never numbered.
+        for card in try allCards() where card.cat == .ref {
+            XCTAssertTrue(AnatomyNumbering(card: card).numerals.isEmpty, "\(card.id): reference card numbered")
         }
     }
 

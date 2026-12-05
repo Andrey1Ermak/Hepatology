@@ -14,7 +14,7 @@
       "Choose the patient's age first — most hepatology workups branch by age.",
       "Red flags sit at the top of every card: act on them before reading further.",
       "First contact lists the orders for today; Don't miss lists the treatable causes.",
-      "Pearls, Guidelines and Test yourself are collapsed until you open them; Why sits open below the duty sections.",
+      "Pearls & pitfalls are collapsed until you open them; Why sits open below the duty sections.",
       "Every card lists its sources and the date they were last checked."
     ]},
     {"t": "list", "h": "Tabs", "items": [
@@ -26,14 +26,13 @@
       ["Red", "Act now: red flags, PICU or transplant center"],
       ["Amber", "Today: same-day workup or referral"],
       ["Green", "Routine: outpatient follow-up"],
-      ["Navy", "Reference and admission"],
-      ["Guideline verdicts", "ALIGNED green · DIFFERS amber · MATERIAL red (changes management) · GAP gray (no guideline)"]
+      ["Navy", "Reference and admission"]
     ]},
     {"t": "list", "h": "In version 0.1", "items": [
       "Jaundice and cholestasis: neonatal jaundice, cholestasis 0–3 months, preterm and PN cholestasis, unconjugated hyperbilirubinemia.",
       "Abnormal liver tests: elevated transaminases, isolated AST, ALP and GGT, prolonged INR.",
       "Reference: norms, imaging, biopsy, elastography, genetic testing, metabolic workup.",
-      "Calculators show their formula and source; open them from algorithm steps or from Links at the end of a card.",
+      "Calculators show their formula and source; open them from the algorithm steps.",
       "Cards are added as the matching block of the fellowship year is taught."
     ]}
   ]
