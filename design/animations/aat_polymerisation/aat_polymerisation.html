@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Z alpha-1 antitrypsin polymerisation</title>
+<style>
+  html, body { margin: 0; background: #F2F2F7; font-family: "Avenir Next", Avenir, -apple-system, sans-serif; }
+  #wrap { max-width: 360px; margin: 16px auto; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,.08); }
+  svg { display: block; width: 100%; height: auto; }
+  #ctl { max-width: 360px; margin: 0 auto; display: flex; gap: 8px; align-items: center; padding: 0 16px; font-size: 13px; color: #6E6E73; }
+  #ctl input { flex: 1; min-width: 0; }
+  #ctl button { font: inherit; padding: 4px 12px; border-radius: 9px; border: 1px solid #D1D1D6; background: #fff; }
+  body.dark { background: #000; }
+  body.render { background: transparent; }
+  body.render #wrap { margin: 0; border-radius: 0; box-shadow: none; max-width: none; width: 360px; }
+  body.render #ctl { display: none; }
+</style>
+</head>
+<body>
+<div id="wrap"><svg id="s" viewBox="0 0 360 480" xmlns="http://www.w3.org/2000/svg"></svg></div>
+<div id="ctl"><button id="pp">Pause</button><button id="th">Dark</button><input id="sc" type="range" min="0" max="43" step="0.05" value="0"><span id="tm">0.0</span></div>
+<script>
+const T = 43;
+const FD = "'Avenir Next', Avenir, -apple-system, sans-serif";
+const FB = "'Avenir Next', Avenir, -apple-system, sans-serif";
+const clamp = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x;
+const lin = (t, a, b) => clamp((t - a) / (b - a));
+const ease = x => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+const E = (t, a, b) => ease(lin(t, a, b));
+const L = (a, b, p) => a + (b - a) * p;
+const env = (t, a, b, f = .35) => Math.min(E(t, a, a + f), 1 - E(t, b - f, b));
+const r2 = n => Math.round(n * 100) / 100;
+const hx = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const mix = (a, b, p) => { const A = hx(a), B = hx(b); return '#' + A.map((v, i) => Math.round(L(v, B[i], p)).toString(16).padStart(2, '0')).join(''); };
+const I = s => `<tspan font-style="italic">${s}</tspan>`;
+
+function tx(x, y, s, o = {}) {
+  const { size = 12, fill = C.ink, anchor = 'start', weight = 400, op = 1, italic = false, ls = 0, d = false, filter = '' } = o;
+  if (op <= 0.002) return '';
+  return `<text x="${r2(x)}" y="${r2(y)}" font-family="${d ? FD : FB}" font-size="${size}" fill="${fill}" text-anchor="${anchor}" font-weight="${weight}" opacity="${r2(op)}"${italic ? ' font-style="italic"' : ''}${ls ? ` letter-spacing="${ls}"` : ''}${filter ? ` filter="url(#${filter})"` : ''}>${s}</text>`;
+}
+const G = (op, inner, extra = '') => op <= 0.002 ? '' : `<g opacity="${r2(op)}" ${extra}>${inner}</g>`;
+const check = (x, y, s, c, w = 2.5) => `<path d="M${x - s * .5},${y} l${s * .35},${s * .38} l${s * .65},-${s * .8}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const cross = (x, y, s, c, w = 2.5) => { const h = s / 2; return `<path d="M${x - h},${y - h} L${x + h},${y + h} M${x + h},${y - h} L${x - h},${y + h}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`; };
+function arrow(x1, y1, x2, y2, c, w = 2) {
+  const a = Math.atan2(y2 - y1, x2 - x1), h = 7;
+  const p1 = [x2 - h * Math.cos(a - .5), y2 - h * Math.sin(a - .5)], p2 = [x2 - h * Math.cos(a + .5), y2 - h * Math.sin(a + .5)];
+  return `<line x1="${x1}" y1="${y1}" x2="${r2(x2 - 4 * Math.cos(a))}" y2="${r2(y2 - 4 * Math.sin(a))}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/><polygon points="${x2},${y2} ${r2(p1[0])},${r2(p1[1])} ${r2(p2[0])},${r2(p2[1])}" fill="${c}"/>`;
+}
+function flash(x, y, p) {
+  if (p <= 0 || p >= 1) return '';
+  let s = '';
+  for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, ra = 5 + 4 * p, rb = 10 + 6 * p; s += `<line x1="${r2(x + ra * Math.cos(a))}" y1="${r2(y + ra * Math.sin(a))}" x2="${r2(x + rb * Math.cos(a))}" y2="${r2(y + rb * Math.sin(a))}" stroke="#FFCC00" stroke-width="2" stroke-linecap="round"/>`; }
+  return G(Math.sin(Math.PI * p), s);
+}
+function scissors(x, y, open, rot, c) {
+  const a = open * 22;
+  const blade = `<path d="M0,0 C-3.5,-7 -3,-17 0,-24 C3,-17 3.5,-7 0,0Z" fill="${c}"/>`;
+  const half = sgn => `<g transform="rotate(${r2(sgn * a)})">${blade}<line x1="0" y1="0" x2="${sgn * 3.5}" y2="5" stroke="${c}" stroke-width="2.4"/><circle cx="${sgn * 5}" cy="9.5" r="4.6" fill="none" stroke="${c}" stroke-width="2.4"/></g>`;
+  return `<g transform="translate(${r2(x)},${r2(y)}) rotate(${rot})">${half(-1)}${half(1)}<circle r="2" fill="${C.bg}" stroke="${c}" stroke-width="1.4"/></g>`;
+}
+function blob(cx, cy, rx, ry, dent) {
+  const pts = [], N = 180;
+  for (let i = 0; i < N; i++) {
+    const a = i / N * 2 * Math.PI; let x = cx + rx * Math.cos(a), y = cy + ry * Math.sin(a);
+    if (dent && dent.depth) { const s = Math.sin(a) * dent.side; if (s > 0) y -= dent.side * dent.depth * Math.exp(-(((x - dent.x) / dent.w) ** 2)); }
+    pts.push(r2(x) + ',' + r2(y));
+  }
+  return 'M' + pts.join(' L') + 'Z';
+}
+const block = (x, y, w, h, stripe) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="${C.fill2}"/><rect x="${x}" y="${y}" width="${w}" height="10" rx="9" fill="${stripe}"/><rect x="${x}" y="${y + 4}" width="${w}" height="7" fill="${C.fill2}"/>`;
+const memb = p => `<path d="${p}" fill="none" stroke="${C.mem}" stroke-width="6"/><path d="${p}" fill="none" stroke="${C.memIn}" stroke-width="2"/>`;
+function caption(t, list) {
+  let o = '';
+  for (const [a, b, s] of list) {
+    const e = env(t, a, b, .25); if (e <= 0) continue;
+    const lines = s.split('\n');
+    let txt = lines.map((l, i) => tx(180, (lines.length === 1 ? 452 : 443) + i * 18, l, { size: 14, anchor: 'middle', weight: 700, italic: true })).join('');
+    o += G(e, block(12, 420, 336, 50, C.accent) + txt);
+  }
+  return o;
+}
+function pill(cx, y, label, c, op = 1) {
+  const w = label.length * 7 + 16;
+  return G(op, `<rect x="${r2(cx - w / 2)}" y="${y - 12}" width="${r2(w)}" height="17" rx="8.5" fill="${c}"/>` + tx(cx, y + 0.5, label, { size: 10.5, anchor: 'middle', weight: 700, fill: C.onSolid, d: true, ls: .5 }));
+}
+
+// Visual language follows the standard serpin figures (Lomas, Carrell; PDB-101):
+// β-sheet A green, reactive centre loop red, elastase grey; in the polymer each molecule
+// gets its own colour so you can see whose loop sits in whose sheet.
+const THEMES = {
+  light: {
+    bg:'#FFFFFF', ink:'#1A1A1A', ink2:'#555555', sep:'#D4D7DB', fill2:'#F2F2F2', accent:'#1B355E', blue:'#2E5A88', onSolid:'#FFFFFF',
+    nA:'#F3F6FA', nB:'#CBD7E6', nS:'#9DB0C8', panel:'rgba(255,255,255,.55)', hi:'rgba(255,255,255,.7)', shadow:'rgba(27,53,94,.18)',
+    gA:'#8FD3A5', gB:'#2F8A50', gS:'#2F8A50', rcl:'#D0453B', bait:'#F2B233', baitS:'#A87410',
+    eA:'#EEF0F2', eB:'#B7BEC6', eS:'#7F8891',
+    crit:'#B22222', critL:'#F6D2D2', ok:'#1E7A33', okL:'#CDE7CF', glu:'#2E5A88', urg:'#D97A0B',
+    co:['#FBE3DD','#E58B78','#B5453A'], go:['#FBF0CC','#E6BA48','#9C7210'], sk:['#E2EDF9','#7FA9DA','#2E5A88'],
+    hepA:'#FFFBF3', hepB:'#F3E8D3', hepS:'#C9B28A', erA:'#F3DCD2', erS:'#C98F7E', nuc:'#E9E3F3', nucS:'#9A8BBE', chrom:'#B9AED6',
+    bloodA:'#FBE7E8', bloodS:'#C4646C', rbc:'#D9545E', bloodT:'#8F3640', pas:'#C2408F', pasL:'#F5D3E7', prot:'#8A939B', protL:'#D2D6DA',
+    curve:'#1B355E', inset:'#F6F7F9',
+  },
+  dark: {
+    bg:'#121417', ink:'#ECEEF1', ink2:'#A3A8AE', sep:'#3A4048', fill2:'#1E2227', accent:'#9DB7DE', blue:'#8FB0DA', onSolid:'#121417',
+    nA:'#33435A', nB:'#1D2737', nS:'#5F7596', panel:'rgba(255,255,255,.05)', hi:'rgba(255,255,255,.10)', shadow:'rgba(0,0,0,.5)',
+    gA:'#9BE0B0', gB:'#3E9B5F', gS:'#5CB874', rcl:'#EE7468', bait:'#F5C451', baitS:'#F5C451',
+    eA:'#4A5058', eB:'#2A2F36', eS:'#8A939B',
+    crit:'#E06666', critL:'#3A1F21', ok:'#5CB874', okL:'#1C3323', glu:'#8FB0DA', urg:'#F0A04B',
+    co:['#4A2A26','#C0675A','#F2A497'], go:['#46391A','#B98F2E','#F2D277'], sk:['#1F3350','#4F80BA','#A3C7EE'],
+    hepA:'#24211C', hepB:'#1A1815', hepS:'#5E5443', erA:'#3A2723', erS:'#9A6A5D', nuc:'#2A2538', nucS:'#7F70A8', chrom:'#4C4366',
+    bloodA:'#3A2226', bloodS:'#E07A82', rbc:'#C24C56', bloodT:'#F0A3A9', pas:'#E07AB8', pasL:'#3D2133', prot:'#8A939B', protL:'#3A3F46',
+    curve:'#9DB7DE', inset:'#1A1E23',
+  }
+};
+let C = THEMES.light;
+
+function defs() {
+  const rg = (id, a, b) => `<radialGradient id="${id}" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient>`;
+  return `<defs>
+  ${rg('gN', C.nA, C.nB)}${rg('gCo', C.co[0], C.co[1])}${rg('gGo', C.go[0], C.go[1])}${rg('gSk', C.sk[0], C.sk[1])}
+  ${rg('gE', C.eA, C.eB)}${rg('gHep', C.hepA, C.hepB)}${rg('gNuc', C.nuc, C.nucS)}${rg('gPas', C.pasL, C.pas)}${rg('gBait', '#FFE7A3', C.bait)}
+  <linearGradient id="gStr" x1="0" x2="1"><stop offset="0" stop-color="${C.gA}"/><stop offset=".55" stop-color="${C.gB}"/><stop offset="1" stop-color="${C.gB}"/></linearGradient>
+  <linearGradient id="gBlood" x1="0" x2="1"><stop offset="0" stop-color="${C.bloodA}"/><stop offset="1" stop-color="${mix(C.bloodA, C.bloodS, .25)}"/></linearGradient>
+  <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+  <filter id="softS" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5"/></filter>
+  <filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>`;
+}
+
+/* ---------------- molecule (local coords; s = scale) ---------------- */
+const SX = [-42, -21, 21, 42];
+const HINGE = [21, -52], MET0 = [0, -122], QEND = [-30, -54];
+function qb(p0, c, p1, u) { const a = (1 - u) * (1 - u), b = 2 * u * (1 - u), d = u * u; return [a * p0[0] + b * c[0] + d * p1[0], a * p0[1] + b * c[1] + d * p1[1]]; }
+const P = (pts) => 'M' + pts.map(q => r2(q[0]) + ',' + r2(q[1])).join(' L');
+function nLoopLocal(p) { // N-side of the RCL: native arc → inserted as strand s4A of the same molecule
+  const out = [];
+  for (let i = 0; i <= 28; i++) {
+    const u = i / 28, a = qb(HINGE, [36, -116], MET0, u);
+    let b; if (u < .12) { const k = u / .12; b = [L(21, 1, k), L(-52, -46, k)]; } else { const k = (u - .12) / .88; b = [L(1, 0, k), L(-46, 50, k)]; }
+    const sw = Math.sin(Math.PI * p) * 30 * Math.sin(Math.PI * u);
+    out.push([L(a[0], b[0], p) + sw, L(a[1], b[1], p)]);
+  }
+  return out;
+}
+function cLoopLocal(cut) { const o = []; for (let i = 0; i <= 18; i++) { const u = i / 18; const a = qb(MET0, [-36, -116], QEND, u), b = qb([-12, -80], [-26, -72], QEND, u); o.push([L(a[0], b[0], cut), L(a[1], b[1], cut)]); } return o; }
+function strandPath(x, y0, y1, w) { return `M${r2(x - w / 2)},${r2(y1)} L${r2(x - w / 2)},${r2(y0 + 10)} L${r2(x - w / 2 - 3.5)},${r2(y0 + 10)} L${r2(x)},${r2(y0)} L${r2(x + w / 2 + 3.5)},${r2(y0 + 10)} L${r2(x + w / 2)},${r2(y0 + 10)} L${r2(x + w / 2)},${r2(y1)} Z`; }
+const PAL = { n: ['url(#gN)', 'nS'], co: ['url(#gCo)', 'co'], go: ['url(#gGo)', 'go'], sk: ['url(#gSk)', 'sk'] };
+function palStroke(pal) { return pal === 'n' ? C.nS : C[pal][2]; }
+function loopColor(pal) { return pal === 'n' ? C.rcl : C[pal][2]; }
+// o: pal, gap 0..1, ins 0..1 (own loop inserting), cut 0..1, loop 'native'|'self'|'none', slotDash 0..1, jit, breach 0..1
+function mol(cx, cy, s, o = {}) {
+  const { pal = 'n', gap = 0, ins = 0, cut = 0, loop = 'native', slotDash = 0, jit = 0, shadow = 1, baitOp = 1 } = o;
+  const tf = q => [cx + q[0] * s, cy + q[1] * s];
+  const TP = pts => P(pts.map(tf));
+  let out = G(shadow, `<ellipse cx="${r2(cx)}" cy="${r2(cy + 84 * s)}" rx="${r2(50 * s)}" ry="${r2(8 * s)}" fill="${C.shadow}" filter="url(#softS)"/>`);
+  out += `<ellipse cx="${r2(cx)}" cy="${r2(cy)}" rx="${r2(64 * s)}" ry="${r2(82 * s)}" fill="${PAL[pal][0]}" stroke="${palStroke(pal)}" stroke-width="1.3"/>`;
+  out += `<ellipse cx="${r2(cx - 26 * s)}" cy="${r2(cy - 52 * s)}" rx="${r2(16 * s)}" ry="${r2(9 * s)}" fill="${C.hi}" transform="rotate(-30 ${r2(cx - 26 * s)} ${r2(cy - 52 * s)})"/>`;
+  out += `<rect x="${r2(cx - 56 * s)}" y="${r2(cy - 56 * s)}" width="${r2(112 * s)}" height="${r2(112 * s)}" rx="${r2(12 * s)}" fill="${C.panel}"/>`;
+  const sh = 8 * gap;
+  // slot: empty place for s4A
+  const sw = (13 + 2 * sh) * s;
+  if (slotDash > 0) out += G(slotDash, `<rect x="${r2(cx - sw / 2)}" y="${r2(cy - 46 * s)}" width="${r2(sw)}" height="${r2(92 * s)}" rx="${r2(4 * s)}" fill="${gap > .2 ? mix(C.bg, C.crit, .12 * gap) : 'none'}" stroke="${gap > .2 ? C.crit : C.gS}" stroke-width="1.3" stroke-dasharray="3 2.5"/>`);
+  SX.forEach((x, i) => {
+    const dx = (x < 0 ? -sh : sh) + (x > 0 ? jit : 0);
+    out += `<path d="${strandPath(cx + (x + dx) * s, cy - 46 * s, cy + 46 * s, 13 * s)}" fill="url(#gStr)"/>`;
+  });
+  if (loop !== 'none') {
+    const lc = loopColor(pal);
+    const nl = nLoopLocal(loop === 'self' ? ins : 0);
+    const w = L(5.5, 12, E(ins, .82, 1)) * s;
+    if (loop === 'self' && ins > .98) out += `<path d="${strandPath(cx, cy - 46 * s, cy + 46 * s, 13 * s)}" fill="${lc}"/>`;
+    else out += `<path d="${TP(nl)}" fill="none" stroke="${lc}" stroke-width="${r2(w)}" stroke-linecap="round" stroke-linejoin="round"/>`;
+    out += `<path d="${TP(cLoopLocal(cut))}" fill="none" stroke="${lc}" stroke-width="${r2(5.5 * s)}" stroke-linecap="round" opacity="${r2(1 - .35 * cut)}"/>`;
+    const m = tf(nl[nl.length - 1]);
+    if (!(loop === 'self' && ins > .98)) out += G(baitOp, `<circle cx="${r2(m[0])}" cy="${r2(m[1])}" r="${r2(6.5 * s)}" fill="url(#gBait)" stroke="${C.baitS}" stroke-width="1"/>`);
+  }
+  return out;
+}
+function elastase(x, y, r, crush = 0, rot = 90) {
+  // pac-man protease with a mouth; crushed = squashed, cracked, red tinge
+  const m = 30 * (1 - crush) + 6 * crush, ry = r * (1 - .4 * crush), rx = r * (1 + .2 * crush);
+  const a0 = (m) * Math.PI / 180;
+  const path = `M0,0 L${r2(rx * Math.cos(a0))},${r2(-ry * Math.sin(a0))} A${r2(rx)},${r2(ry)} 0 1 0 ${r2(rx * Math.cos(a0))},${r2(ry * Math.sin(a0))} Z`;
+  return `<g transform="translate(${r2(x)},${r2(y)}) rotate(${rot})"><ellipse cx="0" cy="${r2(r + 6)}" rx="${r2(r * .8)}" ry="3" fill="${C.shadow}" filter="url(#softS)" transform="rotate(${-rot})"/>` +
+    `<path d="${path}" fill="${crush > 0 ? mix(C.eA, C.critL, crush) : 'url(#gE)'}" stroke="${mix(C.eS, C.crit, crush)}" stroke-width="1.5"/>` +
+    (crush > .3 ? G(crush, `<path d="M${-r * .5},${-ry * .3} l${r * .25},${ry * .3} l${-r * .1},${ry * .3} l${r * .3},${ry * .2}" fill="none" stroke="${C.crit}" stroke-width="1.4"/>`) : `<circle cx="${r2(-r * .35)}" cy="${r2(-ry * .35)}" r="2" fill="${C.eS}"/>`) + `</g>`;
+}
+const lbl = (x, y, s, c, o = {}) => tx(x, y, s, Object.assign({ size: 11.5, weight: 700, fill: c }, o));
+const lead = (x1, y1, x2, y2, op = 1) => G(op, `<line x1="${r2(x1)}" y1="${r2(y1)}" x2="${r2(x2)}" y2="${r2(y2)}" stroke="${C.ink2}" stroke-width="1"/><circle cx="${r2(x2)}" cy="${r2(y2)}" r="1.8" fill="${C.ink2}"/>`);
+
+/* ---------- energy inset (mousetrap = loaded spring) ---------- */
+function energyY(u) { const g = (c, w) => Math.exp(-(((u - c) / w) ** 2)); return 62 + 8 * g(.2, .07) - 5 * g(.34, .05) + 34 / (1 + Math.exp(-(u - .55) / .045)) + 6 * g(.84, .06) - 7 / (1 + Math.exp(-(u - .95) / .02)); }
+function inset(x0, y0, p, op) {
+  const W = 108, X = u => x0 + 6 + u * (W - 12), Y = u => y0 + (energyY(u) - 40);
+  let d = ''; for (let i = 0; i <= 60; i++) { const u = i / 60; d += (i ? ' L' : 'M') + r2(X(u)) + ',' + r2(Y(u)); }
+  const u = L(.2, .84, ease(p)), bx = X(u), by = Y(u) - 5.5;
+  return G(op, `<rect x="${x0}" y="${y0}" width="${W}" height="82" rx="10" fill="${C.inset}" stroke="${C.sep}" stroke-width="1"/>` +
+    tx(x0 + 8, y0 + 14, 'ENERGY', { size: 8.5, weight: 800, fill: C.ink2, ls: 1 }) +
+    `<path d="${d}" fill="none" stroke="${C.curve}" stroke-width="2" stroke-linecap="round"/>` +
+    `<circle cx="${r2(bx)}" cy="${r2(by)}" r="5.5" fill="${C.rcl}" stroke="${C.bg}" stroke-width="1"/>` +
+    tx(X(.2), y0 + 76, 'loaded', { size: 9, anchor: 'middle', italic: true, fill: C.ink2, op: 1 - .6 * p }) +
+    tx(X(.84) - 4, y0 + 30, 'relaxed', { size: 9, anchor: 'middle', italic: true, fill: C.ink2, op: E(p, .6, 1) }));
+}
+
+/* ============ S1 · the normal job: a loaded mousetrap (0–14) ============ */
+function s1(t) {
+  let o = '';
+  const cx = 160, cy = 228;
+  const cut = E(t, 6.4, 6.9), ins = E(t, 7.0, 8.8);
+  const crush = E(t, 8.6, 9.4);
+  o += mol(cx, cy, 1, { ins, cut, loop: 'self', slotDash: E(t, 1.4, 2) * (1 - E(t, 8.4, 8.8)) });
+  // elastase: approach → dock on bait → swung to bottom pole
+  const nl = nLoopLocal(ins), mm = [cx + nl[nl.length - 1][0], cy + nl[nl.length - 1][1]];
+  const off = [L(-2, 0, ins), L(-25, 26, ins)];
+  const app = E(t, 3.0, 4.8);
+  const ex = L(40, mm[0] + off[0], app), ey = L(50, mm[1] + off[1], app);
+  const rot = L(L(40, 90, app), -90, ins);
+  o += G(E(t, 2.8, 3.2), elastase(ex, ey, 19, crush, rot));
+  o += G(E(t, 3.2, 3.6) * (1 - E(t, 5.6, 6)), lbl(ex - 4, ey - 28, 'Elastase', C.ink2, { anchor: 'middle' }));
+  // labels
+  o += lbl(14, 160, 'β-sheet A', C.gS, { op: E(t, .5, 1.1) }) + lead(70, 164, cx - 42, cy - 30, E(t, .5, 1.1));
+  o += lbl(14, 104, 'Reactive loop', C.rcl, { op: E(t, 1, 1.6) * (1 - E(t, 6.4, 6.9)) }) + lead(92, 108, cx - 22, cy - 106, E(t, 1, 1.6) * (1 - E(t, 6.4, 6.9)));
+  o += lbl(198, 88, 'Met358 = bait', C.baitS, { op: E(t, 1.6, 2.2) * (1 - E(t, 6.4, 6.9)) }) + lead(196, 92, cx + 6, cy - 118, E(t, 1.6, 2.2) * (1 - E(t, 6.4, 6.9)));
+  o += lbl(14, 300, 'empty slot', C.gS, { op: E(t, 1.4, 2) * (1 - E(t, 7.4, 7.8)) }) + lead(70, 296, cx - 4, cy + 30, E(t, 1.4, 2) * (1 - E(t, 7.4, 7.8)));
+  o += flash(cx, cy - 122, lin(t, 6.2, 7.0));
+  // after: loop fills the slot, enzyme flung ~70 Å
+  o += lbl(cx + 74, cy - 4, 'loop now', C.rcl, { op: E(t, 9.2, 9.8) }) + lbl(cx + 74, cy + 10, 'fills the slot', C.rcl, { op: E(t, 9.2, 9.8) }) + lead(cx + 72, cy + 2, cx + 6, cy + 2, E(t, 9.2, 9.8));
+  const rop = E(t, 9.0, 9.6);
+  o += G(rop, arrow(cx - 84, cy - 120, cx - 84, cy + 96, C.ink2, 1.3) + arrow(cx - 84, cy + 96, cx - 84, cy - 120, C.ink2, 1.3) + `<text transform="translate(${cx - 90},${cy - 2}) rotate(-90)" font-family="${FB}" font-size="11" font-weight="700" fill="${C.ink}" text-anchor="middle">~70 Å swing</text>`);
+  o += lbl(cx, cy + 128, 'enzyme crushed', C.crit, { anchor: 'middle', op: E(t, 9.6, 10.2) });
+  o += inset(242, 296, E(t, 7.0, 9.0), E(t, 1.8, 2.4));
+  return o + caption(t, [
+    [0.3, 6.2, 'Normal AAT is a loaded mousetrap:\nthe loop holds Met358 as bait'],
+    [6.4, 14, 'Elastase bites → the loop snaps into\nthe empty slot and crushes the enzyme'],
+  ]);
+}
+
+/* ============ S2 · the Z hinge opens the sheet (14–24) ============ */
+function s2(t) {
+  let o = '';
+  const cx = 180, cy = 230;
+  const g = E(t, 18.4, 19.8);
+  const jit = g * 2.2 * Math.sin(t * 13);
+  o += mol(cx, cy, 1, { gap: g, jit, slotDash: E(t, 14.3, 14.9) });
+  const hx = cx + 21 + 8 * g + jit, hy = cy - 52;
+  const k = E(t, 16.2, 17);
+  const col = mix(C.glu, C.crit, k);
+  o += G(E(t, 14.8, 15.4), `<circle cx="${r2(hx)}" cy="${hy}" r="11" fill="${C.bg}" stroke="${col}" stroke-width="2.4" filter="url(#glow)"/>` + tx(hx, hy + 5.5, k < .5 ? '−' : '+', { size: 16, anchor: 'middle', weight: 800, fill: col }));
+  o += flash(hx, hy, lin(t, 16.2, 17));
+  o += lbl(236, 116, 'Glu342', C.glu, { op: E(t, 15, 15.6) * (1 - k), size: 13 });
+  o += lbl(236, 116, 'Lys342 = Z', C.crit, { op: k, size: 13 });
+  o += tx(226, 132, 'hinge at the top of s5A', { size: 10.5, italic: true, fill: C.ink2, op: E(t, 15.2, 15.8) });
+  o += lead(244, 138, hx + 7, hy - 8, E(t, 15.2, 15.8));
+  // zipper opening
+  const go = E(t, 19.2, 19.9);
+  o += G(go, arrow(cx - 8, cy + 66, cx - 30, cy + 66, C.crit, 1.8) + arrow(cx + 8, cy + 66, cx + 30, cy + 66, C.crit, 1.8));
+  o += lbl(cx, cy + 108, 'Sheet A gapes open', C.crit, { anchor: 'middle', size: 13, op: go });
+  o += tx(cx, cy + 124, 'M* — a wobbly half-folded state', { size: 11, anchor: 'middle', italic: true, fill: C.ink2, op: go });
+  o += lbl(18, 150, 'open slot', C.crit, { op: E(t, 20.2, 20.8) }) + lead(70, 154, cx - 4, cy - 30, E(t, 20.2, 20.8));
+  return o + caption(t, [
+    [14.2, 18.2, 'Z mutation: minus becomes plus\nat the hinge of the sheet'],
+    [18.4, 24, 'The slot stays open, waiting —\nfor any loop that comes along'],
+  ]);
+}
+
+/* ============ S3 · one loop into the next slot: dimer (24–32) ============ */
+function linkPts(d, a, s) { // donor hinge → acceptor slot (world coords)
+  const h = [d[0] + HINGE[0] * s, d[1] + HINGE[1] * s], top = [a[0], a[1] - 46 * s], bot = [a[0], a[1] + 46 * s];
+  const c = [(h[0] + top[0]) / 2, Math.min(h[1], top[1]) - 60 * s];
+  const o = []; for (let k = 0; k <= 18; k++) o.push(qb(h, c, top, k / 18)); for (let k = 1; k <= 10; k++) o.push([a[0], L(top[1], bot[1], k / 10)]); return o;
+}
+function morphLink(d, a, s, p) { // donor's native loop → link into acceptor
+  const nat = nLoopLocal(0).map(q => [d[0] + q[0] * s, d[1] + q[1] * s]);
+  const lk = linkPts(d, a, s);
+  const N = 28, pick = (arr, i) => arr[Math.round(i / N * (arr.length - 1))];
+  const o = []; for (let i = 0; i <= N; i++) { const A = pick(nat, i), B = pick(lk, i); o.push([L(A[0], B[0], p), L(A[1], B[1], p) - Math.sin(Math.PI * p) * 18 * Math.sin(Math.PI * i / N)]); }
+  return o;
+}
+function linkDraw(pts, col, s, p) {
+  const n = pts.length;
+  const top = pts.slice(0, Math.round(n * .66)), slot = pts.slice(Math.round(n * .66) - 1);
+  return `<path d="${P(pts)}" fill="none" stroke="${col}" stroke-width="${r2(5.5 * s)}" stroke-linecap="round" stroke-linejoin="round" opacity="${p < 1 ? 1 : 1}"/>` +
+    (p >= 1 ? `<path d="${strandPath(slot[0][0], slot[0][1], slot[slot.length - 1][1], 13 * s)}" fill="${col}"/>` : '');
+}
+function s3(t) {
+  let o = '';
+  const s = .7, A = [92, 248], B = [268, 248];
+  const ap = E(t, 24.0, 24.8);
+  const p = E(t, 26.0, 27.6), close = E(t, 27.6, 28.2);
+  o += G(ap, mol(A[0], A[1], s, { pal: 'co', gap: 1, jit: 1.6 * Math.sin(t * 12), loop: p > 0 ? 'none' : 'native', slotDash: 1 }));
+  o += G(ap, mol(B[0], B[1], s, { pal: 'go', gap: 1 - .9 * close, jit: (1 - close) * 1.6 * Math.sin(t * 12 + 1), slotDash: 1 - close }));
+  if (p > 0) {
+    const pts = morphLink(A, B, s, p);
+    o += linkDraw(pts, C.co[2], s, p >= 1 ? 1 : p);
+    const m = pts[pts.length - 1];
+    if (p < 1) o += `<circle cx="${r2(m[0])}" cy="${r2(m[1])}" r="${r2(6.5 * s)}" fill="url(#gBait)" stroke="${C.baitS}" stroke-width="1"/>`;
+  }
+  o += flash(B[0], B[1] - 20, lin(t, 27.6, 28.4));
+  o += lbl(A[0], 334, 'M*', C.co[2], { anchor: 'middle', size: 13, op: ap * (1 - E(t, 28.6, 29.2)) }) + lbl(B[0], 334, 'M*', C.go[2], { anchor: 'middle', size: 13, op: ap * (1 - E(t, 28.6, 29.2)) });
+  o += lbl(180, 334, 'Dimer', C.ink, { anchor: 'middle', size: 13, op: E(t, 28.6, 29.2) });
+  o += tx(180, 350, 'the red loop is locked in the yellow sheet', { size: 11, italic: true, anchor: 'middle', fill: C.ink2, op: E(t, 28.8, 29.4) });
+  o += lbl(180, 96, 'loop of one', C.co[2], { anchor: 'middle', op: E(t, 26.2, 26.8) });
+  o += lbl(B[0] + 4, 150, 'slot of the next', C.go[2], { anchor: 'middle', op: E(t, 24.8, 25.4) * (1 - E(t, 28.4, 28.8)) });
+  return o + caption(t, [
+    [24.1, 27.8, 'Two open molecules meet …'],
+    [28.0, 32, 'the loop of one plugs the slot\nof the next — click: a dimer'],
+  ]);
+}
+
+/* ============ S4 · the chain grows (32–43) ============ */
+const CHP = [[42, 238], [112, 214], [182, 238], [252, 214], [322, 238]];
+const CHC = ['co', 'go', 'sk', 'co', 'go'];
+const ARR = [32.1, 32.1, 34.2, 36.3, 37.5]; // arrivals speed up with fever
+const LNK = [null, 33.0, 35.1, 36.9, 38.0];
+function s4(t) {
+  let o = '';
+  const s = .46;
+  for (let i = 0; i < CHP.length; i++) {
+    const a = E(t, ARR[i], ARR[i] + .6); if (a <= 0) continue;
+    const [x, y] = CHP[i], yy = y - 30 * (1 - a);
+    const got = LNK[i] ? E(t, LNK[i] + .5, LNK[i] + .8) : 0;
+    const gave = i + 1 < CHP.length && LNK[i + 1] && t >= LNK[i + 1];
+    o += G(a, mol(x, yy, s, { pal: CHC[i], gap: 1 - .9 * got, jit: (1 - got) * 1.2 * Math.sin(t * 12 + i), loop: gave ? 'none' : 'native', slotDash: 1 - got, shadow: .7 }));
+  }
+  for (let i = 1; i < CHP.length; i++) {
+    if (t < LNK[i]) continue;
+    const p = E(t, LNK[i], LNK[i] + .8);
+    const pts = morphLink(CHP[i - 1], CHP[i], s, p);
+    o += linkDraw(pts, C[CHC[i - 1]][2], s, p);
+    o += flash(CHP[i][0], CHP[i][1] - 8, lin(t, LNK[i] + .6, LNK[i] + 1.2));
+  }
+  // thermometer: 37 → 41 °C
+  const th = E(t, 34.0, 37.4), tx0 = 330, ty0 = 62;
+  o += G(E(t, 33.4, 33.9), `<rect x="${tx0 - 5}" y="${ty0}" width="10" height="70" rx="5" fill="${C.fill2}" stroke="${C.sep}"/>` +
+    `<rect x="${tx0 - 2.5}" y="${r2(ty0 + 60 - (24 + 32 * th))}" width="5" height="${r2(24 + 32 * th + 8)}" rx="2.5" fill="${mix(C.urg, C.crit, th)}"/>` +
+    `<circle cx="${tx0}" cy="${ty0 + 76}" r="9" fill="${mix(C.urg, C.crit, th)}" stroke="${C.sep}"/>` +
+    tx(tx0 - 13, ty0 + 40, '37°', { size: 10, anchor: 'end', weight: 700, fill: C.ink2, op: 1 - th }) + tx(tx0 - 13, r2(ty0 + 60 - (24 + 32 * th)) + 4, '41°', { size: 10, anchor: 'end', weight: 800, fill: C.crit, op: th }));
+  o += tx(318, ty0 + 30, 'fever →', { size: 11, anchor: 'end', weight: 700, fill: C.crit, op: E(t, 35.6, 36.2) }) + tx(318, ty0 + 44, 'faster', { size: 11, anchor: 'end', weight: 700, fill: C.crit, op: E(t, 35.6, 36.2) });
+  o += tx(180, 330, 'Polymer: loop → slot → loop → slot …', { size: 12.5, anchor: 'middle', weight: 700, fill: C.ink, op: E(t, 38.6, 39.2) });
+  o += tx(180, 350, 'liver polymers may swap a whole C-terminal', { size: 10.5, anchor: 'middle', italic: true, fill: C.ink2, op: E(t, 39.4, 40) });
+  o += tx(180, 364, 'domain rather than just the loop (Faull 2020)', { size: 10.5, anchor: 'middle', italic: true, fill: C.ink2, op: E(t, 39.4, 40) });
+  return o + caption(t, [
+    [32.2, 37.4, 'Every new Z molecule clicks on:\nthe chain grows like a necklace'],
+    [37.6, 43, 'Heat and more Z protein\nmake the chain grow faster'],
+  ]);
+}
+
+/* ============ S5 · fate inside the hepatocyte (43–57) ============ */
+const SRC = [92, 236];
+const DEST = { erad: [252, 110], sec: [336, 228], pol: [180, 318] };
+const route = i => { const k = i % 20; return k < 14 ? 'erad' : (k < 17 ? 'sec' : 'pol'); };
+function miniChain(x, y, n, rot, sc = 1) {
+  const cols = [C.co[1], C.go[1], C.sk[1]];
+  let o = ''; for (let j = 0; j < n; j++) o += `<circle cx="${r2(x + Math.cos(rot) * j * 4.8 * sc)}" cy="${r2(y + Math.sin(rot) * j * 4.8 * sc + Math.sin(j * 1.7) * 1.6)}" r="${r2(2.6 * sc)}" fill="${cols[j % 3]}" stroke="${C.bg}" stroke-width=".6"/>`;
+  return o;
+}
+function s5(t) {
+  let o = '';
+  const base = E(t, 43.1, 43.7);
+  // sinusoid with RBCs
+  let rbc = ''; for (let j = 0; j < 5; j++) { const yy = 60 + ((j * 78 + (t - 43) * 26) % 350); rbc += `<ellipse cx="${336 + (j % 2 ? 4 : -4)}" cy="${r2(yy)}" rx="7" ry="4.5" fill="${C.rbc}" opacity=".55"/>`; }
+  o += G(base, `<rect x="320" y="46" width="34" height="362" rx="10" fill="url(#gBlood)" stroke="${C.bloodS}" stroke-width="1.2"/>` + rbc +
+    `<text transform="translate(347,402) rotate(-90)" font-family="${FB}" font-size="10.5" font-weight="700" fill="${C.bloodT}">Blood</text>`);
+  // hepatocyte
+  o += G(base, `<rect x="16" y="58" width="300" height="352" rx="24" fill="${C.shadow}" filter="url(#soft)" opacity=".5"/>` +
+    `<rect x="12" y="46" width="300" height="352" rx="24" fill="url(#gHep)" stroke="${C.hepS}" stroke-width="1.6"/>` +
+    tx(26, 68, 'Hepatocyte', { size: 11.5, weight: 700, fill: C.ink2 }));
+  // nucleus
+  let chrom = ''; for (let j = 0; j < 9; j++) chrom += `<circle cx="${r2(62 + 16 * Math.cos(j * 2.1))}" cy="${r2(118 + 13 * Math.sin(j * 1.3))}" r="2.6" fill="${C.chrom}"/>`;
+  o += G(base, `<ellipse cx="62" cy="118" rx="30" ry="26" fill="url(#gNuc)" stroke="${C.nucS}" stroke-width="1.2" opacity=".85"/>` + chrom);
+  // rough ER: stacked cisternae with ribosomes
+  let er = '';
+  for (let k = 0; k < 4; k++) {
+    const y = 180 + k * 26 + (k > 1 ? 16 : 0);
+    const d = `M34,${y} C70,${y - 12} 110,${y + 12} 150,${y} S210,${y - 10} 226,${y}`;
+    er += `<path d="${d}" fill="none" stroke="${C.erS}" stroke-width="9" stroke-linecap="round" opacity=".55"/><path d="${d}" fill="none" stroke="${C.erA}" stroke-width="5" stroke-linecap="round"/>`;
+    for (let j = 0; j < 9; j++) er += `<circle cx="${42 + j * 21}" cy="${r2(y - 7 + Math.sin(j) * 2)}" r="1.7" fill="${C.erS}"/>`;
+  }
+  o += G(base, er + tx(30, 172, 'ER', { size: 11, weight: 800, fill: C.erS }));
+  // proteasome
+  const pr = [270, 110];
+  let prs = ''; for (let j = 0; j < 4; j++) prs += `<rect x="${pr[0] - 13}" y="${pr[1] - 20 + j * 10}" width="26" height="9" rx="4" fill="${j % 3 ? C.prot : C.protL}" stroke="${C.prot}" stroke-width=".8"/>`;
+  o += G(E(t, 43.4, 44), prs + tx(pr[0], pr[1] + 34, 'proteasome', { size: 10, anchor: 'middle', italic: true, fill: C.ink2 }));
+  // particles
+  const t0 = 44.2, dt = .095, travel = 1.6;
+  let polN = 0;
+  for (let i = 0; ; i++) {
+    const ts = t0 + i * dt; if (ts > 51.4 || ts > t) break;
+    const r = route(i), p = lin(t, ts, ts + travel), d = DEST[r];
+    const c1 = r === 'erad' ? [150, 120] : r === 'sec' ? [230, 252] : [110, 318];
+    const [x, y] = qb(SRC, c1, d, ease(p));
+    if (p < 1) {
+      const col = r === 'pol' ? C.pas : r === 'sec' ? C.ok : C.urg;
+      o += `<circle cx="${r2(x)}" cy="${r2(y)}" r="3.3" fill="${mix(C.rcl, col, E(t, ts + .25, ts + .7))}"/>`;
+    } else if (r === 'pol') polN++;
+    else if (r === 'sec') { const yy = d[1] + (t - ts - travel) * 55; if (yy < 400) o += `<circle cx="${d[0]}" cy="${r2(yy)}" r="3.3" fill="${C.ok}"/>`; }
+    else { const q = lin(t, ts + travel, ts + travel + .5); if (q < 1) o += G(1 - q, `<circle cx="${r2(pr[0] + 16 * q)}" cy="${r2(pr[1] + 6 * Math.sin(i))}" r="1.6" fill="${C.urg}"/><circle cx="${r2(pr[0] + 14 * q)}" cy="${r2(pr[1] - 5)}" r="1.3" fill="${C.urg}"/>`); }
+  }
+  // PAS-positive globule in a dilated ER cisterna
+  if (polN > 0) {
+    const R = 9 + 3 * Math.sqrt(polN);
+    let ch = ''; for (let j = 0; j < Math.min(polN, 14); j++) { const a = j * 2.39, rr = R * .55 * Math.sqrt((j + 1) / 14); ch += miniChain(DEST.pol[0] + rr * Math.cos(a) - 6, DEST.pol[1] + rr * Math.sin(a), 3, a * 1.3, .8); }
+    o += `<circle cx="${DEST.pol[0]}" cy="${DEST.pol[1]}" r="${r2(R + 5)}" fill="${C.erA}" stroke="${C.erS}" stroke-width="1.4"/>` +
+      `<circle cx="${DEST.pol[0]}" cy="${DEST.pol[1]}" r="${r2(R)}" fill="url(#gPas)" opacity=".9"/>` + ch;
+  }
+  // numbers
+  const lab = E(t, 45.0, 45.6);
+  o += G(lab, tx(104, 84, '70 %', { size: 22, weight: 800, fill: C.urg }) + tx(104, 100, 'destroyed (ERAD)', { size: 10.5, weight: 700, fill: C.ink2 }));
+  o += G(lab, tx(304, 186, '15 %', { size: 22, weight: 800, fill: C.ok, anchor: 'end' }) + tx(304, 202, 'secreted', { size: 10.5, weight: 700, fill: C.ink2, anchor: 'end' }));
+  o += G(lab, tx(222, 326, '15 %', { size: 22, weight: 800, fill: C.pas }) + tx(222, 342, 'stuck as polymer', { size: 10.5, weight: 700, fill: C.ink2 }) + tx(222, 356, 'PAS-D globule', { size: 10, italic: true, fill: C.ink2 }));
+  const fin = E(t, 51.8, 52.4);
+  o += G(fin, `<rect x="196" y="250" width="116" height="44" rx="9" fill="${C.okL}"/>` + tx(254, 268, 'LUNG: too little', { size: 10.5, weight: 800, anchor: 'middle', fill: C.ok, ls: .4 }) + tx(254, 284, 'elastase runs free', { size: 10.5, italic: true, anchor: 'middle', fill: C.ink }));
+  o += G(fin, `<rect x="24" y="352" width="148" height="44" rx="9" fill="${C.critL}"/>` + tx(98, 370, 'LIVER: too much inside', { size: 10.5, weight: 800, anchor: 'middle', fill: C.crit, ls: .4 }) + tx(98, 386, 'globules injure the cell', { size: 10.5, italic: true, anchor: 'middle', fill: C.ink }));
+  return o + caption(t, [
+    [43.3, 51.6, 'Inside a Pi ZZ liver cell:\n70 % destroyed · 15 % out · 15 % stuck'],
+    [51.8, 57, 'Lung lacks what gets out;\nliver is hurt by what stays in'],
+  ]);
+}
+
+const SC = [{ a: 0, b: 14, draw: s1 }, { a: 14, b: 24, draw: s2 }, { a: 24, b: 32, draw: s3 }, { a: 32, b: 43, draw: s4 }];
+function draw(t) {
+  t = clamp(t, 0, T - 1e-6);
+  const sc = SC.find(s => t >= s.a && t < s.b);
+  document.getElementById('s').innerHTML = defs() + `<rect width="360" height="480" fill="${C.bg}"/>` + G(env(t, sc.a, sc.b, .35), sc.draw(t));
+}
+
+function setTheme(name) { C = THEMES[name]; document.body.classList.toggle('dark', name === 'dark'); }
+window.draw = draw; window.setTheme = setTheme;
+
+const q = new URLSearchParams(location.search);
+const isR = q.has('render');
+setTheme(q.get('theme') === 'dark' ? 'dark' : 'light');
+if (isR) document.body.classList.add('render');
+const pp = document.getElementById('pp'), th = document.getElementById('th'), scb = document.getElementById('sc'), tm = document.getElementById('tm');
+let playing = !isR, cur = 0, t0 = performance.now();
+const show = v => { cur = v; draw(v); scb.value = v; tm.textContent = v.toFixed(1); };
+function loop(now) { if (playing) show(((now - t0) / 1000) % T); requestAnimationFrame(loop); }
+pp.onclick = () => { playing = !playing; if (playing) t0 = performance.now() - cur * 1000; pp.textContent = playing ? 'Pause' : 'Play'; };
+th.onclick = () => { const dk = C === THEMES.light; setTheme(dk ? 'dark' : 'light'); th.textContent = dk ? 'Light' : 'Dark'; draw(cur); };
+scb.oninput = () => { show(+scb.value); t0 = performance.now() - cur * 1000; };
+document.addEventListener('keydown', e => {
+  if (e.code === 'Space') { e.preventDefault(); pp.click(); }
+  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { show(clamp(cur + (e.key === 'ArrowRight' ? 1 : -1), 0, T - .01)); t0 = performance.now() - cur * 1000; }
+});
+window.ready = document.fonts.ready;
+window.ready.then(() => draw(cur));
+draw(0);
+if (!isR) requestAnimationFrame(loop);
+</script>
+</body>
+</html>
