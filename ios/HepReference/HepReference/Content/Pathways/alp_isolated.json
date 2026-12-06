@@ -145,6 +145,20 @@
           }
         },
         {
+          "t": "row",
+          "text": "Nutritional rickets: 25-OH vitamin D below 12 ng/mL (30 nmol/L) is deficiency, 12–20 ng/mL insufficiency; the X-ray confirms — blood tests alone do not diagnose it (Munns 2016)."
+        },
+        {
+          "t": "row",
+          "text": "Treatment: vitamin D for at least 12 weeks — 2000 IU/day under 12 months, 3000–6000 IU/day at 1–12 years, 6000 IU/day over 12 years, plus calcium 500 mg/day (diet or supplement); then 400 IU/day under 12 months, 600 IU/day after. Reassess at 3 months (Munns 2016)."
+        },
+        {
+          "t": "row",
+          "text": "Not for the cholestatic child: Munns excludes malabsorption and liver disease — use the fat-soluble vitamin calculator.",
+          "link_calc_id": "c_vitamins",
+          "link_label": "Fat-soluble vitamins"
+        },
+        {
           "t": "out",
           "cond": "Low phosphate, vitamin D normal",
           "pill": {

@@ -22,6 +22,7 @@ enum Block: Decodable {
     case pearls(PearlsBlock)
     case guidelineCompare(GuidelineCompareBlock)
     case cases(CaseBlock)
+    case key(KeyBlock)
 
     private enum CodingKeys: String, CodingKey {
         case type = "t"
@@ -39,6 +40,7 @@ enum Block: Decodable {
         case pearls
         case guidelineCompare = "guideline_compare"
         case cases = "case"
+        case key
     }
 
     init(from decoder: Decoder) throws {
@@ -61,6 +63,7 @@ enum Block: Decodable {
         case .pearls: self = .pearls(try PearlsBlock(from: decoder))
         case .guidelineCompare: self = .guidelineCompare(try GuidelineCompareBlock(from: decoder))
         case .cases: self = .cases(try CaseBlock(from: decoder))
+        case .key: self = .key(try KeyBlock(from: decoder))
         }
     }
 }
@@ -174,6 +177,20 @@ struct PathwayBlock: Decodable {
     enum CodingKeys: String, CodingKey {
         case h
         case pathId = "path_id"
+    }
+}
+
+/// The algorithm as a dichotomous key (`Content/Keys/<key_id>.json`,
+/// `DecisionKey`). While `FeatureFlags.showsDecisionKeys` is on, a card
+/// that has one shows it in place of its `pathway` and `age_switch`
+/// blocks (`Card.shows(_:)`).
+struct KeyBlock: Decodable {
+    let h: String?
+    let keyId: String
+
+    enum CodingKeys: String, CodingKey {
+        case h
+        case keyId = "key_id"
     }
 }
 
@@ -377,6 +394,7 @@ extension Block {
         case .chipScreen, .scoreCalc, .numericCalc: nil
         case .pathway(let b): b.h
         case .ageSwitch(let b): b.h
+        case .key(let b): b.h
         case .workup(let b): b.h
         case .labNorms(let b): b.h
         case .pearls(let b): b.h ?? "Pearls & pitfalls"

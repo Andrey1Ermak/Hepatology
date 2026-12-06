@@ -69,7 +69,7 @@ final class ContentIntegrityTests: XCTestCase {
     func testAlgorithmCardAnatomyHeadingsAreSectionTitles() throws {
         // heading → block types allowed to carry it
         let expected: [String: Set<String>] = [
-            "Red flags": ["note"], "Age": ["age_switch"], "Algorithm": ["pathway"],
+            "Red flags": ["note"], "Age": ["age_switch"], "Algorithm": ["pathway", "key"],
             "First contact": ["workup"], "Don't miss": ["list"], "Why": ["text"],
             "Pearls & pitfalls": ["pearls"], "Guidelines": ["guideline_compare"], "Test yourself": ["case"],
         ]
@@ -84,6 +84,7 @@ final class ContentIntegrityTests: XCTestCase {
                 case .text(let b): typed = ("text", b.h)
                 case .pathway(let b): typed = ("pathway", b.h)
                 case .ageSwitch(let b): typed = ("age_switch", b.h)
+                case .key(let b): typed = ("key", b.h)
                 case .workup(let b): typed = ("workup", b.h)
                 case .pearls(let b): typed = ("pearls", b.h)
                 case .guidelineCompare(let b): typed = ("guideline_compare", b.h)
@@ -111,7 +112,7 @@ final class ContentIntegrityTests: XCTestCase {
     func testEveryCardNumbersItsShownSectionsWithoutGaps() throws {
         for card in try allCards() where card.cat != .ref {
             let numbering = AnatomyNumbering(card: card)
-            let shown = card.blocks.filter(\.isShown).map(\.displayHeading)
+            let shown = card.shownBlocks.map(\.displayHeading)
                 .compactMap { CardAnatomy.section(named: $0) }
             XCTAssertEqual(Set(shown).count, shown.count, "\(card.id): a section is shown twice")
             let numerals = shown.map { numbering.numeral(for: $0) }
@@ -357,6 +358,8 @@ final class ContentIntegrityTests: XCTestCase {
                     for option in b.options {
                         XCTAssertNotNil(Pathway.load(pathId: option.pathId, bundle: bundle), "\(card.id): age_switch '\(option.age.rawValue)' pathway '\(option.pathId)' missing")
                     }
+                case .key(let b):
+                    XCTAssertNotNil(DecisionKey.load(keyId: b.keyId, bundle: bundle), "\(card.id): key '\(b.keyId)' missing")
                 default:
                     break
                 }
@@ -396,6 +399,59 @@ final class ContentIntegrityTests: XCTestCase {
                 XCTAssertTrue(cardIDs.contains(id), "\(pathway.id): link_card_id '\(id)' resolves to no bundled card")
                 XCTAssertFalse(ownersByPathway[pathway.id, default: []].contains(id), "\(pathway.id): link_card_id '\(id)' points back to its own card")
             }
+        }
+    }
+
+    // MARK: Dichotomous keys (F-2026-12-04-7)
+
+    /// Every key decodes and is sound: start and every `next` resolve,
+    /// every answer ends in an outcome or leads on, every step is reached,
+    /// no loops, at least two answers per step. Every key is shown by a
+    /// card, and only by one.
+    func testEveryDecisionKeyIsSoundAndOwned() throws {
+        let owners = try allCards().flatMap { card in card.keyIds.map { ($0, card.id) } }
+        let files = jsonFiles("Keys")
+        XCTAssertFalse(files.isEmpty, "no keys bundled")
+        for url in files {
+            let key = try decode(DecisionKey.self, url)
+            XCTAssertEqual(key.faults, [], "\(key.id): unsound key")
+            XCTAssertEqual(owners.filter { $0.0 == key.id }.count, 1, "\(key.id): shown by \(owners.filter { $0.0 == key.id }.count) cards, expected 1")
+            XCTAssertEqual(url.deletingPathExtension().lastPathComponent, key.id, "\(url.lastPathComponent): id differs from file name")
+        }
+    }
+
+    /// Key links open a bundled card (never the key's own card) or a real
+    /// calculator; an `age` answer names an age the card covers.
+    func testEveryDecisionKeyLinkResolves() throws {
+        let cards = try allCards()
+        let cardIDs = Set(cards.map(\.id))
+        for card in cards {
+            for keyId in card.keyIds {
+                let key = try XCTUnwrap(DecisionKey.load(keyId: keyId, bundle: bundle), keyId)
+                for id in key.cardLinks {
+                    XCTAssertTrue(cardIDs.contains(id), "\(keyId): link_card_id '\(id)' resolves to no bundled card")
+                    XCTAssertNotEqual(id, card.id, "\(keyId): link_card_id points back to its own card")
+                }
+                for id in key.calcLinks {
+                    XCTAssertTrue(NumericCalcRegistry.ids.contains(id) || ChipScreen.load(calcId: id, bundle: bundle) != nil,
+                                  "\(keyId): link_calc_id '\(id)' resolves to no calculator")
+                }
+                for age in key.steps.flatMap(\.options).compactMap(\.age) {
+                    XCTAssertTrue((card.ages ?? []).contains(age), "\(keyId): age '\(age.rawValue)' not in card ages")
+                }
+            }
+        }
+    }
+
+    /// F-2026-12-04-7 "nothing is lost": while a card keeps its old
+    /// pathways beside the key that replaces them on screen, the key hands
+    /// off to exactly the same cards and calculators.
+    func testDecisionKeyKeepsEveryPathwayLink() throws {
+        for card in try allCards() where !card.keyIds.isEmpty && !card.pathIds.isEmpty {
+            let pathways = card.pathIds.compactMap { Pathway.load(pathId: $0, bundle: bundle) }
+            let keys = card.keyIds.compactMap { DecisionKey.load(keyId: $0, bundle: bundle) }
+            XCTAssertEqual(Set(keys.flatMap(\.cardLinks)), Set(pathways.flatMap(\.cardLinks)), "\(card.id): key and pathways link different cards")
+            XCTAssertEqual(Set(keys.flatMap(\.calcLinks)), Set(pathways.flatMap(\.calcLinks)), "\(card.id): key and pathways link different calculators")
         }
     }
 

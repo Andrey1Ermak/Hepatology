@@ -51,10 +51,10 @@ struct AnatomyNumbering: Equatable {
     }
 
     /// The numbering of a card as shown: algorithm cards only, hidden
-    /// blocks skipped (`Block.isShown`).
+    /// blocks skipped (`Card.shows(_:)`).
     init(card: Card) {
         guard card.cat != .ref else { self.init(); return }
-        self.init(headings: card.blocks.filter(\.isShown).map(\.displayHeading))
+        self.init(headings: card.shownBlocks.map(\.displayHeading))
     }
 
     /// The numeral for a heading that names a numbered section; `nil` otherwise.

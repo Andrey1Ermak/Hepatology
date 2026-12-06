@@ -56,6 +56,11 @@
       "path_id": "ast_isolated"
     },
     {
+      "t": "key",
+      "h": "Algorithm",
+      "key_id": "ast_isolated"
+    },
+    {
       "t": "workup",
       "h": "First contact",
       "groups": [

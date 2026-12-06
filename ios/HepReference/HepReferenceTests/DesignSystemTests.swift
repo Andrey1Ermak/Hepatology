@@ -146,7 +146,7 @@ final class DesignSystemTests: XCTestCase {
         let numbering = AnatomyNumbering(card: card)
         XCTAssertEqual(numbering.numeral(for: "Pearls & pitfalls"), "VII")
         XCTAssertEqual(numbering.numeral(for: "Guidelines"), FeatureFlags.showsGuidelineCompare ? "VIII" : nil)
-        XCTAssertEqual(card.blocks.filter(\.isShown).count,
+        XCTAssertEqual(card.shownBlocks.count,
                        7 + (FeatureFlags.showsGuidelineCompare ? 1 : 0) + (FeatureFlags.showsCases ? 1 : 0))
     }
 

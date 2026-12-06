@@ -90,6 +90,11 @@
       ]
     },
     {
+      "t": "key",
+      "h": "Algorithm",
+      "key_id": "alt_elevated"
+    },
+    {
       "t": "lab_norms",
       "h": "ALT norms for age",
       "analytes": [

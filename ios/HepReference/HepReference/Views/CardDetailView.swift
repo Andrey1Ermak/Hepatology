@@ -16,8 +16,8 @@ struct CardDetailView: View {
                     // Hidden block types (`FeatureFlags`) are skipped; the
                     // id stays the block's index in the JSON.
                     ForEach(Array(card.blocks.enumerated()), id: \.offset) { index, block in
-                        if block.isShown {
-                            BlockView(block: block)
+                        if card.shows(block) {
+                            BlockView(block: block, cardId: card.id)
                                 .id(index)
                         }
                     }
@@ -67,7 +67,7 @@ struct CardDetailView: View {
         if let age = value("-hepAge").flatMap(AgeBand.init(rawValue:)) {
             session.age = age
         }
-        if let index = value("-hepScrollToBlock").flatMap(Int.init), card.blocks.indices.contains(index), card.blocks[index].isShown {
+        if let index = value("-hepScrollToBlock").flatMap(Int.init), card.blocks.indices.contains(index), card.shows(card.blocks[index]) {
             DispatchQueue.main.async { proxy.scrollTo(index, anchor: .top) }
         }
         #endif

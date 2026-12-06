@@ -1,0 +1,1244 @@
+{
+  "id": "alt_elevated",
+  "start": "age",
+  "steps": [
+    {
+      "id": "age",
+      "h": "Age",
+      "q": "How old is the child?",
+      "options": [
+        {
+          "label": "0–28 days",
+          "age": "neo",
+          "next": "neo_sick"
+        },
+        {
+          "label": "1–12 months",
+          "age": "infant",
+          "next": "infant_sick"
+        },
+        {
+          "label": "1–10 years",
+          "age": "child",
+          "next": "child_sick"
+        },
+        {
+          "label": "11–18 years",
+          "age": "teen",
+          "next": "teen_sick"
+        }
+      ]
+    },
+    {
+      "id": "neo_sick",
+      "h": "Is the newborn sick?",
+      "notes": [
+        {
+          "text": "Gestational alloimmune liver disease (GALD): ALT can be near normal despite liver failure — median ALT 35 U/L in GALD vs 618 U/L in viral failure in infants ≤ 90 days (Sundaram 2011). ALT height does not reassure — INR and glucose decide.",
+          "k": "warn"
+        }
+      ],
+      "q": "Any of these now?",
+      "hint": "Several fit? Take the top one — the key then brings you to the rest.",
+      "options": [
+        {
+          "label": "Encephalopathy, hypoglycemia, renal failure or shock — or INR ≥ 1.5 with encephalopathy, ≥ 2.0 without, not corrected by IV vitamin K",
+          "out": {
+            "text": "Call NICU / transplant center now",
+            "kind": "picu"
+          }
+        },
+        {
+          "label": "Ill newborn with hepatitis — think herpes simplex virus (HSV)",
+          "out": {
+            "text": "Start empiric IV acyclovir now",
+            "kind": "picu",
+            "notes": [
+              {
+                "text": "Send plasma and CSF HSV PCR and surface swabs; do not wait for results. Dose per AAP Red Book or neonatal formulary."
+              }
+            ]
+          },
+          "next": "neo_inr_check"
+        },
+        {
+          "label": "INR > 1.5",
+          "out": {
+            "text": "IV vitamin K, recheck INR; same-day hepatology / NICU",
+            "kind": "step",
+            "link_card_id": "inr_prolonged"
+          },
+          "next": "neo_inr"
+        },
+        {
+          "label": "Jaundice, pale stools or dark urine",
+          "out": {
+            "text": "Fractionated bilirubin today: direct or conjugated ≥ 1.0 mg/dL = cholestasis",
+            "kind": "step",
+            "link_calc_id": "c_conj_bili",
+            "link_label": "Conjugated bilirubin"
+          },
+          "next": "neo_inr_check"
+        },
+        {
+          "label": "None of these",
+          "next": "neo_picture"
+        }
+      ]
+    },
+    {
+      "id": "neo_inr_check",
+      "h": "Check the INR",
+      "q": "INR?",
+      "options": [
+        {
+          "label": "INR > 1.5",
+          "out": {
+            "text": "IV vitamin K, recheck INR; same-day hepatology / NICU",
+            "kind": "step",
+            "link_card_id": "inr_prolonged"
+          },
+          "next": "neo_inr"
+        },
+        {
+          "label": "INR 1.5 or below",
+          "next": "neo_picture"
+        }
+      ]
+    },
+    {
+      "id": "neo_inr",
+      "h": "INR after vitamin K",
+      "q": "INR on the recheck?",
+      "options": [
+        {
+          "label": "Still ≥ 2.0 after vitamin K, or ≥ 1.5 with encephalopathy",
+          "out": {
+            "text": "PALF criteria met — call NICU / transplant center now",
+            "kind": "picu"
+          }
+        },
+        {
+          "label": "Below 2.0, no encephalopathy",
+          "next": "neo_picture"
+        }
+      ]
+    },
+    {
+      "id": "neo_picture",
+      "h": "Look for the bigger picture",
+      "notes": [
+        {
+          "text": "A raised ALT in a newborn is usually part of something larger: sepsis, hypoxic-ischemic injury, congenital infection, cholestasis, metabolic crisis."
+        },
+        {
+          "text": "Send fractionated bilirubin, INR, glucose, lactate and ammonia."
+        },
+        {
+          "text": "Use your lab's neonatal range for ALT and AST.",
+          "link_card_id": "ref_norms"
+        }
+      ],
+      "q": "Isolated rise in a well newborn — which fits?",
+      "options": [
+        {
+          "label": "AST > ALT",
+          "out": {
+            "text": "CK; consider hemolysis and birth trauma",
+            "link_card_id": "ast_isolated"
+          }
+        },
+        {
+          "label": "Persistent rise",
+          "out": {
+            "text": "Pediatric hepatology referral",
+            "kind": "dc"
+          }
+        },
+        {
+          "label": "Neither yet",
+          "out": {
+            "text": "Act on the tests sent above (bilirubin, INR, glucose, lactate, ammonia); repeat ALT and AST"
+          }
+        }
+      ]
+    },
+    {
+      "id": "infant_sick",
+      "h": "Is the child sick?",
+      "notes": [
+        {
+          "text": "ALT > 15 × ULN with no clear cause: send an acetaminophen level now.",
+          "k": "crit"
+        }
+      ],
+      "q": "Any of these now?",
+      "hint": "Several fit? Take the top one — the key then brings you to the rest.",
+      "options": [
+        {
+          "label": "Encephalopathy, hypoglycemia, renal failure or shock — or INR ≥ 1.5 with encephalopathy, ≥ 2.0 without, not corrected by IV vitamin K",
+          "out": {
+            "text": "Call PICU / transplant center now",
+            "kind": "picu"
+          }
+        },
+        {
+          "label": "Possible acetaminophen ingestion with a raised ALT — including repeated supratherapeutic doses or self-harm",
+          "out": {
+            "text": "Start IV N-acetylcysteine (NAC) now; send acetaminophen level — do not wait for it",
+            "kind": "step",
+            "link_calc_id": "nac",
+            "link_label": "IV NAC dosing"
+          },
+          "next": "infant_inr"
+        },
+        {
+          "label": "Jaundice beyond 2 weeks of age, or pale stools or dark urine at any age",
+          "out": {
+            "text": "Fractionated bilirubin today: direct or conjugated ≥ 1.0 mg/dL = cholestasis",
+            "kind": "step",
+            "link_calc_id": "c_conj_bili",
+            "link_label": "Conjugated bilirubin"
+          },
+          "next": "infant_inr"
+        },
+        {
+          "label": "Bleeding · ALT > 10 × ULN · liver mass · large liver or spleen, or low platelets",
+          "out": {
+            "text": "Same-day hepatology",
+            "kind": "step"
+          },
+          "next": "infant_inr"
+        },
+        {
+          "label": "INR > 1.5 without encephalopathy",
+          "out": {
+            "text": "Give IV vitamin K and recheck INR; same-day hepatology",
+            "link_card_id": "inr_prolonged"
+          },
+          "next": "infant_test"
+        },
+        {
+          "label": "Suspected acute hepatitis (unwell, recent onset)",
+          "out": {
+            "text": "Retest in 24–48 h and refer urgently to hepatology (AASLD 2025)"
+          },
+          "next": "infant_inr"
+        },
+        {
+          "label": "Poor growth",
+          "out": {
+            "text": "Priority hepatology referral",
+            "kind": "dc"
+          },
+          "next": "infant_inr"
+        },
+        {
+          "label": "Well, none of the above",
+          "next": "infant_test"
+        }
+      ]
+    },
+    {
+      "id": "infant_inr",
+      "h": "Check the INR",
+      "q": "INR?",
+      "options": [
+        {
+          "label": "INR > 1.5 without encephalopathy",
+          "out": {
+            "text": "Give IV vitamin K and recheck INR; same-day hepatology",
+            "link_card_id": "inr_prolonged"
+          },
+          "next": "infant_test"
+        },
+        {
+          "label": "INR 1.5 or below",
+          "next": "infant_test"
+        }
+      ]
+    },
+    {
+      "id": "infant_test",
+      "h": "Which test is raised?",
+      "notes": [
+        {
+          "text": "Under 11 y: use your lab's age-specific range — the app applies 26/22 from 11 y; AASLD validates it from 10 y.",
+          "link_calc_id": "c_uln",
+          "link_label": "ALT × ULN"
+        },
+        {
+          "text": "Write down the ULN you used.",
+          "link_card_id": "ref_norms"
+        },
+        {
+          "text": "New drug or supplement: stop or review it now — do not wait it out.",
+          "k": "warn"
+        }
+      ],
+      "q": "Read against the right upper limit of normal (ULN) — what is raised?",
+      "hint": "Several fit? Take the top one.",
+      "options": [
+        {
+          "label": "Isolated AST with normal ALT and CK",
+          "out": {
+            "text": "Think macro-AST",
+            "link_card_id": "ast_isolated"
+          }
+        },
+        {
+          "label": "AST > ALT, or ALT and AST both up in a boy",
+          "out": {
+            "text": "CK before any other liver test"
+          },
+          "next": "infant_pattern"
+        },
+        {
+          "label": "ALP raised alone, ALT normal",
+          "out": {
+            "text": "GGT first; think growth, transient hyperphosphatasemia, rickets",
+            "link_card_id": "alp_isolated"
+          }
+        },
+        {
+          "label": "GGT raised alone, ALT normal",
+          "out": {
+            "text": "Enzyme-inducing drugs, IBD (sclerosing cholangitis), range for age",
+            "link_card_id": "ggt_isolated"
+          }
+        },
+        {
+          "label": "ALT, with or without AST",
+          "next": "infant_pattern"
+        }
+      ]
+    },
+    {
+      "id": "infant_pattern",
+      "h": "Name the pattern",
+      "notes": [
+        {
+          "text": "R = (ALT ÷ ALT ULN) ÷ (ALP ÷ ALP ULN). Use the child's own age-specific ALP ULN — growth raises ALP.",
+          "link_calc_id": "c_rratio",
+          "link_label": "R ratio"
+        }
+      ],
+      "q": "R ratio?",
+      "options": [
+        {
+          "label": "R ≥ 5 hepatocellular · R 2–5 mixed",
+          "next": "infant_level"
+        },
+        {
+          "label": "R ≤ 2 cholestatic",
+          "out": {
+            "text": "Cholestasis question: GGT and fractionated bilirubin today",
+            "kind": "step"
+          }
+        }
+      ]
+    },
+    {
+      "id": "infant_level",
+      "h": "Repeat or investigate",
+      "notes": [
+        {
+          "text": "New drug or supplement: stop or review it now — do not wait it out.",
+          "k": "warn"
+        }
+      ],
+      "q": "How high is ALT?",
+      "options": [
+        {
+          "label": "ALT > 10 × ULN",
+          "out": {
+            "text": "Same-day panel and hepatology",
+            "kind": "step"
+          },
+          "next": "infant_weigh"
+        },
+        {
+          "label": "ALT 5–10 × ULN",
+          "out": {
+            "text": "Tier 1 workup now (First contact)",
+            "kind": "step"
+          },
+          "next": "infant_weigh"
+        },
+        {
+          "label": "Well · ALT < 5 × ULN · no red flags",
+          "out": {
+            "text": "Repeat panel (First contact) + glucose in 2–4 weeks",
+            "kind": "dc",
+            "notes": [
+              {
+                "text": "Up to 8 weeks if a transient cause is likely (recent viral illness)."
+              },
+              {
+                "text": "Not during an acute infection."
+              },
+              {
+                "text": "No strenuous exercise for ≥ 7 days, ideally 2 weeks, before the repeat."
+              }
+            ]
+          },
+          "next": "infant_repeat"
+        }
+      ]
+    },
+    {
+      "id": "infant_repeat",
+      "h": "After the repeat",
+      "q": "ALT on the repeat?",
+      "options": [
+        {
+          "label": "Normal on repeat",
+          "out": {
+            "text": "Recheck in 3–6 months",
+            "kind": "dc"
+          }
+        },
+        {
+          "label": "Still raised · ALT < 5 × ULN",
+          "out": {
+            "text": "Tier 1 workup and pediatric hepatology referral",
+            "kind": "dc"
+          },
+          "next": "infant_weigh"
+        },
+        {
+          "label": "ALT 5–10 × ULN",
+          "out": {
+            "text": "Tier 1 workup now (First contact)",
+            "kind": "step"
+          },
+          "next": "infant_weigh"
+        },
+        {
+          "label": "ALT > 10 × ULN",
+          "out": {
+            "text": "Same-day panel and hepatology",
+            "kind": "step"
+          },
+          "next": "infant_weigh"
+        }
+      ]
+    },
+    {
+      "id": "infant_weigh",
+      "h": "Infant · what to weigh",
+      "notes": [
+        {
+          "text": "Check the newborn screen result — panels vary; check what your program covers (galactosemia, hypothyroidism, tyrosinemia)."
+        },
+        {
+          "text": "Infection: CMV PCR, urine or blood — serology reflects maternal IgG. TORCH screen."
+        },
+        {
+          "text": "Metabolic: galactosemia · hereditary fructose intolerance after fructose or sucrose · tyrosinemia · glycogen storage disease · mitochondrial disease."
+        },
+        {
+          "text": "Also: cystic fibrosis if suggestive · alpha-1 antitrypsin (A1AT) deficiency · muscle (CK) · thyroid · heart failure."
+        },
+        {
+          "text": "Anti-HCV reflects maternal antibody until about 18 months: send HCV RNA if the mother is HCV-positive (CDC 2023)."
+        },
+        {
+          "text": "3–6-month rule: finish tiers 1–2 within 3–6 months of the first abnormal result. Over 6 months = chronic. Full evaluation within 12 months."
+        }
+      ],
+      "q": "Tier 1 result?",
+      "options": [
+        {
+          "label": "Tier 1 unrevealing, rise persists",
+          "out": {
+            "text": "Tier 2: 24-h urine copper and slit-lamp exam if ceruloplasmin is low or Wilson is suspected · HBV DNA and HCV RNA if immunosuppressed or high risk, even with negative serology · HIV · IgA, IgM · abdominal Doppler ultrasound"
+          },
+          "next": "infant_tier2"
+        },
+        {
+          "label": "Cause found",
+          "out": {
+            "text": "Manage the cause — see Don't miss and the linked cards"
+          }
+        }
+      ]
+    },
+    {
+      "id": "infant_tier2",
+      "h": "After tier 2",
+      "q": "Tier 2 result?",
+      "options": [
+        {
+          "label": "Tier 2 unrevealing",
+          "out": {
+            "text": "Pediatric hepatology: tier 3",
+            "kind": "dc",
+            "notes": [
+              {
+                "text": "Tier 3 (specialist): anti-SLA, anti-LC1, AMA, p-ANCA · amino acids, ammonia, blood gas, lactate · carbohydrate-deficient transferrin · lysosomal acid lipase activity · serum bile acids."
+              }
+            ]
+          },
+          "next": "infant_tier3"
+        },
+        {
+          "label": "Cause found",
+          "out": {
+            "text": "Manage the cause — see Don't miss and the linked cards"
+          }
+        }
+      ]
+    },
+    {
+      "id": "infant_tier3",
+      "h": "After tier 3",
+      "q": "Where does it stand?",
+      "options": [
+        {
+          "label": "Still unexplained",
+          "out": {
+            "text": "Clinical exome with genetics"
+          }
+        },
+        {
+          "label": "Undiagnosed and well at 12–18 months",
+          "out": {
+            "text": "Consider liver biopsy — earlier if AIH or Wilson disease is suspected"
+          }
+        },
+        {
+          "label": "Cause found",
+          "out": {
+            "text": "Manage the cause — see Don't miss and the linked cards"
+          }
+        }
+      ]
+    },
+    {
+      "id": "child_sick",
+      "h": "Is the child sick?",
+      "notes": [
+        {
+          "text": "ALT > 15 × ULN with no clear cause: send an acetaminophen level now.",
+          "k": "crit"
+        }
+      ],
+      "q": "Any of these now?",
+      "hint": "Several fit? Take the top one — the key then brings you to the rest.",
+      "options": [
+        {
+          "label": "Encephalopathy, hypoglycemia, renal failure or shock — or INR ≥ 1.5 with encephalopathy, ≥ 2.0 without, not corrected by IV vitamin K",
+          "out": {
+            "text": "Call PICU / transplant center now",
+            "kind": "picu"
+          }
+        },
+        {
+          "label": "Possible acetaminophen ingestion with a raised ALT — including repeated supratherapeutic doses or self-harm",
+          "out": {
+            "text": "Start IV N-acetylcysteine (NAC) now; send acetaminophen level — do not wait for it",
+            "kind": "step",
+            "link_calc_id": "nac",
+            "link_label": "IV NAC dosing"
+          },
+          "next": "child_inr"
+        },
+        {
+          "label": "Jaundice, pale stools or dark urine · bleeding · ALT > 10 × ULN · liver mass · large liver or spleen, or low platelets",
+          "out": {
+            "text": "Same-day hepatology",
+            "kind": "step"
+          },
+          "next": "child_inr"
+        },
+        {
+          "label": "INR > 1.5 without encephalopathy",
+          "out": {
+            "text": "Give IV vitamin K and recheck INR; same-day hepatology",
+            "link_card_id": "inr_prolonged"
+          },
+          "next": "child_test"
+        },
+        {
+          "label": "Suspected acute hepatitis (unwell, recent onset)",
+          "out": {
+            "text": "Retest in 24–48 h and refer urgently to hepatology (AASLD 2025)"
+          },
+          "next": "child_inr"
+        },
+        {
+          "label": "Poor growth",
+          "out": {
+            "text": "Priority hepatology referral",
+            "kind": "dc"
+          },
+          "next": "child_inr"
+        },
+        {
+          "label": "Well, none of the above",
+          "next": "child_test"
+        }
+      ]
+    },
+    {
+      "id": "child_inr",
+      "h": "Check the INR",
+      "q": "INR?",
+      "options": [
+        {
+          "label": "INR > 1.5 without encephalopathy",
+          "out": {
+            "text": "Give IV vitamin K and recheck INR; same-day hepatology",
+            "link_card_id": "inr_prolonged"
+          },
+          "next": "child_test"
+        },
+        {
+          "label": "INR 1.5 or below",
+          "next": "child_test"
+        }
+      ]
+    },
+    {
+      "id": "child_test",
+      "h": "Which test is raised?",
+      "notes": [
+        {
+          "text": "Under 11 y: use your lab's age-specific range — the app applies 26/22 from 11 y; AASLD validates it from 10 y.",
+          "link_calc_id": "c_uln",
+          "link_label": "ALT × ULN"
+        },
+        {
+          "text": "Write down the ULN you used.",
+          "link_card_id": "ref_norms"
+        },
+        {
+          "text": "New drug or supplement: stop or review it now — do not wait it out.",
+          "k": "warn"
+        }
+      ],
+      "q": "Read against the right upper limit of normal (ULN) — what is raised?",
+      "hint": "Several fit? Take the top one.",
+      "options": [
+        {
+          "label": "Isolated AST with normal ALT and CK",
+          "out": {
+            "text": "Think macro-AST",
+            "link_card_id": "ast_isolated"
+          }
+        },
+        {
+          "label": "AST > ALT, or ALT and AST both up in a boy",
+          "out": {
+            "text": "CK before any other liver test"
+          },
+          "next": "child_pattern"
+        },
+        {
+          "label": "ALP raised alone, ALT normal",
+          "out": {
+            "text": "GGT first; think growth, transient hyperphosphatasemia, rickets",
+            "link_card_id": "alp_isolated"
+          }
+        },
+        {
+          "label": "GGT raised alone, ALT normal",
+          "out": {
+            "text": "Enzyme-inducing drugs, IBD (sclerosing cholangitis), range for age",
+            "link_card_id": "ggt_isolated"
+          }
+        },
+        {
+          "label": "ALT, with or without AST",
+          "next": "child_pattern"
+        }
+      ]
+    },
+    {
+      "id": "child_pattern",
+      "h": "Name the pattern",
+      "notes": [
+        {
+          "text": "R = (ALT ÷ ALT ULN) ÷ (ALP ÷ ALP ULN). Use the child's own age-specific ALP ULN — growth raises ALP.",
+          "link_calc_id": "c_rratio",
+          "link_label": "R ratio"
+        }
+      ],
+      "q": "R ratio?",
+      "options": [
+        {
+          "label": "R ≥ 5 hepatocellular · R 2–5 mixed",
+          "next": "child_level"
+        },
+        {
+          "label": "R ≤ 2 cholestatic",
+          "out": {
+            "text": "Cholestasis question: GGT and fractionated bilirubin today",
+            "kind": "step"
+          }
+        }
+      ]
+    },
+    {
+      "id": "child_level",
+      "h": "Repeat or investigate",
+      "notes": [
+        {
+          "text": "New drug or supplement: stop or review it now — do not wait it out.",
+          "k": "warn"
+        }
+      ],
+      "q": "How high is ALT?",
+      "options": [
+        {
+          "label": "ALT > 10 × ULN",
+          "out": {
+            "text": "Same-day panel and hepatology",
+            "kind": "step"
+          },
+          "next": "child_weigh"
+        },
+        {
+          "label": "ALT 5–10 × ULN",
+          "out": {
+            "text": "Tier 1 workup now (First contact)",
+            "kind": "step"
+          },
+          "next": "child_weigh"
+        },
+        {
+          "label": "Well · ALT < 5 × ULN · no red flags",
+          "out": {
+            "text": "Repeat panel (First contact) in 2–4 weeks",
+            "kind": "dc",
+            "notes": [
+              {
+                "text": "Up to 8 weeks if a transient cause is likely (recent viral illness)."
+              },
+              {
+                "text": "Not during an acute infection."
+              },
+              {
+                "text": "No strenuous exercise for ≥ 7 days, ideally 2 weeks, before the repeat."
+              }
+            ]
+          },
+          "next": "child_repeat"
+        }
+      ]
+    },
+    {
+      "id": "child_repeat",
+      "h": "After the repeat",
+      "q": "ALT on the repeat?",
+      "options": [
+        {
+          "label": "Normal on repeat",
+          "out": {
+            "text": "Recheck in 3–6 months",
+            "kind": "dc"
+          }
+        },
+        {
+          "label": "Still raised · ALT < 5 × ULN",
+          "out": {
+            "text": "Tier 1 workup (First contact); refer if unrevealing",
+            "kind": "dc"
+          },
+          "next": "child_weigh"
+        },
+        {
+          "label": "ALT 5–10 × ULN",
+          "out": {
+            "text": "Tier 1 workup now (First contact)",
+            "kind": "step"
+          },
+          "next": "child_weigh"
+        },
+        {
+          "label": "ALT > 10 × ULN",
+          "out": {
+            "text": "Same-day panel and hepatology",
+            "kind": "step"
+          },
+          "next": "child_weigh"
+        }
+      ]
+    },
+    {
+      "id": "child_weigh",
+      "h": "Child · what to weigh",
+      "notes": [
+        {
+          "text": "Causes: viral (EBV, CMV, HAV, adenovirus) · celiac disease · autoimmune hepatitis (AIH; anti-LKM1: type 2 is typical of young children) · Wilson disease, usually from age 3 · alpha-1 antitrypsin (A1AT) deficiency · drugs · muscle (Duchenne in boys)."
+        }
+      ],
+      "q": "Does MASLD (metabolic dysfunction-associated steatotic liver disease) explain it?",
+      "options": [
+        {
+          "label": "MASLD suspected, but the child is under 8 y or not overweight",
+          "out": {
+            "text": "Full tier 1 and pediatric hepatology referral — look for other causes first",
+            "kind": "dc"
+          },
+          "next": "child_tiers"
+        },
+        {
+          "label": "Otherwise — work through the tiers",
+          "next": "child_tiers"
+        }
+      ]
+    },
+    {
+      "id": "child_tiers",
+      "h": "If still raised · tiers",
+      "notes": [
+        {
+          "text": "3–6-month rule: finish tiers 1–2 within 3–6 months of the first abnormal result. Over 6 months = chronic. Full evaluation within 12 months."
+        }
+      ],
+      "q": "Tier 1 result?",
+      "options": [
+        {
+          "label": "Tier 1 unrevealing, rise persists",
+          "out": {
+            "text": "Tier 2: 24-h urine copper and slit-lamp exam if ceruloplasmin is low or Wilson is suspected · HBV DNA and HCV RNA if immunosuppressed or high risk, even with negative serology · HIV · IgA, IgM · abdominal Doppler ultrasound"
+          },
+          "next": "child_tier2"
+        },
+        {
+          "label": "Cause found",
+          "out": {
+            "text": "Manage the cause — see Don't miss and the linked cards"
+          }
+        }
+      ]
+    },
+    {
+      "id": "child_tier2",
+      "h": "After tier 2",
+      "q": "Tier 2 result?",
+      "options": [
+        {
+          "label": "Tier 2 unrevealing",
+          "out": {
+            "text": "Pediatric hepatology: tier 3",
+            "kind": "dc",
+            "notes": [
+              {
+                "text": "Tier 3 (specialist): anti-SLA, anti-LC1, AMA, p-ANCA · amino acids, ammonia, blood gas, lactate · carbohydrate-deficient transferrin · lysosomal acid lipase activity · serum bile acids."
+              }
+            ]
+          },
+          "next": "child_tier3"
+        },
+        {
+          "label": "Cause found",
+          "out": {
+            "text": "Manage the cause — see Don't miss and the linked cards"
+          }
+        }
+      ]
+    },
+    {
+      "id": "child_tier3",
+      "h": "After tier 3",
+      "q": "Where does it stand?",
+      "options": [
+        {
+          "label": "Still unexplained",
+          "out": {
+            "text": "Clinical exome with genetics"
+          }
+        },
+        {
+          "label": "Undiagnosed and well at 12–18 months",
+          "out": {
+            "text": "Consider liver biopsy — earlier if AIH or Wilson disease is suspected"
+          }
+        },
+        {
+          "label": "Cause found",
+          "out": {
+            "text": "Manage the cause — see Don't miss and the linked cards"
+          }
+        }
+      ]
+    },
+    {
+      "id": "teen_sick",
+      "h": "Is the child sick?",
+      "notes": [
+        {
+          "text": "ALT > 15 × ULN with no clear cause: send an acetaminophen level now.",
+          "k": "crit"
+        }
+      ],
+      "q": "Any of these now?",
+      "hint": "Several fit? Take the top one — the key then brings you to the rest.",
+      "options": [
+        {
+          "label": "Encephalopathy, hypoglycemia, renal failure or shock — or INR ≥ 1.5 with encephalopathy, ≥ 2.0 without, not corrected by IV vitamin K",
+          "out": {
+            "text": "Call PICU / transplant center now",
+            "kind": "picu"
+          }
+        },
+        {
+          "label": "Possible acetaminophen ingestion with a raised ALT — including repeated supratherapeutic doses or self-harm",
+          "out": {
+            "text": "Start IV N-acetylcysteine (NAC) now; send acetaminophen level — do not wait for it",
+            "kind": "step",
+            "link_calc_id": "nac",
+            "link_label": "IV NAC dosing"
+          },
+          "next": "teen_inr"
+        },
+        {
+          "label": "Jaundice, pale stools or dark urine · bleeding · ALT > 10 × ULN · liver mass · large liver or spleen, or low platelets",
+          "out": {
+            "text": "Same-day hepatology",
+            "kind": "step"
+          },
+          "next": "teen_inr"
+        },
+        {
+          "label": "INR > 1.5 without encephalopathy",
+          "out": {
+            "text": "Give IV vitamin K and recheck INR; same-day hepatology",
+            "link_card_id": "inr_prolonged"
+          },
+          "next": "teen_test"
+        },
+        {
+          "label": "Suspected acute hepatitis (unwell, recent onset)",
+          "out": {
+            "text": "Retest in 24–48 h and refer urgently to hepatology (AASLD 2025)"
+          },
+          "next": "teen_inr"
+        },
+        {
+          "label": "Poor growth",
+          "out": {
+            "text": "Priority hepatology referral",
+            "kind": "dc"
+          },
+          "next": "teen_inr"
+        },
+        {
+          "label": "Well, none of the above",
+          "next": "teen_test"
+        }
+      ]
+    },
+    {
+      "id": "teen_inr",
+      "h": "Check the INR",
+      "q": "INR?",
+      "options": [
+        {
+          "label": "INR > 1.5 without encephalopathy",
+          "out": {
+            "text": "Give IV vitamin K and recheck INR; same-day hepatology",
+            "link_card_id": "inr_prolonged"
+          },
+          "next": "teen_test"
+        },
+        {
+          "label": "INR 1.5 or below",
+          "next": "teen_test"
+        }
+      ]
+    },
+    {
+      "id": "teen_test",
+      "h": "Which test is raised?",
+      "notes": [
+        {
+          "text": "11–18 y: ALT above 26 U/L (boys) or 22 U/L (girls) is raised, whatever the lab prints (AASLD 2025).",
+          "link_calc_id": "c_uln",
+          "link_label": "ALT × ULN"
+        },
+        {
+          "text": "Write down the ULN you used.",
+          "link_card_id": "ref_norms"
+        },
+        {
+          "text": "New drug or supplement: stop or review it now — do not wait it out.",
+          "k": "warn"
+        },
+        {
+          "text": "Ask directly: alcohol, anabolic steroids, sports and herbal supplements, isotretinoin, minocycline, antiepileptics."
+        }
+      ],
+      "q": "Read against the right upper limit of normal (ULN) — what is raised?",
+      "hint": "Several fit? Take the top one.",
+      "options": [
+        {
+          "label": "Isolated AST with normal ALT and CK",
+          "out": {
+            "text": "Think macro-AST",
+            "link_card_id": "ast_isolated"
+          }
+        },
+        {
+          "label": "AST > ALT, or ALT and AST both up in a boy",
+          "out": {
+            "text": "CK before any other liver test"
+          },
+          "next": "teen_pattern"
+        },
+        {
+          "label": "ALP raised alone, ALT normal",
+          "out": {
+            "text": "GGT first; think growth, transient hyperphosphatasemia, rickets",
+            "link_card_id": "alp_isolated"
+          }
+        },
+        {
+          "label": "GGT raised alone, ALT normal",
+          "out": {
+            "text": "Enzyme-inducing drugs, IBD (sclerosing cholangitis), range for age",
+            "link_card_id": "ggt_isolated"
+          }
+        },
+        {
+          "label": "ALT, with or without AST",
+          "next": "teen_pattern"
+        }
+      ]
+    },
+    {
+      "id": "teen_pattern",
+      "h": "Name the pattern",
+      "notes": [
+        {
+          "text": "R = (ALT ÷ ALT ULN) ÷ (ALP ÷ ALP ULN). Use the child's own age-specific ALP ULN — growth raises ALP.",
+          "link_calc_id": "c_rratio",
+          "link_label": "R ratio"
+        }
+      ],
+      "q": "R ratio?",
+      "options": [
+        {
+          "label": "R ≥ 5 hepatocellular · R 2–5 mixed",
+          "next": "teen_level"
+        },
+        {
+          "label": "R ≤ 2 cholestatic",
+          "out": {
+            "text": "Cholestasis question: GGT and fractionated bilirubin today",
+            "kind": "step"
+          }
+        }
+      ]
+    },
+    {
+      "id": "teen_level",
+      "h": "Repeat or investigate",
+      "notes": [
+        {
+          "text": "New drug or supplement: stop or review it now — do not wait it out.",
+          "k": "warn"
+        }
+      ],
+      "q": "How high is ALT?",
+      "options": [
+        {
+          "label": "ALT > 10 × ULN",
+          "out": {
+            "text": "Same-day panel and hepatology",
+            "kind": "step"
+          },
+          "next": "teen_weigh"
+        },
+        {
+          "label": "ALT 5–10 × ULN",
+          "out": {
+            "text": "Tier 1 workup now (First contact)",
+            "kind": "step"
+          },
+          "next": "teen_weigh"
+        },
+        {
+          "label": "Well · ALT < 5 × ULN · obesity and ALT ≥ 80 U/L",
+          "out": {
+            "text": "Do not repeat — tier 1 at this visit (ESPGHAN SIG 2026)",
+            "kind": "dc"
+          },
+          "next": "teen_weigh"
+        },
+        {
+          "label": "Well · ALT < 5 × ULN · no red flags — otherwise",
+          "out": {
+            "text": "Repeat panel (First contact) in 2–4 weeks",
+            "kind": "dc",
+            "notes": [
+              {
+                "text": "Up to 8 weeks if a transient cause is likely (recent viral illness)."
+              },
+              {
+                "text": "Not during an acute infection."
+              },
+              {
+                "text": "No strenuous exercise for ≥ 7 days, ideally 2 weeks, before the repeat."
+              }
+            ]
+          },
+          "next": "teen_repeat"
+        }
+      ]
+    },
+    {
+      "id": "teen_repeat",
+      "h": "After the repeat",
+      "q": "ALT on the repeat?",
+      "options": [
+        {
+          "label": "Normal on repeat",
+          "out": {
+            "text": "Recheck in 3–6 months",
+            "kind": "dc"
+          }
+        },
+        {
+          "label": "Still raised · ALT < 5 × ULN",
+          "out": {
+            "text": "Tier 1 workup (First contact); refer if unrevealing",
+            "kind": "dc"
+          },
+          "next": "teen_weigh"
+        },
+        {
+          "label": "ALT 5–10 × ULN",
+          "out": {
+            "text": "Tier 1 workup now (First contact)",
+            "kind": "step"
+          },
+          "next": "teen_weigh"
+        },
+        {
+          "label": "ALT > 10 × ULN",
+          "out": {
+            "text": "Same-day panel and hepatology",
+            "kind": "step"
+          },
+          "next": "teen_weigh"
+        }
+      ]
+    },
+    {
+      "id": "teen_weigh",
+      "h": "Teen · what to weigh",
+      "notes": [
+        {
+          "text": "Causes: MASLD · drugs, supplements, alcohol · autoimmune hepatitis (AIH) · Wilson disease · HBV, HCV · EBV · celiac disease · thyroid disease · muscle."
+        },
+        {
+          "text": "ALT ≥ 2 × ULN or rising → full tier 1, adding anti-LKM1."
+        }
+      ],
+      "q": "Does metabolic dysfunction-associated steatotic liver disease (MASLD) fit?",
+      "hint": "Several fit? Take the top one — the key then brings you to the rest.",
+      "options": [
+        {
+          "label": "Suspected MASLD with ALT ≥ 150 U/L or GGT ≥ 60 U/L",
+          "out": {
+            "text": "Full tier 1 now and pediatric hepatology — not MASLD until proven (ESPGHAN SIG 2026)",
+            "kind": "step"
+          },
+          "next": "teen_tiers"
+        },
+        {
+          "label": "Obesity or metabolic risk, ALT persistently raised, ALT < 2 × ULN",
+          "out": {
+            "text": "Focused panel (First contact); then manage as MASLD",
+            "kind": "dc"
+          },
+          "next": "teen_tiers"
+        },
+        {
+          "label": "No, or ALT ≥ 2 × ULN or rising — work through the tiers",
+          "next": "teen_tiers"
+        }
+      ]
+    },
+    {
+      "id": "teen_tiers",
+      "h": "If still raised · tiers",
+      "notes": [
+        {
+          "text": "3–6-month rule: finish tiers 1–2 within 3–6 months of the first abnormal result. Over 6 months = chronic. Full evaluation within 12 months."
+        }
+      ],
+      "q": "Tier 1 result?",
+      "options": [
+        {
+          "label": "Tier 1 unrevealing, rise persists",
+          "out": {
+            "text": "Tier 2: 24-h urine copper and slit-lamp exam if ceruloplasmin is low or Wilson is suspected · HBV DNA and HCV RNA if immunosuppressed or high risk, even with negative serology · HIV · IgA, IgM · abdominal Doppler ultrasound"
+          },
+          "next": "teen_tier2"
+        },
+        {
+          "label": "Cause found",
+          "out": {
+            "text": "Manage the cause — see Don't miss and the linked cards"
+          }
+        }
+      ]
+    },
+    {
+      "id": "teen_tier2",
+      "h": "After tier 2",
+      "q": "Tier 2 result?",
+      "options": [
+        {
+          "label": "Tier 2 unrevealing",
+          "out": {
+            "text": "Pediatric hepatology: tier 3",
+            "kind": "dc",
+            "notes": [
+              {
+                "text": "Tier 3 (specialist): anti-SLA, anti-LC1, AMA, p-ANCA · amino acids, ammonia, blood gas, lactate · carbohydrate-deficient transferrin · lysosomal acid lipase activity · serum bile acids."
+              }
+            ]
+          },
+          "next": "teen_tier3"
+        },
+        {
+          "label": "Cause found",
+          "out": {
+            "text": "Manage the cause — see Don't miss and the linked cards"
+          }
+        }
+      ]
+    },
+    {
+      "id": "teen_tier3",
+      "h": "After tier 3",
+      "q": "Where does it stand?",
+      "options": [
+        {
+          "label": "Still unexplained",
+          "out": {
+            "text": "Clinical exome with genetics"
+          }
+        },
+        {
+          "label": "Undiagnosed and well at 12–18 months",
+          "out": {
+            "text": "Consider liver biopsy — earlier if AIH or Wilson disease is suspected"
+          }
+        },
+        {
+          "label": "Cause found",
+          "out": {
+            "text": "Manage the cause — see Don't miss and the linked cards"
+          }
+        }
+      ]
+    }
+  ]
+}

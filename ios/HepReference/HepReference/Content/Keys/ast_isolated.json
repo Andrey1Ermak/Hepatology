@@ -1,0 +1,207 @@
+{
+  "id": "ast_isolated",
+  "start": "sick",
+  "steps": [
+    {
+      "id": "sick",
+      "h": "Is the child sick?",
+      "q": "Any of these now?",
+      "hint": "Several fit? Take the top one.",
+      "options": [
+        {
+          "label": "Coombs-negative hemolysis, jaundice, low ALP — sick child",
+          "out": {
+            "text": "Think acute Wilson disease: INR now; call hepatology / transplant center now",
+            "kind": "picu"
+          }
+        },
+        {
+          "label": "Dark or cola urine, muscle pain, swelling or weakness",
+          "out": {
+            "text": "Emergency department now: CK, creatinine, potassium, urinalysis",
+            "kind": "floor"
+          }
+        },
+        {
+          "label": "Heart failure, fainting, or chest pain with breathlessness",
+          "out": {
+            "text": "Emergency department now: ECG, troponin",
+            "kind": "floor"
+          }
+        },
+        {
+          "label": "Pallor, jaundice or dark urine with anemia",
+          "out": {
+            "text": "Hemolysis workup today: CBC, reticulocytes, LDH, haptoglobin, bilirubin, DAT",
+            "kind": "step"
+          }
+        },
+        {
+          "label": "New murmur or chest pain, otherwise well",
+          "out": {
+            "text": "ECG, troponin, cardiology today",
+            "kind": "step"
+          }
+        },
+        {
+          "label": "Well — none of these",
+          "next": "isolated"
+        }
+      ]
+    },
+    {
+      "id": "isolated",
+      "h": "Is it really isolated?",
+      "notes": [
+        {
+          "text": "Isolated AST: AST above the lab's range for age, ALT normal.",
+          "link_calc_id": "c_uln",
+          "link_label": "AST × ULN"
+        },
+        {
+          "text": "Hemolyzed sample? Red cells release AST. Redraw by clean venipuncture before anything else.",
+          "k": "warn"
+        }
+      ],
+      "q": "What else is abnormal?",
+      "options": [
+        {
+          "label": "ALT also raised",
+          "out": {
+            "text": "Not isolated — follow Elevated Transaminases",
+            "link_card_id": "alt_elevated"
+          }
+        },
+        {
+          "label": "Low platelets, large spleen, or abnormal GGT, direct bilirubin or INR",
+          "out": {
+            "text": "Not isolated — possible liver disease: follow Elevated Transaminases",
+            "link_card_id": "alt_elevated"
+          }
+        },
+        {
+          "label": "Nothing — AST alone",
+          "next": "ck"
+        }
+      ]
+    },
+    {
+      "id": "ck",
+      "h": "Muscle first: repeat with CK",
+      "notes": [
+        {
+          "text": "Repeat AST and ALT with CK, LDH, CBC with reticulocytes, TSH and free T4 (First contact)."
+        },
+        {
+          "text": "No strenuous exercise for ≥ 7 days (longer after heavy training) before the repeat — ask about sport and weight training."
+        }
+      ],
+      "q": "Creatine kinase (CK) on the repeat?",
+      "options": [
+        {
+          "label": "CK raised",
+          "next": "ck_high"
+        },
+        {
+          "label": "CK normal",
+          "next": "ck_normal"
+        }
+      ]
+    },
+    {
+      "id": "ck_high",
+      "h": "CK raised — why?",
+      "notes": [
+        {
+          "text": "Newborn: CK is high after delivery and birth trauma — repeat before any referral.",
+          "k": "info"
+        }
+      ],
+      "q": "Which fits?",
+      "options": [
+        {
+          "label": "High TSH, low free T4",
+          "out": {
+            "text": "Treat hypothyroidism; recheck CK and AST once euthyroid"
+          }
+        },
+        {
+          "label": "Recent strenuous exercise or muscle injury",
+          "out": {
+            "text": "Rest ≥ 7 days, then repeat CK and AST"
+          }
+        },
+        {
+          "label": "Boy, no exertion (beyond the newborn period)",
+          "out": {
+            "text": "Neuromuscular referral: Duchenne or Becker testing — no liver workup, no biopsy",
+            "kind": "dc"
+          }
+        },
+        {
+          "label": "Girl, or weakness, rash or myalgia",
+          "out": {
+            "text": "Neuromuscular or rheumatology referral: myositis, metabolic myopathy",
+            "kind": "dc"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ck_normal",
+      "h": "CK normal — what else?",
+      "q": "Which fits?",
+      "options": [
+        {
+          "label": "High TSH, low free T4",
+          "out": {
+            "text": "Treat hypothyroidism; recheck AST and CK once euthyroid"
+          }
+        },
+        {
+          "label": "Anemia, high reticulocytes or LDH, low haptoglobin",
+          "out": {
+            "text": "Hemolysis workup: CBC, reticulocytes, LDH, haptoglobin, bilirubin, DAT"
+          }
+        },
+        {
+          "label": "All normal, AST still raised",
+          "next": "macro"
+        }
+      ]
+    },
+    {
+      "id": "macro",
+      "h": "Well child, AST alone → macro-AST",
+      "notes": [
+        {
+          "text": "Macro-AST: AST bound to immunoglobulin, too large to clear. Child well; ALT, CK and LDH normal."
+        },
+        {
+          "text": "Check AST in both parents — familial forms are common."
+        },
+        {
+          "text": "Ask the lab for polyethylene glycol (PEG) precipitation of AST; electrophoresis confirms."
+        }
+      ],
+      "q": "PEG precipitation result?",
+      "options": [
+        {
+          "label": "Macro-AST confirmed",
+          "out": {
+            "text": "No imaging, no biopsy — letter to family and primary care",
+            "kind": "dc"
+          }
+        },
+        {
+          "label": "Macro-AST excluded",
+          "out": {
+            "text": "Hepatology referral; abdominal ultrasound",
+            "kind": "dc",
+            "link_card_id": "alt_elevated"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -34,7 +34,8 @@
     "hogler_2019_hpp",
     "espghan_2025_psc_ibd",
     "colantonio_2012_caliper",
-    "korman_2008"
+    "korman_2008",
+    "munns_2016_rickets"
   ],
   "plan": [
     {

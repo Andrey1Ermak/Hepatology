@@ -111,6 +111,15 @@ final class BlockDecodingTests: XCTestCase {
         XCTAssertEqual(block.pathId, "dkapath")
     }
 
+    func testKey() throws {
+        let json = #"{"t":"key","h":"Algorithm","key_id":"ast_isolated"}"#
+        guard case .key(let block) = try decodeBlock(json) else {
+            return XCTFail("expected key")
+        }
+        XCTAssertEqual(block.keyId, "ast_isolated")
+        XCTAssertEqual(block.h, "Algorithm")
+    }
+
     func testScoreCalc() throws {
         let json = #"{"t":"score_calc","calc_id":"ads","label":"Asthma Distress Score"}"#
         guard case .scoreCalc(let block) = try decodeBlock(json) else {

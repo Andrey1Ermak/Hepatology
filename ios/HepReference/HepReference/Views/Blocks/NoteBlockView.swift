@@ -18,13 +18,7 @@ struct NoteBlockView: View {
         }
     }
 
-    private var tier: Tier {
-        switch block.k {
-        case .crit: .crit
-        case .warn: .urg
-        case .info: .ref
-        }
-    }
+    private var tier: Tier { block.k.tier }
 
     private var icon: String {
         switch block.k {

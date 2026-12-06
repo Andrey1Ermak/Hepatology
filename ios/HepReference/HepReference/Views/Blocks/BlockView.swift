@@ -19,6 +19,8 @@ import SwiftUI
 /// (CaseBlockView).
 struct BlockView: View {
     let block: Block
+    /// The card the block sits on (DEBUG launch arguments are scoped to it).
+    var cardId: String? = nil
 
     var body: some View {
         switch block {
@@ -64,6 +66,13 @@ struct BlockView: View {
         case .pearls(let b): PearlsBlockView(block: b)
         case .guidelineCompare(let b): GuidelineCompareBlockView(block: b)
         case .cases(let b): CaseBlockView(block: b)
+        case .key(let b):
+            if let key = DecisionKey.load(keyId: b.keyId) {
+                DecisionKeyBlockView(key: key, heading: b.h, cardId: cardId)
+                    .id(key.id)
+            } else {
+                PlaceholderBlockView(kind: "Algorithm", label: b.keyId)
+            }
         }
     }
 }

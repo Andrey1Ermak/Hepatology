@@ -90,7 +90,7 @@ enum ContentGate {
         case .note(let b) where b.k == .crit: index == 0 ? .redFlags : nil
         case .chipScreen: index == 0 ? .redFlags : nil
         case .ageSwitch: .age
-        case .pathway: .algorithm
+        case .pathway, .key: .algorithm
         case .workup: .firstContact
         case .list(let b) where heading(b.h) == Section.dontMiss.name: .dontMiss
         case .text(let b) where heading(b.h) == Section.why.name: .why
