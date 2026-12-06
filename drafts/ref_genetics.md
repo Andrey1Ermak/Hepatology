@@ -140,3 +140,10 @@
 - **First clinic letter (slide 19):** gene, phase (parents tested), variant class and NAPPED group (BSEP1–3); re-analyze old negative panels (EASL 2024: at least every 3 years — already published). → candidate line in "When the gene changes the plan" at the next ref_genetics touch (→ publish; not a safety change).
 - **Cascade testing (slide 19):** parents and siblings; adult carriers (ABCB4, ABCB11) → ICP and LPAC risk, handover to adult care (→ publish with chol_older).
 - **DGVS S3 2026 (AWMF 021-027bl; Z Gastroenterol 2026;64:795–851):** early NGS in suspected childhood genetic cholestasis; biopsy mostly unnecessary — ALIGNED with the published card; add to `guidelines` of ref_genetics when cited (guideline watch 2026-12-07).
+
+### 06-02 · AATD II: phenotypes and genotypes (synced 2026-12-06)
+Primary sources named in the lesson (Foil 2021, Sandhaus 2016 Alpha-1 Foundation, Fromme Gut 2022, Strnad Gut 2019) are not yet checked against the originals — check at card build (06-14).
+- A1AT test reach: targeted S/Z PCR > 99% for S and Z only; panels add F, I, Mmalton, common nulls; SERPINA1 sequencing for discordance (misses large deletions unless sought); IEF misses nulls and Mmalton and shows donor protein after augmentation, plasma or transplant → publish (refine the existing "test it separately" row at aatd build).
+- Nomenclature trap: HGVS p.Glu366Lys = legacy Glu342Lys (Z); p.Glu288Val = Glu264Val (S) — subtract 24 (signal peptide); match by rs number → pearl.
+- After liver transplant the serum phenotype is the donor's; family cascade testing follows the recipient's DNA → publish.
+- Family testing by DNA, not by level alone (Alpha-1 Foundation 2016).

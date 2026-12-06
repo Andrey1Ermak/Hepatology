@@ -306,3 +306,9 @@ Card not built yet (trigger: lesson 05-14). Inbox is filled by daily lesson sync
 - **High-GGT PFIC (MDR3/ABCB4) stays on this card:** UDCA trial; response predicted by ≥ 1 missense allele (Gonzales, JHEP Rep 2023, n = 38 — 87% vs none with severe genotypes; without a missense allele all transplanted at a median 6.7 y — VERIFIED abstract, PMID 37701337; the 87% is improvement in liver biochemistry). Early portal hypertension; ask the mother about ICP and gallstones (LPAC).
 - **IBAT inhibitors are the same class in Alagille and PFIC:** contraindicated after prior or active hepatic decompensation (FDA 2025 class labelling); vitamin K bleeding warning. One "Before an IBAT inhibitor" workup line shared with chol_low_ggt.
 - **New guideline — DGVS S3 2026 (genetic cholestatic liver disease):** early NGS in children with suspected genetic cholestasis; biopsy mostly unnecessary. Check its Alagille/PFIC sections at build (detail in chol_low_ggt 05-14 entry).
+
+### 06-02 · AATD II: phenotypes and genotypes (synced 2026-12-06)
+Primary sources named in the lesson (Foil 2021, Sandhaus 2016 Alpha-1 Foundation, Fromme Gut 2022, Strnad Gut 2019) are not yet checked against the originals — check at card build (06-14).
+- A1AT: level + CRP + S/Z genotype together; ZZ explains cholestasis once atresia is excluded; SZ only after a negative full workup; MZ/MS never — keep looking (Alagille, PFIC, late atresia).
+- Phenotype after FFP or transfusion can show donor protein — ask before reading a Pi type; DNA is unaffected.
+- Mmalton/Siiyama behave like Z and are missed by S/Z PCR: low level + "MM" + quiet CRP → sequence SERPINA1.

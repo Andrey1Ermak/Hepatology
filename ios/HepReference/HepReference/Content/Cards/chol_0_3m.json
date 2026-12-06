@@ -226,6 +226,10 @@
           "text": "\"CMV positive, so viral hepatitis.\" CMV can travel with atresia — finish the atresia workup."
         },
         {
+          "k": "pitfall",
+          "text": "\"Pi*MZ, so alpha-1 antitrypsin disease.\" One Z allele (or MS) is common and does not explain infant cholestasis — finish the atresia workup."
+        },
+        {
           "k": "pearl",
           "text": "Urine bile acids before the first UDCA dose: synthesis defects are treatable, and UDCA hides the diagnosis."
         },

@@ -417,3 +417,11 @@ Mostly Learn layer for this card (ages neo/infant): the long-term picture behind
 ### 06-01 · AATD I: SERPINA1 biology (synced 2026-12-05)
 - A1AT level in the febrile/septic infant can be falsely normal (acute-phase reactant) → Pi type/genotype, not the level, closes the question. Already covered in ref_genetics ("repeat with CRP"); consider one line in workup at next synthesis.
 - An early biopsy (< 12 weeks) reported "no storage disease" does not exclude PiZZ.
+
+### 06-02 · AATD II: phenotypes and genotypes (synced 2026-12-06)
+Primary sources named in the lesson (Foil 2021, Sandhaus 2016 Alpha-1 Foundation, Fromme Gut 2022, Strnad Gut 2019) are not yet checked against the originals — check at card build (06-14).
+- **Published 2026-12-06 (safety):** pitfall "Pi*MZ, so alpha-1 antitrypsin disease" — one Z allele does not explain infant cholestasis; finish the atresia workup.
+- First draw: A1AT level **with CRP** and S/Z genotype on the same sample, genotype not waiting on the level (Alpha-1 Foundation 2016) → publish (pathway "Alpha-1 antitrypsin level and Pi type" line) at the next chol_0_3m synthesis.
+- A normal level in a febrile/septic infant (case: level 110 mg/dL, CRP 60) does not close the question → already in ref_genetics; consider a pitfall here → publish.
+- SZ explains cholestasis only after the rest of the workup is negative.
+- Reviewer note: Pi type after FFP or transfusion shows donor protein — prefer genotype in a coagulopathic infant who got plasma → publish at the next chol_0_3m synthesis.
