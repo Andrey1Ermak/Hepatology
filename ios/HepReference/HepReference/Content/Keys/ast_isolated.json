@@ -6,7 +6,7 @@
       "id": "sick",
       "h": "Is the child sick?",
       "q": "Any of these now?",
-      "hint": "Several fit? Take the top one.",
+      "hint": "Several fit? Take the top one, and act on every line that fits.",
       "options": [
         {
           "label": "Coombs-negative hemolysis, jaundice, low ALP — sick child",

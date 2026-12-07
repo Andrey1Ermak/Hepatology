@@ -70,12 +70,17 @@
       "t": "note",
       "k": "crit",
       "h": "Red flags",
-      "text": "**Active or intracranial bleeding — in an infant also vomiting, bulging fontanelle, seizures or lethargy:** think vitamin K deficiency bleeding — emergency department / PICU now. IV vitamin K at once; in an infant, urgent head imaging; PCC or plasma for life-threatening bleeding.\n**Ill newborn with a prolonged INR:** think HSV and sepsis — start IV acyclovir and antibiotics now, PICU, call hepatology.\n**Encephalopathy, hypoglycemia, or jaundice with ALT in the thousands:** treat as acute liver failure — give parenteral vitamin K and call hepatology / transplant center now. Do not wait for the recheck.\n**INR not corrected by vitamin K — ≥ 1.5 with encephalopathy or ≥ 2.0 without:** PALF coagulopathy criterion — call hepatology / transplant center now.\n**Sepsis or shock with low platelets or falling fibrinogen:** think DIC — PICU.\n**Young infant, INR out of proportion to the bilirubin:** think tyrosinemia, galactosemia, GALD — admit, hepatology today.\n**Prolonged INR with jaundice or pale stools in an infant:** cholestasis until proven otherwise — parenteral vitamin K and fractionated bilirubin today; call hepatology.\n**INR > 1.5 in a well child:** give parenteral vitamin K and call hepatology today."
+      "text": "**Active or intracranial bleeding — in an infant also vomiting, bulging fontanelle, seizures or lethargy:** think vitamin K deficiency bleeding — emergency department / PICU now. IV vitamin K at once; in an infant, urgent head imaging; PCC or plasma for life-threatening bleeding.\n**Ill newborn with a prolonged INR:** think HSV and sepsis — start IV acyclovir and antibiotics now, PICU, call hepatology.\n**Encephalopathy, hypoglycemia, or jaundice with ALT in the thousands:** treat as acute liver failure — give parenteral vitamin K and call hepatology / transplant center now. Do not wait for the recheck.\n**INR not corrected by vitamin K — ≥ 1.5 with encephalopathy or ≥ 2.0 without:** PALF coagulopathy criterion — call hepatology / transplant center now.\n**Sepsis or shock with low platelets or falling fibrinogen:** think DIC — PICU.\n**Young infant, INR out of proportion to the bilirubin:** think tyrosinemia, galactosemia, GALD — admit, hepatology today.\n**Prolonged INR with jaundice or pale stools in an infant:** cholestasis until proven otherwise — parenteral vitamin K and fractionated bilirubin today; call hepatology.\n**INR > 1.5 in a well child:** redraw today with factors V, VII, VIII and fibrinogen, then give parenteral vitamin K; call hepatology today."
     },
     {
       "t": "pathway",
       "h": "Algorithm",
       "path_id": "inr_prolonged"
+    },
+    {
+      "t": "key",
+      "h": "Algorithm",
+      "key_id": "inr_prolonged"
     },
     {
       "t": "workup",
@@ -104,7 +109,7 @@
         {
           "label": "Treat and recheck",
           "items": [
-            "Vitamin K IV or subcutaneous, 1–10 mg — not oral; confirm the infant dose with pharmacy",
+            "Vitamin K subcutaneous or IV, 1 mg (infant) to 10 mg (older teen) — not oral; confirm the infant dose with pharmacy",
             "Call hepatology today if INR > 1.5 or an infant",
             "INR the next day"
           ]
@@ -138,7 +143,7 @@
         },
         {
           "k": "pitfall",
-          "text": "For a prolonged INR, give vitamin K IV or subcutaneously, not by mouth (lesson 01-03)."
+          "text": "For a prolonged INR, give vitamin K subcutaneously or IV, not by mouth (lesson 01-03; NASPGHAN 2022)."
         },
         {
           "k": "pearl",
@@ -226,11 +231,11 @@
           "topic": "Vitamin K for a prolonged INR",
           "positions": {
             "mouzaki_2019_nutrition": "2–5 mg/day; 1–10 mg IV may be required; IM possible; IV anaphylaxis reported",
-            "naspghan_2022_palf": "The PALF INR is the INR after vitamin K",
+            "naspghan_2022_palf": "1 mg (infants) to 10 mg (older teens) by age and weight; never oral; subcutaneous preferred — IV and IM carry a boxed warning (text); Table 5 says consider IV. The PALF INR is the INR after vitamin K",
             "aasld_2020_vascular": "Outside scope"
           },
           "verdict": "aligned",
-          "note": "Only the pediatric documents speak. The app follows lesson 01-03: IV or subcutaneous, not oral."
+          "note": "Only the pediatric documents speak; neither gives mg/kg. NASPGHAN 2022 speaks of PALF; the app applies its route to every prolonged INR, with lesson 01-03: subcutaneous or IV, never oral; confirm the infant dose with pharmacy."
         },
         {
           "topic": "Vitamin K at birth",

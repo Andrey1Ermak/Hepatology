@@ -39,7 +39,7 @@
         }
       ],
       "q": "Any of these now?",
-      "hint": "Several fit? Take the top one — the key then brings you to the rest.",
+      "hint": "Several fit? Take the top one, and act on every line that fits.",
       "options": [
         {
           "label": "Encephalopathy, hypoglycemia, renal failure or shock — or INR ≥ 1.5 with encephalopathy, ≥ 2.0 without, not corrected by IV vitamin K",
@@ -173,7 +173,7 @@
         }
       ],
       "q": "Any of these now?",
-      "hint": "Several fit? Take the top one — the key then brings you to the rest.",
+      "hint": "Several fit? Take the top one, and act on every line that fits.",
       "options": [
         {
           "label": "Encephalopathy, hypoglycemia, renal failure or shock — or INR ≥ 1.5 with encephalopathy, ≥ 2.0 without, not corrected by IV vitamin K",
@@ -525,7 +525,7 @@
         }
       ],
       "q": "Any of these now?",
-      "hint": "Several fit? Take the top one — the key then brings you to the rest.",
+      "hint": "Several fit? Take the top one, and act on every line that fits.",
       "options": [
         {
           "label": "Encephalopathy, hypoglycemia, renal failure or shock — or INR ≥ 1.5 with encephalopathy, ≥ 2.0 without, not corrected by IV vitamin K",
@@ -876,7 +876,7 @@
         }
       ],
       "q": "Any of these now?",
-      "hint": "Several fit? Take the top one — the key then brings you to the rest.",
+      "hint": "Several fit? Take the top one, and act on every line that fits.",
       "options": [
         {
           "label": "Encephalopathy, hypoglycemia, renal failure or shock — or INR ≥ 1.5 with encephalopathy, ≥ 2.0 without, not corrected by IV vitamin K",
@@ -1140,7 +1140,7 @@
         }
       ],
       "q": "Does metabolic dysfunction-associated steatotic liver disease (MASLD) fit?",
-      "hint": "Several fit? Take the top one — the key then brings you to the rest.",
+      "hint": "Several fit? Take the top one, and act on every line that fits.",
       "options": [
         {
           "label": "Suspected MASLD with ALT ≥ 150 U/L or GGT ≥ 60 U/L",

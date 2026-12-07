@@ -306,5 +306,25 @@
     "noted": "2026-11-24",
     "applied": null,
     "oa": "Europe PMC 2026-11-23: закрыт"
+  },
+  {
+    "id": "loomba_2026_aatd_consensus",
+    "citation": "Loomba R et al. Multi-Society Expert Panel Consensus Guidance Regarding Clinical Assessment and Clinical Trial Endpoints in Adults with AATD-Associated Liver Disease (AGA/AASLD/EASL/Alpha-1 Foundation). Gastroenterology 2026;170(4):829-842",
+    "doi": "10.1053/j.gastro.2025.12.012",
+    "url": null,
+    "priority": 1,
+    "status": "wanted",
+    "need": "Кого тестировать (уровень A1AT при любой хронической болезни печени?) и каким тестом (уровень/фенотип/генотип); пороги стадирования фиброза (APRI < 0,5, FIB-4 < 1,3, VCTE ≥ 8 кПа — проверить по таблицам); интервалы наблюдения; есть ли что-то про детей и Pi*MZ/SZ; страницы и номера таблиц",
+    "for": [
+      "aatd",
+      "ref_elasto",
+      "ref_genetics",
+      "День 40"
+    ],
+    "added": "2026-12-07",
+    "received": null,
+    "noted": null,
+    "applied": null,
+    "oa": "Europe PMC 2026-12-07: закрыт"
   }
 ]

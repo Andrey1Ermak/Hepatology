@@ -80,6 +80,11 @@
       "path_id": "ggt_isolated"
     },
     {
+      "t": "key",
+      "h": "Algorithm",
+      "key_id": "ggt_isolated"
+    },
+    {
       "t": "workup",
       "h": "First contact",
       "groups": [

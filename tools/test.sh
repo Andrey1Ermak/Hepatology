@@ -1,9 +1,19 @@
 #!/bin/bash
 # Build and run all HepReference tests on the first available iPhone simulator.
 # Works the same on the author's Mac and on the GitHub Actions macOS runner.
-#   tools/test.sh            # xcodegen + tests, prints a short summary
+#   tools/test.sh            # print/ keys + xcodegen + tests, prints a short summary
 set -uo pipefail
 cd "$(dirname "$0")/../ios/HepReference"
+
+# Print reference of the decision keys (print/, F-2026-12-06-2). In the CI
+# workflow a stale or missing PDF fails the run; everywhere else (daily run,
+# author's Mac) any PDF whose key or card changed is rebuilt, so it ships in
+# the same commit. Rebuilding needs Google Chrome; without it, warn.
+if [ "${GITHUB_WORKFLOW:-}" = "CI" ]; then
+  python3 ../../tools/print_keys.py --check || exit 1
+else
+  python3 ../../tools/print_keys.py || echo "warning: print/ not rebuilt — run python3 tools/print_keys.py"
+fi
 
 xcodegen generate --quiet
 

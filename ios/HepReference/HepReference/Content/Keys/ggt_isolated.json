@@ -1,0 +1,264 @@
+{
+  "id": "ggt_isolated",
+  "start": "sick",
+  "steps": [
+    {
+      "id": "sick",
+      "h": "Is the child sick?",
+      "q": "Any of these now?",
+      "hint": "Several fit? Take the top one, and act on every line that fits.",
+      "options": [
+        {
+          "label": "Fever with jaundice or right upper quadrant pain",
+          "out": {
+            "text": "Emergency department now: blood cultures, ultrasound — cholangitis or a stone",
+            "kind": "floor"
+          }
+        },
+        {
+          "label": "Vomiting blood, black stools or active bleeding",
+          "out": {
+            "text": "Emergency department now",
+            "kind": "floor"
+          }
+        },
+        {
+          "label": "On valproate and drowsy or confused",
+          "out": {
+            "text": "Emergency department now: ammonia, ALT, INR, glucose",
+            "kind": "floor"
+          }
+        },
+        {
+          "label": "Direct bilirubin raised, jaundice, pale stools, dark urine or itch",
+          "out": {
+            "text": "Not isolated — hepatology today: fractionated bilirubin, cholestasis workup",
+            "kind": "step"
+          }
+        },
+        {
+          "label": "Fever, rash or lymph nodes in the first months of a new drug, such as an antiepileptic",
+          "out": {
+            "text": "Same day: think DRESS or drug-induced liver injury — CBC with eosinophils, ALT, INR",
+            "kind": "step"
+          }
+        },
+        {
+          "label": "Large spleen or low platelets, no bleeding",
+          "out": {
+            "text": "Not isolated — hepatology within days: possible portal hypertension or advanced liver disease",
+            "kind": "dc"
+          }
+        },
+        {
+          "label": "Bloody diarrhea, weight loss or poor growth",
+          "out": {
+            "text": "Think IBD: fecal calprotectin, pediatric GI this week",
+            "kind": "dc"
+          },
+          "next": "isolated"
+        },
+        {
+          "label": "Well — none of these",
+          "next": "isolated"
+        }
+      ]
+    },
+    {
+      "id": "isolated",
+      "h": "Is it really isolated?",
+      "notes": [
+        {
+          "text": "Isolated GGT: GGT above the lab's range for age; ALT and bilirubin normal. ALP may be raised too.",
+          "link_calc_id": "c_uln",
+          "link_label": "GGT × ULN"
+        },
+        {
+          "text": "Use the lab's range for age: GGT is high in young infants and lowest through childhood (1–10 years) — below adult values.",
+          "k": "info"
+        }
+      ],
+      "q": "ALT on the same panel?",
+      "options": [
+        {
+          "label": "ALT also raised",
+          "out": {
+            "text": "Not isolated — follow Elevated Transaminases",
+            "link_card_id": "alt_elevated"
+          }
+        },
+        {
+          "label": "ALT and bilirubin normal — GGT alone",
+          "next": "cause"
+        }
+      ]
+    },
+    {
+      "id": "cause",
+      "h": "Is there a known cause?",
+      "q": "Which fits?",
+      "hint": "Several fit? Take the top one.",
+      "options": [
+        {
+          "label": "Carbamazepine, phenytoin or phenobarbital, child well",
+          "out": {
+            "text": "Likely enzyme induction — no workup (expert opinion). Recheck with routine drug monitoring; investigate if GGT keeps rising, or ALT or bilirubin rise"
+          }
+        },
+        {
+          "label": "Valproate with vomiting or lethargy; or under 2 years; or mitochondrial disease",
+          "out": {
+            "text": "Same day: ALT, INR, ammonia (valproate boxed warning)",
+            "kind": "step"
+          }
+        },
+        {
+          "label": "Valproate, child well",
+          "out": {
+            "text": "Not an inducer: ALT, INR and ammonia this week",
+            "kind": "dc"
+          }
+        },
+        {
+          "label": "Obese teen, ALT above 26 (boys) or 22 (girls)",
+          "out": {
+            "text": "Not isolated — follow Elevated Transaminases",
+            "link_card_id": "alt_elevated"
+          }
+        },
+        {
+          "label": "Obese teen, suspected MASLD, GGT ≥ 60 U/L",
+          "out": {
+            "text": "Full tier 1 now and pediatric hepatology — not MASLD until proven (ESPGHAN SIG 2026)",
+            "kind": "step"
+          }
+        },
+        {
+          "label": "Teen: alcohol",
+          "out": {
+            "text": "Ask privately; advise stopping; repeat"
+          }
+        },
+        {
+          "label": "Known inflammatory bowel disease (IBD)",
+          "next": "ibd"
+        },
+        {
+          "label": "None, or obese with normal ALT",
+          "next": "repeat"
+        }
+      ]
+    },
+    {
+      "id": "repeat",
+      "h": "Unexplained: repeat once",
+      "notes": [
+        {
+          "text": "Repeat once with ALT, AST, ALP, bilirubin and platelets — within 3 months (expert opinion)."
+        }
+      ],
+      "q": "On the repeat?",
+      "options": [
+        {
+          "label": "Normal on repeat",
+          "out": {
+            "text": "No further tests",
+            "kind": "dc"
+          }
+        },
+        {
+          "label": "Still raised",
+          "next": "look"
+        }
+      ]
+    },
+    {
+      "id": "look",
+      "h": "Still raised: look for the cause",
+      "notes": [
+        {
+          "text": "Still raised: abdominal ultrasound with Doppler; ANA, SMA, anti-LKM1, IgG; fecal calprotectin."
+        },
+        {
+          "text": "Examine for Alagille features: heart murmur, typical face, butterfly vertebrae, posterior embryotoxon. Sweat test if cystic fibrosis is possible."
+        }
+      ],
+      "q": "What did it show?",
+      "hint": "Several fit? Take the top one.",
+      "options": [
+        {
+          "label": "Abdominal pain with dilated ducts or stones",
+          "out": {
+            "text": "Hepatology or surgery today",
+            "kind": "step"
+          }
+        },
+        {
+          "label": "Dilated ducts or cyst, no pain",
+          "out": {
+            "text": "Hepatology or surgery referral within days",
+            "kind": "dc"
+          }
+        },
+        {
+          "label": "Positive autoantibodies or high IgG",
+          "out": {
+            "text": "Hepatology within 1–2 weeks: autoimmune hepatitis or autoimmune sclerosing cholangitis (expert opinion)",
+            "kind": "dc"
+          }
+        },
+        {
+          "label": "Raised calprotectin",
+          "out": {
+            "text": "Pediatric GI: IBD workup; hepatology for MRCP",
+            "kind": "dc"
+          }
+        },
+        {
+          "label": "All negative, GGT still raised",
+          "out": {
+            "text": "Hepatology referral: MRCP. Biopsy only if persistent > 6 months with a normal MRCP — hepatologist decision",
+            "kind": "dc"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ibd",
+      "h": "Child with IBD",
+      "notes": [
+        {
+          "text": "Check GGT every 3–6 months in every child with IBD — PSC is often silent."
+        },
+        {
+          "text": "In the study behind the 2 × ULN cut-off, ULN was 50 U/L (2 × ULN = 100 U/L).",
+          "k": "info"
+        }
+      ],
+      "q": "GGT?",
+      "options": [
+        {
+          "label": "GGT ≥ 2 × ULN, or rising",
+          "out": {
+            "text": "Investigate promptly: MRCP and hepatology referral",
+            "kind": "dc"
+          }
+        },
+        {
+          "label": "GGT < 2 × ULN, first finding",
+          "out": {
+            "text": "Repeat GGT in 1 month",
+            "kind": "dc"
+          }
+        },
+        {
+          "label": "GGT < 2 × ULN, persisting > 1 month",
+          "out": {
+            "text": "Cause workup: drugs, viral serology, ANA, SMA, anti-LKM1, IgG. MRCP not routine; recheck GGT every 3–6 months",
+            "kind": "dc"
+          }
+        }
+      ]
+    }
+  ]
+}
