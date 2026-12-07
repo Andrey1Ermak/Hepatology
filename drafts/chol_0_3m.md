@@ -425,3 +425,8 @@ Primary sources named in the lesson (Foil 2021, Sandhaus 2016 Alpha-1 Foundation
 - A normal level in a febrile/septic infant (case: level 110 mg/dL, CRP 60) does not close the question → already in ref_genetics; consider a pitfall here → publish.
 - SZ explains cholestasis only after the rest of the workup is negative.
 - Reviewer note: Pi type after FFP or transfusion shows donor protein — prefer genotype in a coagulopathic infant who got plasma → publish at the next chol_0_3m synthesis.
+### 06-03 · AATD III: neonatal cholestasis in Pi*ZZ (synced 2026-12-07)
+- **Published 2026-12-07 (safety):** pitfall "Pi*ZZ, so not atresia" — a Z genotype does not exclude biliary atresia; finish the workup, the Kasai clock keeps running (lesson slides 5, 16, 18; NASPGHAN/ESPGHAN 2017 parallel workup).
+- Severe Z cholestasis can mimic atresia: acholic stools, non-excreting HIDA, ductular reaction on biopsy; PAS-D globules may be absent before ~12 weeks — their absence does not exclude Pi*ZZ. → pearl → publish at the next chol_0_3m synthesis.
+- Vitamin K deficiency bleeding can come while jaundice is mild (Baby D: day 30 ICH, INR 6) — INR at first contact is already in the card; consider a case → publish.
+- Counselling numbers for a jaundiced Z infant: most recover; ~12% of Z infants jaundiced, 2–3% end-stage in childhood (Sveger) — not referral-centre 20–30%. → Why (aatd card first).

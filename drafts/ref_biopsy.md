@@ -43,6 +43,8 @@ Reference card C (task: day 22). Inbox is filled by daily lesson sync (§3.4).
 - Wording "Phenotype decides" (A1AT pearl and "When biopsy helps"): lesson and Fromme 2025 say **genotype** is definitive — phenotyping (IEF) misses Mmalton and null alleles. → publish at card 28 build: "Pi type or genotype decides; sequence SERPINA1 if the level and the Pi type or S/Z genotype disagree". TODO(verify) against EASL 2024.
 - Globules found with a reported MM phenotype → sequence SERPINA1 (polymerising rare variant).
 
+### 06-03 · AATD III: neonatal cholestasis in Pi*ZZ (synced 2026-12-07)
+- Infant Pi*ZZ biopsy: non-specific neonatal hepatitis (giant cells, cholestasis), ductular reaction that can look obstructive, a minority with duct paucity; PAS-D globules may be absent or scanty before ~12 weeks — the genotype makes the diagnosis, not the biopsy. Severe duct reduplication, severe fibrosis, bridging septa or cirrhosis on the first biopsy were commoner in children later transplanted (Francavilla 2000). Next lesson (06-04) covers histology — merge then. → publish after 06-04
 ## Build notes (day 22, 2026-11-07)
 - Card built from lessons 01-04, 01-05, 01-06 (slides + chapters) and the 03-03 Inbox above; JSON is the source of truth (`Content/Cards/ref_biopsy.json`).
 - **Not published:** the "1.7% complication rate" from the 03-03 Inbox (attributed by the lesson to Fawaz 2017; source not confirmed) — replaced by the primary pediatric series (Matos 2012, Westheim 2012, Cohen 1992, Short 2013).

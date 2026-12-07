@@ -312,3 +312,7 @@ Primary sources named in the lesson (Foil 2021, Sandhaus 2016 Alpha-1 Foundation
 - A1AT: level + CRP + S/Z genotype together; ZZ explains cholestasis once atresia is excluded; SZ only after a negative full workup; MZ/MS never — keep looking (Alagille, PFIC, late atresia).
 - Phenotype after FFP or transfusion can show donor protein — ask before reading a Pi type; DNA is unaffected.
 - Mmalton/Siiyama behave like Z and are missed by S/Z PCR: low level + "MM" + quiet CRP → sequence SERPINA1.
+### 06-03 · AATD III: neonatal cholestasis in Pi*ZZ (synced 2026-12-07)
+- Z infant still jaundiced at 3–12 months: progression signals — jaundice beyond 6 months, AST/GGT persisting at 6–12 mo, rising APRI, spleen or falling platelets, INR not corrected by parenteral vitamin K or falling albumin, faltering growth despite MCT. Two or three together → transplant-centre referral, ultrasound + elastography (lesson synthesis; no validated cut-off). → algorithm step → publish
+- Compensated Z cirrhosis is not a listing indication by itself (Volpert 2000). → pitfall
+- Discordant siblings are the rule: a sibling's course does not predict this child's. → pearl

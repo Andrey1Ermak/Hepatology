@@ -230,6 +230,10 @@
           "text": "\"Pi*MZ, so alpha-1 antitrypsin disease.\" One Z allele (or MS) is common and does not explain infant cholestasis — finish the atresia workup."
         },
         {
+          "k": "pitfall",
+          "text": "\"Pi*ZZ, so not atresia.\" A Z genotype does not exclude biliary atresia — both can coexist. Finish the workup; the Kasai clock keeps running."
+        },
+        {
           "k": "pearl",
           "text": "Urine bile acids before the first UDCA dose: synthesis defects are treatable, and UDCA hides the diagnosis."
         },
