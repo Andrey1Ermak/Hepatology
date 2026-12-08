@@ -402,6 +402,20 @@ final class ContentIntegrityTests: XCTestCase {
         }
     }
 
+    /// Every chip_screen has a human-readable `title`, so a link without
+    /// `link_label` never shows the raw id ("C_VITK_INR") as the sheet's
+    /// header (BACKLOG «inr_prolonged — доработки», п. 3).
+    func testEveryChipScreenHasATitle() throws {
+        let files = jsonFiles("Calculators")
+        XCTAssertFalse(files.isEmpty, "no chip_screen calculators bundled")
+        for url in files {
+            let screen = try decode(ChipScreen.self, url)
+            let title = screen.title?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+            XCTAssertFalse(title.isEmpty, "\(screen.id): chip_screen without a title")
+            XCTAssertNotEqual(title, screen.id, "\(screen.id): title is the raw id")
+        }
+    }
+
     // MARK: Dichotomous keys (F-2026-12-04-7)
 
     /// Every key decodes and is sound: start and every `next` resolve,

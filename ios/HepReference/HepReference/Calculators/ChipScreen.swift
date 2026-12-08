@@ -59,6 +59,9 @@ struct ChipRow: Decodable {
 /// via `calc_id`, e.g. `Content/Calculators/c_palf.json`.
 struct ChipScreen: Decodable {
     let id: String
+    /// Human-readable name for the calculator sheet's header when a link
+    /// carries no `link_label` (optional; falls back to the id).
+    let title: String?
     let rows: [ChipRow]
     let rule: ChipRuleConfig
 

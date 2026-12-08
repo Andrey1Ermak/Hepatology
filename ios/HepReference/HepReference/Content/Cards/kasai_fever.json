@@ -69,6 +69,11 @@
       "path_id": "kasai_fever"
     },
     {
+      "t": "key",
+      "h": "Algorithm",
+      "key_id": "kasai_fever"
+    },
+    {
       "t": "workup",
       "h": "First contact",
       "groups": [

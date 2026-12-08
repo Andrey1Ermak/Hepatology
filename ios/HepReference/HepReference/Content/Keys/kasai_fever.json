@@ -1,0 +1,233 @@
+{
+  "id": "kasai_fever",
+  "start": "sick",
+  "steps": [
+    {
+      "id": "sick",
+      "h": "Is the child sick?",
+      "notes": [
+        {
+          "text": "After a Kasai, any of fever, paler stools, new or deeper jaundice, or a rising bilirubin or GGT: think cholangitis — assess now. Do not wait for a fever to start.",
+          "k": "crit"
+        }
+      ],
+      "q": "Any of these now?",
+      "hint": "Several fit? Take the top one, and act on every line that fits.",
+      "options": [
+        {
+          "label": "Shock, poor perfusion, lethargy or apnea",
+          "out": {
+            "text": "Sepsis — resuscitate; blood culture, then broad IV antibiotics (meropenem-class) now; INR and glucose; call the hepatology and surgical team now",
+            "kind": "picu",
+            "notes": [
+              {
+                "text": "Ill-appearing young infant: consider a lumbar puncture, and ask pharmacy for meningitic doses until meningitis is excluded (expert opinion).",
+                "k": "warn"
+              }
+            ]
+          },
+          "next": "bard"
+        },
+        {
+          "label": "Bleeding",
+          "out": {
+            "text": "Check INR and give vitamin K; GI bleeding may be variceal — call hepatology and GI now",
+            "kind": "floor",
+            "link_card_id": "inr_prolonged",
+            "link_label": "Prolonged INR"
+          },
+          "next": "bard"
+        },
+        {
+          "label": "Not septic, not bleeding",
+          "next": "bard"
+        }
+      ]
+    },
+    {
+      "id": "bard",
+      "h": "Could this be cholangitis?",
+      "notes": [
+        {
+          "text": "A · Clinical: fever without another source, or shivering; paler stools; new or deeper jaundice; abdominal discomfort — vomiting, poor feeding, irritability."
+        },
+        {
+          "text": "B · Lab and imaging: raised WBC, CRP or procalcitonin; raised or rising ALT/AST; raised or rising GGT or bilirubin; bile lakes on ultrasound."
+        },
+        {
+          "text": "BARD Delphi 2022: for first episodes in the first year after the Kasai. Expert consensus, not yet validated prospectively. GGT and bilirubin together count as one B item.",
+          "k": "info"
+        },
+        {
+          "text": "On oral prophylaxis: prophylaxis does not exclude cholangitis — treat it, with a different class.",
+          "k": "warn"
+        }
+      ],
+      "q": "How many from A and from B?",
+      "hint": "Take the top one that fits.",
+      "options": [
+        {
+          "label": "2 from A and 2 from B, or suspected with a positive blood culture",
+          "out": {
+            "text": "Confirmed cholangitis — admit, IV antibiotics 14–21 days",
+            "kind": "floor"
+          },
+          "next": "first_hour"
+        },
+        {
+          "label": "1 from A and 1 from B",
+          "out": {
+            "text": "Suspected cholangitis — admit, IV antibiotics 10–14 days",
+            "kind": "floor"
+          },
+          "next": "first_hour"
+        },
+        {
+          "label": "Only A, or only B (for example fever with normal labs, or a rising GGT in a well child)",
+          "out": {
+            "text": "Assess now: blood culture, labs and ultrasound the same day. BARD sets a very low threshold — if in doubt, treat as suspected cholangitis",
+            "kind": "step"
+          },
+          "next": "first_hour"
+        },
+        {
+          "label": "Fever with a clear other source (otitis, bronchiolitis, UTI, line), normal GGT, bilirubin and stools",
+          "out": {
+            "text": "Treat that source; recheck bilirubin, GGT and stool color soon. If anything changes, go back to the BARD lists (expert opinion)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "first_hour",
+      "h": "First hour",
+      "notes": [
+        {
+          "text": "Blood culture before the first dose — 2 sets if you can; culture the line too if there is one."
+        },
+        {
+          "text": "Start IV antibiotics; do not wait for results. A negative culture does not stop treatment.",
+          "k": "warn"
+        },
+        {
+          "text": "Abdominal ultrasound with Doppler at every episode: bile lakes, ascites, portal flow, another source.",
+          "link_card_id": "ref_imaging",
+          "link_label": "Which Imaging When"
+        },
+        {
+          "text": "Urinalysis and urine culture: UTI is the main alternative source."
+        },
+        {
+          "text": "INR — vitamin K if prolonged, and before any procedure.",
+          "link_card_id": "inr_prolonged",
+          "link_label": "Prolonged INR"
+        },
+        {
+          "text": "Glucose when feeds stop; restart feeds (NG if needed) as soon as the child is stable."
+        },
+        {
+          "text": "Empiric antibiotics (expert opinion): no society guideline sets the drug. Follow your local antibiogram and ID advice; dose with pharmacy.",
+          "k": "info"
+        }
+      ],
+      "q": "Which empiric antibiotic?",
+      "options": [
+        {
+          "label": "Stable, first episode or breakthrough",
+          "out": {
+            "text": "Piperacillin–tazobactam is the most common choice (71% of BARD survey respondents); meropenem if local resistance is high",
+            "notes": [
+              {
+                "text": "On prophylaxis: choose a different class from the prophylactic drug."
+              },
+              {
+                "text": "Avoid ceftriaxone as first choice: it misses enterococci, resistant gram-negatives are common in some series, and it causes biliary sludge that confuses the ultrasound. Contraindicated in hyperbilirubinemic neonates (FDA label).",
+                "k": "warn"
+              }
+            ]
+          },
+          "next": "response"
+        },
+        {
+          "label": "Septic",
+          "out": {
+            "text": "Meropenem-class cover",
+            "notes": [
+              {
+                "text": "Gram-positive cocci in the culture, or no response → add vancomycin."
+              }
+            ]
+          },
+          "next": "response"
+        }
+      ]
+    },
+    {
+      "id": "response",
+      "h": "Culture and response",
+      "q": "At 72 hours?",
+      "hint": "Several fit? Take the top one, and act on every line that fits.",
+      "options": [
+        {
+          "label": "No better at 72 h",
+          "out": {
+            "text": "Repeat cultures and ultrasound (bile lake, abscess, line); broaden cover; involve hepatology, surgery and ID",
+            "kind": "floor"
+          },
+          "next": "after"
+        },
+        {
+          "label": "Culture positive",
+          "out": {
+            "text": "Narrow to the isolate; keep the full duration. Suspected with a positive blood culture counts as confirmed: 14–21 days"
+          },
+          "next": "after"
+        },
+        {
+          "label": "Improving, culture negative",
+          "next": "after"
+        }
+      ]
+    },
+    {
+      "id": "after",
+      "h": "After the episode",
+      "notes": [
+        {
+          "text": "Complete the course: 10–14 days if suspected, 14–21 days if confirmed (BARD Delphi, first year). Give it IV — no data support an early oral switch (lesson 03-07)."
+        },
+        {
+          "text": "Recheck bilirubin after the course. Do not call the Kasai failed until the cholangitis is treated.",
+          "k": "info"
+        }
+      ],
+      "q": "After the course?",
+      "hint": "Take the top one that fits.",
+      "options": [
+        {
+          "label": "Recurrent or hard-to-treat cholangitis, multiple bile lakes, or bilirubin that does not return to its pre-episode level",
+          "out": {
+            "text": "Refer to a transplant center now — recurrent cholangitis is a transplant-referral trigger (expert opinion; lessons 03-07, 03-08, 03-12)",
+            "kind": "picu",
+            "link_card_id": "chol_0_3m",
+            "link_label": "Cholestasis 0–3 Months"
+          }
+        },
+        {
+          "label": "Single bile lake near the porta",
+          "out": {
+            "text": "Prolonged IV antibiotics; discuss drainage with hepatobiliary surgery and IR in a transplant center",
+            "kind": "step"
+          }
+        },
+        {
+          "label": "Settled, bilirubin back to baseline",
+          "out": {
+            "text": "Home with the family plan: pale stools or fever — same day. Review prophylaxis",
+            "kind": "dc"
+          }
+        }
+      ]
+    }
+  ]
+}

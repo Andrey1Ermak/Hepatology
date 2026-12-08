@@ -1,0 +1,397 @@
+{
+  "id": "alp_isolated",
+  "start": "sick",
+  "steps": [
+    {
+      "id": "sick",
+      "h": "Is the child sick?",
+      "q": "Any of these now?",
+      "hint": "Several fit? Take the top one, and act on every line that fits.",
+      "options": [
+        {
+          "label": "Sick and jaundiced, with a LOW ALP and Coombs-negative hemolysis",
+          "out": {
+            "text": "Think acute Wilson disease: INR now; call hepatology / transplant center now",
+            "kind": "picu"
+          }
+        },
+        {
+          "label": "Fever with bone pain, or refuses to bear weight",
+          "out": {
+            "text": "Emergency department now: infection or leukemia",
+            "kind": "floor"
+          }
+        },
+        {
+          "label": "Infant with a low ALP and seizures or breathing difficulty",
+          "out": {
+            "text": "Emergency department now: possible severe hypophosphatasia — tell the team ALP is low",
+            "kind": "floor"
+          }
+        },
+        {
+          "label": "Seizure, tetany or stridor in a child with possible rickets",
+          "out": {
+            "text": "Emergency department now: calcium",
+            "kind": "floor"
+          }
+        },
+        {
+          "label": "Jaundice, pale stools or dark urine",
+          "out": {
+            "text": "Not isolated — fractionated bilirubin and hepatology today: cholestasis workup. Infant with pale stools: biliary atresia until proved otherwise — hepatology and surgery the same day",
+            "kind": "step",
+            "link_card_id": "chol_0_3m",
+            "link_label": "Cholestasis 0–3 Months"
+          }
+        },
+        {
+          "label": "Night bone pain, limp, bone swelling or a mass, weight loss",
+          "out": {
+            "text": "Today: X-ray, CBC with smear, LDH, uric acid; oncology if a lesion or abnormal smear (expert opinion). A normal X-ray does not exclude leukemia",
+            "kind": "step"
+          }
+        },
+        {
+          "label": "Well — none of these",
+          "next": "level"
+        }
+      ]
+    },
+    {
+      "id": "level",
+      "h": "Is it high for this child?",
+      "notes": [
+        {
+          "text": "Read ALP against the lab's range for age and sex — never the adult range. Growth plates keep ALP high through childhood, highest in the pubertal growth spurt.",
+          "link_calc_id": "c_uln",
+          "link_label": "ALP × ULN"
+        },
+        {
+          "text": "After a fatty meal, ALP can rise in blood groups O and B (intestinal ALP): repeat fasting if unsure.",
+          "k": "info"
+        }
+      ],
+      "q": "ALP against the range for age and sex?",
+      "options": [
+        {
+          "label": "Within the range for age and sex",
+          "out": {
+            "text": "Normal for age — no workup",
+            "kind": "dc"
+          }
+        },
+        {
+          "label": "Low for age",
+          "next": "low"
+        },
+        {
+          "label": "High for age",
+          "next": "source"
+        }
+      ]
+    },
+    {
+      "id": "source",
+      "h": "Liver or bone? Check GGT",
+      "notes": [
+        {
+          "text": "GGT is not made by bone. A raised GGT means the ALP is from the liver."
+        },
+        {
+          "text": "Read GGT against the lab's range for age: high in young infants, lowest through childhood (1–10 years) — below adult values.",
+          "k": "info"
+        }
+      ],
+      "q": "GGT, ALT and bilirubin on the same panel?",
+      "hint": "Several fit? Take the top one.",
+      "options": [
+        {
+          "label": "Direct bilirubin raised, or jaundice",
+          "out": {
+            "text": "Hepatology today: cholestasis workup. Infant with pale stools: biliary atresia until proved otherwise — hepatology and surgery the same day",
+            "kind": "step",
+            "link_card_id": "chol_0_3m",
+            "link_label": "Cholestasis 0–3 Months"
+          }
+        },
+        {
+          "label": "ALT also raised",
+          "out": {
+            "text": "Not isolated — follow Elevated Transaminases",
+            "link_card_id": "alt_elevated"
+          }
+        },
+        {
+          "label": "GGT raised",
+          "out": {
+            "text": "Liver source — follow Isolated GGT",
+            "link_card_id": "ggt_isolated"
+          }
+        },
+        {
+          "label": "GGT equivocal",
+          "out": {
+            "text": "Ask the lab for ALP isoenzymes"
+          },
+          "next": "iso"
+        },
+        {
+          "label": "GGT normal",
+          "out": {
+            "text": "Bone (or other) source"
+          },
+          "next": "bone"
+        }
+      ]
+    },
+    {
+      "id": "iso",
+      "h": "Equivocal GGT: ALP isoenzymes",
+      "q": "Which fraction is raised?",
+      "options": [
+        {
+          "label": "Liver fraction",
+          "out": {
+            "text": "Treat as liver — follow Isolated GGT",
+            "link_card_id": "ggt_isolated"
+          }
+        },
+        {
+          "label": "Bone fraction",
+          "next": "bone"
+        },
+        {
+          "label": "Intestinal fraction",
+          "out": {
+            "text": "Repeat fasting — intestinal ALP rises after a fatty meal in blood groups O and B",
+            "kind": "dc"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bone",
+      "h": "Bone: rickets, tumor, endocrine",
+      "notes": [
+        {
+          "text": "Calcium, phosphate, 25-OH vitamin D, PTH, creatinine (First contact)."
+        },
+        {
+          "text": "Examine: wide wrists, bowed legs, rachitic rosary, bone pain, limp, swelling."
+        }
+      ],
+      "q": "What did the tests and exam show?",
+      "hint": "Several fit? Take the top one, and act on every line that fits.",
+      "options": [
+        {
+          "label": "Fever with bone pain, or refuses to bear weight",
+          "out": {
+            "text": "Emergency department now: infection or leukemia",
+            "kind": "floor"
+          }
+        },
+        {
+          "label": "Seizure, tetany or stridor",
+          "out": {
+            "text": "Emergency department now: calcium",
+            "kind": "floor"
+          }
+        },
+        {
+          "label": "Night bone pain, limp, swelling, a mass or weight loss",
+          "out": {
+            "text": "Today: X-ray, CBC with smear, LDH, uric acid; oncology if a lesion or abnormal smear (expert opinion). A normal X-ray does not exclude leukemia",
+            "kind": "step"
+          }
+        },
+        {
+          "label": "Low calcium, no symptoms",
+          "out": {
+            "text": "Same day: repeat calcium with magnesium; pediatrician or endocrinology (expert opinion)",
+            "kind": "step"
+          }
+        },
+        {
+          "label": "High calcium, PTH low or normal",
+          "out": {
+            "text": "Same day: endocrinology — think malignancy, immobilization, vitamin D excess (expert opinion)",
+            "kind": "step"
+          }
+        },
+        {
+          "label": "High calcium with high PTH",
+          "out": {
+            "text": "Endocrinology: hyperparathyroidism",
+            "kind": "dc"
+          }
+        },
+        {
+          "label": "Low vitamin D, high PTH, or signs of rickets",
+          "out": {
+            "text": "Wrist and knee X-rays; treat rickets — pediatrician or endocrinology",
+            "kind": "dc",
+            "notes": [
+              {
+                "text": "Nutritional rickets: 25-OH vitamin D below 12 ng/mL (30 nmol/L) is deficiency, 12–20 ng/mL insufficiency; the X-ray confirms — blood tests alone do not diagnose it (Munns 2016)."
+              },
+              {
+                "text": "Treatment: vitamin D for at least 12 weeks — 2000 IU/day under 12 months, 3000–6000 IU/day at 1–12 years, 6000 IU/day over 12 years, plus calcium 500 mg/day (diet or supplement); then 400 IU/day under 12 months, 600 IU/day after. Reassess at 3 months (Munns 2016)."
+              },
+              {
+                "text": "Not for the cholestatic child: Munns excludes malabsorption and liver disease — use the fat-soluble vitamin calculator.",
+                "k": "warn",
+                "link_calc_id": "c_vitamins",
+                "link_label": "Fat-soluble vitamins"
+              }
+            ]
+          }
+        },
+        {
+          "label": "Low phosphate, vitamin D normal",
+          "out": {
+            "text": "Endocrinology: hypophosphatemic rickets",
+            "kind": "dc"
+          }
+        },
+        {
+          "label": "High creatinine, or signs of thyroid disease",
+          "out": {
+            "text": "Nephrology (bone disease of CKD) or endocrinology (check TSH)",
+            "kind": "dc"
+          }
+        },
+        {
+          "label": "All normal, child well",
+          "next": "well"
+        }
+      ]
+    },
+    {
+      "id": "well",
+      "h": "Well child, ALP alone",
+      "q": "Age?",
+      "options": [
+        {
+          "label": "Under 5 years",
+          "next": "thi"
+        },
+        {
+          "label": "5 years and older",
+          "next": "older"
+        }
+      ]
+    },
+    {
+      "id": "thi",
+      "h": "Under 5: transient hyperphosphatasemia?",
+      "notes": [
+        {
+          "text": "Transient hyperphosphatasemia (THI): age < 5 years, no bone or liver disease, normal again within about 4 months. Often follows an infection."
+        },
+        {
+          "text": "ALP is ≥ 5 × ULN in about 70% — even in the thousands. A very high ALP does not argue against THI.",
+          "k": "info"
+        }
+      ],
+      "q": "First finding or repeat?",
+      "options": [
+        {
+          "label": "Fits THI",
+          "out": {
+            "text": "Reassure; repeat ALP and GGT in 3–4 months — no imaging",
+            "kind": "dc"
+          }
+        },
+        {
+          "label": "Still high at 4 months, child well",
+          "out": {
+            "text": "About 20% take longer: repeat again; endocrinology if rising or any new finding (expert opinion)",
+            "kind": "dc"
+          }
+        }
+      ]
+    },
+    {
+      "id": "older",
+      "h": "5 years and older",
+      "notes": [
+        {
+          "text": "The pubertal growth spurt explains most. THI also occurs in older children and adults."
+        }
+      ],
+      "q": "First finding or repeat?",
+      "options": [
+        {
+          "label": "First finding, growing well, exam normal",
+          "out": {
+            "text": "Repeat ALP and GGT in 3–4 months (expert opinion)",
+            "kind": "dc"
+          }
+        },
+        {
+          "label": "Still raised or rising on repeat",
+          "out": {
+            "text": "Endocrinology or metabolic bone referral; ALP isoenzymes (expert opinion)",
+            "kind": "dc"
+          }
+        }
+      ]
+    },
+    {
+      "id": "low",
+      "h": "ALP low for age",
+      "notes": [
+        {
+          "text": "Low ALP is abnormal. Repeat first: an EDTA or oxalate tube, or hemolysis, falsely lowers ALP.",
+          "k": "warn"
+        }
+      ],
+      "q": "Which fits?",
+      "hint": "Several fit? Take the top one, and act on every line that fits.",
+      "options": [
+        {
+          "label": "Sick, jaundiced, Coombs-negative hemolysis",
+          "out": {
+            "text": "Think acute Wilson disease: INR now; call hepatology / transplant center now",
+            "kind": "picu"
+          }
+        },
+        {
+          "label": "Infant with seizures or breathing difficulty",
+          "out": {
+            "text": "Emergency department now: possible severe hypophosphatasia — tell the team ALP is low",
+            "kind": "floor"
+          }
+        },
+        {
+          "label": "Infant with rickets and low ALP",
+          "out": {
+            "text": "Same day: endocrinology or metabolic bone — severe hypophosphatasia",
+            "kind": "step"
+          }
+        },
+        {
+          "label": "Cholestasis, malnutrition or intestinal failure",
+          "out": {
+            "text": "Check zinc — ALP needs zinc; a \"normal\" ALP may hide cholestasis"
+          }
+        },
+        {
+          "label": "Early loss of baby teeth (usually by age 4) with the root intact, rickets, poor growth, craniosynostosis",
+          "out": {
+            "text": "Hypophosphatasia: PLP (vitamin B6), ALPL gene — endocrinology or metabolic bone",
+            "kind": "dc"
+          }
+        },
+        {
+          "label": "Persistently low, well child",
+          "out": {
+            "text": "Repeat with zinc, magnesium and PLP; review drugs (steroids, chemotherapy), nutrition, thyroid, celiac disease; endocrinology if still low",
+            "kind": "dc"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -43,7 +43,7 @@
   
   Сначала предложи макет одной карточки (например, `ast_isolated` и одну с выбором возраста, например `alt_elevated`) со снимками светлой и тёмной темы, потом раскатывай на все. Статус: в работе — ✓ шаг «макет» 2026-12-06 (D-2026-12-06-1): ast_isolated и alt_elevated, снимки и сверка в `reports/weekly/2026-W49.md` и `reports/2026-12-06-key-reconciliation.md`, коммит «Day: decision-key algorithm mockup». Ждём вашего отзыва до раскатки на остальные карточки.
 
-- **F-2026-12-06-1 · Ключ-определитель — одобрен, раскатывать на все карточки.** Макет на `ast_isolated` и `alt_elevated` (D-2026-12-06-1) мне нравится — это ответ на F-2026-12-04-7. Раскатать этот вид на остальные карточки-алгоритмы и все новые карточки-алгоритмы с этого момента собирать сразу в таком же формате (`Content/Keys/<id>.json`, одна карточка-блок «Algorithm»). Правила те же: по каждой карточке построчная сверка «старый путь → ключ» в отчёте, ни один шаг, порог или исход не теряется (F-2026-12-04-1); перенос уникального из Red flags — в этот же проход (F-2026-12-04-5, шаги 2–4). Можно разбить на несколько прогонов. Когда раскатано везде — обновить анатомию карточки в CLAUDE.md §3.3/§5 и решить, что делать с флагом `showsDecisionKeys` и старыми путями (записать в журнал). Статус: в работе — ✓ проход 1 2026-12-07: ggt_isolated, inr_prolonged (сверка `reports/2026-12-07-key-reconciliation.md`, D-2026-12-07-2), коммит «Day: decision keys for ggt_isolated and inr_prolonged…»; осталось 6 карточек.
+- **F-2026-12-06-1 · Ключ-определитель — одобрен, раскатывать на все карточки.** Макет на `ast_isolated` и `alt_elevated` (D-2026-12-06-1) мне нравится — это ответ на F-2026-12-04-7. Раскатать этот вид на остальные карточки-алгоритмы и все новые карточки-алгоритмы с этого момента собирать сразу в таком же формате (`Content/Keys/<id>.json`, одна карточка-блок «Algorithm»). Правила те же: по каждой карточке построчная сверка «старый путь → ключ» в отчёте, ни один шаг, порог или исход не теряется (F-2026-12-04-1); перенос уникального из Red flags — в этот же проход (F-2026-12-04-5, шаги 2–4). Можно разбить на несколько прогонов. Когда раскатано везде — обновить анатомию карточки в CLAUDE.md §3.3/§5 и решить, что делать с флагом `showsDecisionKeys` и старыми путями (записать в журнал). Статус: в работе — ✓ проход 1 2026-12-07: ggt_isolated, inr_prolonged (сверка `reports/2026-12-07-key-reconciliation.md`, D-2026-12-07-2), коммит «Day: decision keys for ggt_isolated and inr_prolonged…»; ✓ проход 2 2026-12-08: alp_isolated, kasai_fever (сверка `reports/2026-12-08-key-reconciliation.md`, D-2026-12-08-1, -2), коммит «Day: decision keys for alp_isolated and kasai_fever…»; осталось 4 карточки (neo_jaundice, unconj_bili, chol_preterm_pn, chol_0_3m).
 
 - **F-2026-12-06-2 · Статический вид ключа — PDF как справочный материал, не для приложения.** Кроме интерактивного ключа в приложении нужен статический вид всего дерева целиком — все ветки раскрыты сразу, как схема на одной странице (по духу как `design/schemes/cholestasis_tree`), в стиле моих уроков (§12), светлый, пригодный для печати. Это не экран приложения и не попадает в бандл — это справочный материал в PDF. Требования:
   - генерируется **из тех же JSON** (`Content/Keys/`, карточка), а не рисуется руками — один источник истины, без расхождений с приложением;
@@ -866,3 +866,20 @@
 **Альтернативы:** только Inbox.
 **Почему:** пропуск атрезии — необратимый вред. Урок 06-03, слайды 5, 16, 18; NASPGHAN/ESPGHAN 2017 (обследование на атрезию параллельно).
 **Где:** `Cards/chol_0_3m.json`.
+
+### D-2026-12-08-1 · kasai_fever · В ключе одиночный признак BARD («Only A, or only B») — «Assess now», а не «Same day»
+**Решение:** исход стал таким: «Assess now: blood culture, labs and ultrasound the same day. BARD sets a very low threshold — if in doubt, treat as suspected cholangitis». Дальше ключ ведёт в First hour. Цвет плашки остаётся `step`.
+**Альтернативы:**
+- оставить «Same day», как было в пути, — тогда срочность ниже, чем в опубликованной строке Red flags «think cholangitis — assess now»;
+- окрасить исход `floor` («admit»), но BARD не требует госпитализации при одном признаке.
+**Почему:**
+- аудит Red flags 2026-12-05 нашёл здесь потерю срочности;
+- урок 03-07: «afebrile but has pale stools and a GGT that has doubled should have blood cultures and start intravenous antibiotics as suspected cholangitis»;
+- клинический рецензент согласен.
+**Где:** `Content/Keys/kasai_fever.json`; сверка `reports/2026-12-08-key-reconciliation.md`.
+
+### D-2026-12-08-2 · alp_isolated · Младенец с желтухой или светлым стулом в ключе ЩФ — «biliary atresia until proved otherwise», ссылка на chol_0_3m
+**Решение:** исходы «Jaundice, pale stools or dark urine» (шаг sick) и «Direct bilirubin raised, or jaundice» (шаг source) дополнены строкой «Infant with pale stools: biliary atresia until proved otherwise — hepatology and surgery the same day» и ссылкой на Cholestasis 0–3 Months. Та же правка внесена в старый путь: тест требует одинаковых ссылок у пути и ключа, и откат по флагу не теряет правку.
+**Альтернативы:** оставить «hepatology today: cholestasis workup» — так мягче, чем в Red flags карточки chol_0_3m.
+**Почему:** клиническое ревью. Формулировка и срок — из опубликованных Red flags chol_0_3m (NASPGHAN/ESPGHAN 2017).
+**Где:** `Content/Keys/alp_isolated.json`, `Content/Pathways/alp_isolated.json`.

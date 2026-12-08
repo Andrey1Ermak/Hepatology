@@ -33,7 +33,7 @@ struct ChipBoardView: View {
         if bare {
             rows
         } else {
-            CollapsibleSection(title: label ?? "") { rows }
+            CollapsibleSection(title: label ?? screen.title ?? "") { rows }
         }
     }
 }

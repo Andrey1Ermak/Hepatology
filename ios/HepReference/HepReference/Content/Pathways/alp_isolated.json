@@ -49,8 +49,9 @@
           "cond": "Direct bilirubin raised, or jaundice",
           "pill": {
             "kind": "step",
-            "text": "Hepatology today: cholestasis workup"
-          }
+            "text": "Hepatology today: cholestasis workup. Infant with pale stools: biliary atresia until proved otherwise — hepatology and surgery the same day"
+          },
+          "link_card_id": "chol_0_3m"
         },
         {
           "t": "out",

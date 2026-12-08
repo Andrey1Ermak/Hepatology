@@ -32,10 +32,11 @@ struct CardLinksView: View {
                     if !calcs.isEmpty {
                         group("Calculators") {
                             ForEach(calcs, id: \.id) { calc in
+                                let title = calc.label ?? NumericCalcRegistry.title(for: calc.id)
                                 Button {
-                                    calculatorPresenter.present(calcId: calc.id, title: calc.label ?? calc.id)
+                                    calculatorPresenter.present(calcId: calc.id, title: title)
                                 } label: {
-                                    linkRow(calc.label ?? calc.id, icon: "function")
+                                    linkRow(title, icon: "function")
                                 }
                                 .buttonStyle(.plain)
                             }

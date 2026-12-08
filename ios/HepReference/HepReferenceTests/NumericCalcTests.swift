@@ -176,6 +176,13 @@ final class NumericCalcSourceTests: XCTestCase {
             XCTAssertNotNil(NumericCalcRegistry.view(for: id), "\(id): no view")
         }
     }
+
+    /// A chip_screen opened without a label takes its JSON `title`, not
+    /// the raw id (BACKLOG «inr_prolonged — доработки», п. 3).
+    func testChipScreenSheetTitleComesFromJSON() {
+        XCTAssertEqual(NumericCalcRegistry.title(for: "c_vitk_inr"), "INR response to vitamin K")
+        XCTAssertEqual(NumericCalcRegistry.title(for: "c_no_such_calc"), "c_no_such_calc")
+    }
 }
 
 final class APRIGPRCalcTests: XCTestCase {

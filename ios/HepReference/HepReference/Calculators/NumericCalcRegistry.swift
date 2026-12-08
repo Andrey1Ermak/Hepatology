@@ -9,7 +9,9 @@ enum NumericCalcRegistry {
     static let ids: Set<String> = ["nac", "c_uln", "c_rratio", "c_apri_gpr", "c_vitamins", "c_conj_bili", "c_kasai_clock"]
 
     /// Default sheet title when a calculator is opened without a card's
-    /// `numeric_calc` label (e.g. the DEBUG `-hepOpenCalc` launch argument).
+    /// label (a Links row without `link_label`, the DEBUG `-hepOpenCalc`
+    /// launch argument). chip_screen calculators take the `title` from
+    /// their JSON; the raw id is the last resort.
     static func title(for calcId: String) -> String {
         switch calcId {
         case "nac": "Acetaminophen: 21-h IV NAC"
@@ -19,7 +21,7 @@ enum NumericCalcRegistry {
         case "c_vitamins": "Fat-soluble vitamins in cholestasis"
         case "c_conj_bili": "Conjugated bilirubin: cholestasis?"
         case "c_kasai_clock": "Age in days & Kasai window"
-        default: calcId
+        default: ChipScreen.load(calcId: calcId)?.title ?? calcId
         }
     }
 

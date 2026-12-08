@@ -65,6 +65,11 @@
       "path_id": "alp_isolated"
     },
     {
+      "t": "key",
+      "h": "Algorithm",
+      "key_id": "alp_isolated"
+    },
+    {
       "t": "workup",
       "h": "First contact",
       "groups": [

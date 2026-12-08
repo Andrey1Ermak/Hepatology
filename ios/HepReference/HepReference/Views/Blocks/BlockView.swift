@@ -56,7 +56,7 @@ struct BlockView: View {
             }
         case .numericCalc(let b):
             if NumericCalcRegistry.ids.contains(b.calcId) {
-                NumericCalcRowView(calcId: b.calcId, label: b.label ?? b.calcId)
+                NumericCalcRowView(calcId: b.calcId, label: b.label ?? NumericCalcRegistry.title(for: b.calcId))
             } else {
                 PlaceholderBlockView(kind: "Calculator", label: b.label ?? b.calcId)
             }
