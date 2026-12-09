@@ -72,6 +72,12 @@
    "days": [
     3
    ]
+  },
+  {
+   "block": 6,
+   "days": [
+    4
+   ]
   }
  ],
  "related": [
@@ -316,7 +322,7 @@
    "items": [
     {
      "k": "pitfall",
-     "text": "Alpha-1 antitrypsin globules: no PAS-diastase globules in PiZZ infants biopsied before 12 weeks (Talbot 1975). Phenotype decides."
+     "text": "Alpha-1 antitrypsin globules: PAS-diastase globules may be absent or scanty in PiZZ infants biopsied before about 12 weeks (Talbot 1975). A negative stain excludes nothing; phenotype or genotype decides."
     },
     {
      "k": "pitfall",

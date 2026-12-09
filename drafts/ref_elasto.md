@@ -13,3 +13,6 @@ Card not built yet (backlog day 23). Inbox is filled by daily lesson sync (§3.4
 ### 04-03 · Alagille syndrome III: the liver (synced 2026-11-09)
 - **Alagille (for a disease line when ref_elasto is next edited):** stiffness correlates with bilirubin, AST, PELD, APRI, spleen; invalid scans common < 2 y (Shneider 2020, n=100 — TODO(verify) citation; registry has Shneider 2016 only). School-age stiffness 10.6 → 12.2 kPa over 2 y, NS (Molleston 2025 — TODO(verify)). APRI > 2.97 for F3–4 in ALGS: sens 61.5%, spec 81.5%; APRI/FIB-4 predicted transplant AUC 0.87/0.84 (Shiau 2020, single pathologist — TODO(verify) all numbers). Show as associations, not thresholds.
 
+
+### 06-05 · AATD V: natural history (synced 2026-12-09)
+- **FIB-4 misses fibrosis in AATD (adult):** at median 49 y, stiffness > 7.2 kPa in 26% Pi*ZZ vs 9% Pi*MM controls, while FIB-4 > 1.3 did not differ (23% vs 19%) (Schramm J Clin Med 2026;15:2553 — TODO(verify)); 2025 multi-society consensus prefers VCTE, ≥ 8 kPa = significant (Loomba 2026 — library wanted P1). → "what distorts / when scores fail" line at next ref_elasto pass; adult data, label as such.

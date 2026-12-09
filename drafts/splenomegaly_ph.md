@@ -69,3 +69,6 @@ Main home is `hps_poph` (32); here only the link from portal hypertension to the
 
 ### 05-09 · PFIC IX: Surgery in PFIC (synced 2026-11-29)
 - **PFIC with portal hypertension or cirrhosis → transplant assessment, not diversion (slide 16; Melter 2000 — benefit in non-cirrhotic children; EASL 2024):** check spleen, platelets, elastography before any diversion referral. → pitfall at build.
+
+### 06-05 · AATD V: natural history (synced 2026-12-09)
+- **Pi*ZZ after neonatal cholestasis:** definite or possible portal hypertension in 41% (19/46, median 0.4 y), 26% still with portal hypertension on the native liver at school age; 15% transplanted at median 4.1 y; 4 of 7 transplanted had resolved their jaundice (ChiLDReN PROBE, Teckman Hepatol Commun 2023;7:e0345 — TODO(verify)). Resolved jaundice ≠ safe: platelets, spleen size, elastography through childhood. → Don't miss / follow-up line at card build (14-14).
