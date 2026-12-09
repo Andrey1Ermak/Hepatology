@@ -1,0 +1,394 @@
+{
+  "id": "unconj_bili",
+  "start": "age",
+  "steps": [
+    {
+      "id": "age",
+      "h": "Age",
+      "q": "How old is the child?",
+      "options": [
+        {
+          "label": "Under 28 days",
+          "out": {
+            "text": "Neonatal team — use the AAP 2022 phototherapy and escalation thresholds; then go on here",
+            "link_card_id": "neo_jaundice",
+            "link_label": "Neonatal Jaundice: Conjugated or Not?"
+          },
+          "next": "infant_sick"
+        },
+        {
+          "label": "1–12 months",
+          "age": "infant",
+          "next": "infant_sick"
+        },
+        {
+          "label": "1–10 years",
+          "age": "child",
+          "next": "child_sick"
+        },
+        {
+          "label": "11–18 years",
+          "age": "teen",
+          "next": "child_sick"
+        }
+      ]
+    },
+    {
+      "id": "infant_sick",
+      "h": "Is the infant sick?",
+      "notes": [
+        {
+          "text": "Bilirubin:albumin molar ratio 1.0 ≈ total bilirubin (mg/dL) ÷ albumin (g/dL) of 8.8.",
+          "k": "info"
+        }
+      ],
+      "q": "Any of these now?",
+      "hint": "Several fit? Take the top one, and act on every line that fits.",
+      "options": [
+        {
+          "label": "Poor feeding, lethargy, high-pitched cry, arching or abnormal tone",
+          "out": {
+            "kind": "picu",
+            "text": "Emergency department now → NICU/PICU: possible bilirubin encephalopathy — emergency phototherapy, prepare for exchange; sepsis evaluation"
+          }
+        },
+        {
+          "label": "Pallor, rapid heart rate, dark urine",
+          "out": {
+            "kind": "floor",
+            "text": "Emergency department now: acute hemolysis — CBC, reticulocytes, DAT, bilirubin"
+          },
+          "next": "infant_conj"
+        },
+        {
+          "label": "Any of: total at or near the AAP 2022 phototherapy threshold, whatever the cause (curves end at day 14 — use the day-14 value; expert opinion) · bilirubin:albumin molar ratio ≥ 1.0 · bilirubin rising day by day without hemolysis (Crigler–Najjar type I?)",
+          "out": {
+            "kind": "floor",
+            "text": "Admit: intensive phototherapy now; bilirubin and albumin; call hepatology today"
+          },
+          "next": "infant_conj"
+        },
+        {
+          "label": "Known Crigler–Najjar with fever, vomiting or fasting",
+          "out": {
+            "kind": "step",
+            "text": "Same-day bilirubin and albumin; call hepatology today — risk of kernicterus"
+          },
+          "next": "infant_conj"
+        },
+        {
+          "label": "Well, feeding and growing",
+          "next": "infant_conj"
+        }
+      ]
+    },
+    {
+      "id": "infant_conj",
+      "h": "Is it really unconjugated?",
+      "notes": [
+        {
+          "text": "Jaundiced after 2 weeks of age, breastfed or not: fractionate — total and direct (or conjugated) bilirubin."
+        },
+        {
+          "text": "Know your lab's method: direct-reacting and conjugated bilirubin are different tests with different cut-offs."
+        },
+        {
+          "text": "Never divide. Read the direct or conjugated value itself — the 20% rule misses biliary atresia.",
+          "k": "warn"
+        },
+        {
+          "text": "Hemolyzed sample? It lowers the measured direct bilirubin. Redraw rather than reassure."
+        }
+      ],
+      "q": "Stools and direct bilirubin?",
+      "hint": "Take the top one that fits.",
+      "options": [
+        {
+          "label": "Pale stools, or dark urine with bilirubin on dipstick — whatever the numbers",
+          "out": {
+            "kind": "step",
+            "text": "Same-day pediatric hepatology: biliary atresia until proved otherwise — look at the stool yourself",
+            "link_card_id": "chol_0_3m",
+            "link_label": "Cholestasis 0–3 Months"
+          }
+        },
+        {
+          "label": "Direct or conjugated ≥ 1.0 mg/dL, or direct or conjugated above the lab's upper limit — at any total",
+          "out": {
+            "kind": "step",
+            "text": "Cholestasis, not this card: call pediatric hepatology today, to be seen this week — biliary atresia until proved otherwise",
+            "link_card_id": "chol_0_3m",
+            "link_calc_id": "c_conj_bili",
+            "link_label": "Conjugated bilirubin: cholestasis?"
+          }
+        },
+        {
+          "label": "Direct or conjugated normal, stools pigmented",
+          "next": "infant_hemolysis"
+        }
+      ]
+    },
+    {
+      "id": "infant_hemolysis",
+      "h": "Hemolysis?",
+      "notes": [
+        {
+          "text": "CBC with reticulocytes, blood film, direct antiglobulin (Coombs) test (DAT), blood group of mother and infant, glucose-6-phosphate dehydrogenase (G6PD) activity (First contact)."
+        },
+        {
+          "text": "G6PD deficiency plus a Gilbert-type UGT1A1 variant raises the risk of severe jaundice (Kaplan 1997).",
+          "k": "info"
+        }
+      ],
+      "q": "Signs of hemolysis?",
+      "options": [
+        {
+          "label": "Hemolysis, DAT positive",
+          "out": {
+            "kind": "dc",
+            "text": "Immune hemolysis: hematology; follow hemoglobin — late anemia can need transfusion"
+          }
+        },
+        {
+          "label": "Hemolysis, DAT negative",
+          "out": {
+            "kind": "step",
+            "text": "Hematology: G6PD, spherocytes or other red-cell disorder on the film"
+          }
+        },
+        {
+          "label": "No hemolysis",
+          "next": "infant_screen"
+        }
+      ]
+    },
+    {
+      "id": "infant_screen",
+      "h": "Screen, thyroid, feeding",
+      "notes": [
+        {
+          "text": "Review the newborn screen: hypothyroidism, galactosemia, tyrosinemia (expert opinion)."
+        }
+      ],
+      "q": "Thyroid and growth?",
+      "hint": "Several fit? Take the top one, and act on every line that fits.",
+      "options": [
+        {
+          "label": "High thyroid-stimulating hormone (TSH) or low free T4",
+          "out": {
+            "kind": "step",
+            "text": "Endocrinology today: treat hypothyroidism; recheck bilirubin when euthyroid"
+          }
+        },
+        {
+          "label": "Poor weight gain or few stools",
+          "out": {
+            "text": "Assess feeding and intake; recheck weight and bilirubin within 1 week (expert opinion)"
+          }
+        },
+        {
+          "label": "Normal",
+          "next": "infant_well"
+        }
+      ]
+    },
+    {
+      "id": "infant_well",
+      "h": "Well, breastfed, unconjugated",
+      "notes": [
+        {
+          "text": "Breast-milk jaundice can last for weeks. It is an unconjugated diagnosis: it explains nothing once direct bilirubin is raised."
+        },
+        {
+          "text": "Liver test norms for age: see Age-Based Liver Test Norms.",
+          "link_card_id": "ref_norms",
+          "link_label": "Age-Based Liver Test Norms"
+        }
+      ],
+      "q": "Which fits?",
+      "hint": "Take the top one that fits.",
+      "options": [
+        {
+          "label": "Formula-fed, or still jaundiced at 3 months (expert opinion), or bilirubin rising",
+          "out": {
+            "kind": "dc",
+            "text": "Hepatology clinic: repeat fractionated bilirubin; consider UGT1A1 sequencing (Crigler–Najjar type II)"
+          }
+        },
+        {
+          "label": "Thriving breastfed infant, normal exam, pigmented stools; bilirubin well below the phototherapy threshold and not rising",
+          "out": {
+            "kind": "dc",
+            "text": "Likely breast-milk jaundice: continue breastfeeding; recheck total and direct bilirubin in 2–4 weeks (expert opinion)"
+          }
+        },
+        {
+          "label": "None of these",
+          "out": {
+            "kind": "dc",
+            "text": "Hepatology clinic: repeat fractionated bilirubin"
+          }
+        }
+      ]
+    },
+    {
+      "id": "child_sick",
+      "h": "Is the child sick?",
+      "q": "Any of these now?",
+      "hint": "Several fit? Take the top one, and act on every line that fits.",
+      "options": [
+        {
+          "label": "Jaundice with lethargy, confusion, abnormal tone or movements, or poor feeding",
+          "out": {
+            "kind": "picu",
+            "text": "Emergency department now: possible bilirubin encephalopathy — total and direct bilirubin and albumin now; emergency phototherapy, prepare for exchange; evaluate for sepsis"
+          }
+        },
+        {
+          "label": "Hemolysis with a negative direct antiglobulin (Coombs) test and jaundice in a sick child",
+          "out": {
+            "kind": "picu",
+            "text": "Think acute Wilson disease (low ALP is a clue): INR now; call hepatology / transplant center now"
+          }
+        },
+        {
+          "label": "Pallor, dark (tea-colored) urine, breathlessness or rapid heart rate",
+          "out": {
+            "kind": "floor",
+            "text": "Emergency department now: acute hemolysis — CBC, reticulocytes, DAT, bilirubin, urinalysis. DAT negative or low ALP: think acute Wilson disease — INR now; call hepatology / transplant center now"
+          }
+        },
+        {
+          "label": "Known Crigler–Najjar with fever, vomiting or fasting",
+          "out": {
+            "kind": "step",
+            "text": "Same-day bilirubin and albumin; call hepatology today — risk of kernicterus"
+          }
+        },
+        {
+          "label": "Well",
+          "next": "child_conj"
+        }
+      ]
+    },
+    {
+      "id": "child_conj",
+      "h": "Is it really unconjugated?",
+      "notes": [
+        {
+          "text": "Fractionate: total and direct (or conjugated) bilirubin. Know which method your lab runs."
+        },
+        {
+          "text": "Hemolyzed sample? It lowers the measured direct bilirubin. Redraw rather than reassure."
+        },
+        {
+          "text": "AST and LDH also rise with hemolysis; ALP is high in growing children — read it against age norms."
+        }
+      ],
+      "q": "Stools, direct bilirubin and enzymes?",
+      "hint": "Take the top one that fits.",
+      "options": [
+        {
+          "label": "Pale stools, or dark urine with bilirubin on dipstick",
+          "out": {
+            "kind": "step",
+            "text": "Conjugated problem: same-day hepatology"
+          }
+        },
+        {
+          "label": "Direct or conjugated above the lab's range, or ALT or GGT raised",
+          "out": {
+            "text": "Not isolated unconjugated — follow Elevated Transaminases",
+            "link_card_id": "alt_elevated",
+            "link_label": "Elevated Transaminases"
+          }
+        },
+        {
+          "label": "Direct normal, enzymes normal",
+          "next": "child_hemolysis"
+        }
+      ]
+    },
+    {
+      "id": "child_hemolysis",
+      "h": "Hemolysis?",
+      "notes": [
+        {
+          "text": "CBC with reticulocytes, blood film, LDH, haptoglobin, direct antiglobulin test (DAT); glucose-6-phosphate dehydrogenase (G6PD) activity (First contact)."
+        },
+        {
+          "text": "Chronic hemolysis with right upper quadrant pain or fever: think pigment gallstones — ultrasound.",
+          "k": "warn"
+        }
+      ],
+      "q": "Signs of hemolysis?",
+      "options": [
+        {
+          "label": "Anemia, high reticulocytes or LDH, low haptoglobin",
+          "out": {
+            "kind": "step",
+            "text": "Hematology: G6PD deficiency, hereditary spherocytosis, sickle cell disease, immune hemolysis"
+          }
+        },
+        {
+          "label": "No hemolysis",
+          "next": "child_drugs"
+        }
+      ]
+    },
+    {
+      "id": "child_drugs",
+      "h": "Drugs, fasting, illness",
+      "notes": [
+        {
+          "text": "Atazanavir inhibits UGT1A1 and raises unconjugated bilirubin — most visibly in Gilbert (UGT1A1*28/*28)."
+        },
+        {
+          "text": "Fasting, fever, hard exercise or recent illness can double a Gilbert bilirubin — so can surgery or ICU stay."
+        }
+      ],
+      "q": "At the time of the test?",
+      "options": [
+        {
+          "label": "Unwell, fasting or recently ill",
+          "out": {
+            "text": "Repeat when well and eating normally"
+          }
+        },
+        {
+          "label": "Well and fed",
+          "next": "child_repeat"
+        }
+      ]
+    },
+    {
+      "id": "child_repeat",
+      "h": "Repeat when well",
+      "notes": [
+        {
+          "text": "Liver test norms for age: see Age-Based Liver Test Norms.",
+          "link_card_id": "ref_norms",
+          "link_label": "Age-Based Liver Test Norms"
+        }
+      ],
+      "q": "On the repeat, when well?",
+      "hint": "Take the top one that fits.",
+      "options": [
+        {
+          "label": "Above the Gilbert range: persistently > 5 mg/dL when well, or jaundice since infancy (expert opinion); no hemolysis",
+          "out": {
+            "kind": "step",
+            "text": "Hepatology: UGT1A1 sequencing (not the TA-repeat test alone); phenobarbital trial only under hepatology (Crigler–Najjar type II)"
+          }
+        },
+        {
+          "label": "Gilbert pattern: unconjugated, mean 2.8 ± 1.1 mg/dL (Maruo 2016) — usually below 5 mg/dL (expert opinion); CBC, reticulocytes and liver enzymes normal; confirmed on repeat",
+          "out": {
+            "kind": "dc",
+            "text": "Gilbert syndrome: reassure, stop testing; no genetic test needed. Record it for future drugs (irinotecan, atazanavir)"
+          }
+        }
+      ]
+    }
+  ]
+}

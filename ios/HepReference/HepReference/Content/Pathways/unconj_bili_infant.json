@@ -36,7 +36,8 @@
           "pill": {
             "kind": "step",
             "text": "Same-day pediatric hepatology: biliary atresia until proved otherwise — look at the stool yourself"
-          }
+          },
+          "link_card_id": "chol_0_3m"
         },
         {
           "t": "out",
@@ -45,6 +46,7 @@
             "kind": "step",
             "text": "Cholestasis, not this card: call pediatric hepatology today, to be seen this week — biliary atresia until proved otherwise"
           },
+          "link_card_id": "chol_0_3m",
           "link_calc_id": "c_conj_bili",
           "link_label": "Conjugated bilirubin: cholestasis?"
         },

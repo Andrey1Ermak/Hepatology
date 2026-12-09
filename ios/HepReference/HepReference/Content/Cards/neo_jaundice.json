@@ -27,7 +27,8 @@
     "naspghan_espghan_2017_nc",
     "aap_2022_hyperbili",
     "aap_2025_ba_primary_care",
-    "nice_cg98_2010"
+    "nice_cg98_2010",
+    "welling_2017_galnet"
   ],
   "plan": [
     {
@@ -60,7 +61,7 @@
       "t": "note",
       "k": "crit",
       "h": "Red flags",
-      "text": "**Pale, clay-colored or white stools, or dark urine, at any age:** fractionated bilirubin and INR today; pediatric hepatology the same day — biliary atresia until proved otherwise.\n**Direct or conjugated bilirubin ≥ 1.0 mg/dL (17 µmol/L), at any total:** cholestasis — call pediatric GI or hepatology today.\n**Jaundiced and sick — poor feeding, lethargy, vomiting, fever or low temperature:** emergency department now; blood and urine culture, glucose, INR.\n**Galactosemia possible (vomiting on milk, E. coli sepsis, screen pending):** urine reducing substances first, then stop breast milk and lactose formula — feed a soy-based or elemental formula.\n**Bleeding or prolonged INR:** vitamin K IV now — vitamin K deficiency bleeding until proved otherwise.\n**High-pitched cry, arching or abnormal tone:** possible bilirubin encephalopathy — emergency department now.\n**Jaundice in the first 24 hours, or bilirubin near the AAP 2022 phototherapy threshold:** neonatal team now."
+      "text": "**Pale, clay-colored or white stools, or dark urine, at any age:** fractionated bilirubin and INR today; pediatric hepatology the same day — biliary atresia until proved otherwise.\n**Direct or conjugated bilirubin ≥ 1.0 mg/dL (17 µmol/L), at any total:** cholestasis — call pediatric GI or hepatology today.\n**Jaundiced and sick — poor feeding, lethargy, vomiting, fever or low temperature:** emergency department now; blood and urine culture, glucose, INR.\n**Galactosemia possible (vomiting on milk, E. coli sepsis, screen pending):** stop breast milk and lactose formula now, on suspicion (urine reducing substances first only if it costs no time) — feed a galactose-free formula: soy-based, extensively hydrolyzed casein or elemental (GalNet 2017); elemental if hereditary fructose intolerance is possible.\n**Bleeding or prolonged INR:** vitamin K IV now — vitamin K deficiency bleeding until proved otherwise.\n**High-pitched cry, arching or abnormal tone:** possible bilirubin encephalopathy — emergency department now.\n**Jaundice in the first 24 hours, or bilirubin near the AAP 2022 phototherapy threshold:** neonatal team now."
     },
     {
       "t": "age_switch",
@@ -77,6 +78,11 @@
           "path_id": "neo_jaundice_prolonged"
         }
       ]
+    },
+    {
+      "t": "key",
+      "h": "Algorithm",
+      "key_id": "neo_jaundice"
     },
     {
       "t": "workup",
