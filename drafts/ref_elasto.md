@@ -16,3 +16,8 @@ Card not built yet (backlog day 23). Inbox is filled by daily lesson sync (§3.4
 
 ### 06-05 · AATD V: natural history (synced 2026-12-09)
 - **FIB-4 misses fibrosis in AATD (adult):** at median 49 y, stiffness > 7.2 kPa in 26% Pi*ZZ vs 9% Pi*MM controls, while FIB-4 > 1.3 did not differ (23% vs 19%) (Schramm J Clin Med 2026;15:2553 — TODO(verify)); 2025 multi-society consensus prefers VCTE, ≥ 8 kPa = significant (Loomba 2026 — library wanted P1). → "what distorts / when scores fail" line at next ref_elasto pass; adult data, label as such.
+
+### 06-06 · AATD VI: adult liver disease and Pi*MZ as a modifier (synced 2026-12-10)
+- **AATD adults (adult data; Hamesch 2019; Clark 2018; Fromme 2025; Clark UEG J 2025 Delphi; Loomba 2026):** elastography is good for F ≥ 3 (AUROC ~0.92) and mediocre for F2 (~0.70 — GGT 0.77 did slightly better); baseline stiffness predicts liver events at 5 years (AUC ~0.95; APRI 0.92, FIB-4 0.90). Blood scores are poor at finding F2 but fine for event risk. → pearl "stage with stiffness, triage with either"
+- **FIB-4 comfort (pitfall):** a low FIB-4 does not exclude F2 in AATD; it only lowers the odds of advanced disease (also 06-05, Schramm 2026). Not validated in children anyway. → pitfall → publish
+- **Adult AATD thresholds (expert consensus, adult only):** < 8 / ≥ 8 / ≥ 10 / ≥ 13 kPa; MRE accepted alternative; ultrasound-based monitoring when BMI > 35 (Delphi). Do not present as pediatric cut-offs. TODO(verify) against Loomba 2026 (library wanted P1).
