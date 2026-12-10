@@ -1,0 +1,197 @@
+{
+  "id": "chol_preterm_pn",
+  "start": "sick",
+  "steps": [
+    {
+      "id": "sick",
+      "h": "Is the infant sick?",
+      "notes": [
+        {
+          "text": "A sudden rise in direct bilirubin in a stable infant on PN is a sign of infection until proved otherwise — the bilirubin follows the infection.",
+          "k": "warn"
+        }
+      ],
+      "q": "Any of these now?",
+      "hint": "Several fit? Take the top one, and act on every line that fits.",
+      "options": [
+        {
+          "label": "New lethargy, apnea, feed intolerance or temperature instability, or a sudden rise in direct bilirubin in a stable infant",
+          "out": {
+            "kind": "floor",
+            "text": "Sepsis until proved otherwise: blood culture (line and peripheral), catheter urine culture, antibiotics now; think NEC. The bilirubin follows the infection"
+          },
+          "next": "stool"
+        },
+        {
+          "label": "INR prolonged or any bleeding",
+          "out": {
+            "kind": "step",
+            "text": "Parenteral vitamin K now — IV; confirm the dose with pharmacy. Recheck INR. Not correcting → liver failure: call a transplant center",
+            "link_card_id": "inr_prolonged",
+            "link_label": "Prolonged INR"
+          },
+          "next": "stool"
+        },
+        {
+          "label": "Long PN or short bowel with falling platelets, a growing spleen, ascites or GI bleeding",
+          "out": {
+            "kind": "picu",
+            "text": "IFALD with portal hypertension: refer to an intestinal-failure center now; fish-oil lipid; assess fibrosis — bilirubin alone misleads"
+          },
+          "next": "stool"
+        },
+        {
+          "label": "Stable",
+          "next": "stool"
+        }
+      ]
+    },
+    {
+      "id": "stool",
+      "h": "Stool first",
+      "notes": [
+        {
+          "text": "Look at stool color at every diaper change; use a stool color card. An unfed infant passes little stool — look harder, not less."
+        },
+        {
+          "text": "Cholestasis: direct or conjugated bilirubin ≥ 1.0 mg/dL.",
+          "link_calc_id": "c_conj_bili",
+          "link_label": "Conjugated bilirubin: cholestasis?"
+        }
+      ],
+      "q": "Stool color and direct bilirubin?",
+      "hint": "Take the top one that fits.",
+      "options": [
+        {
+          "label": "Pale, clay-colored or white stools",
+          "out": {
+            "kind": "step",
+            "text": "Biliary atresia until proved otherwise: ultrasound now, call pediatric hepatology and surgery today. Persistent pallor or rising direct bilirubin → cholangiogram. Never accept PN as the cause of pale stools",
+            "link_card_id": "chol_0_3m",
+            "link_label": "Cholestasis 0–3 Months"
+          }
+        },
+        {
+          "label": "Pigmented stools, direct or conjugated ≥ 1.0 mg/dL",
+          "next": "fit"
+        },
+        {
+          "label": "Pigmented stools, direct or conjugated below 1.0 mg/dL",
+          "out": {
+            "text": "Not cholestasis now — recheck direct bilirubin every 1–2 weeks while on PN (lesson 02-08)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fit",
+      "h": "Does the course fit PN cholestasis?",
+      "notes": [
+        {
+          "text": "Fits: PN for 2 weeks or more before the rise, little enteral feeding, NEC, gut surgery or sepsis, and direct bilirubin levels off or falls as feeds advance."
+        },
+        {
+          "text": "Same day-1 exclusions as any infant: urine culture, TSH and free T4, newborn screen, CMV PCR, INR."
+        },
+        {
+          "text": "Abdominal ultrasound with Doppler — tell the sonographer the infant is on PN.",
+          "link_card_id": "ref_imaging",
+          "link_label": "Which Imaging When"
+        }
+      ],
+      "q": "Course and scan?",
+      "hint": "Take the top one that fits.",
+      "options": [
+        {
+          "label": "Cholestasis before PN or after less than 2 weeks of it, rising on full feeds, or not settling after PN stops",
+          "out": {
+            "kind": "step",
+            "text": "Not PN cholestasis — obstruction until proved otherwise: full infant cholestasis workup, atresia first",
+            "link_card_id": "chol_0_3m",
+            "link_label": "Cholestasis 0–3 Months"
+          }
+        },
+        {
+          "label": "Abnormal scan",
+          "out": {
+            "kind": "step",
+            "text": "Obstruction until proved otherwise: hepatology today; biopsy and cholangiogram. HIDA non-excretion proves nothing on PN",
+            "link_card_id": "chol_0_3m",
+            "link_label": "Cholestasis 0–3 Months"
+          }
+        },
+        {
+          "label": "Course fits, stools pigmented, ultrasound unremarkable",
+          "out": {
+            "text": "Working label: PN-associated cholestasis once direct bilirubin is ≥ 2.0 mg/dL after 2 weeks or more of PN (Christensen 2007) — treat it and keep watching"
+          },
+          "next": "treat"
+        }
+      ]
+    },
+    {
+      "id": "treat",
+      "h": "Treat PN cholestasis, then follow",
+      "notes": [
+        {
+          "text": "Feed the gut: trophic feeds early, advance as tolerated; breast milk preferred. Feeds are the most reliable cure."
+        },
+        {
+          "text": "Change the lipid: stop pure soybean lipid. Use composite lipid with fish oil, or pure fish-oil lipid 1 g/kg/day (the labeled dose and maximum) — choose with the dietitian and pharmacy."
+        },
+        {
+          "text": "Do not rely on cutting soybean lipid to 1 g/kg/day — it did not prevent cholestasis in a randomized trial (Levit 2016).",
+          "k": "warn"
+        },
+        {
+          "text": "Avoid excess glucose and calories; cycle PN when feasible (limited data)."
+        },
+        {
+          "text": "Line care and early treatment of infection — every sepsis is a new hit."
+        },
+        {
+          "text": "Review copper and manganese in PN while cholestasis lasts."
+        },
+        {
+          "text": "Fat-soluble vitamins once cholestasis persists.",
+          "link_calc_id": "c_vitamins",
+          "link_label": "Fat-soluble vitamin dosing"
+        },
+        {
+          "text": "UDCA: no definitive trial; only by the enteral route, and urine bile acids first."
+        },
+        {
+          "text": "Follow: direct bilirubin every 1–2 weeks while on PN; stool color daily (expert opinion).",
+          "k": "info"
+        }
+      ],
+      "q": "On follow-up?",
+      "hint": "Several fit? Take the top one, and act on every line that fits.",
+      "options": [
+        {
+          "label": "Long PN or short bowel with falling platelets, a growing spleen, ascites or GI bleeding",
+          "out": {
+            "kind": "picu",
+            "text": "IFALD with portal hypertension: refer to an intestinal-failure center now; fish-oil lipid; assess fibrosis — bilirubin alone misleads"
+          }
+        },
+        {
+          "label": "Rising despite advancing feeds, still raised after PN stops, pale stools, or an abnormal scan",
+          "out": {
+            "kind": "step",
+            "text": "Obstruction until proved otherwise: hepatology today; biopsy and cholangiogram. HIDA non-excretion proves nothing on PN",
+            "link_card_id": "chol_0_3m",
+            "link_label": "Cholestasis 0–3 Months"
+          }
+        },
+        {
+          "label": "Direct bilirubin falls as feeds reach full volume, stools pigmented",
+          "out": {
+            "kind": "dc",
+            "text": "Continue feeds; recheck until normal. Keep checking stool color until discharge and beyond — a stool card until a month past the due date (lesson 02-08)"
+          }
+        }
+      ]
+    }
+  ]
+}

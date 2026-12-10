@@ -180,11 +180,11 @@
         },
         {
           "t": "row",
-          "text": "Breast-milk jaundice can last for weeks. It is an unconjugated diagnosis: it explains nothing once direct bilirubin is raised."
+          "text": "Breast-milk jaundice can last up to 3 months (AAP 2022). It is an unconjugated diagnosis: it explains nothing once direct bilirubin is raised."
         },
         {
           "t": "out",
-          "cond": "Formula-fed, or still jaundiced at 3 months (expert opinion), or bilirubin rising",
+          "cond": "Formula-fed, or still jaundiced at 3 months (expert opinion; breast-milk jaundice lasts up to 3 months, AAP 2022), or bilirubin rising",
           "pill": {
             "kind": "dc",
             "text": "Hepatology clinic: repeat fractionated bilirubin; consider UGT1A1 sequencing (Crigler–Najjar type II)"

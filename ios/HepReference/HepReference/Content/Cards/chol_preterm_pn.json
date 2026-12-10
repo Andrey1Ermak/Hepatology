@@ -78,6 +78,11 @@
       "path_id": "chol_preterm_pn"
     },
     {
+      "t": "key",
+      "h": "Algorithm",
+      "key_id": "chol_preterm_pn"
+    },
+    {
       "t": "workup",
       "h": "First contact",
       "groups": [
@@ -190,6 +195,15 @@
       "t": "guideline_compare",
       "h": "Guidelines",
       "rows": [
+        {
+          "topic": "How often PN cholestasis occurs",
+          "positions": {
+            "naspghan_espghan_2017_nc": "Up to one fifth of neonates on PN for more than 2 weeks",
+            "christensen_2007_pnald": "Direct bilirubin ≥ 2.0 mg/dL in 14% after 14–28 days of PN, 43% after 29–56 days, 72% after 57–100 days, 85% beyond 100 days"
+          },
+          "verdict": "differs",
+          "note": "Different definitions and PN durations: the pooled figure hides the duration effect — risk climbs with each month of PN. Biliary atresia and genetic causes are as common in preterm as in term infants (NASPGHAN/ESPGHAN 2017) — PN never ends the search."
+        },
         {
           "topic": "When a preterm infant's jaundice is prolonged",
           "positions": {
