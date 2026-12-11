@@ -1,0 +1,448 @@
+{
+  "id": "chol_0_3m",
+  "start": "sick",
+  "steps": [
+    {
+      "id": "sick",
+      "h": "Is the infant sick?",
+      "notes": [
+        {
+          "text": "Order the workup by the fastest clock: sepsis, galactosemia, HSV and adrenal crisis kill in hours; vitamin K deficiency bleeding harms in days; biliary atresia loses value every week.",
+          "k": "warn"
+        }
+      ],
+      "q": "Any of these now?",
+      "hint": "Several fit? Take the top one, and act on every line that fits.",
+      "options": [
+        {
+          "label": "Liver failure in the first weeks — INR high, glucose low, ALT very high, or near-normal ALT with very high ferritin",
+          "out": {
+            "kind": "picu",
+            "text": "IV acyclovir now, before the HSV PCR (dose per AAP Red Book and pharmacy). Ferritin and AFP against the age norm. Think gestational alloimmune liver disease (GALD), HLH, metabolic disease — call a transplant center",
+            "link_card_id": "inr_prolonged",
+            "link_label": "Prolonged INR"
+          },
+          "next": "clues"
+        },
+        {
+          "label": "Active bleeding — umbilical stump, bruising, blood in stool or vomit, bulging fontanelle",
+          "out": {
+            "kind": "picu",
+            "text": "Emergency department / PICU: vitamin K IV now; head imaging if neurologic signs — vitamin K deficiency bleeding until proved otherwise. Recheck INR the next day; not correcting → liver failure: call a transplant center",
+            "link_card_id": "inr_prolonged",
+            "link_label": "Prolonged INR"
+          },
+          "next": "clues"
+        },
+        {
+          "label": "Poor feeding, vomiting, lethargy, fever or low temperature, poor color",
+          "out": {
+            "kind": "floor",
+            "text": "Emergency department or admit now: blood culture, catheter urine culture, CSF if febrile or ill; glucose; INR; ammonia and lactate. IV antibiotics. IV acyclovir now if ALT is raised or INR prolonged — before the HSV PCR (dose per AAP Red Book and pharmacy). Sepsis, galactosemia, HSV and adrenal crisis until proved otherwise. Galactosemia possible → stop breast milk and lactose formula now (see the galactosemia line)"
+          },
+          "next": "clues"
+        },
+        {
+          "label": "Vomiting on milk feeds, E. coli or other gram-negative sepsis, cataract, newborn screen pending — galactosemia possible",
+          "out": {
+            "kind": "floor",
+            "text": "Stop breast milk and lactose formula now, on suspicion — do not wait for results. Send urine reducing substances before the switch if it costs no time; red-cell GALT before any transfusion. Feed a galactose-free formula — soy-based, extensively hydrolyzed casein or elemental (GalNet 2017); sick after sucrose or fructose (HFI possible): elemental (expert opinion). Check glucose"
+          },
+          "next": "clues"
+        },
+        {
+          "label": "Hypoglycemia, micropenis, midline defects, roving eyes",
+          "out": {
+            "kind": "floor",
+            "text": "Hypopituitarism: draw the critical sample (cortisol, free T4, TSH) if it takes seconds, then treat the glucose — never delay glucose; endocrinology today; hydrocortisone before levothyroxine. Do not fast this infant for the ultrasound"
+          },
+          "next": "clues"
+        },
+        {
+          "label": "INR prolonged, no bleeding",
+          "out": {
+            "kind": "step",
+            "text": "Vitamin K IV or subcutaneously now (confirm the infant dose with pharmacy); recheck INR the next day. Does not correct → liver failure: call a transplant center",
+            "link_card_id": "inr_prolonged",
+            "link_label": "Prolonged INR"
+          },
+          "next": "clues"
+        },
+        {
+          "label": "Contractures, renal tubular signs (ARC syndrome possible)",
+          "out": {
+            "kind": "step",
+            "text": "No percutaneous liver biopsy — bleeding risk (ESPGHAN 2015). Diagnose by genes",
+            "link_card_id": "ref_genetics",
+            "link_label": "Genetic Testing"
+          },
+          "next": "clues"
+        },
+        {
+          "label": "Well, feeding and gaining weight",
+          "next": "clues"
+        }
+      ]
+    },
+    {
+      "id": "clues",
+      "h": "Day-1 exclusions and clues",
+      "notes": [
+        {
+          "text": "Day-1 exclusions in every infant:",
+          "k": "info"
+        },
+        {
+          "text": "Urinalysis, catheter urine culture and urine reducing substances — febrile or not."
+        },
+        {
+          "text": "Glucose. INR — if prolonged, parenteral vitamin K and recheck."
+        },
+        {
+          "text": "Newborn screen result. TSH and free T4 — a TSH-only screen misses central hypothyroidism."
+        },
+        {
+          "text": "Cortisol if hypoglycemic or any pituitary clue."
+        },
+        {
+          "text": "Before UDCA or a transfusion: urine bile acids (before UDCA), red-cell GALT (before transfusion).",
+          "link_card_id": "ref_metabolic",
+          "link_label": "Metabolic Workup in One Draw"
+        },
+        {
+          "text": "Cholestasis confirmed: start fat-soluble vitamins from week 1, whatever the cause.",
+          "link_calc_id": "c_vitamins",
+          "link_label": "Fat-soluble vitamin dosing"
+        }
+      ],
+      "q": "Any clue to a cause?",
+      "hint": "Several fit? Act on every line that fits — atresia runs in parallel whatever you pick.",
+      "options": [
+        {
+          "label": "E. coli or gram-negative sepsis, or INR out of proportion to the bilirubin",
+          "out": {
+            "text": "Galactosemia, tyrosinemia (succinylacetone, not tyrosine), GALD. Atresia still runs in parallel.",
+            "link_card_id": "inr_prolonged",
+            "link_label": "Prolonged INR"
+          },
+          "next": "stool"
+        },
+        {
+          "label": "Hypoglycemia ± micropenis",
+          "out": {
+            "text": "Hypopituitarism — GGT is often normal and can mimic PFIC (Braslavsky 2011). Atresia still runs in parallel."
+          },
+          "next": "stool"
+        },
+        {
+          "label": "Splenomegaly, very high ferritin, cytopenias",
+          "out": {
+            "text": "HLH, storage disease, GALD. Atresia still runs in parallel.",
+            "link_card_id": "inr_prolonged",
+            "link_label": "Prolonged INR"
+          },
+          "next": "stool"
+        },
+        {
+          "label": "Preterm or on parenteral nutrition",
+          "out": {
+            "text": "Still exclude biliary atresia.",
+            "link_card_id": "chol_preterm_pn",
+            "link_label": "Cholestasis in Preterm or PN-Fed Infants"
+          },
+          "next": "stool"
+        },
+        {
+          "label": "Dysmorphism, murmur, contractures",
+          "out": {
+            "text": "Syndrome workup alongside (Alagille, ARC, trisomy 21). Atresia still runs in parallel."
+          },
+          "next": "stool"
+        },
+        {
+          "label": "No clue, or a clue being worked up",
+          "next": "stool"
+        }
+      ]
+    },
+    {
+      "id": "stool",
+      "h": "Stool first — atresia runs in parallel",
+      "notes": [
+        {
+          "text": "Open a diaper and look yourself; use a stool color card. Pallor can come and go, and early atresia stools can look pigmented."
+        },
+        {
+          "text": "Cholestasis: direct or conjugated bilirubin ≥ 1.0 mg/dL.",
+          "link_calc_id": "c_conj_bili",
+          "link_label": "Conjugated bilirubin: cholestasis?"
+        }
+      ],
+      "q": "Stool color and direct bilirubin?",
+      "hint": "Take the top one that fits.",
+      "options": [
+        {
+          "label": "Pale, clay-colored or white stools",
+          "out": {
+            "kind": "step",
+            "text": "Call pediatric hepatology and surgery today: biliary atresia until proved otherwise. INR and vitamin K; ultrasound and GGT the same day. No test may delay the cholangiogram",
+            "link_calc_id": "c_kasai_clock",
+            "link_label": "Age in days & Kasai window"
+          },
+          "next": "parallel"
+        },
+        {
+          "label": "Pigmented stools, direct or conjugated bilirubin rising",
+          "out": {
+            "kind": "step",
+            "text": "Call pediatric hepatology and surgery today: biliary atresia until proved otherwise. INR and vitamin K; ultrasound and GGT the same day. No test may delay the cholangiogram",
+            "link_calc_id": "c_kasai_clock",
+            "link_label": "Age in days & Kasai window"
+          },
+          "next": "parallel"
+        },
+        {
+          "label": "Pigmented stools, direct or conjugated ≥ 1.0 mg/dL",
+          "out": {
+            "text": "Atresia is still possible — finish the parallel workup within one or two days",
+            "link_calc_id": "c_conj_bili",
+            "link_label": "Conjugated bilirubin: cholestasis?"
+          },
+          "next": "parallel"
+        },
+        {
+          "label": "Pigmented stools, direct or conjugated below 1.0 mg/dL",
+          "out": {
+            "text": "Above the lab range is still not normal — early biliary atresia can look like this: follow the Neonatal Jaundice key. Within the lab range: not cholestasis now; fractionate again if jaundice persists or stools turn pale",
+            "link_card_id": "neo_jaundice",
+            "link_label": "Neonatal Jaundice: Conjugated or Not?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "parallel",
+      "h": "Parallel, not serial — within 1–2 days",
+      "notes": [
+        {
+          "text": "INR and parenteral vitamin K before any invasive step."
+        },
+        {
+          "text": "GGT, ALT, AST, ALP, albumin, CBC."
+        },
+        {
+          "text": "Abdominal ultrasound with Doppler: gallbladder, triangular cord, subcapsular flow, porta hepatis cyst, splenic malformation. Fasting 3–4 h unless hypoglycemia or hypopituitarism is possible. Tell the sonographer: rule out biliary atresia.",
+          "link_card_id": "ref_imaging",
+          "link_label": "Which Imaging When"
+        },
+        {
+          "text": "Alpha-1 antitrypsin level and Pi type. CMV IgM and blood or urine PCR — record it; it never delays the cholangiogram."
+        },
+        {
+          "text": "MMP-7 where a validated assay exists — read it against that lab's cut-off; it never overrides pale stools."
+        },
+        {
+          "text": "Sweat test or CFTR. Echo before the cholangiogram in any high-GGT infant; AP spine film and slit-lamp exam if any Alagille clue (murmur, face, posterior embryotoxon)."
+        },
+        {
+          "text": "Genetic test with copy-number analysis, sent the same day — the result must not delay the cholangiogram.",
+          "link_card_id": "ref_genetics",
+          "link_label": "Genetic Testing"
+        }
+      ],
+      "q": "Results in hand — how likely is atresia?",
+      "hint": "Take the top one that fits.",
+      "options": [
+        {
+          "label": "High probability, 90 days old or younger — pale stools, absent or abnormal gallbladder, triangular cord, high GGT, high MMP-7 on a validated assay",
+          "out": {
+            "kind": "floor",
+            "text": "Intraoperative cholangiogram, with Kasai under the same anesthetic, in an experienced center — this week",
+            "notes": [
+              {
+                "text": "Do not order HIDA or wait for genetics — they cannot change this decision."
+              }
+            ],
+            "link_calc_id": "c_kasai_clock",
+            "link_label": "Age in days & Kasai window"
+          },
+          "next": "after"
+        },
+        {
+          "label": "High probability, older than 90 days",
+          "next": "late"
+        },
+        {
+          "label": "Unclear — pigmented stools but GGT high, or ultrasound normal",
+          "out": {
+            "kind": "step",
+            "text": "Liver biopsy within days, read by an experienced pediatric pathologist. Obstructive pattern → cholangiogram. Stools pale or bilirubin rising whatever the biopsy → cholangiogram",
+            "link_card_id": "ref_biopsy",
+            "notes": [
+              {
+                "text": "Early biopsy can look like hepatitis: giant cells are common in atresia. A normal gallbladder does not exclude atresia."
+              },
+              {
+                "text": "HIDA only if biopsy is not available: excretion argues against atresia; non-excretion proves nothing. No phenobarbital priming."
+              }
+            ],
+            "link_label": "Liver Biopsy"
+          },
+          "next": "biopsy"
+        },
+        {
+          "label": "Atresia unlikely — pigmented stools, normal contracting gallbladder, low or normal GGT, low MMP-7 after the first month",
+          "next": "other"
+        }
+      ]
+    },
+    {
+      "id": "late",
+      "h": "Older than 90 days",
+      "notes": [
+        {
+          "text": "No age is too late for a Kasai if the liver is compensated: native-liver survival at 4 years was 23% after 90 days (Schreiber 2007).",
+          "k": "warn"
+        }
+      ],
+      "q": "Is the liver compensated?",
+      "hint": "Take the top one that fits.",
+      "options": [
+        {
+          "label": "Ascites, INR not correcting, or established cirrhosis",
+          "out": {
+            "kind": "picu",
+            "text": "Transplant-center assessment before any Kasai (expert opinion)"
+          }
+        },
+        {
+          "label": "Compensated — no ascites, INR corrects with vitamin K",
+          "out": {
+            "kind": "step",
+            "text": "Kasai still offered, this week, in an experienced center",
+            "link_calc_id": "c_kasai_clock",
+            "link_label": "Age in days & Kasai window"
+          },
+          "next": "after"
+        }
+      ]
+    },
+    {
+      "id": "biopsy",
+      "h": "Biopsy read",
+      "notes": [
+        {
+          "text": "Older than 90 days: check compensation before any Kasai — ascites, INR not correcting or established cirrhosis → transplant-center assessment first (expert opinion).",
+          "k": "warn"
+        }
+      ],
+      "q": "Biopsy and course?",
+      "hint": "Take the top one that fits.",
+      "options": [
+        {
+          "label": "Obstructive pattern — or stools pale or bilirubin rising, whatever the biopsy",
+          "out": {
+            "kind": "floor",
+            "text": "Call pediatric hepatology and surgery today. Cholangiogram: intraoperative cholangiogram, with Kasai under the same anesthetic, in an experienced center — this week",
+            "link_calc_id": "c_kasai_clock",
+            "link_label": "Age in days & Kasai window"
+          },
+          "next": "after"
+        },
+        {
+          "label": "No obstructive pattern, stools pigmented, bilirubin not rising",
+          "next": "other"
+        }
+      ]
+    },
+    {
+      "id": "other",
+      "h": "Atresia unlikely — name the cause",
+      "notes": [
+        {
+          "text": "Low GGT: PFIC, bile acid synthesis defect (treatable) — urine bile acids before UDCA."
+        },
+        {
+          "text": "Alagille features: JAG1/NOTCH2 with copy number; no Kasai if the ducts are patent — a Kasai worsens Alagille outcomes.",
+          "link_card_id": "ref_genetics",
+          "link_label": "Genetic Testing"
+        },
+        {
+          "text": "Galactose or citrulline high: metabolic team (citrin deficiency, galactosemia). Succinylacetone high: tyrosinemia — metabolic team today."
+        },
+        {
+          "text": "Older than 90 days: check compensation before any Kasai — ascites, INR not correcting or established cirrhosis → transplant-center assessment first (expert opinion).",
+          "k": "warn"
+        }
+      ],
+      "q": "Where does it stand?",
+      "hint": "Take the top one that fits.",
+      "options": [
+        {
+          "label": "Stools turn pale or direct bilirubin keeps rising",
+          "out": {
+            "kind": "step",
+            "text": "Back to the cholangiogram: call pediatric hepatology and surgery today — biliary atresia until proved otherwise",
+            "link_calc_id": "c_kasai_clock",
+            "link_label": "Age in days & Kasai window"
+          }
+        },
+        {
+          "label": "Another cause found or likely, and the infant is well",
+          "out": {
+            "kind": "dc",
+            "text": "Hepatology follow-up within 1–2 weeks with direct bilirubin and stool color. Stools turn pale or direct keeps rising → back to the cholangiogram"
+          }
+        }
+      ]
+    },
+    {
+      "id": "after",
+      "h": "After the Kasai",
+      "notes": [
+        {
+          "text": "Track total bilirubin monthly for 3 months: below 2 mg/dL within 3 months means bile drainage (Superina 2011; Shneider 2016)."
+        },
+        {
+          "text": "Fat-soluble vitamins and nutrition from week 1.",
+          "link_calc_id": "c_vitamins",
+          "link_label": "Fat-soluble vitamin dosing"
+        }
+      ],
+      "q": "On follow-up?",
+      "hint": "Several fit? Take the top one, and act on every line that fits.",
+      "options": [
+        {
+          "label": "Fever, paler stools or rising bilirubin",
+          "out": {
+            "kind": "floor",
+            "text": "Cholangitis until proved otherwise: blood culture and IV antibiotics; admit",
+            "link_card_id": "kasai_fever",
+            "link_label": "Fever After Kasai"
+          }
+        },
+        {
+          "label": "Total bilirubin not below 2 mg/dL by 3 months, or any complication — growth failure, ascites, varices, recurrent cholangitis, hypoxemia",
+          "out": {
+            "kind": "picu",
+            "text": "Refer to a transplant center now — high risk of early progression (Shneider 2016); timing is expert opinion"
+          }
+        },
+        {
+          "label": "Still within the first 3 months after the Kasai, thriving, no complication",
+          "out": {
+            "kind": "dc",
+            "text": "Track total bilirubin monthly until 3 months; fat-soluble vitamins and nutrition; hepatology follow-up. Any fever, paler stools or rising bilirubin is cholangitis until proved otherwise"
+          }
+        },
+        {
+          "label": "Total bilirubin below 2 mg/dL within 3 months, thriving, no complication",
+          "out": {
+            "kind": "dc",
+            "text": "Bile drainage: keep the vitamins, nutrition and hepatology follow-up. Any later fever, paler stools or rising bilirubin is cholangitis until proved otherwise"
+          }
+        }
+      ]
+    }
+  ]
+}

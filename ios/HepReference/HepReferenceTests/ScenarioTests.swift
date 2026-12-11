@@ -16,6 +16,13 @@ import XCTest
 /// a reference card from the Links footer, `.calc` a calculator block on
 /// the card itself). While the Links footer is hidden
 /// (`FeatureFlags.showsCardLinks`, D-2026-12-05-1) only pathway links count.
+///
+/// When the card has a decision key and keys are on
+/// (`FeatureFlags.showsDecisionKeys`), the key replaces its pathways and age
+/// switch on screen, so the walker reads the key instead: `.card`/`.calc`
+/// follow key links, `.outcome` searches answers and outcomes (`arm` names
+/// the key step heading), and `.age` picks the start step's age answer —
+/// after it only the steps that answer leads to are in view.
 struct Scenario {
     enum Step: Equatable {
         /// Open a card linked from the current one (pathway `link_card_id`,
@@ -45,6 +52,59 @@ struct Scenario {
         let card: String
         /// The chosen `age_switch` branch's pathway, once an `.age` step ran.
         var pathId: String?
+        /// The key steps in view after an `.age` step on a keyed card, with
+        /// the outcome of the chosen age answer itself.
+        var keyScope: KeyScope?
+    }
+
+    struct KeyScope {
+        let stepIds: Set<String>
+        let outcome: KeyOutcome?
+    }
+
+    /// What a decision key shows as tappable and readable — all of it, or
+    /// only the part an age answer leads to.
+    private struct KeyView {
+        let cardLinks: [String]
+        let calcLinks: [String]
+        let outcomes: [(arm: String?, text: String)]
+
+        init(key: DecisionKey, scope: KeyScope?) {
+            let steps = key.steps.filter { scope?.stepIds.contains($0.id) ?? true }
+            var cards: [String] = [], calcs: [String] = [], outs: [(arm: String?, text: String)] = []
+            func collect(_ notes: [KeyNote]) {
+                for n in notes {
+                    if let c = n.linkCardId { cards.append(c) }
+                    if let c = n.linkCalcId { calcs.append(c) }
+                }
+            }
+            func collect(_ out: KeyOutcome, label: String?, arm: String?) {
+                if let c = out.linkCardId { cards.append(c) }
+                if let c = out.linkCalcId { calcs.append(c) }
+                collect(out.notes)
+                outs.append((arm, ([label, out.text] + out.notes.map(\.text)).compactMap { $0 }.joined(separator: " · ")))
+            }
+            if let out = scope?.outcome { collect(out, label: nil, arm: key.step(key.start)?.h) }
+            for step in steps {
+                collect(step.notes)
+                for option in step.options {
+                    if let out = option.out { collect(out, label: option.label, arm: step.h) }
+                }
+            }
+            cardLinks = cards
+            calcLinks = calcs
+            outcomes = outs
+        }
+
+        /// The steps reachable from `stepId` (inclusive).
+        static func reachable(from stepId: String?, in key: DecisionKey) -> Set<String> {
+            var seen = Set<String>(), queue = stepId.map { [$0] } ?? []
+            while let id = queue.popLast() {
+                guard seen.insert(id).inserted, let step = key.step(id) else { continue }
+                queue += step.options.compactMap(\.next)
+            }
+            return seen
+        }
     }
 
     /// Every step that cannot be taken, as a message; empty when the walk
@@ -53,7 +113,9 @@ struct Scenario {
     func violations(
         cardsByID: [String: Card], homeCardIDs: Set<String>, links: LinkIndex,
         pathway: (String) -> Pathway? = { _ in nil },
-        showsLinksFooter: Bool = FeatureFlags.showsCardLinks
+        key: (String) -> DecisionKey? = { _ in nil },
+        showsLinksFooter: Bool = FeatureFlags.showsCardLinks,
+        showsKeys: Bool = FeatureFlags.showsDecisionKeys
     ) -> [String] {
         guard homeCardIDs.contains(start), cardsByID[start] != nil else {
             return ["\(name): start '\(start)' is not on the home screen"]
@@ -66,6 +128,14 @@ struct Scenario {
             let here = links.links(for: current)
             let branch = frame.pathId.flatMap(pathway)
             let inView = branch.map { [$0] } ?? (card?.pathIds.compactMap(pathway) ?? [])
+            // A key on screen replaces the pathways and age switch.
+            // One key per card is assumed (every keyed card has exactly one).
+            let keyId = showsKeys ? card?.keyIds.first : nil
+            let decisionKey = keyId.flatMap(key)
+            if let keyId, decisionKey == nil {
+                return ["\(name), step \(i + 1) on '\(current)': key '\(keyId)' does not load"]
+            }
+            let keyView = decisionKey.map { KeyView(key: $0, scope: frame.keyScope) }
             let location = "\(name), step \(i + 1) on '\(current)'"
             switch step {
             case .card(let id):
@@ -74,9 +144,14 @@ struct Scenario {
                 // (`FeatureFlags.showsCardLinks`); hidden, only the
                 // pathway steps in view can be tapped.
                 let footer = showsLinksFooter ? here.refs : []
-                let tappable = showsLinksFooter
-                    ? (branch.map { $0.cardLinks + footer } ?? (here.next + footer))
-                    : inView.flatMap(\.cardLinks)
+                let tappable: [String]
+                if let keyView {
+                    tappable = keyView.cardLinks + footer
+                } else {
+                    tappable = showsLinksFooter
+                        ? (branch.map { $0.cardLinks + footer } ?? (here.next + footer))
+                        : inView.flatMap(\.cardLinks)
+                }
                 guard tappable.contains(id), cardsByID[id] != nil else {
                     return ["\(location): no link to card '\(id)'"]
                 }
@@ -90,27 +165,41 @@ struct Scenario {
                     default: nil
                     }
                 } ?? []
-                let pathCalcs = showsLinksFooter
-                    ? (branch.map(\.calcLinks) ?? here.calcs.map(\.id))
-                    : inView.flatMap(\.calcLinks)
+                let pathCalcs: [String]
+                if let keyView {
+                    pathCalcs = keyView.calcLinks
+                } else {
+                    pathCalcs = showsLinksFooter
+                        ? (branch.map(\.calcLinks) ?? here.calcs.map(\.id))
+                        : inView.flatMap(\.calcLinks)
+                }
                 guard pathCalcs.contains(id) || blockCalcs.contains(id) else {
                     return ["\(location): no calculator '\(id)'"]
                 }
             case .age(let age):
-                let options = card?.blocks.flatMap { block -> [AgeSwitchOption] in
-                    if case .ageSwitch(let b) = block { return b.options }
-                    return []
-                } ?? []
-                guard let option = options.first(where: { $0.age == age }), pathway(option.pathId) != nil else {
-                    return ["\(location): no age branch '\(age.rawValue)'"]
+                if let key = decisionKey {
+                    guard let option = key.step(key.start)?.options.first(where: { $0.age == age }) else {
+                        return ["\(location): no age answer '\(age.rawValue)' in the key"]
+                    }
+                    stack[stack.count - 1].keyScope = KeyScope(
+                        stepIds: KeyView.reachable(from: option.next, in: key), outcome: option.out)
+                } else {
+                    let options = card?.blocks.flatMap { block -> [AgeSwitchOption] in
+                        if case .ageSwitch(let b) = block { return b.options }
+                        return []
+                    } ?? []
+                    guard let option = options.first(where: { $0.age == age }), pathway(option.pathId) != nil else {
+                        return ["\(location): no age branch '\(age.rawValue)'"]
+                    }
+                    stack[stack.count - 1].pathId = option.pathId
                 }
-                stack[stack.count - 1].pathId = option.pathId
             case .workup:
                 let has = card?.blocks.contains { if case .workup = $0 { true } else { false } } ?? false
                 guard has else { return ["\(location): no First contact block"] }
             case .outcome(let text, let arm):
                 let needle = text.lowercased()
-                let found = inView.flatMap { $0.children.flatMap { $0.outcomeTexts(arm: nil) } }.contains {
+                let texts = keyView?.outcomes ?? inView.flatMap { $0.children.flatMap { $0.outcomeTexts(arm: nil) } }
+                let found = texts.contains {
                     (arm == nil || $0.arm == arm) && $0.text.lowercased().contains(needle)
                 }
                 guard found else {
@@ -146,17 +235,18 @@ final class ScenarioTests: XCTestCase {
     /// one in the release that ships its last card (scenario 1 → v0.1,
     /// scenario 3 → v0.4, scenario 2 → v0.5).
     static let scenarios: [Scenario] = [
-        // 1 · Night call: 5 weeks, jaundice, pale stool → chol_0_3m → 1–3
-        // month branch → (INR 2.4) → inr_prolonged → back → First contact →
-        // Kasai clock → pale stools: call surgery today → high probability
-        // of atresia (high GGT, triangular cord): cholangiogram + Kasai.
+        // 1 · Night call: 5 weeks, jaundice, pale stool → chol_0_3m key
+        // (no age question: both age bands share one key, D-2026-12-11-1) →
+        // (INR 2.4) → inr_prolonged → back → First contact → Kasai clock →
+        // pale stools: call surgery today → high probability of atresia
+        // (triangular cord, high GGT): cholangiogram + Kasai.
         Scenario(name: "Scenario 1 · night call", start: "chol_0_3m", steps: [
-            .age(.infant),
-            .outcome("INR prolonged"), .card("inr_prolonged"), .back,
+            .outcome("INR prolonged", arm: "Is the infant sick?"), .card("inr_prolonged"), .back,
             .workup,
             .calc("c_kasai_clock"),
-            .outcome("surgery today"),
-            .outcome("Kasai", arm: "High probability of atresia"),
+            .outcome("Pale, clay-colored or white stools · Call pediatric hepatology and surgery today"),
+            .outcome("triangular cord, high GGT, high MMP-7 on a validated assay · Intraoperative cholangiogram, with Kasai",
+                     arm: "Parallel, not serial — within 1–2 days"),
         ]),
     ]
 
@@ -168,7 +258,8 @@ final class ScenarioTests: XCTestCase {
         for scenario in Self.scenarios {
             for violation in scenario.violations(
                 cardsByID: library.cardsByID, homeCardIDs: homeCardIDs, links: library.links,
-                pathway: { Pathway.load(pathId: $0, bundle: bundle) }
+                pathway: { Pathway.load(pathId: $0, bundle: bundle) },
+                key: { DecisionKey.load(keyId: $0, bundle: bundle) }
             ) {
                 XCTFail(violation)
             }
@@ -278,5 +369,61 @@ final class ScenarioTests: XCTestCase {
         XCTAssertEqual(walk([.outcome("Vitamin K", arm: "Well")]), ["s, step 1 on 'a': no outcome 'Vitamin K' in arm 'Well'"])
         XCTAssertEqual(walk([.age(.teen)]), ["s, step 1 on 'a': no age branch 'teen'"])
         XCTAssertEqual(walk([.card("b"), .workup]), ["s, step 2 on 'b': no First contact block"])
+    }
+
+    /// A keyed card is walked over its key, not the pathways it replaces;
+    /// with keys off the pathways count again.
+    func testKeyedCardIsWalkedOverItsKey() throws {
+        let pathway = try JSONDecoder().decode(Pathway.self, from: Data(#"""
+        {"id":"p_old","children":[{"t":"out","cond":"Old","subtext":"Old outcome","link_card_id":"b"}]}
+        """#.utf8))
+        let key = try JSONDecoder().decode(DecisionKey.self, from: Data(#"""
+        {"id":"k_a","start":"age","steps":[
+          {"id":"age","h":"Age","q":"?","options":[
+            {"label":"Newborn","age":"neo","next":"sick"},
+            {"label":"Infant","age":"infant","out":{"kind":"step","text":"Infant outcome","link_calc_id":"c_kasai_clock"},"next":"stool"}]},
+          {"id":"sick","h":"Sick?","q":"?","options":[
+            {"label":"Bleeding","out":{"kind":"picu","text":"Vitamin K now","link_card_id":"b"}},
+            {"label":"Well","out":{"text":"Follow"}}]},
+          {"id":"stool","h":"Stool","q":"?","options":[
+            {"label":"Pale","out":{"kind":"step","text":"Call surgery today"}},
+            {"label":"Pigmented","out":{"text":"Workup","notes":[{"text":"Norms","link_card_id":"ref_x"}]}}]}]}
+        """#.utf8))
+        let cards = [
+            try card("a", blocks: #"""
+            [{"t":"age_switch","options":[{"age":"neo","label":"0–28 d","path_id":"p_old"}]},
+             {"t":"key","key_id":"k_a"}]
+            """#),
+            try card("b"),
+            try card("ref_x", cat: .ref),
+        ]
+        let links = LinkIndex(cards: cards, pathway: { $0 == "p_old" ? pathway : nil })
+        let byID = Dictionary(uniqueKeysWithValues: cards.map { ($0.id, $0) })
+        func walk(_ steps: [Scenario.Step], keys: Bool = true) -> [String] {
+            Scenario(name: "s", start: "a", steps: steps)
+                .violations(cardsByID: byID, homeCardIDs: ["a"], links: links,
+                            pathway: { $0 == "p_old" ? pathway : nil },
+                            key: { $0 == "k_a" ? key : nil },
+                            showsLinksFooter: false, showsKeys: keys)
+        }
+        XCTAssertEqual(walk([.outcome("Vitamin K", arm: "Sick?"), .card("b"), .back, .card("ref_x")]), [])
+        XCTAssertEqual(walk([.outcome("Old outcome")]), ["s, step 1 on 'a': no outcome 'Old outcome'"])
+        // An age answer narrows the key to the steps it leads to.
+        XCTAssertEqual(walk([.age(.infant), .calc("c_kasai_clock"), .outcome("Pale · Call surgery today", arm: "Stool")]), [])
+        XCTAssertEqual(walk([.age(.infant), .card("b")]), ["s, step 2 on 'a': no link to card 'b'"])
+        XCTAssertEqual(walk([.age(.neo), .outcome("surgery today")]), ["s, step 2 on 'a': no outcome 'surgery today'"])
+        XCTAssertEqual(walk([.age(.teen)]), ["s, step 1 on 'a': no age answer 'teen' in the key"])
+        // The age answer's own outcome belongs to the start step.
+        XCTAssertEqual(walk([.age(.infant), .outcome("Infant outcome", arm: "Age")]), [])
+        // Keys off: the pathway is back.
+        XCTAssertEqual(walk([.outcome("Old outcome"), .card("b")], keys: false), [])
+        // A key that does not load is a failure, not a silent fallback to the hidden pathway.
+        XCTAssertEqual(
+            Scenario(name: "s", start: "a", steps: [.outcome("Old outcome")])
+                .violations(cardsByID: byID, homeCardIDs: ["a"], links: links,
+                            pathway: { $0 == "p_old" ? pathway : nil }, key: { _ in nil },
+                            showsLinksFooter: false, showsKeys: true),
+            ["s, step 1 on 'a': key 'k_a' does not load"]
+        )
     }
 }
