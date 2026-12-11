@@ -11,3 +11,6 @@ Card not built yet (trigger: lesson 25-14). Inbox is filled by daily lesson sync
 
 ### 06-06 · AATD VI: adult liver disease and Pi*MZ as a modifier (synced 2026-12-10)
 - **Cystic fibrosis + Z allele:** CF patients carrying a Z allele had ~5 times the odds of CF liver disease with portal hypertension (combined OR ~5.0, 95% CI 2.9–8.8; Bartlett JAMA 2009). → Why line in the CF section (association only); "check AAT phenotype/genotype in CF liver disease" is a team proposal, not in the lesson (expert opinion). TODO(verify) against Bartlett 2009.
+
+### 06-07 · AATD VII: modifiers of phenotype (synced 2026-12-11)
+- **Cystic fibrosis + Z allele:** CF liver disease OR ~5.0 (2.88–8.83) with a Z allele (multicentre case–control, cited by the lesson; Bartlett JAMA 2009). Merges with the 06-06 CF line. TODO(verify) against Bartlett 2009 at card build — the outcome was probably severe CF liver disease with portal hypertension, not CF liver disease in general (reviewer 2026-12-11); word it accordingly. → CF row
