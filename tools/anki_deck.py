@@ -1,38 +1,34 @@
 #!/usr/bin/env python3
-"""Anki decks from the app's content (author's request 2026-12-10, D-2026-12-10-3).
+"""Anki deck from the app's content (D-2026-12-10-3, D-2026-12-10-4).
 
-Every card in the app becomes a set of spaced-repetition notes that test the
-same knowledge from several directions, so the whole decision key — not one
-path through it — settles in memory:
+One collection deck, HepReference.apkg, with a subdeck per app card. A card
+with a decision key is taught top-down, like reading the tree, in four
+subdecks that Anki serves in order (numbered names; gather new cards by deck):
 
-  key_fwd    situation (path through the key + answer) → what to do, with urgency
-  key_rev    outcome → which situation leads to it
-  key_next   answer that continues → which step comes next
-  key_step   cloze: one step, every answer's destination hidden in turn
-  key_notes  what to check or know at a step (its notes)
-  key_map    cloze: the skeleton — which step follows which answer
-  workup     cloze: First contact, one item hidden in turn per group
-  dontmiss   cloze: Don't miss, the diagnosis hidden, the clue shown
-  list       other lists: cloze per item or item → details
-  pearl      pearl or pitfall: cue → the whole line
-  case       Test yourself case: stem + question → answer + teaching
-  guideline  guideline topic → each society's position and verdict
-  table      table row → its values
-  note       titled note → its text
-  norm       age-based limit from labs.json
+  0 Intro     intro_overview  the whole key as a tree, to read
+              intro_tour      step by step: what has been passed → which step comes next
+  1 Map       key_map         cloze: the steps in order, each reached from which answer
+              map_recall      walk the whole key in your head → the tree
+  2 Branches  key_step        cloze: one step, each answer's destination hidden in turn
+              key_fwd         answer at a step → what to do, with urgency
+              key_next        answer that continues → which step is next
+  3 Details   key_notes, key_rev (outcome → situations), workup, dontmiss, list,
+              pearl, case, guideline, table, note, norm
 
-Built only from the JSON the app ships (Content/Cards, Keys, Registry). No
-note is written by hand here, so a changed card changes its notes on the next
-build. Each note has a stable GUID (card + type + JSON position): importing a
-newer .apkg updates notes already in Anki and keeps their review history.
+Every key note from level 1 on shows a "you are here" map: the steps passed,
+the answer taken at each, the current step. Cards without a key keep their
+notes in the card's own deck.
 
-    python3 tools/anki_deck.py           # rebuild decks whose notes changed
-    python3 tools/anki_deck.py --check   # exit 1 if a deck is stale or missing (CI)
+Built only from the JSON the app ships (Content/Cards, Keys, Registry). Each
+note has a stable GUID (card + type + JSON position): importing a newer .apkg
+updates notes already in Anki and keeps their review history.
 
-Output: anki/HepReference.apkg (everything), anki/decks/<card_id>.apkg,
-anki/cards/<card_id>.md (readable preview for review on GitHub) and
-anki/state.json (content hash and modification time of every note).
-Standard library only (sqlite3 + zipfile).
+    python3 tools/anki_deck.py           # rebuild if any note changed
+    python3 tools/anki_deck.py --check   # exit 1 if the deck is stale (CI)
+
+Output: anki/HepReference.apkg, anki/cards/<card_id>.md (readable preview for
+review on GitHub), anki/state.json (content hash and modification time of
+every note). Standard library only (sqlite3 + zipfile).
 """
 import hashlib
 import html
@@ -60,6 +56,7 @@ SKIP_CARDS = {"about"}
 
 BASIC_ID = 1733800000001
 CLOZE_ID = 1733800000002
+LEVELS = {0: "0 Intro", 1: "1 Map", 2: "2 Branches", 3: "3 Details"}
 PILL = {k: (label.upper(), bg, fg) for k, (label, bg, fg) in pk.PILL.items()}
 
 CSS = """
@@ -90,12 +87,29 @@ li { margin: 2px 0; }
 .v-aligned { background: #1E7A33; color: #FFFFFF; } .v-differs { background: #D97A0B; color: #1A1A1A; }
 .v-material { background: #B22222; color: #FFFFFF; } .v-gap { background: #8A939B; color: #1A1A1A; }
 .cloze { font-weight: 700; color: #1B355E; }
+.lvl { font-weight: 700; font-size: 11px; letter-spacing: 1px; color: #555555; margin: 2px 0 6px; }
+.map { margin: 6px 0 8px; padding: 6px 8px; background: #F2F2F2; border-left: 3px solid #1B355E; font-size: 14px; }
+.mrow { margin: 2px 0; color: #555555; }
+.mrow .ans { color: #1A1A1A; font-weight: 600; }
+.mrow.here { color: #1B355E; font-weight: 700; font-size: 16px; margin-top: 4px; }
+.mapans { font-size: 15px; margin: -4px 0 10px 8px; }
+.via { font-size: 15px; margin: 2px 0 6px; }
+.lt { font-weight: 700; color: #1B355E; font-size: 13px; }
+.treebox { font-size: 14px; line-height: 1.35; }
+.tstep { font-weight: 700; color: #1B355E; margin-top: 6px; }
+ul.tree { list-style: none; margin: 2px 0 4px 6px; padding-left: 10px; border-left: 2px solid #D4D7DB; }
+ul.tree li { margin: 4px 0; }
 .extra { margin-top: 10px; }
 .src { margin-top: 14px; padding-top: 4px; border-top: 1px solid #D4D7DB; font-style: italic; font-size: 12px; color: #555555; }
 .nightMode .path, .night_mode .path { background: #1E2227; color: #A3A8AE; border-left-color: #9DB7DE; }
 .nightMode .path b, .night_mode .path b { color: #ECEEF1; }
 .nightMode .step, .nightMode .q, .nightMode .cloze, .night_mode .step, .night_mode .q, .night_mode .cloze { color: #9DB7DE; }
 .nightMode .ctx, .nightMode .xref, .night_mode .ctx, .night_mode .xref { color: #8FB0DA; }
+.nightMode .map, .night_mode .map { background: #1E2227; border-left-color: #9DB7DE; }
+.nightMode .mrow, .night_mode .mrow, .nightMode .lvl, .night_mode .lvl { color: #A3A8AE; }
+.nightMode .mrow .ans, .night_mode .mrow .ans { color: #ECEEF1; }
+.nightMode .mrow.here, .night_mode .mrow.here, .nightMode .lt, .night_mode .lt, .nightMode .tstep, .night_mode .tstep { color: #9DB7DE; }
+.nightMode ul.tree, .night_mode ul.tree { border-left-color: #3A4048; }
 .nightMode .num, .night_mode .num { background: #9DB7DE; color: #121417; }
 .nightMode .note-crit, .night_mode .note-crit { background: #3A1F21; }
 .nightMode .note-warn, .night_mode .note-warn { background: #3A2F17; }
@@ -120,7 +134,7 @@ def cloze(n, inner):
 
 def strip(s):
     s = re.sub(r"\{\{c\d+::(.*?)\}\}", r"[\1]", s, flags=re.S)
-    s = re.sub(r"<br\s*/?>|</li>|</div>", "\n", s)
+    s = re.sub(r"<br\s*/?>|</li>|</div>|<ul[^>]*>", "\n", s)
     s = re.sub(r"<li>", "- ", s)
     s = s.replace("</span>", " ")
     s = html.unescape(re.sub(r"<[^>]+>", "", s))
@@ -151,18 +165,23 @@ class CardNotes:
         num = cats.index(cat) + 1 if cat in cats else 0
         catname = dict(pk.CATEGORIES).get(cat, cat)
         roman = pk.ROMAN[num - 1] if num else ""
-        self.deck = f"HepReference::{roman} {catname}::{card['title']}".replace("  ", " ")
+        # Numbered names: Anki sorts decks by name and gathers new cards deck by deck,
+        # so the numbers keep app order (category, card) and level order (0 → 3).
+        self.deck = f"HepReference::{num:02d} {catname}::{ctx['pos'][self.cid]:02d} {card['title']}"
+        self.has_key = any(b.get("t") == "key" and b.get("key_id") in ctx["keys"] for b in card.get("blocks", []))
         self.head = f'<div class="ctx"><span class="badge">{roman}</span>{html.escape(card["title"])}</div>'
         line, checked = pk.source_line(card, ctx["guidelines"])
         self.source = html.escape(f"{card['title']} · {line}" + (f" · {checked}" if checked else ""))
 
-    def add(self, kind, local_id, model, f1, f2, where=""):
+    def add(self, kind, local_id, model, f1, f2, where="", level=3):
         guid = "hep:" + hashlib.sha1(f"{self.cid}|{kind}|{local_id}".encode()).hexdigest()[:16]
         src = self.source + (f" · {html.escape(where)}" if where else "")
+        deck = self.deck + (f"::{LEVELS[level]}" if self.has_key else "")
         self.notes.append({
-            "guid": guid, "model": model, "fields": [f1, f2, src], "deck": self.deck,
-            "tags": ["HepReference", f"hep::card::{self.cid}", f"hep::type::{kind}", f"hep::cat::{self.card.get('cat', 'ref')}"],
-            "kind": kind,
+            "guid": guid, "model": model, "fields": [f1, f2, src], "deck": deck,
+            "tags": ["HepReference", f"hep::card::{self.cid}", f"hep::type::{kind}",
+                     f"hep::cat::{self.card.get('cat', 'ref')}", f"hep::level::{level}"],
+            "kind": kind, "level": level,
         })
 
     def links(self, obj):
@@ -194,83 +213,159 @@ class CardNotes:
         q = deque([key["start"]])
         while q:
             sid = q.popleft()
-            for o in steps[sid]["options"]:
+            for j, o in enumerate(steps[sid]["options"]):
                 n = o.get("next")
                 if n in steps and n not in path:
-                    path[n] = path[sid] + [(steps[sid]["h"], o["label"])]
+                    path[n] = path[sid] + [(sid, j)]
                     q.append(n)
         came_from = {}
         for sid in order:
             for j, o in enumerate(steps[sid]["options"]):
                 if o.get("next"):
-                    came_from.setdefault(o["next"], []).append((f"{num[sid]}{chr(97 + j)}", o["label"]))
+                    came_from.setdefault(o["next"], []).append((sid, j))
 
-        def path_html(sid):
-            p = path.get(sid, [])
-            if not p:
-                return ""
-            rows = "<br>".join(f"{esc(h)} → <b>{esc(lbl)}</b>" for h, lbl in p)
-            return f'<div class="path">{rows}</div>'
+        def letter(sid, j):
+            return f"{num[sid]}{chr(97 + j)}"
+
+        def badge(sid):
+            return f'<span class="num">{num[sid]}</span>'
+
+        def here_map(sid, show_here=True):
+            """'You are here': the steps already passed with the answer taken, then this step."""
+            rows = [f'<div class="mrow">{badge(p)}{esc(steps[p]["h"])}'
+                    f'<span class="ans"> — {esc(steps[p]["options"][j]["label"])}</span></div>'
+                    for p, j in path.get(sid, [])]
+            if show_here:
+                rows.append(f'<div class="mrow here">▶ {badge(sid)}{esc(steps[sid]["h"])}</div>')
+            return f'<div class="map">{"".join(rows)}</div>' if rows else ""
 
         def step_html(sid):
             s = steps[sid]
-            return (f'<div class="step"><span class="num">{num[sid]}</span>{esc(s["h"])}</div>'
+            return (f'<div class="step">{badge(sid)}{esc(s["h"])}</div>'
                     f'<div class="q">{esc(s["q"])}</div>')
 
-        def dest_html(o):
+        def dest_html(o, short=False):
             parts = []
             out = o.get("out")
             if out:
                 bold = out.get("kind") in ("picu", "floor")
                 text = f"<b>{esc(out['text'])}</b>" if bold else esc(out["text"])
-                parts.append(f"{pill(out.get('kind'))}{text} {self.links(out)}".strip())
-                parts.append(ul(self.note_items(out.get("notes", []))))
+                parts.append(f"{pill(out.get('kind'))}{text}" + ("" if short else " " + self.links(out)))
+                if not short:
+                    parts.append(ul(self.note_items(out.get("notes", []))))
             n = o.get("next")
             if n in steps:
-                then = "then " if out else ""
-                parts.append(f'{then}→ <span class="num">{num[n]}</span>{esc(steps[n]["h"])}')
+                # The caller writes the arrow before the destination; a second one only after an outcome.
+                then = " then → " if out else ""
+                parts.append(f'{then}{badge(n)}{esc(steps[n]["h"])}')
             return "".join(parts)
 
+        # Where a step is drawn in the tree: under the first answer that leads to it without an
+        # outcome of its own (the main "well" branch), else under the first answer that leads to it.
+        home = {n: next((pj for pj in c if not steps[pj[0]]["options"][pj[1]].get("out")), c[0])
+                for n, c in came_from.items()}
+
+        def tree_html():
+            """The whole key as a compact nested tree for the phone (same numbering as print/)."""
+            done = set()
+
+            def walk(sid):
+                done.add(sid)
+                s = steps[sid]
+                items = []
+                for j, o in enumerate(s["options"]):
+                    n = o.get("next")
+                    sub = ""
+                    if n in steps and n not in done and home.get(n) == (sid, j):
+                        sub = walk(n)
+                        dest = dest_html({"out": o["out"]}, short=True) if o.get("out") else ""
+                    else:
+                        dest = dest_html(o, short=True)
+                    arrow = f" → {dest}" if dest else ""
+                    items.append(f'<li><span class="lt">{letter(sid, j)}</span> {esc(o["label"])}{arrow}{sub}</li>')
+                return (f'<div class="tstep">{badge(sid)}{esc(s["h"])}</div>'
+                        f'<ul class="tree">{"".join(items)}</ul>')
+            return f'<div class="treebox">{walk(key["start"])}</div>'
+
+        whole = tree_html()
+        heads = " → ".join(esc(steps[sid]["h"]) for sid in order[:6]) + (" → …" if len(order) > 6 else "")
+
+        # ----- level 0: intro -----
+        self.add("intro_overview", key["id"], "basic",
+                 self.head + '<div class="lvl">OVERVIEW · read the whole key</div>'
+                 f'<div class="ask">{len(order)} steps. It asks, in order: {heads}</div>',
+                 whole, where_key, level=0)
+        for k, sid in enumerate(order):
+            s = steps[sid]
+            if k == 0:
+                front = (self.head + '<div class="lvl">TOUR · step 1</div>'
+                         '<div class="ask">Where does the key start — what does it ask first?</div>')
+            else:
+                frm = came_from.get(sid, [])
+                via = "<br>".join(f'{badge(p)}{esc(steps[p]["h"])} — <b>{esc(steps[p]["options"][j]["label"])}</b>'
+                                  for p, j in frm)
+                front = (self.head + f'<div class="lvl">TOUR · step {num[sid]} of {len(order)}</div>'
+                         + here_map(sid, show_here=False)
+                         + f'<div class="ask">Reached from:</div><div class="via">{via}</div>'
+                         '<div class="ask">What does the key ask next?</div>')
+            back = step_html(sid) + ul([f'<span class="lt">{letter(sid, j)}</span> {esc(o["label"])} → {dest_html(o, short=True)}'
+                                        for j, o in enumerate(s["options"])])
+            self.add("intro_tour", f"{key['id']}|{sid}", "basic", front, back,
+                     f"{where_key} · step {num[sid]}", level=0)
+
+        # ----- level 1: map -----
+        rows = [f'{badge(order[0])}{esc(steps[order[0]]["h"])} <i>(start)</i>']
+        for k, sid in enumerate(order[1:], start=1):
+            frm = ", ".join(f"{letter(p, j)} {esc(steps[p]['options'][j]['label'])}" for p, j in came_from.get(sid, []))
+            rows.append(f'{badge(sid)}{cloze(k, esc(steps[sid]["h"]))} <i>← {frm}</i>')
+        if len(order) > 1:
+            self.add("key_map", key["id"], "cloze",
+                     self.head + '<div class="lvl">MAP · the steps in order</div>' + "<br>".join(rows), "",
+                     where_key, level=1)
+        self.add("map_recall", key["id"], "basic",
+                 self.head + '<div class="lvl">MAP · walk it in your head</div>'
+                 '<div class="ask">Say the whole key to yourself: every step, every answer, where each leads. '
+                 'Then turn over and check.</div>',
+                 whole, where_key, level=1)
+
+        # ----- level 2: branches -----
         by_out = {}
         for sid in order:
             s = steps[sid]
-            letters = [f"{num[sid]}{chr(97 + j)}" for j in range(len(s["options"]))]
             where = f"{where_key} · step {num[sid]}"
             for j, o in enumerate(s["options"]):
                 lid = f"{key['id']}|{sid}|{j}"
-                situation = self.head + path_html(sid) + step_html(sid) + f'<div class="label">{esc(o["label"])}</div>'
+                situation = (self.head + here_map(sid) + f'<div class="q">{esc(s["q"])}</div>'
+                             f'<div class="label"><span class="lt">{letter(sid, j)}</span> {esc(o["label"])}</div>')
                 if o.get("out"):
                     self.add("key_fwd", lid, "basic", situation + '<div class="ask">What do you do?</div>',
-                             dest_html(o), f"{where}{letters[j]}")
+                             dest_html(o), f"{where}{chr(97 + j)}", level=2)
                     by_out.setdefault(o["out"]["text"], []).append((sid, j, o))
                 elif o.get("next") in steps:
                     self.add("key_next", lid, "basic", situation + '<div class="ask">Where does this lead next?</div>',
-                             dest_html(o), f"{where}{letters[j]}")
-            # The whole step: each answer's destination hidden in turn.
-            rows = [f'<b>{letters[j]}</b> {esc(o["label"])} → {cloze(j + 1, dest_html(o))}' for j, o in enumerate(s["options"])]
+                             "→ " + dest_html(o), f"{where}{chr(97 + j)}", level=2)
+            rows = [f'<span class="lt">{letter(sid, j)}</span> {esc(o["label"])} → {cloze(j + 1, dest_html(o))}'
+                    for j, o in enumerate(s["options"])]
             self.add("key_step", f"{key['id']}|{sid}", "cloze",
-                     self.head + path_html(sid) + step_html(sid) + "<br>" + "<br>".join(rows),
-                     esc(s.get("hint", "")), where)
+                     self.head + here_map(sid) + f'<div class="q">{esc(s["q"])}</div>' + "<br>".join(rows),
+                     esc(s.get("hint", "")), where, level=2)
+
+        # ----- level 3: details -----
+        for sid in order:
+            s = steps[sid]
             if s.get("notes"):
                 self.add("key_notes", f"{key['id']}|{sid}", "basic",
-                         self.head + step_html(sid) + '<div class="ask">What do you check or keep in mind at this step?</div>',
-                         ul(self.note_items(s["notes"])), where)
-        # Reverse: outcome → situation(s).
-        for i, (text, hits) in enumerate(by_out.items()):
+                         self.head + here_map(sid) + '<div class="ask">What do you check or keep in mind at this step?</div>',
+                         ul(self.note_items(s["notes"])), f"{where_key} · step {num[sid]}", level=3)
+        for text, hits in by_out.items():
             sid0, j0, o0 = hits[0]
             front = (self.head + '<div class="ask">Which situation leads to this outcome?</div>'
                      f'<div class="label">{pill(o0["out"].get("kind"))}{esc(text)}</div>')
-            back = ul([f'<span class="num">{num[s]}</span>{esc(steps[s]["h"])} → <b>{esc(o["label"])}</b>'
-                       for s, j, o in hits])
-            self.add("key_rev", f"{key['id']}|{hashlib.sha1(text.encode()).hexdigest()[:10]}", "basic", front, back, where_key)
-        # Skeleton: which step follows which answer.
-        rows = [f'<span class="num">1</span>{esc(steps[order[0]]["h"])} <i>(start)</i>']
-        for k, sid in enumerate(order[1:], start=1):
-            frm = ", ".join(f"{a} {esc(lbl)}" for a, lbl in came_from.get(sid, []))
-            rows.append(f'<span class="num">{num[sid]}</span>{cloze(k, esc(steps[sid]["h"]))} <i>← {frm}</i>')
-        if len(order) > 1:
-            self.add("key_map", key["id"], "cloze",
-                     self.head + '<div class="ask">The key, step by step</div>' + "<br>".join(rows), "", where_key)
+            back = "".join(here_map(sid, show_here=False)
+                           + f'<div class="mapans">{badge(sid)}{esc(steps[sid]["h"])} — <b>{esc(o["label"])}</b></div>'
+                           for sid, j, o in hits)
+            self.add("key_rev", f"{key['id']}|{hashlib.sha1(text.encode()).hexdigest()[:10]}", "basic",
+                     front, back, where_key, level=3)
 
     # ----- other blocks -----
 
@@ -408,8 +503,13 @@ def collect():
         "labs": {lab["id"]: lab for lab in pk.load(CONTENT / "Registry/labs.json")},
         "keys": {p.stem: pk.load(p) for p in (CONTENT / "Keys").glob("*.json")},
     }
+    manifest = [e for e in pk.load(CONTENT / "manifest.json") if e["id"] not in SKIP_CARDS]
+    ctx["pos"], seen = {}, {}
+    for e in manifest:
+        seen[e["cat"]] = seen.get(e["cat"], 0) + 1
+        ctx["pos"][e["id"]] = seen[e["cat"]]
     decks = {}
-    for entry in pk.load(CONTENT / "manifest.json"):
+    for entry in manifest:
         if entry["id"] in SKIP_CARDS:
             continue
         card = pk.load(CONTENT / "Cards" / f"{entry['id']}.json")
@@ -533,7 +633,7 @@ def preview(card_id, title, notes):
         counts[n["kind"]] = counts.get(n["kind"], 0) + cards
     lines = [f"# {title} — Anki preview", "",
              f"Generated by `tools/anki_deck.py` from the app's JSON — do not edit. "
-             f"Import `anki/decks/{card_id}.apkg` or `anki/HepReference.apkg`.", "",
+             f"Import `anki/HepReference.apkg`.", "",
              f"**{len(notes)} notes · {sum(counts.values())} cards** · "
              + " · ".join(f"{k} {v}" for k, v in sorted(counts.items())), ""]
     for n in notes:
@@ -562,18 +662,17 @@ def main(argv):
     def note_stale(g):
         return old["notes"].get(g, [None])[0] != hashes[g]
 
-    stale_decks = [cid for cid, notes in decks.items()
-                   if old["models"] != models_hash or any(note_stale(n["guid"]) for n in notes)
-                   or not (DECKS / f"{cid}.apkg").exists()
-                   or not (PREVIEW / f"{cid}.md").exists()
-                   or (PREVIEW / f"{cid}.md").read_text(encoding="utf-8") != preview(cid, titles[cid], notes)]
-    gone = set(old["notes"]) - set(hashes)
-    orphans = sorted([p for p in DECKS.glob("*.apkg") if p.stem not in decks]
-                     + [p for p in PREVIEW.glob("*.md") if p.stem not in decks])
-    combined_stale = bool(stale_decks or gone or not COMBINED.exists())
+    stale_previews = [cid for cid, notes in decks.items()
+                      if not (PREVIEW / f"{cid}.md").exists()
+                      or (PREVIEW / f"{cid}.md").read_text(encoding="utf-8") != preview(cid, titles[cid], notes)]
+    # Only the one collection deck is kept in the project (author, 2026-12-10): no per-card .apkg.
+    orphans = sorted([p for p in PREVIEW.glob("*.md") if p.stem not in decks]
+                     + (sorted(DECKS.glob("*")) if DECKS.exists() else []))
+    combined_stale = bool(old["models"] != models_hash or any(note_stale(g) for g in hashes)
+                          or set(old["notes"]) - set(hashes) or not COMBINED.exists())
 
     if "--check" in argv:
-        bad = [f"anki/decks/{c}.apkg" for c in stale_decks] + [str(p.relative_to(ROOT)) for p in orphans]
+        bad = [f"anki/cards/{c}.md" for c in stale_previews] + [str(p.relative_to(ROOT)) for p in orphans]
         if combined_stale:
             bad.append("anki/HepReference.apkg")
         if bad:
@@ -581,7 +680,7 @@ def main(argv):
             return 1
         n_cards = sum(len(set(re.findall(r"\{\{c(\d+)::", n["fields"][0]))) if n["model"] == "cloze" else 1
                       for notes in decks.values() for n in notes)
-        print(f"ANKI OK ({len(decks)} decks, {len(hashes)} notes, {n_cards} cards)")
+        print(f"ANKI OK ({len(decks)} card decks, {len(hashes)} notes, {n_cards} cards)")
         return 0
 
     now = int(time.time())
@@ -589,21 +688,22 @@ def main(argv):
         "models": models_hash,
         "models_mod": old["models_mod"] if old["models"] == models_hash and old["models_mod"] else now,
         # A note keeps its modification time until its content changes: Anki updates a note on
-        # import only when the file's copy is newer, and unchanged decks stay byte-identical.
+        # import only when the file's copy is newer.
         "notes": {g: (old["notes"][g] if not note_stale(g) else [h, now]) for g, h in sorted(hashes.items())},
     }
-    for cid in stale_decks:
-        write_apkg(DECKS / f"{cid}.apkg", decks[cid], state)
-        PREVIEW.mkdir(parents=True, exist_ok=True)
+    PREVIEW.mkdir(parents=True, exist_ok=True)
+    for cid in stale_previews:
         (PREVIEW / f"{cid}.md").write_text(preview(cid, titles[cid], decks[cid]), encoding="utf-8")
-        print(f"wrote anki/decks/{cid}.apkg")
+        print(f"wrote anki/cards/{cid}.md")
     for p in orphans:
         p.unlink()
         print(f"removed {p.relative_to(ROOT)}")
+    if DECKS.exists() and not any(DECKS.iterdir()):
+        DECKS.rmdir()
     if combined_stale:
         write_apkg(COMBINED, [n for notes in decks.values() for n in notes], state)
         print("wrote anki/HepReference.apkg")
-    if stale_decks or orphans or combined_stale or state != old:
+    if stale_previews or orphans or combined_stale or state != old:
         STATE.write_text(json.dumps(state, indent=0, sort_keys=True) + "\n", encoding="utf-8")
     else:
         print("ANKI up to date")

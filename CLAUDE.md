@@ -29,7 +29,7 @@ Hepatology/                         ← корень git-репозитория
 ├── design/reference/               ← эталон стиля: слайды уроков автора, сравнение шрифтов
 ├── design/animations/              ← обучающие GIF для карточек: <id>/ (исходник HTML + светлая и тёмная GIF), render.js, правила — README
 ├── print/                          ← статические виды ключей (не в бандле): keys/*.pdf (tools/print_keys.py), trees/*.docx — Word-деревья (tools/print_trees.py)
-├── anki/                           ← колоды Anki из контента (tools/anki_deck.py): HepReference.apkg, decks/, cards/*.md (превью)
+├── anki/                           ← одна колода Anki из контента (tools/anki_deck.py): HepReference.apkg (подколоды по карточкам и уровням 0–3), cards/*.md (превью)
 ├── reports/                        ← отчёты: YYYY-MM-DD.md, weekly/, latest.txt, shots/
 ├── logs/                           ← логи прогонов (локально, не коммитятся)
 ├── .claude/settings.json           ← права для автономного прогона

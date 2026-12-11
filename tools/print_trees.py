@@ -100,6 +100,15 @@ class Tree:
         self.cards, self.calcs = card_titles, calcs
         self.done = set()
         self.lines = []
+        # Where each step is drawn: under the first answer that leads to it without an outcome of
+        # its own (the main "well" branch), else under the first answer that leads to it.
+        came = {}
+        for sid in self.order:
+            for j, o in enumerate(self.steps[sid]["options"]):
+                if o.get("next"):
+                    came.setdefault(o["next"], []).append((sid, j))
+        self.home = {n: next((pj for pj in c if not self.steps[pj[0]]["options"][pj[1]].get("out")), c[0])
+                     for n, c in came.items()}
 
     def line(self, prefix, runs, before=0, keep_next=False):
         lead = [run(prefix, font=MONO, color=RULE)] if prefix else []
@@ -154,7 +163,7 @@ class Tree:
             if o.get("out"):
                 self.notes(cont + "    ", o["out"].get("notes", []))
             if nxt and nxt in self.steps:
-                if nxt in self.done:
+                if nxt in self.done or self.home.get(nxt) != (sid, j):
                     self.line(cont, [run("→ go to ", color=BLUE), run(f" {self.num[nxt]} ", bold=True,
                               color="FFFFFF", fill=NAVY), run(f"  {self.steps[nxt]['h']}", color=BLUE)])
                 else:
