@@ -15,14 +15,12 @@ else
   python3 ../../tools/print_keys.py || echo "warning: print/ not rebuilt — run python3 tools/print_keys.py"
 fi
 
-# Word decision trees (print/trees) and Anki decks (anki/), D-2026-12-10-3: same rule —
+# Word decision trees (print/trees), D-2026-12-10-3: same rule —
 # CI fails on a stale file, every other run rebuilds what changed. Standard library only.
 if [ "${GITHUB_WORKFLOW:-}" = "CI" ]; then
   python3 ../../tools/print_trees.py --check || exit 1
-  python3 ../../tools/anki_deck.py --check || exit 1
 else
   python3 ../../tools/print_trees.py || exit 1
-  python3 ../../tools/anki_deck.py || exit 1
 fi
 
 xcodegen generate --quiet
