@@ -36,6 +36,10 @@
         {
           "text": "Gestational alloimmune liver disease (GALD): ALT can be near normal despite liver failure — median ALT 35 U/L in GALD vs 618 U/L in viral failure in infants ≤ 90 days (Sundaram 2011). ALT height does not reassure — INR and glucose decide.",
           "k": "warn"
+        },
+        {
+          "text": "ALT > 15 × ULN with no clear cause: send an acetaminophen level now.",
+          "k": "crit"
         }
       ],
       "q": "Any of these now?",
@@ -71,12 +75,30 @@
           "next": "neo_inr"
         },
         {
+          "label": "Possible acetaminophen exposure with a raised ALT — including dosing errors",
+          "out": {
+            "text": "Start IV N-acetylcysteine (NAC) now; send acetaminophen level — do not wait for it",
+            "kind": "floor",
+            "link_calc_id": "nac",
+            "link_label": "IV NAC dosing"
+          },
+          "next": "neo_inr_check"
+        },
+        {
           "label": "Jaundice, pale stools or dark urine",
           "out": {
-            "text": "Fractionated bilirubin today: direct or conjugated ≥ 1.0 mg/dL = cholestasis",
+            "text": "Fractionated bilirubin and same-day hepatology: direct or conjugated ≥ 1.0 mg/dL = cholestasis",
             "kind": "step",
             "link_calc_id": "c_conj_bili",
             "link_label": "Conjugated bilirubin"
+          },
+          "next": "neo_inr_check"
+        },
+        {
+          "label": "Bleeding · ALT > 10 × ULN · liver mass · large liver or spleen, or low platelets",
+          "out": {
+            "text": "Same-day hepatology",
+            "kind": "step"
           },
           "next": "neo_inr_check"
         },
@@ -186,7 +208,7 @@
           "label": "Possible acetaminophen ingestion with a raised ALT — including repeated supratherapeutic doses or self-harm",
           "out": {
             "text": "Start IV N-acetylcysteine (NAC) now; send acetaminophen level — do not wait for it",
-            "kind": "step",
+            "kind": "floor",
             "link_calc_id": "nac",
             "link_label": "IV NAC dosing"
           },
@@ -195,7 +217,7 @@
         {
           "label": "Jaundice beyond 2 weeks of age, or pale stools or dark urine at any age",
           "out": {
-            "text": "Fractionated bilirubin today: direct or conjugated ≥ 1.0 mg/dL = cholestasis",
+            "text": "Fractionated bilirubin and same-day hepatology: direct or conjugated ≥ 1.0 mg/dL = cholestasis",
             "kind": "step",
             "link_calc_id": "c_conj_bili",
             "link_label": "Conjugated bilirubin"
@@ -538,7 +560,7 @@
           "label": "Possible acetaminophen ingestion with a raised ALT — including repeated supratherapeutic doses or self-harm",
           "out": {
             "text": "Start IV N-acetylcysteine (NAC) now; send acetaminophen level — do not wait for it",
-            "kind": "step",
+            "kind": "floor",
             "link_calc_id": "nac",
             "link_label": "IV NAC dosing"
           },
@@ -889,7 +911,7 @@
           "label": "Possible acetaminophen ingestion with a raised ALT — including repeated supratherapeutic doses or self-harm",
           "out": {
             "text": "Start IV N-acetylcysteine (NAC) now; send acetaminophen level — do not wait for it",
-            "kind": "step",
+            "kind": "floor",
             "link_calc_id": "nac",
             "link_label": "IV NAC dosing"
           },

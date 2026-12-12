@@ -113,7 +113,7 @@
           }
         },
         {
-          "label": "Direct or conjugated ≥ 1.0 mg/dL, or direct or conjugated above the lab's upper limit — at any total",
+          "label": "Direct or conjugated ≥ 1.0 mg/dL, or direct or conjugated above the lab's upper limit (expert opinion) — at any total",
           "out": {
             "kind": "step",
             "text": "Cholestasis, not this card: call pediatric hepatology today, to be seen this week — biliary atresia until proved otherwise",

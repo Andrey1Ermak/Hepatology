@@ -34,6 +34,32 @@ final class ContentGateTests: XCTestCase {
         XCTAssertEqual(ContentGate.anatomyViolations(of: try card(blocks: fullAnatomy)), [])
     }
 
+    /// The anatomy since F-2026-12-04-5: a key carries the red flags, so
+    /// a key-only card passes; the same card without its key does not, nor
+    /// a keyed card that still keeps old pathways as its fallback.
+    func testKeyCardNeedsNoRedFlagsBlock() throws {
+        let keyOnly = #"""
+        [{"t":"key","h":"Algorithm","key_id":"x"},
+         {"t":"workup","h":"First contact","groups":[{"label":"Blood","items":["INR"]}]},
+         {"t":"list","h":"Don't miss","items":["Sepsis"]}]
+        """#
+        XCTAssertEqual(ContentGate.anatomyViolations(of: try card(blocks: keyOnly)), [])
+        let noKey = #"""
+        [{"t":"pathway","h":"Algorithm","path_id":"p"},
+         {"t":"workup","h":"First contact","groups":[{"label":"Blood","items":["INR"]}]},
+         {"t":"list","h":"Don't miss","items":["Sepsis"]}]
+        """#
+        let message = ["x: first block must be red flags (note k: crit or chip_screen) or the card needs a key"]
+        XCTAssertEqual(ContentGate.anatomyViolations(of: try card(blocks: noKey)), message)
+        let keyAndFallback = #"""
+        [{"t":"pathway","h":"Algorithm","path_id":"p"},
+         {"t":"key","h":"Algorithm","key_id":"x"},
+         {"t":"workup","h":"First contact","groups":[{"label":"Blood","items":["INR"]}]},
+         {"t":"list","h":"Don't miss","items":["Sepsis"]}]
+        """#
+        XCTAssertEqual(ContentGate.anatomyViolations(of: try card(blocks: keyAndFallback)), message)
+    }
+
     func testReferenceCardsAreFreeForm() throws {
         XCTAssertEqual(ContentGate.anatomyViolations(of: try card(cat: .ref, entry: .reference, guidelines: nil, plan: nil, blocks: "[]")), [])
         XCTAssertEqual(ContentGate.anatomyViolations(of: try card(cat: .ref, entry: nil, blocks: "[]")), [])
@@ -83,7 +109,7 @@ final class ContentGateTests: XCTestCase {
          {"t":"note","k":"crit","text":"Acholic stools"},
          {"t":"workup","groups":[{"label":"Blood","items":["INR"]}]},
          {"t":"list","h":"Don't miss","items":["Sepsis"]}]
-        """#)), ["x: first block must be red flags (note k: crit or chip_screen)"])
+        """#)), ["x: first block must be red flags (note k: crit or chip_screen) or the card needs a key"])
     }
 
     func testMissingSectionsAndMetadataAreReported() throws {
@@ -92,7 +118,7 @@ final class ContentGateTests: XCTestCase {
             blocks: #"[{"t":"note","k":"warn","text":"Not a red flag"},{"t":"list","h":"Causes","items":["A"]}]"#
         ))
         XCTAssertEqual(violations, [
-            "x: first block must be red flags (note k: crit or chip_screen)",
+            "x: first block must be red flags (note k: crit or chip_screen) or the card needs a key",
             "x: no algorithm (pathway or age_switch)",
             "x: no First contact block",
             "x: no Don't miss block",

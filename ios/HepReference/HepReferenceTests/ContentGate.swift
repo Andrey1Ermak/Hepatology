@@ -102,7 +102,8 @@ enum ContentGate {
     }
 
     /// An algorithm card (every card outside `cat: ref`; it must declare
-    /// an `entry` other than `reference`) opens with red flags, has an
+    /// an `entry` other than `reference`) opens with red flags (unless a key
+    /// alone is its algorithm), has an
     /// algorithm, first-contact orders and a don't-miss list, cites at
     /// least one guideline and one plan block, and keeps the anatomy
     /// sections in §3.3 order. Reference cards (`cat: ref`) are free-form,
@@ -122,8 +123,15 @@ enum ContentGate {
 
         var found: [String] = []
         let sections = card.blocks.enumerated().map { section(of: $1, at: $0) }
-        if sections.first != .redFlags {
-            found.append("\(card.id): first block must be red flags (note k: crit or chip_screen)")
+        // A card built on a dichotomous key alone carries its red flags in
+        // the key (first step "Is the child sick?", F-2026-12-04-5,
+        // D-2026-12-12-1; `testKeyedCardOpensOnTheKeyAndItsSickStep`), so it
+        // needs no separate red-flags block. While old pathways stay beside
+        // the key as a fallback, the block stays too: with the key switched
+        // off they come back together.
+        let keyAlone = !card.keyIds.isEmpty && card.pathIds.isEmpty
+        if sections.first != .redFlags, !keyAlone {
+            found.append("\(card.id): first block must be red flags (note k: crit or chip_screen) or the card needs a key")
         }
         let present = Set(sections.compactMap { $0 })
         if !present.contains(.algorithm), !present.contains(.age) {

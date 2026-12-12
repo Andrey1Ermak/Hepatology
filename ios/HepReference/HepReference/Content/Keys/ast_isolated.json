@@ -9,7 +9,7 @@
       "hint": "Several fit? Take the top one, and act on every line that fits.",
       "options": [
         {
-          "label": "Coombs-negative hemolysis, jaundice, low ALP — sick child",
+          "label": "Coombs-negative hemolysis with jaundice in a sick child (a low ALP is a further clue)",
           "out": {
             "text": "Think acute Wilson disease: INR now; call hepatology / transplant center now",
             "kind": "picu"
@@ -33,7 +33,13 @@
           "label": "Pallor, jaundice or dark urine with anemia",
           "out": {
             "text": "Hemolysis workup today: CBC, reticulocytes, LDH, haptoglobin, bilirubin, DAT",
-            "kind": "step"
+            "kind": "step",
+            "notes": [
+              {
+                "text": "Coombs-negative and the child is sick: think acute Wilson disease — INR now, call hepatology / transplant center now.",
+                "k": "crit"
+              }
+            ]
           }
         },
         {
@@ -73,7 +79,7 @@
           }
         },
         {
-          "label": "Low platelets, large spleen, or abnormal GGT, direct bilirubin or INR",
+          "label": "Low platelets, large spleen, jaundice without hemolysis, or abnormal GGT, direct bilirubin or INR",
           "out": {
             "text": "Not isolated — possible liver disease: follow Elevated Transaminases",
             "link_card_id": "alt_elevated"

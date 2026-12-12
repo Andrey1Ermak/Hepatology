@@ -99,7 +99,11 @@ final class ContentIntegrityTests: XCTestCase {
                     found.insert(title)
                 }
             }
+            // A key alone carries the red flags (D-2026-12-12-1); beside old
+            // pathways the red-flags block stays as part of the fallback.
+            let keyCarriesRedFlags = !card.keyIds.isEmpty && card.pathIds.isEmpty
             for title in required where !found.contains(title) {
+                if title == "Red flags", keyCarriesRedFlags { continue }
                 XCTFail("\(card.id): no \"\(title)\" section (§3.3)")
             }
             XCTAssertFalse(found.isDisjoint(with: ["Age", "Algorithm"]), "\(card.id): neither Age nor Algorithm section")
@@ -452,6 +456,48 @@ final class ContentIntegrityTests: XCTestCase {
                 }
                 for age in key.steps.flatMap(\.options).compactMap(\.age) {
                     XCTAssertTrue((card.ages ?? []).contains(age), "\(keyId): age '\(age.rawValue)' not in card ages")
+                }
+            }
+        }
+    }
+
+    /// F-2026-12-06-1 / D-2026-12-12-1: every algorithm card is built on a
+    /// dichotomous key; old pathways are only a frozen fallback beside one.
+    func testEveryAlgorithmCardHasAKey() throws {
+        for card in try allCards() where card.cat != .ref {
+            XCTAssertFalse(card.keyIds.isEmpty, "\(card.id): algorithm card without a key (§3.3, §5.3)")
+        }
+    }
+
+    /// F-2026-12-04-5 / D-2026-12-12-1: with the red-flags block gone from
+    /// the screen, "red flags first" (§3.2) is the key's job. On a card with
+    /// a key, the key is the first block shown, and its first question is
+    /// "Is the … sick?" — straight away, or right after the age question for
+    /// every age answer that goes on. That the red-flag lines themselves
+    /// survive in the key is a clinical check, done line by line in the
+    /// reconciliation reports (reports/2026-12-0[5-9]…, 2026-12-1[0-2]).
+    func testKeyedCardOpensOnTheKeyAndItsSickStep() throws {
+        func isSickStep(_ step: KeyStep?) -> Bool {
+            guard let h = step?.h else { return false }
+            return h.hasPrefix("Is the ") && (h.hasSuffix(" sick?") || h.contains(" sick or "))
+        }
+        for card in try allCards() where !card.keyIds.isEmpty {
+            if FeatureFlags.showsDecisionKeys {
+                guard case .key = card.shownBlocks.first else {
+                    XCTFail("\(card.id): the key is not the first block shown"); continue
+                }
+                XCTAssertFalse(card.shownBlocks.contains(where: \.isRedFlags), "\(card.id): red flags shown beside the key")
+            }
+            for keyId in card.keyIds {
+                let key = try XCTUnwrap(DecisionKey.load(keyId: keyId, bundle: bundle), keyId)
+                let steps = Dictionary(key.steps.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
+                let start = steps[key.start]
+                if isSickStep(start) { continue }
+                let ageAnswers = start?.options.filter { $0.age != nil } ?? []
+                XCTAssertFalse(ageAnswers.isEmpty, "\(keyId): first step is neither \"Is the … sick?\" nor the age question")
+                for option in ageAnswers where option.next != nil {
+                    XCTAssertTrue(isSickStep(option.next.flatMap { steps[$0] }),
+                                  "\(keyId): age answer \"\(option.label)\" does not go on to \"Is the … sick?\"")
                 }
             }
         }

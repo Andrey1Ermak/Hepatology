@@ -73,9 +73,9 @@ final class DecisionKeyTests: XCTestCase {
         XCTAssertTrue(k.faults.contains("k/b: age answers off the start step"), "\(k.faults)")
     }
 
-    /// With keys on, a card that has one hides the pathway and age switch
-    /// it replaces; a card without one is untouched.
-    func testKeyReplacesPathwayAndAgeSwitchOnScreen() throws {
+    /// With keys on, a card that has one hides the red flags, pathway and
+    /// age switch it replaces; a card without one is untouched.
+    func testKeyReplacesRedFlagsPathwayAndAgeSwitchOnScreen() throws {
         let json = #"""
         {"id":"x","title":"X","code":"","cat":"labs","acu":"rt","tags":[],"blocks":[
           {"t":"note","k":"crit","h":"Red flags","text":"a"},
@@ -94,6 +94,24 @@ final class DecisionKeyTests: XCTestCase {
             default: "other"
             }
         }
-        XCTAssertEqual(shown, FeatureFlags.showsDecisionKeys ? ["note", "key"] : ["note", "age_switch", "pathway"])
+        XCTAssertEqual(shown, FeatureFlags.showsDecisionKeys ? ["key"] : ["note", "age_switch", "pathway"])
+    }
+
+    /// Only the "Red flags" note goes with the key: a crit warning with
+    /// another title stays, and a card without a key keeps its red flags.
+    func testKeyHidesOnlyTheRedFlagsNote() throws {
+        func shownNotes(_ blocks: String) throws -> [String] {
+            let json = #"{"id":"x","title":"X","code":"","cat":"labs","acu":"rt","tags":[],"blocks":["# + blocks + "]}"
+            let card = try JSONDecoder().decode(Card.self, from: Data(json.utf8))
+            return card.shownBlocks.compactMap { if case .note(let b) = $0 { b.h } else { nil } }
+        }
+        let notes = #"""
+        {"t":"note","k":"crit","h":"Red flags","text":"a"},
+        {"t":"note","k":"crit","h":"Before any biopsy","text":"b"},
+        {"t":"note","k":"warn","h":"Red flags","text":"c"}
+        """#
+        XCTAssertEqual(try shownNotes(notes + #",{"t":"key","h":"Algorithm","key_id":"x"}"#),
+                       FeatureFlags.showsDecisionKeys ? ["Before any biopsy", "Red flags"] : ["Red flags", "Before any biopsy", "Red flags"])
+        XCTAssertEqual(try shownNotes(notes), ["Red flags", "Before any biopsy", "Red flags"])
     }
 }

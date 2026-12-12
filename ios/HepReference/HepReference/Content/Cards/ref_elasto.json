@@ -50,6 +50,12 @@
     10,
     14
    ]
+  },
+  {
+   "block": 6,
+   "days": [
+    8
+   ]
   }
  ],
  "related": [
@@ -278,7 +284,8 @@
      "t": "Where scores help",
      "sub": [
       "Cystic fibrosis: APRI > 0.264 (Leung 2015) and GPR > 0.20 (Calvopina 2022) flag liver disease. CFF 2024: calculate at least one index and follow it at least yearly.",
-      "Adolescent hepatitis B without elastography: APRI > 0.5 significant fibrosis, > 1.0 cirrhosis (WHO 2024)."
+      "Adolescent hepatitis B without elastography: APRI > 0.5 significant fibrosis, > 1.0 cirrhosis (WHO 2024).",
+      "Biliary atresia, bloods at the Kasai: APRI > 1.22 predicted cirrhosis seen by the surgeon (sensitivity 75%, specificity 84%); the lowest quartile, < 0.43, had better native-liver survival (Grieve 2013, 260 infants, one center, retrospective). Prognosis only — not a fibrosis stage, never a reason to delay or skip the Kasai."
      ]
     },
     {
