@@ -58,3 +58,6 @@ This is the main lesson for the card. Every number — TODO(verify) against the 
 
 ### 04-11 · Alagille syndrome XI: liver transplantation (synced 2026-11-17)
 - **Pre-LT cardiac sequence in ALGS — new evidence (Vanguard, Yanagi 2026, n = 49):** heart disease in 80% (mostly branch PA stenosis); echo in all, 3 catheterised, 2 had cardiac surgery before LT; no circulatory support or intraoperative cardiac event; 1 PA stent after LT. Kyoto: 1 of 3 deaths = heart failure from progressive PA stenosis. Sequence unchanged from 04-04 (echo → CT angiography → catheter if RV > ½ systemic → dobutamine 10 → 20 µg/kg/min, output rise > 40% = reserve → repair first). Lesson guideline verdict: cardiac assessment DIFFERS (Squires 2014 "careful evaluation", EASL not graded) — re-check Martinez 2026. Branch PA stenosis ≠ POPH: keep the distinction in the card. HPS was the transplant indication in 1 of 49 Vanguard children (2.0%, slide 4).
+
+### 06-08 · AATD VIII: monitoring the Z child (synced 2026-12-12)
+- **HPS is inside the "definite portal hypertension" definition (ChiLDReN, Teckman JPGN 2015):** pulse oximetry and a look for clubbing at every chronic-liver-disease visit; hypoxaemia → transplant assessment (lesson synthesis; EASL 2024 says only "PHT or decompensation → consider LT" — TODO(verify) for HPS as a separate trigger). → First contact line → publish
