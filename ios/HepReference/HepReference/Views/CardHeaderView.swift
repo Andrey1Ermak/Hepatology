@@ -3,7 +3,10 @@ import SwiftUI
 /// The page title, styled as a lesson slide's title block (CLAUDE.md §12.3):
 /// kicker (maroon category number + category in blue caps) → title in navy
 /// Heavy caps → source line in italic with the oldest "Checked" month →
-/// age chips and the editorial status → double rule. Deliberately not a
+/// age chips and the editorial status → double rule. The source line, the
+/// age chips and the status sit behind `FeatureFlags` (F-2026-12-12-5);
+/// while the sources are off they close the card instead
+/// (`CardSourcesFooter`). Deliberately not a
 /// `SectionCard` — it is the page heading, not another block in the scroll.
 /// Sits inside `CardDetailView`'s fixed header, which paints the background.
 struct CardHeaderView: View {
@@ -45,7 +48,7 @@ struct CardHeaderView: View {
                 .hepTitleStyle()
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
-            if let sourceLine {
+            if FeatureFlags.showsHeaderSources, let sourceLine {
                 sourceLineView(sourceLine.text, spoken: sourceLine.spoken, collapsed: sourceLine.hidden > 0)
             }
             metaRow
@@ -86,14 +89,15 @@ struct CardHeaderView: View {
     /// visible"); the card-list tile keeps hiding it (D-2026-10-20-1).
     @ViewBuilder
     private var metaRow: some View {
-        let ages = card.ages ?? []
-        if !ages.isEmpty || card.status != nil {
+        let ages = FeatureFlags.showsHeaderAges ? (card.ages ?? []) : []
+        let status = FeatureFlags.showsHeaderStatus ? card.status : nil
+        if !ages.isEmpty || status != nil {
             FlowLayout(horizontalSpacing: Spacing.xs, verticalSpacing: Spacing.xs) {
                 ForEach(ages, id: \.self) { age in
                     Badge(text: age.label, tier: .ref, style: .tint, uppercase: false)
                         .accessibilityLabel("Ages \(age.spokenLabel)")
                 }
-                if let status = card.status {
+                if let status {
                     Badge(text: status.label, tier: status.tier)
                         .accessibilityLabel("Status: \(status.label)")
                 }
@@ -109,6 +113,31 @@ private extension CardStatus {
         case .draft: nil
         case .reviewed: .rt
         case .approved: .ref
+        }
+    }
+}
+
+/// The card's sources and their oldest "Checked" month as one citation
+/// line at the bottom of the card, under a thin rule (F-2026-12-12-5,
+/// D-2026-12-13-1): freshness stays visible (§3.2) without crowding the
+/// header. Every source is named — nothing to expand.
+struct CardSourcesFooter: View {
+    let card: Card
+    @Environment(Registry.self) private var registry: Registry?
+
+    private var line: String? {
+        let guidelines = registry?.guidelines ?? []
+        guard let summary = card.sourceSummary(in: guidelines, limit: nil) else { return nil }
+        return ["Sources: " + summary.shown, card.checkedLabel(in: guidelines)]
+            .compactMap { $0 }
+            .joined(separator: " · ")
+    }
+
+    var body: some View {
+        if let line {
+            CitationFooter(citations: [line])
+                .accessibilityElement(children: .combine)
+                .accessibilityLabel(line.replacingOccurrences(of: " · ", with: ", "))
         }
     }
 }

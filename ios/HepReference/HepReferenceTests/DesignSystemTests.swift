@@ -126,9 +126,9 @@ final class DesignSystemTests: XCTestCase {
         XCTAssertEqual(CardAnatomy.sections.count, 9)
     }
 
-    /// D-2026-12-05-1: while Guidelines and Test yourself are hidden, their
-    /// blocks are not shown and take no number; a card with all nine
-    /// sections then stops at VII.
+    /// D-2026-12-05-1, F-2026-12-12-4: while Why, Guidelines and Test
+    /// yourself are hidden, their blocks are not shown and take no number;
+    /// a card with all nine sections then stops at VI.
     func testHiddenSectionsTakeNoNumber() throws {
         let json = """
         {"id": "x", "title": "X", "code": "", "cat": "labs", "acu": "rt", "tags": [], "blocks": [
@@ -144,10 +144,12 @@ final class DesignSystemTests: XCTestCase {
         """
         let card = try JSONDecoder().decode(Card.self, from: Data(json.utf8))
         let numbering = AnatomyNumbering(card: card)
-        XCTAssertEqual(numbering.numeral(for: "Pearls & pitfalls"), "VII")
-        XCTAssertEqual(numbering.numeral(for: "Guidelines"), FeatureFlags.showsGuidelineCompare ? "VIII" : nil)
+        let why = FeatureFlags.showsWhy ? 1 : 0
+        XCTAssertEqual(numbering.numeral(for: "Why"), FeatureFlags.showsWhy ? "VI" : nil)
+        XCTAssertEqual(numbering.numeral(for: "Pearls & pitfalls"), RomanNumeral.string(6 + why))
+        XCTAssertEqual(numbering.numeral(for: "Guidelines"), FeatureFlags.showsGuidelineCompare ? RomanNumeral.string(7 + why) : nil)
         XCTAssertEqual(card.shownBlocks.count,
-                       7 + (FeatureFlags.showsGuidelineCompare ? 1 : 0) + (FeatureFlags.showsCases ? 1 : 0))
+                       6 + why + (FeatureFlags.showsGuidelineCompare ? 1 : 0) + (FeatureFlags.showsCases ? 1 : 0))
     }
 
     /// Every home tile's icon exists on the deployment target.

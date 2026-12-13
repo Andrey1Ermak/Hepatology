@@ -12,7 +12,13 @@
           "label": "Coombs-negative hemolysis with jaundice in a sick child (a low ALP is a further clue)",
           "out": {
             "text": "Think acute Wilson disease: INR now; call hepatology / transplant center now",
-            "kind": "picu"
+            "kind": "picu",
+            "notes": [
+              {
+                "k": "pearl",
+                "text": "In a jaundiced, sick child, AST far above ALT with a low ALP and Coombs-negative hemolysis suggests acute Wilson disease. A negative ratio does not exclude it (Korman 2008)."
+              }
+            ]
           }
         },
         {
@@ -26,7 +32,13 @@
           "label": "Heart failure, fainting, or chest pain with breathlessness",
           "out": {
             "text": "Emergency department now: ECG, troponin",
-            "kind": "floor"
+            "kind": "floor",
+            "notes": [
+              {
+                "k": "dontmiss",
+                "text": "Cardiac injury — myocarditis"
+              }
+            ]
           }
         },
         {
@@ -39,6 +51,16 @@
                 "text": "Coombs-negative and the child is sick: think acute Wilson disease — INR now, call hepatology / transplant center now.",
                 "k": "crit"
               }
+            ],
+            "orders": [
+              {
+                "label": "If anemia or jaundice",
+                "items": [
+                  "Haptoglobin",
+                  "Direct antiglobulin test (DAT)",
+                  "Blood film"
+                ]
+              }
             ]
           }
         },
@@ -46,7 +68,13 @@
           "label": "New murmur or chest pain, otherwise well",
           "out": {
             "text": "ECG, troponin, cardiology today",
-            "kind": "step"
+            "kind": "step",
+            "notes": [
+              {
+                "k": "dontmiss",
+                "text": "Cardiac injury — myocarditis"
+              }
+            ]
           }
         },
         {
@@ -65,8 +93,20 @@
           "link_label": "AST × ULN"
         },
         {
-          "text": "Hemolyzed sample? Red cells release AST. Redraw by clean venipuncture before anything else.",
-          "k": "warn"
+          "k": "pitfall",
+          "text": "Hemolyzed or difficult draw? Red cells release AST, LDH and potassium. Redraw by clean venipuncture before you investigate (Lippi 2006)."
+        },
+        {
+          "k": "pitfall",
+          "text": "In adults, weightlifting raised AST and ALT for at least 7 days (Pettersson 2008). Ask about sport and weight training; no strenuous exercise for ≥ 7 days before the repeat, longer after heavy training."
+        },
+        {
+          "k": "pitfall",
+          "text": "High AST in a boy: CK before any liver test or biopsy — even if ALT is raised too. Duchenne can present as a \"liver\" problem (McMillan 2011)."
+        },
+        {
+          "k": "dontmiss",
+          "text": "Advanced liver disease — AST above ALT with low platelets or a large spleen"
         }
       ],
       "q": "What else is abnormal?",
@@ -89,6 +129,19 @@
           "label": "Nothing — AST alone",
           "next": "ck"
         }
+      ],
+      "orders": [
+        {
+          "label": "Repeat — clean venipuncture, ≥ 7 days without strenuous exercise (longer after heavy training)",
+          "items": [
+            "AST, ALT",
+            "Creatine kinase (CK)",
+            "LDH",
+            "GGT, ALP; total and direct bilirubin",
+            "CBC with reticulocyte count",
+            "TSH, free T4"
+          ]
+        }
       ]
     },
     {
@@ -96,10 +149,11 @@
       "h": "Muscle first: repeat with CK",
       "notes": [
         {
-          "text": "Repeat AST and ALT with CK, LDH, CBC with reticulocytes, TSH and free T4 (First contact)."
+          "text": "Read CK, LDH, CBC with reticulocytes, TSH and free T4 on the repeat (orders under \"Is it really isolated?\")."
         },
         {
-          "text": "No strenuous exercise for ≥ 7 days (longer after heavy training) before the repeat — ask about sport and weight training."
+          "k": "dontmiss",
+          "text": "Duchenne or Becker muscular dystrophy — boy with high AST: CK before any liver test"
         }
       ],
       "q": "Creatine kinase (CK) on the repeat?",
@@ -121,6 +175,10 @@
         {
           "text": "Newborn: CK is high after delivery and birth trauma — repeat before any referral.",
           "k": "info"
+        },
+        {
+          "k": "pearl",
+          "text": "GLDH stays normal in muscular dystrophy and rises with true liver injury (Schomaker 2020) — useful where available."
         }
       ],
       "q": "Which fits?",
@@ -167,7 +225,17 @@
         {
           "label": "Anemia, high reticulocytes or LDH, low haptoglobin",
           "out": {
-            "text": "Hemolysis workup: CBC, reticulocytes, LDH, haptoglobin, bilirubin, DAT"
+            "text": "Hemolysis workup: CBC, reticulocytes, LDH, haptoglobin, bilirubin, DAT",
+            "orders": [
+              {
+                "label": "If anemia or jaundice",
+                "items": [
+                  "Haptoglobin",
+                  "Direct antiglobulin test (DAT)",
+                  "Blood film"
+                ]
+              }
+            ]
           }
         },
         {
@@ -184,10 +252,12 @@
           "text": "Macro-AST: AST bound to immunoglobulin, too large to clear. Child well; ALT, CK and LDH normal."
         },
         {
-          "text": "Check AST in both parents — familial forms are common."
+          "k": "pearl",
+          "text": "PEG precipitation screens for macro-AST: < 67.1% precipitable makes it very unlikely, > 82.2% very likely; in between, ask for electrophoresis (Caropreso 2009)."
         },
         {
-          "text": "Ask the lab for polyethylene glycol (PEG) precipitation of AST; electrophoresis confirms."
+          "k": "pearl",
+          "text": "Macro-AST is harmless and often lifelong. Check the parents' AST — familial forms are common (Kulecka 2017)."
         }
       ],
       "q": "PEG precipitation result?",
@@ -206,6 +276,16 @@
             "kind": "dc",
             "link_card_id": "alt_elevated"
           }
+        }
+      ],
+      "orders": [
+        {
+          "label": "If CK, LDH and hemolysis screen are normal",
+          "items": [
+            "AST in both parents",
+            "Polyethylene glycol (PEG) precipitation of AST — ask the lab",
+            "AST electrophoresis if PEG is equivocal"
+          ]
         }
       ]
     }

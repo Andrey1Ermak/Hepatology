@@ -154,6 +154,10 @@
           "text": "A raised ALT in a newborn is usually part of something larger: sepsis, hypoxic-ischemic injury, congenital infection, cholestasis, metabolic crisis."
         },
         {
+          "k": "dontmiss",
+          "text": "Infants: congenital infection (CMV, HSV), metabolic disease, gestational alloimmune liver disease (GALD)"
+        },
+        {
           "text": "Send fractionated bilirubin, INR, glucose, lactate and ammonia."
         },
         {
@@ -294,8 +298,12 @@
           "link_card_id": "ref_norms"
         },
         {
-          "text": "New drug or supplement: stop or review it now — do not wait it out.",
+          "text": "New drug or supplement: stop or review it now — do not wait it out. Ask directly about drugs and supplements.",
           "k": "warn"
+        },
+        {
+          "k": "pitfall",
+          "text": "Raised ALT and AST in a boy: check CK before any liver test or biopsy — muscular dystrophy. Duchenne diagnosis was delayed by a liver workup in 6 boys (McMillan 2011)."
         }
       ],
       "q": "Read against the right upper limit of normal (ULN) — what is raised?",
@@ -382,7 +390,7 @@
         {
           "label": "ALT 5–10 × ULN",
           "out": {
-            "text": "Tier 1 workup now (First contact)",
+            "text": "Tier 1 workup now",
             "kind": "step"
           },
           "next": "infant_weigh"
@@ -390,7 +398,7 @@
         {
           "label": "Well · ALT < 5 × ULN · no red flags",
           "out": {
-            "text": "Repeat panel (First contact) + glucose in 2–4 weeks",
+            "text": "Repeat panel + glucose in 2–4 weeks",
             "kind": "dc",
             "notes": [
               {
@@ -398,9 +406,18 @@
               },
               {
                 "text": "Not during an acute infection."
-              },
+              }
+            ],
+            "orders": [
               {
-                "text": "No strenuous exercise for ≥ 7 days, ideally 2 weeks, before the repeat."
+                "label": "Repeat — confirm in 2–4 weeks",
+                "items": [
+                  "ALT, AST, GGT, ALP",
+                  "Total and direct bilirubin",
+                  "Creatine kinase (CK)",
+                  "INR, albumin",
+                  "Infant: glucose"
+                ]
               }
             ]
           },
@@ -431,7 +448,7 @@
         {
           "label": "ALT 5–10 × ULN",
           "out": {
-            "text": "Tier 1 workup now (First contact)",
+            "text": "Tier 1 workup now",
             "kind": "step"
           },
           "next": "infant_weigh"
@@ -444,12 +461,26 @@
           },
           "next": "infant_weigh"
         }
+      ],
+      "notes": [
+        {
+          "k": "pearl",
+          "text": "Repeat, but not twice — the second abnormal result starts the workup."
+        },
+        {
+          "k": "pitfall",
+          "text": "Falling ALT with rising INR and bilirubin = loss of liver mass, not recovery."
+        }
       ]
     },
     {
       "id": "infant_weigh",
       "h": "Infant · what to weigh",
       "notes": [
+        {
+          "k": "dontmiss",
+          "text": "Infants: congenital infection (CMV, HSV), metabolic disease, gestational alloimmune liver disease (GALD)"
+        },
         {
           "text": "Check the newborn screen result — panels vary; check what your program covers (galactosemia, hypothyroidism, tyrosinemia)."
         },
@@ -467,6 +498,22 @@
         },
         {
           "text": "3–6-month rule: finish tiers 1–2 within 3–6 months of the first abnormal result. Over 6 months = chronic. Full evaluation within 12 months."
+        },
+        {
+          "k": "dontmiss",
+          "text": "Autoimmune hepatitis — modest ALT with high IgG; autoantibodies can be negative"
+        },
+        {
+          "k": "dontmiss",
+          "text": "Chronic HBV or HCV — ALT can be normal"
+        },
+        {
+          "k": "dontmiss",
+          "text": "A1AT deficiency — the level alone can be falsely normal in an acute-phase response"
+        },
+        {
+          "k": "dontmiss",
+          "text": "Celiac disease — tTG-IgA with total IgA"
         }
       ],
       "q": "Tier 1 result?",
@@ -481,8 +528,27 @@
         {
           "label": "Cause found",
           "out": {
-            "text": "Manage the cause — see Don't miss and the linked cards"
+            "text": "Manage the cause"
           }
+        }
+      ],
+      "orders": [
+        {
+          "label": "Tier 1 — persistent rise",
+          "items": [
+            "ALT, AST, GGT, ALP; total and direct bilirubin",
+            "INR, albumin, CBC with platelets, glucose",
+            "CK",
+            "Tissue transglutaminase IgA (tTG-IgA) + total IgA (only if eating gluten)",
+            "TSH, free T4",
+            "HBsAg, anti-HCV (infant: HCV RNA if the mother is HCV-positive)",
+            "EBV serology (VCA); CMV (infant: PCR); HAV IgM if acute",
+            "IgG, ANA, smooth muscle antibody (SMA), anti-liver-kidney microsomal type 1 (anti-LKM1)",
+            "Ceruloplasmin (age ≥ 3 y)",
+            "Alpha-1 antitrypsin (A1AT) level + phenotype",
+            "Fasting lipids",
+            "Abdominal ultrasound"
+          ]
         }
       ]
     },
@@ -507,7 +573,7 @@
         {
           "label": "Cause found",
           "out": {
-            "text": "Manage the cause — see Don't miss and the linked cards"
+            "text": "Manage the cause"
           }
         }
       ]
@@ -532,7 +598,7 @@
         {
           "label": "Cause found",
           "out": {
-            "text": "Manage the cause — see Don't miss and the linked cards"
+            "text": "Manage the cause"
           }
         }
       ]
@@ -544,6 +610,14 @@
         {
           "text": "ALT > 15 × ULN with no clear cause: send an acetaminophen level now.",
           "k": "crit"
+        },
+        {
+          "k": "dontmiss",
+          "text": "Wilson disease — usually from age 3, rarely younger; treatable. Low ALP or Coombs-negative hemolysis in a sick child: think acute Wilson"
+        },
+        {
+          "k": "pearl",
+          "text": "In jaundice, a low ALP is a red flag. ALP:bilirubin < 4 and AST:ALT > 2.2 each had 94% sensitivity for acute Wilson failure in a mixed adult–pediatric cohort (Korman 2008). In 40 children with Wilson liver failure, sensitivity fell to 32.5% (ALP:bilirubin < 4) and 77.5% (AST:ALT ≥ 1.85) (Yasmin 2022). A negative ratio does not exclude Wilson."
         }
       ],
       "q": "Any of these now?",
@@ -636,8 +710,16 @@
           "link_card_id": "ref_norms"
         },
         {
-          "text": "New drug or supplement: stop or review it now — do not wait it out.",
+          "text": "New drug or supplement: stop or review it now — do not wait it out. Ask directly about drugs and supplements.",
           "k": "warn"
+        },
+        {
+          "k": "pitfall",
+          "text": "Raised ALT and AST in a boy: check CK before any liver test or biopsy — muscular dystrophy. Duchenne diagnosis was delayed by a liver workup in 6 boys (McMillan 2011)."
+        },
+        {
+          "k": "pitfall",
+          "text": "A normal ALT in a child with obesity is not a normal liver if the lab ULN is 40 U/L or more."
         }
       ],
       "q": "Read against the right upper limit of normal (ULN) — what is raised?",
@@ -724,7 +806,7 @@
         {
           "label": "ALT 5–10 × ULN",
           "out": {
-            "text": "Tier 1 workup now (First contact)",
+            "text": "Tier 1 workup now",
             "kind": "step"
           },
           "next": "child_weigh"
@@ -732,7 +814,7 @@
         {
           "label": "Well · ALT < 5 × ULN · no red flags",
           "out": {
-            "text": "Repeat panel (First contact) in 2–4 weeks",
+            "text": "Repeat panel in 2–4 weeks",
             "kind": "dc",
             "notes": [
               {
@@ -742,7 +824,19 @@
                 "text": "Not during an acute infection."
               },
               {
-                "text": "No strenuous exercise for ≥ 7 days, ideally 2 weeks, before the repeat."
+                "k": "pitfall",
+                "text": "In adults, weightlifting raised ALT and AST for at least 7 days (Pettersson 2008). Ask about exercise; no strenuous exercise for ≥ 7 days, ideally 2 weeks, before the repeat."
+              }
+            ],
+            "orders": [
+              {
+                "label": "Repeat — confirm in 2–4 weeks",
+                "items": [
+                  "ALT, AST, GGT, ALP",
+                  "Total and direct bilirubin",
+                  "Creatine kinase (CK)",
+                  "INR, albumin"
+                ]
               }
             ]
           },
@@ -765,7 +859,7 @@
         {
           "label": "Still raised · ALT < 5 × ULN",
           "out": {
-            "text": "Tier 1 workup (First contact); refer if unrevealing",
+            "text": "Tier 1 workup; refer if unrevealing",
             "kind": "dc"
           },
           "next": "child_weigh"
@@ -773,7 +867,7 @@
         {
           "label": "ALT 5–10 × ULN",
           "out": {
-            "text": "Tier 1 workup now (First contact)",
+            "text": "Tier 1 workup now",
             "kind": "step"
           },
           "next": "child_weigh"
@@ -785,6 +879,16 @@
             "kind": "step"
           },
           "next": "child_weigh"
+        }
+      ],
+      "notes": [
+        {
+          "k": "pearl",
+          "text": "Repeat, but not twice — the second abnormal result starts the workup."
+        },
+        {
+          "k": "pitfall",
+          "text": "Falling ALT with rising INR and bilirubin = loss of liver mass, not recovery."
         }
       ]
     },
@@ -810,6 +914,25 @@
           "label": "Otherwise — work through the tiers",
           "next": "child_tiers"
         }
+      ],
+      "orders": [
+        {
+          "label": "Tier 1 — persistent rise",
+          "items": [
+            "ALT, AST, GGT, ALP; total and direct bilirubin",
+            "INR, albumin, CBC with platelets, glucose",
+            "CK",
+            "Tissue transglutaminase IgA (tTG-IgA) + total IgA (only if eating gluten)",
+            "TSH, free T4",
+            "HBsAg, anti-HCV (infant: HCV RNA if the mother is HCV-positive)",
+            "EBV serology (VCA); CMV (infant: PCR); HAV IgM if acute",
+            "IgG, ANA, smooth muscle antibody (SMA), anti-liver-kidney microsomal type 1 (anti-LKM1)",
+            "Ceruloplasmin (age ≥ 3 y)",
+            "Alpha-1 antitrypsin (A1AT) level + phenotype",
+            "Fasting lipids",
+            "Abdominal ultrasound"
+          ]
+        }
       ]
     },
     {
@@ -818,6 +941,22 @@
       "notes": [
         {
           "text": "3–6-month rule: finish tiers 1–2 within 3–6 months of the first abnormal result. Over 6 months = chronic. Full evaluation within 12 months."
+        },
+        {
+          "k": "dontmiss",
+          "text": "Autoimmune hepatitis — modest ALT with high IgG; autoantibodies can be negative"
+        },
+        {
+          "k": "dontmiss",
+          "text": "Chronic HBV or HCV — ALT can be normal"
+        },
+        {
+          "k": "dontmiss",
+          "text": "A1AT deficiency — the level alone can be falsely normal in an acute-phase response"
+        },
+        {
+          "k": "dontmiss",
+          "text": "Celiac disease — tTG-IgA with total IgA"
         }
       ],
       "q": "Tier 1 result?",
@@ -832,7 +971,7 @@
         {
           "label": "Cause found",
           "out": {
-            "text": "Manage the cause — see Don't miss and the linked cards"
+            "text": "Manage the cause"
           }
         }
       ]
@@ -858,7 +997,7 @@
         {
           "label": "Cause found",
           "out": {
-            "text": "Manage the cause — see Don't miss and the linked cards"
+            "text": "Manage the cause"
           }
         }
       ]
@@ -883,7 +1022,7 @@
         {
           "label": "Cause found",
           "out": {
-            "text": "Manage the cause — see Don't miss and the linked cards"
+            "text": "Manage the cause"
           }
         }
       ]
@@ -895,6 +1034,14 @@
         {
           "text": "ALT > 15 × ULN with no clear cause: send an acetaminophen level now.",
           "k": "crit"
+        },
+        {
+          "k": "dontmiss",
+          "text": "Wilson disease — usually from age 3, rarely younger; treatable. Low ALP or Coombs-negative hemolysis in a sick child: think acute Wilson"
+        },
+        {
+          "k": "pearl",
+          "text": "In jaundice, a low ALP is a red flag. ALP:bilirubin < 4 and AST:ALT > 2.2 each had 94% sensitivity for acute Wilson failure in a mixed adult–pediatric cohort (Korman 2008). In 40 children with Wilson liver failure, sensitivity fell to 32.5% (ALP:bilirubin < 4) and 77.5% (AST:ALT ≥ 1.85) (Yasmin 2022). A negative ratio does not exclude Wilson."
         }
       ],
       "q": "Any of these now?",
@@ -992,6 +1139,18 @@
         },
         {
           "text": "Ask directly: alcohol, anabolic steroids, sports and herbal supplements, isotretinoin, minocycline, antiepileptics."
+        },
+        {
+          "k": "pitfall",
+          "text": "Raised ALT and AST in a boy: check CK before any liver test or biopsy — muscular dystrophy. Duchenne diagnosis was delayed by a liver workup in 6 boys (McMillan 2011)."
+        },
+        {
+          "k": "pitfall",
+          "text": "A normal ALT in a child with obesity is not a normal liver if the lab ULN is 40 U/L or more."
+        },
+        {
+          "k": "pearl",
+          "text": "From age 11, read ALT against 26 U/L (boys) or 22 U/L (girls), whatever the lab prints. AASLD applies these from age 10."
         }
       ],
       "q": "Read against the right upper limit of normal (ULN) — what is raised?",
@@ -1078,7 +1237,7 @@
         {
           "label": "ALT 5–10 × ULN",
           "out": {
-            "text": "Tier 1 workup now (First contact)",
+            "text": "Tier 1 workup now",
             "kind": "step"
           },
           "next": "teen_weigh"
@@ -1094,7 +1253,7 @@
         {
           "label": "Well · ALT < 5 × ULN · no red flags — otherwise",
           "out": {
-            "text": "Repeat panel (First contact) in 2–4 weeks",
+            "text": "Repeat panel in 2–4 weeks",
             "kind": "dc",
             "notes": [
               {
@@ -1104,7 +1263,19 @@
                 "text": "Not during an acute infection."
               },
               {
-                "text": "No strenuous exercise for ≥ 7 days, ideally 2 weeks, before the repeat."
+                "k": "pitfall",
+                "text": "In adults, weightlifting raised ALT and AST for at least 7 days (Pettersson 2008). Ask about exercise; no strenuous exercise for ≥ 7 days, ideally 2 weeks, before the repeat."
+              }
+            ],
+            "orders": [
+              {
+                "label": "Repeat — confirm in 2–4 weeks",
+                "items": [
+                  "ALT, AST, GGT, ALP",
+                  "Total and direct bilirubin",
+                  "Creatine kinase (CK)",
+                  "INR, albumin"
+                ]
               }
             ]
           },
@@ -1127,7 +1298,7 @@
         {
           "label": "Still raised · ALT < 5 × ULN",
           "out": {
-            "text": "Tier 1 workup (First contact); refer if unrevealing",
+            "text": "Tier 1 workup; refer if unrevealing",
             "kind": "dc"
           },
           "next": "teen_weigh"
@@ -1135,7 +1306,7 @@
         {
           "label": "ALT 5–10 × ULN",
           "out": {
-            "text": "Tier 1 workup now (First contact)",
+            "text": "Tier 1 workup now",
             "kind": "step"
           },
           "next": "teen_weigh"
@@ -1148,6 +1319,16 @@
           },
           "next": "teen_weigh"
         }
+      ],
+      "notes": [
+        {
+          "k": "pearl",
+          "text": "Repeat, but not twice — the second abnormal result starts the workup."
+        },
+        {
+          "k": "pitfall",
+          "text": "Falling ALT with rising INR and bilirubin = loss of liver mass, not recovery."
+        }
       ]
     },
     {
@@ -1158,7 +1339,7 @@
           "text": "Causes: MASLD · drugs, supplements, alcohol · autoimmune hepatitis (AIH) · Wilson disease · HBV, HCV · EBV · celiac disease · thyroid disease · muscle."
         },
         {
-          "text": "ALT ≥ 2 × ULN or rising → full tier 1, adding anti-LKM1."
+          "text": "ALT ≥ 2 × ULN or rising → full tier 1 (includes anti-LKM1)."
         }
       ],
       "q": "Does metabolic dysfunction-associated steatotic liver disease (MASLD) fit?",
@@ -1168,21 +1349,80 @@
           "label": "Suspected MASLD with ALT ≥ 150 U/L or GGT ≥ 60 U/L",
           "out": {
             "text": "Full tier 1 now and pediatric hepatology — not MASLD until proven (ESPGHAN SIG 2026)",
-            "kind": "step"
+            "kind": "step",
+            "orders": [
+              {
+                "label": "Tier 1 — persistent rise",
+                "items": [
+                  "ALT, AST, GGT, ALP; total and direct bilirubin",
+                  "INR, albumin, CBC with platelets, glucose",
+                  "CK",
+                  "Tissue transglutaminase IgA (tTG-IgA) + total IgA (only if eating gluten)",
+                  "TSH, free T4",
+                  "HBsAg, anti-HCV (infant: HCV RNA if the mother is HCV-positive)",
+                  "EBV serology (VCA); CMV (infant: PCR); HAV IgM if acute",
+                  "IgG, ANA, smooth muscle antibody (SMA), anti-liver-kidney microsomal type 1 (anti-LKM1)",
+                  "Ceruloplasmin (age ≥ 3 y)",
+                  "Alpha-1 antitrypsin (A1AT) level + phenotype",
+                  "Fasting lipids",
+                  "Abdominal ultrasound"
+                ]
+              }
+            ]
           },
           "next": "teen_tiers"
         },
         {
           "label": "Obesity or metabolic risk, ALT persistently raised, ALT < 2 × ULN",
           "out": {
-            "text": "Focused panel (First contact); then manage as MASLD",
-            "kind": "dc"
+            "text": "Focused panel; then manage as MASLD",
+            "kind": "dc",
+            "orders": [
+              {
+                "label": "Focused panel — teen with obesity or metabolic risk, ALT < 2 × ULN",
+                "items": [
+                  "ALT, AST, GGT, ALP; total and direct bilirubin",
+                  "INR, albumin, CBC with platelets",
+                  "CK",
+                  "tTG-IgA + total IgA",
+                  "TSH",
+                  "HBsAg, anti-HCV",
+                  "IgG, ANA, SMA",
+                  "Ceruloplasmin",
+                  "A1AT level + phenotype",
+                  "Fasting lipids, glucose or HbA1c",
+                  "Abdominal ultrasound"
+                ]
+              }
+            ]
           },
           "next": "teen_tiers"
         },
         {
           "label": "No, or ALT ≥ 2 × ULN or rising — work through the tiers",
-          "next": "teen_tiers"
+          "next": "teen_tiers",
+          "out": {
+            "text": "Full tier 1 panel",
+            "orders": [
+              {
+                "label": "Tier 1 — persistent rise",
+                "items": [
+                  "ALT, AST, GGT, ALP; total and direct bilirubin",
+                  "INR, albumin, CBC with platelets, glucose",
+                  "CK",
+                  "Tissue transglutaminase IgA (tTG-IgA) + total IgA (only if eating gluten)",
+                  "TSH, free T4",
+                  "HBsAg, anti-HCV (infant: HCV RNA if the mother is HCV-positive)",
+                  "EBV serology (VCA); CMV (infant: PCR); HAV IgM if acute",
+                  "IgG, ANA, smooth muscle antibody (SMA), anti-liver-kidney microsomal type 1 (anti-LKM1)",
+                  "Ceruloplasmin (age ≥ 3 y)",
+                  "Alpha-1 antitrypsin (A1AT) level + phenotype",
+                  "Fasting lipids",
+                  "Abdominal ultrasound"
+                ]
+              }
+            ]
+          }
         }
       ]
     },
@@ -1192,6 +1432,22 @@
       "notes": [
         {
           "text": "3–6-month rule: finish tiers 1–2 within 3–6 months of the first abnormal result. Over 6 months = chronic. Full evaluation within 12 months."
+        },
+        {
+          "k": "dontmiss",
+          "text": "Autoimmune hepatitis — modest ALT with high IgG; autoantibodies can be negative"
+        },
+        {
+          "k": "dontmiss",
+          "text": "Chronic HBV or HCV — ALT can be normal"
+        },
+        {
+          "k": "dontmiss",
+          "text": "A1AT deficiency — the level alone can be falsely normal in an acute-phase response"
+        },
+        {
+          "k": "dontmiss",
+          "text": "Celiac disease — tTG-IgA with total IgA"
         }
       ],
       "q": "Tier 1 result?",
@@ -1206,7 +1462,7 @@
         {
           "label": "Cause found",
           "out": {
-            "text": "Manage the cause — see Don't miss and the linked cards"
+            "text": "Manage the cause"
           }
         }
       ]
@@ -1232,7 +1488,7 @@
         {
           "label": "Cause found",
           "out": {
-            "text": "Manage the cause — see Don't miss and the linked cards"
+            "text": "Manage the cause"
           }
         }
       ]
@@ -1257,7 +1513,7 @@
         {
           "label": "Cause found",
           "out": {
-            "text": "Manage the cause — see Don't miss and the linked cards"
+            "text": "Manage the cause"
           }
         }
       ]

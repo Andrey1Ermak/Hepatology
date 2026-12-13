@@ -103,6 +103,27 @@ final class ContentGateTests: XCTestCase {
         """#)), [])
     }
 
+    /// F-2026-12-12-1/-2: a key that carries the orders and the don't-miss
+    /// causes stands in for the First contact and Don't miss blocks; a key
+    /// without them does not.
+    func testKeyMayCarryOrdersAndDontMiss() throws {
+        let keyOnly = #"[{"t":"key","h":"Algorithm","key_id":"x"}]"#
+        func key(_ step: String) throws -> DecisionKey {
+            try JSONDecoder().decode(DecisionKey.self, from: Data(#"{"id":"x","start":"s","steps":[\#(step)]}"#.utf8))
+        }
+        let full = try key(#"""
+        {"id":"s","h":"S","q":"Q","notes":[{"k":"dontmiss","text":"Sepsis"}],
+         "orders":[{"label":"Blood","items":["INR"]}],
+         "options":[{"label":"A","out":{"text":"Act"}},{"label":"B","out":{"text":"Wait"}}]}
+        """#)
+        let bare = try key(#"{"id":"s","h":"S","q":"Q","options":[{"label":"A","out":{"text":"Act"}},{"label":"B","out":{"text":"Wait"}}]}"#)
+        XCTAssertEqual(ContentGate.anatomyViolations(of: try card(blocks: keyOnly), keys: [full]), [])
+        XCTAssertEqual(ContentGate.anatomyViolations(of: try card(blocks: keyOnly), keys: [bare]), [
+            "x: no First contact block and no orders in the key",
+            "x: no Don't miss block and no dontmiss notes in the key",
+        ])
+    }
+
     func testRedFlagsLowerDownDoNotCountAsTheFirstBlock() throws {
         XCTAssertEqual(ContentGate.anatomyViolations(of: try card(blocks: #"""
         [{"t":"pathway","path_id":"p"},
@@ -120,8 +141,8 @@ final class ContentGateTests: XCTestCase {
         XCTAssertEqual(violations, [
             "x: first block must be red flags (note k: crit or chip_screen) or the card needs a key",
             "x: no algorithm (pathway or age_switch)",
-            "x: no First contact block",
-            "x: no Don't miss block",
+            "x: no First contact block and no orders in the key",
+            "x: no Don't miss block and no dontmiss notes in the key",
             "x: cites no guideline",
             "x: no plan block",
         ])

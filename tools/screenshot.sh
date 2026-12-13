@@ -4,11 +4,14 @@
 #   tools/screenshot.sh reports/shots/2026-10-19-home.png [seconds-to-wait]
 # Optional environment:
 #   HEP_APPEARANCE=dark|light   simulator appearance for the shot (reset to light afterwards)
+#   HEP_CONTENT_SIZE=<category> Dynamic Type for the shot, e.g. accessibility-extra-extra-extra-large
+#                               (simctl ui content_size; reset to large afterwards)
 #   HEP_OPEN_CARD=<card_id>     open this card on launch (Debug builds only)
 #   HEP_SCROLL_BLOCK=<n>       with HEP_OPEN_CARD: open the card scrolled to block n, 0-based (Debug builds only)
 #   HEP_AGE=neo|infant|child|teen   with HEP_OPEN_CARD: pick that age_switch branch (Debug builds only;
 #                               an unknown age or one the card lacks shows the first branch)
 #   HEP_EXPAND_SECTIONS=1       open every pathway section (Debug builds only)
+#   HEP_EXPAND_ORDERS=1         open every "Orders" list in a decision key (Debug builds only)
 #   HEP_KEY_PATH=<i,j,…>        with HEP_OPEN_CARD: answer its key from the first step (age included) with these 0-based option indices (Debug builds only)
 #   HEP_OPEN_CATEGORY=<cat>     open this home category on launch (Debug builds only)
 #   HEP_OPEN_CALC=<calc_id>     open this calculator on launch (Debug builds only)
@@ -30,6 +33,7 @@ xcrun simctl boot "$SIM" 2>/dev/null || true
 xcrun simctl bootstatus "$SIM" -b >/dev/null
 xcrun simctl install "$SIM" "$APP"
 [ -n "${HEP_APPEARANCE:-}" ] && xcrun simctl ui "$SIM" appearance "$HEP_APPEARANCE"
+[ -n "${HEP_CONTENT_SIZE:-}" ] && xcrun simctl ui "$SIM" content_size "$HEP_CONTENT_SIZE"
 xcrun simctl terminate "$SIM" com.hepreference.app 2>/dev/null || true
 ARGS=()
 [ -n "${HEP_OPEN_CATEGORY:-}" ] && ARGS+=(-hepOpenCategory "$HEP_OPEN_CATEGORY")
@@ -37,6 +41,7 @@ ARGS=()
 [ -n "${HEP_SCROLL_BLOCK:-}" ] && [ -n "${HEP_OPEN_CARD:-}" ] && ARGS+=(-hepScrollToBlock "$HEP_SCROLL_BLOCK")
 [ -n "${HEP_AGE:-}" ] && [ -n "${HEP_OPEN_CARD:-}" ] && ARGS+=(-hepAge "$HEP_AGE")
 [ "${HEP_EXPAND_SECTIONS:-}" = 1 ] && ARGS+=(-hepExpandSections)
+[ "${HEP_EXPAND_ORDERS:-}" = 1 ] && ARGS+=(-hepExpandOrders)
 [ -n "${HEP_KEY_PATH:-}" ] && ARGS+=(-hepKeyPath "$HEP_KEY_PATH")
 [ -n "${HEP_OPEN_CALC:-}" ] && ARGS+=(-hepOpenCalc "$HEP_OPEN_CALC")
 [ -n "${HEP_OPEN_TAB:-}" ] && ARGS+=(-hepOpenTab "$HEP_OPEN_TAB")
@@ -55,4 +60,5 @@ sleep "$WAIT"
 mkdir -p "$(dirname "$OUT")"
 xcrun simctl io "$SIM" screenshot "$OUT" >/dev/null
 [ -n "${HEP_APPEARANCE:-}" ] && xcrun simctl ui "$SIM" appearance light
+[ -n "${HEP_CONTENT_SIZE:-}" ] && xcrun simctl ui "$SIM" content_size large
 echo "Screenshot ($SIM): $OUT"

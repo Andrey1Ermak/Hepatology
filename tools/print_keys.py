@@ -144,13 +144,28 @@ def link_html(obj, cards, calcs):
     return "".join(parts)
 
 
+# Note kinds folded in from the old sections (F-2026-12-12-2/-3): a tag before the text.
+NOTE_TAG = {"dontmiss": "Don't miss", "pearl": "Pearl", "pitfall": "Pitfall"}
+
+
 def notes_html(notes, cards, calcs):
     out = []
     for n in notes:
         k = n.get("k")
-        cls = f' class="note {k}"' if k in NOTE_TINT else ' class="note"'
-        out.append(f"<li{cls}>{esc(n['text'])}{link_html(n, cards, calcs)}</li>")
+        cls = f' class="note {k}"' if k in NOTE_TINT or k in NOTE_TAG else ' class="note"'
+        tag = f'<b class="ntag">{NOTE_TAG[k]}:</b> ' if k in NOTE_TAG else ""
+        out.append(f"<li{cls}>{tag}{esc(n['text'])}{link_html(n, cards, calcs)}</li>")
     return f'<ul class="notes">{"".join(out)}</ul>' if out else ""
+
+
+def orders_html(groups):
+    """Orders of a step or outcome (F-2026-12-12-1): one line per group."""
+    if not groups:
+        return ""
+    rows = "".join(
+        f'<li><b>{esc(g["label"])}:</b> {"; ".join(esc(i) for i in g["items"])}</li>' for g in groups
+    )
+    return f'<div class="orders"><span class="otag">Orders</span><ul>{rows}</ul></div>'
 
 
 def key_html(key, cards, calcs):
@@ -182,7 +197,8 @@ def key_html(key, cards, calcs):
                 cls = f"out {kind}" if kind in PILL else "out"
                 dest.append(
                     f'<div class="{cls}">{pill}<span class="outtext">{esc(out["text"])}</span>'
-                    f'{link_html(out, cards, calcs)}{notes_html(out.get("notes", []), cards, calcs)}</div>'
+                    f'{link_html(out, cards, calcs)}{notes_html(out.get("notes", []), cards, calcs)}'
+                    f'{orders_html(out.get("orders", []))}</div>'
                 )
             if o.get("next"):
                 then = "then " if out else ""
@@ -195,7 +211,7 @@ def key_html(key, cards, calcs):
         blocks.append(
             f'<section class="kstep"><div class="stephead"><span class="num">{n}</span>'
             f'<span class="h">{esc(s["h"])}</span>{frm_html}</div>'
-            f'{notes_html(s.get("notes", []), cards, calcs)}'
+            f'{notes_html(s.get("notes", []), cards, calcs)}{orders_html(s.get("orders", []))}'
             f'<div class="q">{esc(s["q"])}</div>{hint}{"".join(rows)}</section>'
         )
     return "".join(blocks)
@@ -233,7 +249,14 @@ ul.notes li::before { content: "▪"; position: absolute; left: 0; color: #1B355
 ul.notes li.note.crit { background: #F6D2D2; border-left: 2pt solid #B22222; padding: 1pt 3pt 1pt 8pt; }
 ul.notes li.note.warn { background: #FBEFBE; border-left: 2pt solid #D97A0B; padding: 1pt 3pt 1pt 8pt; }
 ul.notes li.note.info { background: #DCE6F1; border-left: 2pt solid #1B355E; padding: 1pt 3pt 1pt 8pt; }
-ul.notes li.note.crit::before, ul.notes li.note.warn::before, ul.notes li.note.info::before { content: ""; }
+ul.notes li.note.dontmiss { background: #FBEFBE; border-left: 2pt solid #D97A0B; padding: 1pt 3pt 1pt 8pt; }
+ul.notes li.note.crit::before, ul.notes li.note.warn::before, ul.notes li.note.info::before, ul.notes li.note.dontmiss::before { content: ""; }
+.ntag { color: #1B355E; }
+ul.notes li.note.pearl::before { content: "●"; color: #1B355E; }
+ul.notes li.note.pitfall::before { content: "▲"; color: #D97A0B; }
+.orders { background: #DCE6F1; border-left: 2pt solid #1B355E; padding: 1pt 3pt 1pt 6pt; margin: 3pt 0 0; }
+.orders .otag { font-weight: 700; text-transform: uppercase; color: #1B355E; font-size: 90%; }
+.orders ul { margin: 0; padding-left: 10pt; }
 .q { font-weight: 700; font-style: italic; color: #1B355E; margin: 4pt 0 2pt; }
 .hint { font-style: italic; color: #555555; font-size: 7.4pt; margin-bottom: 2pt; }
 .opt { display: grid; grid-template-columns: 15pt 1fr; column-gap: 3pt; border-top: .5pt solid #D4D7DB; padding: 2.5pt 0; }

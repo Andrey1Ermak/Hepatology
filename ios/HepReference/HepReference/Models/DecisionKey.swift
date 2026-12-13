@@ -39,8 +39,12 @@ struct KeyStep: Decodable {
     /// How to choose when answers can overlap, e.g. "Take the first that fits."
     let hint: String?
     let options: [KeyOption]
+    /// Tests and imaging to send at this step (F-2026-12-12-1): the base
+    /// panel on the first step after "Is the child sick?", a conditional
+    /// group on the step where its condition is chosen.
+    let orders: [WorkupGroup]
 
-    enum CodingKeys: String, CodingKey { case id, h, notes, q, hint, options }
+    enum CodingKeys: String, CodingKey { case id, h, notes, q, hint, options, orders }
 
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -50,6 +54,7 @@ struct KeyStep: Decodable {
         q = try c.decode(String.self, forKey: .q)
         hint = try c.decodeIfPresent(String.self, forKey: .hint)
         options = try c.decode([KeyOption].self, forKey: .options)
+        orders = try c.decodeIfPresent([WorkupGroup].self, forKey: .orders) ?? []
     }
 }
 
@@ -76,9 +81,11 @@ struct KeyOutcome: Decodable {
     let linkCardId: String?
     let linkCalcId: String?
     let linkLabel: String?
+    /// Tests to send once this outcome is reached (F-2026-12-12-1).
+    let orders: [WorkupGroup]
 
     enum CodingKeys: String, CodingKey {
-        case kind, text, notes
+        case kind, text, notes, orders
         case linkCardId = "link_card_id", linkCalcId = "link_calc_id", linkLabel = "link_label"
     }
 
@@ -90,14 +97,43 @@ struct KeyOutcome: Decodable {
         linkCardId = try c.decodeIfPresent(String.self, forKey: .linkCardId)
         linkCalcId = try c.decodeIfPresent(String.self, forKey: .linkCalcId)
         linkLabel = try c.decodeIfPresent(String.self, forKey: .linkLabel)
+        orders = try c.decodeIfPresent([WorkupGroup].self, forKey: .orders) ?? []
     }
 }
 
-/// A fact line inside a step or an outcome; `k: warn|crit|info` sets it
-/// apart as a tinted callout.
+/// What a key note is. `crit`/`warn`/`info` are tinted callouts;
+/// `dontmiss` is a cause to exclude at this decision (the former
+/// "Don't miss" list, F-2026-12-12-2); `pearl`/`pitfall` are the former
+/// "Pearls & pitfalls" lines, placed where they change the decision
+/// (F-2026-12-12-3).
+enum KeyNoteKind: String, Decodable {
+    case crit, warn, info, dontmiss, pearl, pitfall
+
+    /// The callout tier; `nil` for the teaching kinds, drawn with a tile.
+    var calloutTier: Tier? {
+        switch self {
+        case .crit: .crit
+        case .warn, .dontmiss: .urg
+        case .info: .ref
+        case .pearl, .pitfall: nil
+        }
+    }
+
+    /// The matching `pearls` kind, for the teaching notes.
+    var pearlKind: PearlKind? {
+        switch self {
+        case .pearl: .pearl
+        case .pitfall: .pitfall
+        default: nil
+        }
+    }
+}
+
+/// A fact line inside a step or an outcome; with `k` it is set apart
+/// as a tinted callout or a pearl / pitfall line.
 struct KeyNote: Decodable {
     let text: String
-    let k: NoteLevel?
+    let k: KeyNoteKind?
     let linkCardId: String?
     let linkCalcId: String?
     let linkLabel: String?
@@ -109,6 +145,33 @@ struct KeyNote: Decodable {
 }
 
 extension DecisionKey {
+    /// The orders met along an answered path — each step's, then its
+    /// chosen outcome's — merged by group label in first-seen order, each
+    /// item once within its group (F-2026-12-12-1 "Orders so far"). An item
+    /// repeated under another label stays there too: the label is its
+    /// condition.
+    static func ordersAlong(_ trail: [(step: KeyStep, option: KeyOption)]) -> [WorkupGroup] {
+        var merged: [(label: String, items: [String])] = []
+        for group in trail.flatMap({ $0.step.orders + ($0.option.out?.orders ?? []) }) {
+            let i = merged.firstIndex { $0.label == group.label } ?? {
+                merged.append((group.label, []))
+                return merged.count - 1
+            }()
+            merged[i].items += group.items.filter { !merged[i].items.contains($0) }
+        }
+        return merged.filter { !$0.items.isEmpty }.map { WorkupGroup(label: $0.label, items: $0.items) }
+    }
+
+    /// Every order group in the key, steps then outcomes, in file order.
+    var allOrders: [WorkupGroup] {
+        steps.flatMap { step in step.orders + step.options.flatMap { $0.out?.orders ?? [] } }
+    }
+
+    /// Every note in the key, steps then outcomes, in file order.
+    var allNotes: [KeyNote] {
+        steps.flatMap { step in step.notes + step.options.flatMap { $0.out?.notes ?? [] } }
+    }
+
     /// Every `link_card_id` in the key, in file order, each once.
     var cardLinks: [String] {
         var seen = Set<String>()
@@ -150,6 +213,12 @@ extension DecisionKey {
                 if let out = o.out, out.text.trimmingCharacters(in: .whitespaces).isEmpty {
                     found.append("\(id)/\(s.id): answer '\(o.label)' has an empty outcome")
                 }
+            }
+            let orders = s.orders + s.options.flatMap { $0.out?.orders ?? [] }
+            for group in orders where group.label.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                || group.items.isEmpty
+                || group.items.contains(where: { $0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }) {
+                found.append("\(id)/\(s.id): order group '\(group.label)' without a label or items")
             }
         }
         // Age answers drive the card's age: only on the start step, one per age.

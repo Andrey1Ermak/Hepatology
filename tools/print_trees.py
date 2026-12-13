@@ -37,7 +37,8 @@ SZ = 19                # half-points: 9.5 pt body
 MONO_TWIPS = 1233 / 2048 * SZ / 2 * 20   # Menlo advance width at SZ, in twips
 
 NAVY, BLUE, MAROON, MUTED, INK, RULE = "1B355E", "2E5A88", "8C1C1C", "555555", "1A1A1A", "8A939B"
-NOTE_FILL = {"crit": "F6D2D2", "warn": "FBEFBE", "info": "DCE6F1"}
+NOTE_FILL = {"crit": "F6D2D2", "warn": "FBEFBE", "info": "DCE6F1", "dontmiss": "FBEFBE"}
+NOTE_TAG = {"dontmiss": "Don't miss: ", "pearl": "Pearl: ", "pitfall": "Pitfall: "}
 PILLS = {k: (label.upper(), bg.lstrip("#"), fg.lstrip("#")) for k, (label, bg, fg) in pk.PILL.items()}
 
 
@@ -128,8 +129,18 @@ class Tree:
     def notes(self, prefix, notes):
         for n in notes:
             fill = NOTE_FILL.get(n.get("k"))
-            self.line(prefix, md_runs(n["text"], italic=not fill, color=INK if fill else MUTED,
-                                      fill=fill, size=SZ - 1) + self.links(n))
+            tag = NOTE_TAG.get(n.get("k"))
+            runs = [run(tag, bold=True, color=NAVY, fill=fill, size=SZ - 1)] if tag else []
+            self.line(prefix, runs + md_runs(n["text"], italic=not fill, color=INK if fill else MUTED,
+                                             fill=fill, size=SZ - 1) + self.links(n))
+
+    def orders(self, prefix, groups):
+        """Orders of a step or outcome (F-2026-12-12-1): one line per group."""
+        for g in groups:
+            fill = NOTE_FILL["info"]
+            self.line(prefix, [run("Orders · ", bold=True, color=NAVY, fill=fill, size=SZ - 1)]
+                      + md_runs(g["label"] + ": ", bold=True, fill=fill, size=SZ - 1)
+                      + md_runs("; ".join(g["items"]), fill=fill, size=SZ - 1))
 
     def outcome(self, out):
         runs = [run("  →  ", color=RULE)]
@@ -146,6 +157,7 @@ class Tree:
                       run(s["h"], bold=True, size=SZ + 3, color=NAVY)], before=80, keep_next=True)
         stem = p + "│   "
         self.notes(stem, s.get("notes", []))
+        self.orders(stem, s.get("orders", []))
         self.line(stem, [run(s["q"], bold=True, italic=True, color=NAVY)], keep_next=True)
         if s.get("hint"):
             self.line(stem, [run(s["hint"], italic=True, color=MUTED, size=SZ - 1)])
@@ -162,6 +174,7 @@ class Tree:
             self.line(branch, runs)
             if o.get("out"):
                 self.notes(cont + "    ", o["out"].get("notes", []))
+                self.orders(cont + "    ", o["out"].get("orders", []))
             if nxt and nxt in self.steps:
                 if nxt in self.done or self.home.get(nxt) != (sid, j):
                     self.line(cont, [run("→ go to ", color=BLUE), run(f" {self.num[nxt]} ", bold=True,
@@ -169,7 +182,7 @@ class Tree:
                 else:
                     self.line(cont + "│", [])
                     self.step(nxt, cont)
-            if not last and (nxt or o.get("out", {}).get("notes")):
+            if not last and (nxt or o.get("out", {}).get("notes") or o.get("out", {}).get("orders")):
                 self.line(p + "│", [])
 
     def build(self):

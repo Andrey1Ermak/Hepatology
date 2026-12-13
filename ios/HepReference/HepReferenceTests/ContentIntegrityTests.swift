@@ -102,8 +102,20 @@ final class ContentIntegrityTests: XCTestCase {
             // A key alone carries the red flags (D-2026-12-12-1); beside old
             // pathways the red-flags block stays as part of the fallback.
             let keyCarriesRedFlags = !card.keyIds.isEmpty && card.pathIds.isEmpty
+            // Folded into the key (F-2026-12-12-1…3): its orders stand for
+            // First contact, its dontmiss notes for Don't miss, its pearl and
+            // pitfall notes for Pearls; FoldedSectionsTests holds what they
+            // carried before.
+            let keys = FoldedSectionsFixture.cardIds.contains(card.id)
+                ? card.keyIds.compactMap { DecisionKey.load(keyId: $0, bundle: bundle) } : []
+            let notes = keys.flatMap(\.allNotes)
+            var carriedByKey: Set<String> = []
+            if keys.contains(where: { !$0.allOrders.isEmpty }) { carriedByKey.insert("First contact") }
+            if notes.contains(where: { $0.k == .dontmiss }) { carriedByKey.insert("Don't miss") }
+            if notes.contains(where: { $0.k == .pearl || $0.k == .pitfall }) { carriedByKey.insert("Pearls & pitfalls") }
             for title in required where !found.contains(title) {
                 if title == "Red flags", keyCarriesRedFlags { continue }
+                if carriedByKey.contains(title) { continue }
                 XCTFail("\(card.id): no \"\(title)\" section (§3.3)")
             }
             XCTAssertFalse(found.isDisjoint(with: ["Age", "Algorithm"]), "\(card.id): neither Age nor Algorithm section")
@@ -807,7 +819,11 @@ final class ContentIntegrityTests: XCTestCase {
 
     func testEveryAlgorithmCardFollowsTheAnatomy() throws {
         for card in try allCards() {
-            for violation in ContentGate.anatomyViolations(of: card) {
+            // Only a card whose old sections are frozen in the fixture may
+            // let its key stand in for them (FoldedSectionsTests).
+            let keys = FoldedSectionsFixture.cardIds.contains(card.id)
+                ? card.keyIds.compactMap { DecisionKey.load(keyId: $0, bundle: bundle) } : []
+            for violation in ContentGate.anatomyViolations(of: card, keys: keys) {
                 XCTFail(violation)
             }
         }

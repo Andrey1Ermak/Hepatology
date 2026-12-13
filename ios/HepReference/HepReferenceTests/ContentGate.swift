@@ -109,7 +109,12 @@ enum ContentGate {
     /// sections in §3.3 order. Reference cards (`cat: ref`) are free-form,
     /// and `entry: reference` is theirs alone — on any other card it would
     /// switch the whole check off.
-    static func anatomyViolations(of card: Card) -> [String] {
+    ///
+    /// Since F-2026-12-12-1…3 a card's `keys` may carry the first-contact
+    /// orders (`orders` on steps and outcomes) and the don't-miss causes
+    /// (`dontmiss` notes) instead of separate blocks; what they carried
+    /// before is held by `FoldedSectionsTests`.
+    static func anatomyViolations(of card: Card, keys: [DecisionKey] = []) -> [String] {
         if card.cat == .ref {
             if let entry = card.entry, entry != .reference {
                 return ["\(card.id): reference card with entry \"\(entry.rawValue)\" — use \"reference\""]
@@ -137,8 +142,13 @@ enum ContentGate {
         if !present.contains(.algorithm), !present.contains(.age) {
             found.append("\(card.id): no algorithm (pathway or age_switch)")
         }
-        for required in [Section.firstContact, .dontMiss] where !present.contains(required) {
-            found.append("\(card.id): no \(required.name) block")
+        let keyOrders = keys.contains { !$0.allOrders.isEmpty }
+        let keyDontMiss = keys.contains { key in key.allNotes.contains { $0.k == .dontmiss } }
+        if !present.contains(.firstContact), !keyOrders {
+            found.append("\(card.id): no First contact block and no orders in the key")
+        }
+        if !present.contains(.dontMiss), !keyDontMiss {
+            found.append("\(card.id): no Don't miss block and no dontmiss notes in the key")
         }
         if (card.guidelines ?? []).isEmpty {
             found.append("\(card.id): cites no guideline")

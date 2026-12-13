@@ -23,4 +23,20 @@ enum FeatureFlags {
     /// `age_switch` and `pathway` blocks on screen; their JSON stays and is
     /// still checked. `false` shows the old pathways again.
     static let showsDecisionKeys = true
+    /// The "Why" section of an algorithm card (§3.3 row 6, F-2026-12-12-4).
+    /// Its `text` block stays in the JSON and keeps being filled from the
+    /// lessons; reference cards' own text blocks are not affected.
+    static let showsWhy = false
+    /// The source line under the card title ("NASPGHAN/ESPGHAN 2017 · AAP
+    /// 2022 +3 more", F-2026-12-12-5). Off, the sources and the "Checked"
+    /// month move to one citation line at the bottom of the card
+    /// (`CardSourcesFooter`, D-2026-12-13-1).
+    static let showsHeaderSources = false
+    /// The Draft / Reviewed / Approved badge in the card header
+    /// (F-2026-12-12-5). `status` stays in the JSON, the lists and the print
+    /// views.
+    static let showsHeaderStatus = false
+    /// The age chips in the card header (F-2026-12-12-5). `ages` stays in
+    /// the JSON for search, Study and the checks.
+    static let showsHeaderAges = false
 }

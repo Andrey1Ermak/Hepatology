@@ -30,6 +30,8 @@ extension Card {
     /// "Red flags" note, whose every line the key now carries — most in its
     /// first step, "Is the child sick?" (F-2026-12-04-5, D-2026-12-12-1). With the flag off the key itself is
     /// hidden instead, and the red flags come back with the old pathways.
+    /// An algorithm card's "Why" text follows `FeatureFlags.showsWhy`
+    /// (F-2026-12-12-4).
     func shows(_ block: Block) -> Bool {
         guard block.isShown else { return false }
         let keyReplaces = !keyIds.isEmpty && FeatureFlags.showsDecisionKeys
@@ -37,6 +39,8 @@ extension Card {
         case .key: return FeatureFlags.showsDecisionKeys
         case .pathway, .ageSwitch: return !keyReplaces
         case .note where block.isRedFlags: return !keyReplaces
+        case .text where cat != .ref && CardAnatomy.section(named: block.displayHeading?.replacingOccurrences(of: "\u{2019}", with: "'")) == "Why":
+            return FeatureFlags.showsWhy
         default: return true
         }
     }

@@ -37,7 +37,7 @@ struct CategoryView: View {
                     KickerLine(number: RomanNumeral.string(category.number), text: "Category")
                     Text(category.displayName)
                         .hepTitleStyle()
-                        .lineLimit(2)
+                        .lineLimit(3)
                         .accessibilityAddTraits(.isHeader)
                 }
                 .padding(.trailing, Spacing.l)
@@ -47,6 +47,9 @@ struct CategoryView: View {
                 .padding(.horizontal, Spacing.l)
                 .padding(.bottom, Spacing.xs)
         }
+        // A fixed header must leave the screen to the content: past AX1 it
+        // stops growing (D-2026-12-13-4); the list below keeps scaling.
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         .background(Color.hepBackground)
     }
 }

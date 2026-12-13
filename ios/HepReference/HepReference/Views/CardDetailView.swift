@@ -24,6 +24,9 @@ struct CardDetailView: View {
                     if FeatureFlags.showsCardLinks {
                         CardLinksView(card: card)
                     }
+                    if !FeatureFlags.showsHeaderSources {
+                        CardSourcesFooter(card: card)
+                    }
                 }
                 .padding(Spacing.l)
             }
@@ -89,6 +92,10 @@ struct CardDetailView: View {
                 .padding(.horizontal, Spacing.l)
                 .padding(.bottom, Spacing.xs)
         }
+        // The header stays on screen while the card scrolls: at AX3–AX5 it
+        // took over half the screen and broke words mid-line, so past AX1
+        // it stops growing (D-2026-12-13-4). The card body keeps scaling.
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         .background(Color.hepBackground)
     }
 }

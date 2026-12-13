@@ -61,88 +61,9 @@
       "key_id": "ast_isolated"
     },
     {
-      "t": "workup",
-      "h": "First contact",
-      "groups": [
-        {
-          "label": "Repeat — clean venipuncture, ≥ 7 days without strenuous exercise (longer after heavy training)",
-          "items": [
-            "AST, ALT",
-            "Creatine kinase (CK)",
-            "LDH",
-            "GGT, ALP; total and direct bilirubin",
-            "CBC with reticulocyte count",
-            "TSH, free T4"
-          ]
-        },
-        {
-          "label": "If anemia or jaundice",
-          "items": [
-            "Haptoglobin",
-            "Direct antiglobulin test (DAT)",
-            "Blood film"
-          ]
-        },
-        {
-          "label": "If CK, LDH and hemolysis screen are normal",
-          "items": [
-            "AST in both parents",
-            "Polyethylene glycol (PEG) precipitation of AST — ask the lab",
-            "AST electrophoresis if PEG is equivocal"
-          ]
-        }
-      ]
-    },
-    {
-      "t": "list",
-      "h": "Don't miss",
-      "items": [
-        "Duchenne or Becker muscular dystrophy — boy with high AST: CK before any liver test",
-        "Rhabdomyolysis — dark urine, muscle pain; check creatinine and potassium",
-        "Cardiac injury — myocarditis",
-        "Hemolysis — including Coombs-negative hemolysis of acute Wilson disease",
-        "Hypothyroidism — TSH",
-        "Advanced liver disease — AST above ALT with low platelets or a large spleen"
-      ]
-    },
-    {
       "t": "text",
       "h": "Why",
       "text": "AST sits in the cytosol and mitochondria of liver cells, but also in heart, skeletal muscle and red cells. ALT is far more liver-specific. AST has a half-life of about 17 h, ALT about 47 h (Dufour 2000). So an AST rise without ALT usually comes from outside the liver: ACG reads it as suggesting cardiac or muscle disease, and SEGHNP lists a difficult draw, hemolysis, rhabdomyolysis and macro-AST.\n\nRed cells hold AST. Even barely visible in-vitro hemolysis raises AST, LDH and potassium (Lippi 2006) — a common benign cause is the sample itself.\n\nMuscle is the cause that changes a life. In boys with Duchenne or Becker dystrophy, ALT and AST rise with CK: peak ALT 1,220 U/L and AST 801 U/L in walking boys with Duchenne (McMillan 2011). In 40 boys with Duchenne, ALT averaged about 20 × ULN while glutamate dehydrogenase (GLDH), a liver-only enzyme, stayed normal (Schomaker 2020). ALT can exceed AST in dystrophy, so a normal ALT never replaces CK.\n\nMacro-AST is AST bound to an immunoglobulin. The complex is too large to be cleared, so AST stays high while ALT, CK and LDH are normal. Of 44 well children with isolated raised AST, 17 (38.6%) had macro-AST; all stayed well over a mean of 4.7 years, and macro-AST persisted in 6 of 9 retested after about 6 years (Caropreso 2009). Familial macro-AST is common: a GOT1 variant was found in 54.3% of probands and 69% of families versus 0.18% of controls (Kulecka 2017)."
-    },
-    {
-      "t": "pearls",
-      "h": "Pearls & pitfalls",
-      "items": [
-        {
-          "k": "pitfall",
-          "text": "High AST in a boy: CK before any liver test or biopsy. Duchenne can present as a \"liver\" problem (McMillan 2011)."
-        },
-        {
-          "k": "pearl",
-          "text": "PEG precipitation screens for macro-AST: < 67.1% precipitable makes it very unlikely, > 82.2% very likely; in between, ask for electrophoresis (Caropreso 2009)."
-        },
-        {
-          "k": "pearl",
-          "text": "Macro-AST is harmless and often lifelong. Check the parents' AST — familial forms are common (Kulecka 2017)."
-        },
-        {
-          "k": "pitfall",
-          "text": "A hemolyzed or difficult draw raises AST, LDH and potassium. Redraw before you investigate (Lippi 2006)."
-        },
-        {
-          "k": "pitfall",
-          "text": "In adults, weightlifting raised AST and ALT for at least 7 days (Pettersson 2008). Ask about sport; repeat after ≥ 7 days of rest, longer after heavy training."
-        },
-        {
-          "k": "pearl",
-          "text": "GLDH stays normal in muscular dystrophy and rises with true liver injury (Schomaker 2020) — useful where available."
-        },
-        {
-          "k": "pearl",
-          "text": "In a jaundiced, sick child, AST far above ALT with a low ALP and Coombs-negative hemolysis suggests acute Wilson disease. A negative ratio does not exclude it (Korman 2008)."
-        }
-      ]
     },
     {
       "t": "guideline_compare",

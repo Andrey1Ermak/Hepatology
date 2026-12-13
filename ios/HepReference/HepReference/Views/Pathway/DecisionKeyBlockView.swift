@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 /// The algorithm as one dichotomous key (F-2026-12-04-7, D-2026-12-06-1):
 /// one card, one question at a time. Answered steps fold into a numbered
@@ -53,7 +54,10 @@ struct DecisionKeyBlockView: View {
                             .buttonStyle(.plain)
                     }
                 }
+                // Identity = step and chosen answer, so a row's folded or
+                // open lists never carry over to another step or answer.
                 ForEach(Array(trail.enumerated()), id: \.offset) { index, item in
+                  Group {
                     AnsweredStepRow(number: index + 1, step: item.step, answer: item.option.label) {
                         choose(nil, at: index)
                     }
@@ -61,15 +65,28 @@ struct DecisionKeyBlockView: View {
                         KeyOutcomeView(outcome: out, answer: item.option.label)
                     }
                     KeyRule()
+                  }
+                  .id("\(item.step.id)#\(picks[index])")
                 }
                 if let step = openStep {
-                    OpenStepView(number: trail.count + 1, step: step) { index in
+                    OpenStepView(number: trail.count + 1, step: step, isFirst: trail.isEmpty) { index in
                         choose(index, at: trail.count)
                     }
+                    .id(step.id)
                 } else {
                     Text("End of the algorithm. Tap a step above to change an answer.")
                         .font(.hepCitation)
                         .foregroundStyle(Color.hepMuted)
+                }
+                // The answered path's orders, shown only when they add to
+                // the last list on screen (one outcome's orders alone are
+                // already visible just above).
+                let soFar = DecisionKey.ordersAlong(trail)
+                let lastShown = trail.last?.option.out?.orders.reduce(0) { $0 + $1.items.count } ?? 0
+                if soFar.reduce(0, { $0 + $1.items.count }) > lastShown {
+                    KeyOrdersView(groups: soFar, title: "Orders so far", copyLabel: "Copy all")
+                        // A new path is a new list: reset its open state.
+                        .id(picks)
                 }
             }
         }
@@ -184,6 +201,9 @@ private struct AnsweredStepRow: View {
 private struct OpenStepView: View {
     let number: Int
     let step: KeyStep
+    /// The key's first step: orders there are what to send now, so they
+    /// start open (F-2026-12-12-1). No key has first-step orders yet.
+    var isFirst = false
     let answer: (Int) -> Void
 
     var body: some View {
@@ -197,6 +217,9 @@ private struct OpenStepView: View {
             }
             if !step.notes.isEmpty {
                 KeyNotesView(notes: step.notes)
+            }
+            if !step.orders.isEmpty {
+                KeyOrdersView(groups: step.orders, startsExpanded: isFirst)
             }
             Text(CardMarkup.attributedString(step.q))
                 .font(.hepBodyEmphasis)
@@ -281,6 +304,9 @@ private struct KeyOutcomeView: View {
             if !outcome.notes.isEmpty {
                 KeyNotesView(notes: outcome.notes)
             }
+            if !outcome.orders.isEmpty {
+                KeyOrdersView(groups: outcome.orders)
+            }
             if outcome.linkCalcId != nil || outcome.linkCardId != nil {
                 FlowLayout {
                     if let calc = outcome.linkCalcId {
@@ -306,19 +332,44 @@ private struct KeyOutcomeView: View {
     }
 }
 
-/// Facts inside a step or an outcome: square bullets, or a tinted callout
-/// for a note with `k`.
+/// Facts inside a step or an outcome: square bullets; a tinted callout
+/// for `crit`/`warn`/`info`; an amber "Don't miss" callout; pitfalls as
+/// tiled lines, always visible — they change what is done here
+/// (F-2026-12-12-3); pearls, which teach rather than steer, folded
+/// under one "Pearls · N" row.
 private struct KeyNotesView: View {
     let notes: [KeyNote]
     @EnvironmentObject private var calculatorPresenter: CalculatorPresenter
+    @State private var showsPearls = false
+
+    private var pearls: [KeyNote] { notes.filter { $0.k == .pearl } }
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.xs) {
             ForEach(Array(notes.enumerated()), id: \.offset) { _, note in
-                if let level = note.k {
-                    callout(note, tier: level.tier)
-                } else {
-                    line(note)
+                switch note.k {
+                case .none: line(note)
+                case .pearl: EmptyView()
+                case .pitfall: teaching(note, kind: .pitfall)
+                case .dontmiss: callout(note, tier: .urg, tag: "Don't miss")
+                case .some(let kind): callout(note, tier: kind.calloutTier ?? .ref, tag: nil)
+                }
+            }
+            if !pearls.isEmpty {
+                pearlsFold
+            }
+        }
+    }
+
+    private var pearlsFold: some View {
+        VStack(alignment: .leading, spacing: Spacing.xs) {
+            DisclosureRow(symbol: PearlKind.pearl.symbol,
+                          title: pearls.count == 1 ? "Pearl" : "Pearls · \(pearls.count)",
+                          isExpanded: $showsPearls)
+                .accessibilityLabel(pearls.count == 1 ? "Pearl" : "\(pearls.count) pearls")
+            if showsPearls {
+                ForEach(Array(pearls.enumerated()), id: \.offset) { _, note in
+                    teaching(note, kind: .pearl)
                 }
             }
         }
@@ -338,8 +389,15 @@ private struct KeyNotesView: View {
         }
     }
 
-    private func callout(_ note: KeyNote, tier: Tier) -> some View {
+    private func callout(_ note: KeyNote, tier: Tier, tag: String?) -> some View {
         VStack(alignment: .leading, spacing: Spacing.xs) {
+            if let tag {
+                Text(tag)
+                    .font(.hepTag)
+                    .textCase(.uppercase)
+                    .foregroundStyle(Color.hepInk)
+                    .accessibilityHidden(true)
+            }
             Text(CardMarkup.attributedString(note.text))
                 .font(.hepCaption)
                 .foregroundStyle(Color.hepInk)
@@ -351,6 +409,26 @@ private struct KeyNotesView: View {
         .background(tier.tint)
         .overlay(alignment: .leading) { tier.solid.frame(width: 3) }
         .clipShape(RoundedRectangle(cornerRadius: Radius.small))
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel([tag, CardMarkup.plainText(note.text)].compactMap { $0 }.joined(separator: ": "))
+    }
+
+    /// A pearl or pitfall: the `pearls` block's tile, then the line.
+    private func teaching(_ note: KeyNote, kind: PearlKind) -> some View {
+        VStack(alignment: .leading, spacing: Spacing.xs) {
+            HStack(alignment: .top, spacing: Spacing.s) {
+                PearlTile(kind: kind)
+                Text(CardMarkup.attributedString(note.text))
+                    .font(.hepCaption)
+                    .foregroundStyle(Color.hepInk)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .accessibilityElement(children: .combine)
+            .accessibilityLabel("\(kind.spokenName): \(CardMarkup.plainText(note.text))")
+            links(note)
+                .padding(.leading, Spacing.l + Spacing.xs)
+        }
     }
 
     @ViewBuilder
@@ -367,6 +445,159 @@ private struct KeyNotesView: View {
                 }
             }
         }
+    }
+}
+
+/// The pearl / pitfall marker of the `pearls` block, at key size.
+private struct PearlTile: View {
+    let kind: PearlKind
+    @ScaledMetric(relativeTo: .caption2) private var side: CGFloat = 18
+
+    var body: some View {
+        Image(systemName: kind.symbol)
+            .font(.hepIconSmall)
+            .foregroundStyle(kind.tier.onSolid)
+            .frame(width: side, height: side)
+            .background(kind.tier.solid)
+            .clipShape(RoundedRectangle(cornerRadius: Radius.small))
+            .accessibilityHidden(true)
+    }
+}
+
+/// A 44-pt row that folds a group open: glyph, title, chevron.
+private struct DisclosureRow: View {
+    let symbol: String
+    let title: String
+    @Binding var isExpanded: Bool
+
+    var body: some View {
+        Button {
+            withAnimation(.easeInOut(duration: 0.2)) { isExpanded.toggle() }
+        } label: {
+            HStack(spacing: Spacing.s) {
+                Image(systemName: symbol)
+                    .font(.hepIconSmall)
+                    .foregroundStyle(Color.hepNavy)
+                    .accessibilityHidden(true)
+                Text(title)
+                    .font(.hepTag)
+                    .textCase(.uppercase)
+                    .foregroundStyle(Color.hepNavy)
+                Spacer(minLength: Spacing.xs)
+                Image(systemName: isExpanded ? "chevron.up" : "chevron.down")
+                    .font(.hepIconSmall)
+                    .foregroundStyle(Color.hepNavy)
+                    .accessibilityHidden(true)
+            }
+            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityValue(isExpanded ? "Expanded" : "Collapsed")
+        .accessibilityHint(isExpanded ? "Hides the list" : "Shows the list")
+    }
+}
+
+/// Tests to send at a step or outcome — the former "First contact"
+/// section, now where each order is decided (F-2026-12-12-1). A folded
+/// "Orders · N" row with a test-tube glyph; open, the groups with square
+/// bullets and a Copy button (plain text, `WorkupBlock.copyText`). Pale
+/// info tint with a navy bar, as the First contact stripe was.
+struct KeyOrdersView: View {
+    let groups: [WorkupGroup]
+    var title: String = "Orders"
+    var copyLabel: String = "Copy"
+    @State private var isExpanded: Bool
+    @State private var copiedCount = 0
+    @State private var showCopied = false
+
+    init(groups: [WorkupGroup], title: String = "Orders", copyLabel: String = "Copy", startsExpanded: Bool = false) {
+        self.groups = groups
+        self.title = title
+        self.copyLabel = copyLabel
+        self._isExpanded = State(initialValue: startsExpanded || KeyOrdersView.debugExpanded)
+    }
+
+    /// DEBUG `-hepExpandOrders` (`HEP_EXPAND_ORDERS`) opens every list,
+    /// for screenshots.
+    private static var debugExpanded: Bool {
+        #if DEBUG
+        ProcessInfo.processInfo.arguments.contains("-hepExpandOrders")
+        #else
+        false
+        #endif
+    }
+
+    private var count: Int { groups.reduce(0) { $0 + $1.items.count } }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Spacing.xs) {
+            DisclosureRow(symbol: "testtube.2", title: "\(title) · \(count)", isExpanded: $isExpanded)
+                .accessibilityLabel("\(title), \(count) item\(count == 1 ? "" : "s")")
+            if isExpanded {
+                ForEach(Array(groups.enumerated()), id: \.offset) { _, group in
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(CardMarkup.attributedString(group.label))
+                            .font(.hepCaptionBold)
+                            .foregroundStyle(Color.hepBlue)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .accessibilityAddTraits(.isHeader)
+                        ForEach(Array(group.items.enumerated()), id: \.offset) { _, item in
+                            HStack(alignment: .top, spacing: Spacing.xs) {
+                                SquareBullet(color: Color.hepNavy, size: Spacing.xs, topInset: 5)
+                                Text(CardMarkup.attributedString(item))
+                                    .font(.hepCaption)
+                                    .foregroundStyle(Color.hepInk)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                        }
+                    }
+                }
+                copyRow
+            }
+        }
+        .padding(.horizontal, Spacing.s)
+        .padding(.bottom, isExpanded ? Spacing.s : 0)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Tier.ref.tint)
+        .overlay(alignment: .leading) { Color.hepNavy.frame(width: 3) }
+        .clipShape(RoundedRectangle(cornerRadius: Radius.small))
+    }
+
+    private var copyRow: some View {
+        FlowLayout {
+            Button(action: copy) {
+                Label(copyLabel, systemImage: "doc.on.doc")
+                    .font(.hepTag)
+                    .textCase(.uppercase)
+                    .frame(minHeight: 32)
+            }
+            .frame(minHeight: 44)
+            .buttonStyle(.borderedProminent)
+            .tint(Color.hepNavy)
+            .foregroundStyle(Color.hepOnSolid)
+            .accessibilityHint("Copies these orders as plain text")
+            if showCopied {
+                Text("Copied")
+                    .font(.hepCaption)
+                    .foregroundStyle(Color.hepMuted)
+                    .transition(.opacity)
+            }
+        }
+        .padding(.top, Spacing.xs)
+        .sensoryFeedback(.success, trigger: copiedCount)
+        .task(id: copiedCount) {
+            guard copiedCount > 0 else { return }
+            withAnimation { showCopied = true }
+            do { try await Task.sleep(for: .seconds(1.5)) } catch { return }
+            withAnimation { showCopied = false }
+        }
+    }
+
+    private func copy() {
+        UIPasteboard.general.string = WorkupBlock(h: nil, groups: groups).copyText()
+        copiedCount += 1
+        AccessibilityNotification.Announcement("Copied").post()
     }
 }
 
