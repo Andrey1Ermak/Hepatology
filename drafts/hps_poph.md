@@ -61,3 +61,6 @@ This is the main lesson for the card. Every number — TODO(verify) against the 
 
 ### 06-08 · AATD VIII: monitoring the Z child (synced 2026-12-12)
 - **HPS is inside the "definite portal hypertension" definition (ChiLDReN, Teckman JPGN 2015):** pulse oximetry and a look for clubbing at every chronic-liver-disease visit; hypoxaemia → transplant assessment (lesson synthesis; EASL 2024 says only "PHT or decompensation → consider LT" — TODO(verify) for HPS as a separate trigger). → First contact line → publish
+
+### 06-09 · AATD IX: the lungs (synced 2026-12-14)
+- **Hypoxaemia in a Z child with portal hypertension is HPS until proven otherwise, not early emphysema** (emphysema essentially never appears in childhood — Swedish screened cohort, FEV1 98% predicted at ~22 y, Piitulainen Thorax 2002, abstract ✓). Pulse oximetry at every visit when the spleen is large; low saturation → contrast echo, not a pulmonary "alpha-1" label (lesson synthesis). → Don't miss line → publish

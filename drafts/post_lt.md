@@ -162,3 +162,9 @@ Lesson sources: Yanagi 2026 (Vanguard LDLT, Pediatr Transplant 30:e70426, n = 49
 ### 06-06 · AATD VI: adult liver disease and Pi*MZ as a modifier (synced 2026-12-10)
 - **Donor livers and AATD:** Pi*ZZ livers should not be used; Pi*MZ livers only without liver injury and when no other organ is available (lesson citing EASL 2024 / Alpha-1 Foundation 2016). Relevant to living donation by an MZ parent of a Z child — donor evaluation should include the parent's phenotype/genotype and liver assessment. TODO(verify) the source wording (Carey 2013; EASL 2024) and pediatric living-donor practice before publishing.
 - **After LT for AATD:** serum AAT normalises (donor liver makes M protein); augmentation is not recommended after a successful transplant; lung function can still decline in some ZZ/SZ recipients — keep pulmonary follow-up. US registry 1995–2004: 1-year patient survival ~92% children vs ~89% adults, 5-year ~90% vs ~83% (Kemmer 2008). TODO(verify).
+
+### 06-09 · AATD IX: the lungs (synced 2026-12-14)
+- **After LT for AATD the graft secretes normal M protein:** serum AAT and phenotype become the donor's and the deficiency is corrected for the lung going forward, but lung already lost is not restored (merges with the 06-06 "keep pulmonary follow-up" line). Record the recipient's genotype (DNA), not the post-LT phenotype. TODO(verify) EASL 2024 wording. → pearl
+
+### 06-10 · AATD X: new therapies (synced 2026-12-14)
+- **Do not defer listing for a pipeline drug:** no investigational AATD agent reverses decompensated cirrhosis, and every current trial (fazirsiran REDWOOD NCT05677971, BEAM-302 NCT06389877, WVE-006 NCT06405633 — registry records checked 2026-12-14) enrols from 18 y; transplant is the only intervention that removes Z-producing hepatocytes and normalises serum AAT. → pitfall (pre-LT counselling) → publish
