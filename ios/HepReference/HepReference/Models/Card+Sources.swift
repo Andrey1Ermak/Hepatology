@@ -23,7 +23,7 @@ extension Card {
     /// the first block below the fold (D-2026-12-03-1). `limit` nil or a
     /// list that fits → everything, `hidden` 0. The `code` fallback is never cut.
     func sourceSummary(in guidelines: [Guideline], limit: Int?) -> (shown: String, hidden: Int)? {
-        let labels = sources(in: guidelines).map { "\($0.society) \($0.year)" }.uniquedInOrder()
+        let labels = sources(in: guidelines).map(\.shortLabel).uniquedInOrder()
         guard !labels.isEmpty else { return subtitle.map { ($0, 0) } }
         guard let limit, labels.count > max(limit, 1) else { return (labels.joined(separator: " · "), 0) }
         let kept = max(limit, 1)

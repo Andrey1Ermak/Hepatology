@@ -137,7 +137,7 @@ struct ULNCalcView: View {
 
     private func sourceName(_ id: String) -> String {
         guard let guideline = registry?.guideline(id) else { return id }
-        return "\(guideline.society) \(guideline.year)"
+        return guideline.shortLabel
     }
 }
 

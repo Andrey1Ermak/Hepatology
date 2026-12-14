@@ -78,7 +78,7 @@ struct GuidelineCompareBlockView: View {
     /// (the integrity gate forbids that in shipped content).
     private func sourceName(_ id: String) -> String {
         guard let g = byID[id] else { return id }
-        return "\(g.society) \(g.year)"
+        return g.shortLabel
     }
 
     /// Citations of the distinct documents compared, in row order.

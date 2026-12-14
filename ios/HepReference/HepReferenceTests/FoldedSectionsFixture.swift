@@ -315,6 +315,139 @@ enum FoldedSectionsFixture {
     "k": "pearl"
    }
   ]
+ },
+ {
+  "card": "alp_isolated",
+  "workup": [
+   {
+    "label": "Repeat — confirm and locate",
+    "items": [
+     "ALP, GGT",
+     "ALT, AST",
+     "Total and direct bilirubin"
+    ]
+   },
+   {
+    "label": "If GGT normal — bone",
+    "items": [
+     "Calcium, phosphate",
+     "25-OH vitamin D",
+     "PTH",
+     "Creatinine",
+     "ALP isoenzymes if GGT is equivocal"
+    ]
+   },
+   {
+    "label": "If ALP low for age",
+    "items": [
+     "Repeat ALP (not an EDTA or oxalate tube; not hemolyzed)",
+     "Zinc, magnesium",
+     "Pyridoxal 5'-phosphate (PLP) — off pyridoxine for 1 week"
+    ]
+   }
+  ],
+  "dont_miss": [
+   {
+    "text": "Cholestatic liver disease — raised GGT means liver",
+    "fragments": [
+     "Cholestatic liver disease — raised GGT means liver"
+    ]
+   },
+   {
+    "text": "Rickets — nutritional or hypophosphatemic",
+    "fragments": [
+     "Rickets — nutritional or hypophosphatemic"
+    ]
+   },
+   {
+    "text": "Leukemia — bone pain or limp with a normal X-ray: CBC with smear",
+    "fragments": [
+     "Leukemia — bone pain or limp with a normal X-ray: CBC with smear"
+    ]
+   },
+   {
+    "text": "Bone tumor — night pain, limp, swelling",
+    "fragments": [
+     "Bone tumor — night pain, limp, swelling"
+    ]
+   },
+   {
+    "text": "Hypophosphatasia — ALP LOW for age, early tooth loss",
+    "fragments": [
+     "Hypophosphatasia — ALP LOW for age, early tooth loss"
+    ]
+   },
+   {
+    "text": "Zinc deficiency — lowers ALP and can hide cholestasis",
+    "fragments": [
+     "Zinc deficiency — lowers ALP and can hide cholestasis"
+    ]
+   },
+   {
+    "text": "Acute Wilson disease — low ALP, hemolysis, jaundice",
+    "fragments": [
+     "Acute Wilson disease — low ALP, hemolysis, jaundice"
+    ]
+   }
+  ],
+  "pearls": [
+   {
+    "text": "An adult ALP range flags almost every growing child. Use the lab's range for age and sex.",
+    "fragments": [
+     "An adult ALP range flags almost every growing child. Use the lab's range for age and sex."
+    ],
+    "k": "pitfall"
+   },
+   {
+    "text": "GGT first: raised GGT = liver; normal GGT = bone or other (ACG 2017; BSG 2018).",
+    "fragments": [
+     "GGT first: raised GGT = liver; normal GGT = bone or other (ACG 2017; BSG 2018)."
+    ],
+    "k": "pearl"
+   },
+   {
+    "text": "Well toddler, ALP in the thousands, everything else normal: THI. Repeat in 3–4 months, nothing else (Gualco 2013).",
+    "fragments": [
+     "Well toddler, ALP in the thousands, everything else normal: THI. Repeat in 3–4 months, nothing else (Gualco 2013)."
+    ],
+    "k": "pearl"
+   },
+   {
+    "text": "GGT is high in young infants and lowest through childhood (1–10 years in CALIPER) — below adult values. A GGT \"normal\" for an adult can be raised in a toddler (lesson 01-01; CALIPER).",
+    "fragments": [
+     "GGT is high in young infants and lowest through childhood (1–10 years in CALIPER) — below adult values. A GGT \"normal\" for an adult can be raised in a toddler (lesson 01-01; CALIPER)."
+    ],
+    "k": "pitfall"
+   },
+   {
+    "text": "Low ALP for age is never \"normal\". Think hypophosphatasia, zinc deficiency and, in a sick jaundiced child, Wilson disease (Khan 2024).",
+    "fragments": [
+     "Low ALP for age is never \"normal\". Think hypophosphatasia, zinc deficiency and, in a sick jaundiced child, Wilson disease (Khan 2024)."
+    ],
+    "k": "pitfall"
+   },
+   {
+    "text": "Hypophosphatasia with persistently low ALP: early non-traumatic loss of baby teeth (usually by age 4), root intact, is a major criterion in children; so is raised PLP (vitamin B6). Diagnosis needs 2 major, or 1 major + 2 minor. Stop pyridoxine supplements 1 week before the PLP sample (Khan 2024).",
+    "fragments": [
+     "Hypophosphatasia with persistently low ALP: early non-traumatic loss of baby teeth (usually by age 4), root intact, is a major criterion in children; so is raised PLP (vitamin B6). Diagnosis needs 2 major, or 1 major + 2 minor. Stop pyridoxine supplements 1 week before the PLP sample (Khan 2024)."
+    ],
+    "k": "pearl"
+   },
+   {
+    "text": "In a cholestatic child, a \"normal\" ALP may be zinc deficiency. Check zinc before you trust it.",
+    "fragments": [
+     "In a cholestatic child, a \"normal\" ALP may be zinc deficiency. Check zinc before you trust it."
+    ],
+    "k": "pitfall"
+   },
+   {
+    "text": "ALP is not a reliable marker of bile duct injury in children — a normal-for-age ALP does not exclude it. Use GGT (ESPGHAN 2025).",
+    "fragments": [
+     "ALP is not a reliable marker of bile duct injury in children — a normal-for-age ALP does not exclude it. Use GGT (ESPGHAN 2025)."
+    ],
+    "k": "pitfall"
+   }
+  ]
  }
 ]
 """#

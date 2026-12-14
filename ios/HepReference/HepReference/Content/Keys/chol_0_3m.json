@@ -18,9 +18,42 @@
           "label": "Liver failure in the first weeks — INR high, glucose low, ALT very high, or near-normal ALT with very high ferritin",
           "out": {
             "kind": "picu",
-            "text": "IV acyclovir now, before the HSV PCR (dose per AAP Red Book and pharmacy). Ferritin and AFP against the age norm. Think gestational alloimmune liver disease (GALD), HLH, metabolic disease — call a transplant center",
+            "text": "IV acyclovir now, before the HSV PCR (dose below). Parenteral vitamin K, glucose, IV antibiotics and a lactose-free feed now. Ferritin and AFP against the age norm. Think gestational alloimmune liver disease (GALD), HLH, metabolic disease — call a transplant center",
             "link_card_id": "inr_prolonged",
-            "link_label": "Prolonged INR"
+            "link_label": "Prolonged INR",
+            "notes": [
+              {
+                "k": "crit",
+                "text": "Liver failure = INR still ≥ 2.0, or ≥ 1.5 with encephalopathy, after parenteral vitamin K (PALF Study Group; NASPGHAN 2022). Judge a newborn's INR against neonatal ranges. Call the transplant center now — do not wait for the recheck."
+              },
+              {
+                "text": "Vitamin K 1 mg subcutaneously now; IV only if subcutaneous is not feasible — slowly, ≤ 1 mg/min. Not by mouth. Benzyl alcohol-free product (phytonadione label; NASPGHAN 2022)."
+              },
+              {
+                "text": "Acyclovir IV 20 mg/kg per dose, infused over 1 hour: every 8 hours at postmenstrual age ≥ 34 weeks; every 12 hours under 34 weeks. Max 20 mg/kg every 8 hours (FDA label 2024; Kimberlin 2001)."
+              },
+              {
+                "text": "Renal disease beyond prematurity: give acyclovir with caution and set the dose with pharmacy. Keep the infant well hydrated — acyclovir can crystallize in the kidney."
+              },
+              {
+                "text": "Course length follows the HSV disease type — 21 days for disseminated or CNS disease (FDA label); infectious diseases decides."
+              },
+              {
+                "text": "Glucose: dextrose infusion to keep 90–120 mg/dL, up to 10–15 mg/kg/min; check at least every 4 hours (NASPGHAN 2022)."
+              },
+              {
+                "text": "Blood culture, then IV antibiotics — sepsis both causes and complicates liver failure (NASPGHAN 2022)."
+              },
+              {
+                "text": "Stop breast milk and lactose formula until galactosemia is excluded; feed a galactose-free formula (GalNet 2017). Red-cell GALT before any transfusion."
+              },
+              {
+                "text": "GALD: treatment is exchange transfusion plus high-dose IVIG — plan it with the transplant center (NASPGHAN 2022)."
+              },
+              {
+                "text": "One draw, under 3 months (NASPGHAN 2022): blood culture; HSV PCR (blood); enterovirus, adenovirus, HHV-6 and parvovirus PCR; HSV surface swabs; CSF HSV PCR when safe · INR, fibrinogen, factors V and VII (before vitamin K), CBC; glucose, electrolytes, phosphate · ferritin, AFP, triglycerides, soluble IL-2 receptor (GALD, HLH) · lactate, pyruvate, ammonia, plasma amino acids, acylcarnitines · urine succinylacetone; newborn screen result (galactosemia, tyrosinemia) · red-cell GALT before any transfusion · maternal HBsAg · abdominal ultrasound with Doppler."
+              }
+            ]
           },
           "next": "clues"
         },
@@ -28,9 +61,20 @@
           "label": "Active bleeding — umbilical stump, bruising, blood in stool or vomit, bulging fontanelle",
           "out": {
             "kind": "picu",
-            "text": "Emergency department / PICU: vitamin K IV now; head imaging if neurologic signs — vitamin K deficiency bleeding until proved otherwise. Recheck INR the next day; not correcting → liver failure: call a transplant center",
+            "text": "Emergency department / PICU: vitamin K 1 mg IV now, slowly (≤ 1 mg/min); head imaging if neurologic signs — vitamin K deficiency bleeding until proved otherwise. Plasma or PCC for severe bleeding or intracranial hemorrhage. Recheck INR in 2–4 hours: not shortening → liver failure or another coagulation disorder — call a transplant center. Recheck INR the next day; not correcting → liver failure: call a transplant center",
             "link_card_id": "inr_prolonged",
-            "link_label": "Prolonged INR"
+            "link_label": "Prolonged INR",
+            "notes": [
+              {
+                "text": "IV is justified in active bleeding; otherwise give vitamin K subcutaneously — IV and IM carry a boxed warning for anaphylaxis. Benzyl alcohol-free product in infants (phytonadione label)."
+              },
+              {
+                "text": "Ill newborn with bleeding: IV acyclovir and antibiotics too — see the liver-failure and sick-infant lines."
+              },
+              {
+                "text": "After plasma or PCC, the INR recheck no longer tests the response to vitamin K."
+              }
+            ]
           },
           "next": "clues"
         },
@@ -38,7 +82,18 @@
           "label": "Poor feeding, vomiting, lethargy, fever or low temperature, poor color",
           "out": {
             "kind": "floor",
-            "text": "Emergency department or admit now: blood culture, catheter urine culture, CSF if febrile or ill; glucose; INR; ammonia and lactate. IV antibiotics. IV acyclovir now if ALT is raised or INR prolonged — before the HSV PCR (dose per AAP Red Book and pharmacy). Sepsis, galactosemia, HSV and adrenal crisis until proved otherwise. Galactosemia possible → stop breast milk and lactose formula now (see the galactosemia line)"
+            "text": "Emergency department or admit now: blood culture, catheter urine culture, CSF if febrile or ill; glucose; INR; ammonia and lactate. IV antibiotics. IV acyclovir now if ALT is raised or INR prolonged — before the HSV PCR (dose below). Sepsis, galactosemia, HSV and adrenal crisis until proved otherwise. Galactosemia possible → stop breast milk and lactose formula now (see the galactosemia line)",
+            "notes": [
+              {
+                "text": "Acyclovir IV 20 mg/kg per dose, infused over 1 hour: every 8 hours at postmenstrual age ≥ 34 weeks; every 12 hours under 34 weeks. Max 20 mg/kg every 8 hours (FDA label 2024; Kimberlin 2001)."
+              },
+              {
+                "text": "Renal disease beyond prematurity: give acyclovir with caution and set the dose with pharmacy. Keep the infant well hydrated — acyclovir can crystallize in the kidney."
+              },
+              {
+                "text": "Course length follows the HSV disease type — 21 days for disseminated or CNS disease (FDA label); infectious diseases decides."
+              }
+            ]
           },
           "next": "clues"
         },
@@ -46,7 +101,7 @@
           "label": "Vomiting on milk feeds, E. coli or other gram-negative sepsis, cataract, newborn screen pending — galactosemia possible",
           "out": {
             "kind": "floor",
-            "text": "Stop breast milk and lactose formula now, on suspicion — do not wait for results. Send urine reducing substances before the switch if it costs no time; red-cell GALT before any transfusion. Feed a galactose-free formula — soy-based, extensively hydrolyzed casein or elemental (GalNet 2017); sick after sucrose or fructose (HFI possible): elemental (expert opinion). Check glucose"
+            "text": "Stop breast milk and lactose formula now, on suspicion — do not wait for results. Send urine reducing substances before the switch if it costs no time; red-cell GALT before any transfusion. A negative urine test does not exclude galactosemia (falsely negative off milk, vomiting or on IV fluids) — red-cell GALT decides. Feed a galactose-free formula — soy-based, extensively hydrolyzed casein or elemental (GalNet 2017); sick after sucrose or fructose (HFI possible): elemental (expert opinion). Check glucose"
           },
           "next": "clues"
         },
@@ -54,7 +109,7 @@
           "label": "Hypoglycemia, micropenis, midline defects, roving eyes",
           "out": {
             "kind": "floor",
-            "text": "Hypopituitarism: draw the critical sample (cortisol, free T4, TSH) if it takes seconds, then treat the glucose — never delay glucose; endocrinology today; hydrocortisone before levothyroxine. Do not fast this infant for the ultrasound"
+            "text": "Hypopituitarism: draw the critical sample (cortisol, growth hormone, insulin, beta-hydroxybutyrate, free T4, TSH) if it takes seconds, then treat the glucose — never delay glucose; endocrinology today; hydrocortisone before levothyroxine. Do not fast this infant for the ultrasound"
           },
           "next": "clues"
         },
@@ -62,9 +117,14 @@
           "label": "INR prolonged, no bleeding",
           "out": {
             "kind": "step",
-            "text": "Vitamin K IV or subcutaneously now (confirm the infant dose with pharmacy); recheck INR the next day. Does not correct → liver failure: call a transplant center",
+            "text": "Vitamin K 1 mg subcutaneously now — IV only if subcutaneous is not feasible, slowly (≤ 1 mg/min); not by mouth. Recheck INR in 2–4 hours: not shortening → liver failure or another coagulation disorder — call a transplant center. Recheck INR the next day; does not correct → liver failure: call a transplant center",
             "link_card_id": "inr_prolonged",
-            "link_label": "Prolonged INR"
+            "link_label": "Prolonged INR",
+            "notes": [
+              {
+                "text": "Dose 1 mg for infants with vitamin K deficiency (phytonadione label; NASPGHAN 2022: 1 mg in infants). Benzyl alcohol-free product. IV and IM carry a boxed warning for anaphylaxis."
+              }
+            ]
           },
           "next": "clues"
         },

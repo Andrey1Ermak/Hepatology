@@ -45,3 +45,13 @@ Sources of ALP, growth plate, BSG commonest causes (vitamin D deficiency or grow
 - Attributions: puberty peak → lesson 01-01; zinc → Khan 2024; BSG "suggests, without data".
 - GGT age pattern: high in young infants, lowest 1–6 y (lesson 01-01 slide 7).
 - Pearl: ALP unreliable for bile duct injury in children (ESPGHAN 2025).
+
+## Inbox
+
+- 2026-12-14 · External review (F-2026-12-13-2), not published:
+  - Name: reviewer prefers "benign transient hyperphosphatasemia (BTH)" — "THI" implies infancy, yet the key says it also occurs in adults. Rename across key, Why, cases, synonyms in one pass → publish (wording only).
+  - Embedding pediatric lower ALP limits (e.g. CALIPER 1–<10 y) — rejected for now: ALP intervals are platform-dependent and ALP failed CALIPER validation in a US cohort (Kodger 2026, TODO(verify)); key asks for the lab's age-specific lower limit instead.
+  - Tooth loss "before age 5" (GeneReviews, Japanese survey) vs Khan 2024 "by age 4" — kept Khan (D-2026-12-05-3); revisit if a pediatric HPP guideline gives a different age.
+  - Bone sarcoma: ~20% normal first X-ray (Kha 2023), night pain in ~20% (Widhe 2000), ALL with normal CBC 12.2% (Mangum 2023) — numbers not published; key says "normal CBC, LDH or uric acid does not exclude leukemia; persistent pain → MRI (expert opinion)". TODO(verify) before any number.
+  - Hypocalcemic cardiomyopathy in vitamin D–deficient infants — added as "infant with poor feeding or heart failure" (expert opinion); source to add (Maiya 2008, TODO(verify)).
+  - Pediatric hypercalcemia admission thresholds (Zieg 2024, Brook's 2019: treat symptomatic ~3 mmol/L) — key uses the adult severe cut-off 14 mg/dL (Walker 2022) plus symptoms; pediatric source → publish when verified.

@@ -9,7 +9,7 @@
 
 | Документ | Где взять | Что нужно найти | Для чего |
 |---|---|---|---|
-| **Loomba R et al. Multi-Society Expert Panel Consensus Guidance Regarding Clinical Assessment and Clinical Trial Endpoints in Adults with AATD-Associated Liver Disease (AGA/AASLD/EASL/Alpha-1 Foundation). Gastroenterology 2026;170(4):829-842** <br>`loomba_2026_aatd_consensus` | [doi:10.1053/j.gastro.2025.12.012](https://doi.org/10.1053/j.gastro.2025.12.012) (Europe PMC 2026-12-07: закрыт) | Кого тестировать (уровень A1AT при любой хронической болезни печени?) и каким тестом (уровень/фенотип/генотип); пороги стадирования фиброза (APRI < 0,5, FIB-4 < 1,3, VCTE ≥ 8 кПа — проверить по таблицам); интервалы наблюдения; есть ли что-то про детей и Pi*MZ/SZ; страницы и номера таблиц | `aatd`, `ref_elasto`, `ref_genetics`, `День 40` |
+| **Loomba R et al. Multi-Society Expert Panel Consensus Guidance Regarding Clinical Assessment and Clinical Trial Endpoints in Adults with AATD-Associated Liver Disease (AGA/AASLD/EASL/Alpha-1 Foundation). Gastroenterology 2026;170(4):829-842** <br>`loomba_2026_aatd_consensus` | [doi:10.1053/j.gastro.2025.12.012](https://doi.org/10.1053/j.gastro.2025.12.012) (Europe PMC 2026-12-14: закрыт) | Кого тестировать (уровень A1AT при любой хронической болезни печени?) и каким тестом (уровень/фенотип/генотип); пороги стадирования фиброза (APRI < 0,5, FIB-4 < 1,3, VCTE ≥ 8 кПа — проверить по таблицам); интервалы наблюдения; есть ли что-то про детей и Pi*MZ/SZ; страницы и номера таблиц | `aatd`, `ref_elasto`, `ref_genetics`, `День 40` |
 
 ## Конспект готов — ждёт внесения в приложение
 

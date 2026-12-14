@@ -16,6 +16,46 @@ struct Guideline: Identifiable, Decodable {
     let supersedes: String?
 }
 
+extension Guideline {
+    /// Study-type words that say nothing about which document it is.
+    private static let genericSocieties: Set<String> = [
+        "study", "review", "systematic review", "cochrane review", "cohort study", "meta-analysis",
+        "registry", "randomized trial",
+    ]
+
+    /// Lowercase surname particles kept with the surname ("van Hasselt").
+    private static let particles: Set<String> = ["van", "von", "de", "der", "den", "di", "da", "du", "le", "la"]
+
+    /// "Society Year" for a guideline ("ACG 2017"); first author and year
+    /// for a single paper the registry files under a study type
+    /// ("Korman 2008", not "Study 2008" — F-2026-12-13-2). Used wherever
+    /// a source is named in one line: card footer, Guidelines columns,
+    /// calculator sources.
+    var shortLabel: String {
+        let kind = society.lowercased()
+        let generic = Self.genericSocieties.contains(kind) || kind.hasPrefix("study ") || kind.hasPrefix("rct")
+        guard generic, let author = firstAuthor else { return "\(society) \(year)" }
+        return "\(author) \(year)"
+    }
+
+    /// Surname of the first author: the citation's first word, "Gualco G
+    /// et al. …" → "Gualco", with a lowercase particle kept ("van Hasselt
+    /// PM …" → "van Hasselt"); nil when the citation doesn't start with a
+    /// capitalized name. Mirrored by `short_label` in tools/print_keys.py.
+    private var firstAuthor: String? {
+        let words = citation.split(whereSeparator: \.isWhitespace).map { $0.prefix { $0 != "," && $0 != "." } }
+        var lead: [Substring] = []
+        for word in words {
+            guard Self.particles.contains(String(word)) else { break }
+            lead.append(word)
+        }
+        guard words.count > lead.count else { return nil }
+        let name = words[lead.count]
+        guard let first = name.first, first.isUppercase, name.count > 1 else { return nil }
+        return (lead + [name]).joined(separator: " ")
+    }
+}
+
 /// One analyte's age- and sex-specific limits (`Registry/labs.json`).
 struct LabTest: Identifiable, Decodable {
     let id: String

@@ -99,13 +99,35 @@ def cards_with_keys():
     return out
 
 
+GENERIC_SOCIETIES = {"study", "review", "systematic review", "cochrane review", "cohort study", "meta-analysis",
+                     "registry", "randomized trial"}
+PARTICLES = {"van", "von", "de", "der", "den", "di", "da", "du", "le", "la"}
+
+
+def short_label(g):
+    """Registry.swift Guideline.shortLabel: first author for a single paper filed under a study type."""
+    kind = g["society"].lower()
+    if kind in GENERIC_SOCIETIES or kind.startswith("study ") or kind.startswith("rct"):
+        words = [re.match(r"[^,.]*", w).group(0) for w in g.get("citation", "").split()]
+        lead = []
+        for w in words:
+            if w not in PARTICLES:
+                break
+            lead.append(w)
+        if len(words) > len(lead):
+            name = words[len(lead)]
+            if name and name[0].isupper() and len(name) > 1:
+                return f"{' '.join(lead + [name])} {g['year']}"
+    return f"{g['society']} {g['year']}"
+
+
 def source_line(card, guidelines):
-    """Card+Sources.swift: society + year, unique in order; oldest 'checked' month."""
+    """Card+Sources.swift: Guideline.shortLabel, unique in order; oldest 'checked' month."""
     by_id = {g["id"]: g for g in guidelines}
     srcs = [by_id[g] for g in card.get("guidelines", []) if g in by_id]
     labels = []
     for g in srcs:
-        label = f"{g['society']} {g['year']}"
+        label = short_label(g)
         if label not in labels:
             labels.append(label)
     line = " · ".join(labels) if labels else card.get("code", "")

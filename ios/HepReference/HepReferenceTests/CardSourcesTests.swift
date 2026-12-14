@@ -52,6 +52,26 @@ final class CardSourcesTests: XCTestCase {
         XCTAssertEqual(zero.hidden, 1)
     }
 
+    /// A single paper filed under a study type is named by its first
+    /// author ("Korman 2008", not "Study 2008"); societies stay as they are
+    /// (F-2026-12-13-2).
+    func testStudyTypeSourcesAreNamedByFirstAuthor() {
+        func g(_ society: String, _ citation: String) -> Guideline {
+            Guideline(id: society, title: "", society: society, year: 2008, citation: citation, url: nil, checked: "2026-12", supersedes: nil)
+        }
+        XCTAssertEqual(g("Study", "Korman JD et al. Hepatology 2008;48:1167-1174").shortLabel, "Korman 2008")
+        XCTAssertEqual(g("Systematic review", "Gualco G et al. JPGN").shortLabel, "Gualco 2008")
+        XCTAssertEqual(g("Registry", "Högler W et al. BMC").shortLabel, "Högler 2008")
+        XCTAssertEqual(g("Review", "Walker MD, Shane E. JAMA").shortLabel, "Walker 2008")
+        XCTAssertEqual(g("Study (ChiLDReN)", "Shneider BL et al. Hepatology").shortLabel, "Shneider 2008")
+        XCTAssertEqual(g("ACG", "Kwo PY et al.").shortLabel, "ACG 2008")
+        XCTAssertEqual(g("Study", "").shortLabel, "Study 2008", "no citation — keep the registry's word")
+        XCTAssertEqual(g("Study", "van Hasselt PM et al. Pediatrics").shortLabel, "van Hasselt 2008")
+        XCTAssertEqual(g("Cochrane review", "Smith A et al.").shortLabel, "Smith 2008")
+        XCTAssertEqual(g("Study", "\"Quoted\" title").shortLabel, "Study 2008", "not a name — keep the registry's word")
+        XCTAssertEqual(g("Study", "X et al.").shortLabel, "Study 2008", "one letter is not a surname")
+    }
+
     func testCheckedIsTheOldestSourceMonth() {
         XCTAssertEqual(card(guidelines: ["nc_2017", "aap_2022", "nc_2017_b"]).checkedLabel(in: registry), "Checked 09/2026")
     }
