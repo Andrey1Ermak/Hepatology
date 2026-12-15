@@ -152,3 +152,6 @@ Primary sources named in the lesson (Foil 2021, Sandhaus 2016 Alpha-1 Foundation
 - **No modifier genotyping in AATD outside research:** MAN1B1 (ERManI) rs4567 — one small unreplicated study (Pan 2009, 30 ZZ transplant recipients); MTMR12/FAM134A — one family (Tafaleng 2024); PNPLA3 I148M — null in 478 Pi*ZZ adults (Volkert 2024). EASL 2024 and the 2026 multi-society consensus do not recommend it. → row "What not to order" (expert consensus) → publish
 - **Allele dose is the only established genetic modifier** (ZZ ≫ SZ > MZ, UK Biobank) and a Z allele modifies other liver disease (CF liver disease OR ~5.0 with a Z allele). → AATD row note
 - **Sibling counselling:** severity concordant in under a third of affected Pi*ZZ sibships (Hinds 2006) — test every sibling, do not forecast from the first child. → pearl (with family testing)
+
+### 06-11 · AATD XI: liver transplantation (synced 2026-12-15)
+- **Living donor candidates are typed by genotype, not serum level** (an MZ adult with inflammation can have a normal level); in a Pi*ZZ child both parents carry Z — test parents' siblings and unrelated volunteers early (EASL 2024: MZ donor only in reserve, never a known ZZ liver). → pearl → publish (merges with the 06-02 "after LT phenotype = donor's" line)

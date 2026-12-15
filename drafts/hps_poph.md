@@ -64,3 +64,6 @@ This is the main lesson for the card. Every number — TODO(verify) against the 
 
 ### 06-09 · AATD IX: the lungs (synced 2026-12-14)
 - **Hypoxaemia in a Z child with portal hypertension is HPS until proven otherwise, not early emphysema** (emphysema essentially never appears in childhood — Swedish screened cohort, FEV1 98% predicted at ~22 y, Piitulainen Thorax 2002, abstract ✓). Pulse oximetry at every visit when the spleen is large; low saturation → contrast echo, not a pulmonary "alpha-1" label (lesson synthesis). → Don't miss line → publish
+
+### 06-11 · AATD XI: liver transplantation (synced 2026-12-15)
+- Low SpO2 in a Z child with portal hypertension is HPS, not emphysema; screen at every visit; transplant treats HPS. The lesson cites "work-up below 97%" from Squires 2014 — superseded: AASLD/AST/NASPGHAN 2026 gives no SpO2 number (statement 9: pulse oximetry upright and supine). Keep D-2026-11-01-4. → pitfall at build

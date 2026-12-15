@@ -168,3 +168,9 @@ Lesson sources: Yanagi 2026 (Vanguard LDLT, Pediatr Transplant 30:e70426, n = 49
 
 ### 06-10 · AATD X: new therapies (synced 2026-12-14)
 - **Do not defer listing for a pipeline drug:** no investigational AATD agent reverses decompensated cirrhosis, and every current trial (fazirsiran REDWOOD NCT05677971, BEAM-302 NCT06389877, WVE-006 NCT06405633 — registry records checked 2026-12-14) enrols from 18 y; transplant is the only intervention that removes Z-producing hepatocytes and normalises serum AAT. → pitfall (pre-LT counselling) → publish
+
+### 06-11 · AATD XI: liver transplantation (synced 2026-12-15)
+- **Rising ALT years after LT for AATD is not recurrence** — AATD does not recur (graft carries donor genes); look for rejection, biliary disease, de novo AIH (King's series, Prachalias 2000 — TODO(verify)). → pitfall → publish at build
+- **Z child, first weeks after LT:** headache or seizure = hypertensive encephalopathy or tacrolimus toxicity until excluded; pre-existing glomerulonephritis is unmasked by steroids, sodium and calcineurin inhibitors (Noble-Jamieson 1990, 5/5 hypertensive; King's 7/21) → treat BP early. → step/orders → publish at build
+- **Lab confusion:** after LT serum AAT phenotype/level = donor's, DNA = recipient's; a Pi*MZ graft gives an intermediate level (single case 74 mg/dL at 30 y — Annunziata 2023, TODO(verify)). Late biliary stenosis 22% and hypertension 22% in France–Geneva cohort (Guillaud 2021, TODO(verify)). → pearl
+- **MZ graft recipient:** possible more early kidney-replacement therapy (Åberg 2026, OR 3.63, 95% CI 1.13–11.69; possibly chance) — TODO(verify) full text. → Inbox only

@@ -24,3 +24,6 @@ Formula and coefficients are **not** in the lesson — take them only from the c
 
 ### 04-11 · Alagille syndrome XI: liver transplantation (synced 2026-11-17)
 - **PELD-Cr understates ALGS (slide 7; Yanagi 2026, Vanguard):** median PELD 14 (IQR 11–20) at living-donor LT; 38/49 Child-Pugh B. Creatinine falsely low in small cholestatic children (muscle mass; bilirubin interference with the common assay — the lesson does not name it; Jaffe per earlier entries, team attribution) → PELD-Cr may be lowered and renal impairment missed; use cystatin C / measured GFR for planning. US: morbidity indications go to the NLRB as exception requests. → calculator caveat line: "ALGS and other cholestatic-morbidity indications: score does not reflect the indication" (TODO(verify) OPTN policy wording on exceptions before publishing).
+
+### 06-11 · AATD XI: liver transplantation (synced 2026-12-15)
+- PELD (bilirubin, INR, albumin, age, growth; creatinine added 2023) gives no points for ascites, varices or hypoxemia — a bleeding child can score low; ask the center about an exception request early (OPTN — TODO(verify) current exception policy wording). → pitfall in the calculator footnote

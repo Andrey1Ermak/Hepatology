@@ -79,3 +79,6 @@ Main home is `hps_poph` (32); here only the link from portal hypertension to the
 - **Spleen stiffness failed validation (Jezequel JPGN 2025):** AUROC 0.83 derivation → 0.57 validation; ≥ 22 kPa sens 90% → 26%. CPR and liver stiffness held up better (0.71, 0.64). No single non-invasive test rules out varices in a child. → pitfall → publish
 - **Primary prophylaxis — no consensus (Sansotta Children 2025, 16 Italian centres, 1,206 children):** endoscopy + beta-blocker 50%, endoscopy alone 38%, beta-blocker alone 12%; spleen + platelets < 150,000 = main trigger for surveillance endoscopy; repeat at 12–24 mo if no varices. → guideline_compare MATERIAL
 - **Every child with PHT gets a written bleeding plan** (haematemesis or melaena → nearest ED, then the liver centre); pulse oximetry at every visit (HPS). → First contact / Don't miss → publish
+
+### 06-11 · AATD XI: liver transplantation (synced 2026-12-15)
+- **Refer at the spleen:** in ChiLDReN Pi*ZZ children portal hypertension preceded every transplant (29 of 30 had it at entry; Teckman 2020 — TODO(verify)); a big spleen or falling platelets with a normal bilirubin already merits a transplant-center visit. → outcome note → publish at build
