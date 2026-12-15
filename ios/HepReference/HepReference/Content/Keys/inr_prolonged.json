@@ -5,6 +5,16 @@
     {
       "id": "sick",
       "h": "Is the child sick?",
+      "notes": [
+        {
+          "k": "pitfall",
+          "text": "Alagille syndrome and a head injury with headache, vomiting or drowsiness: emergency head imaging and IV vitamin K, whatever the INR (expert opinion; Ayoub 2023)."
+        },
+        {
+          "k": "pitfall",
+          "text": "Alagille syndrome bleeds with a normal INR: 38 of 174 children (22%) had a major bleed without liver failure, with normal median platelets and prothrombin time (Lykavieris 2003)."
+        }
+      ],
       "q": "Any of these now?",
       "hint": "Several fit? Take the top one, and act on every line that fits.",
       "options": [
@@ -59,7 +69,13 @@
           "label": "Young infant: INR out of proportion to the bilirubin",
           "out": {
             "text": "Admit: think tyrosinemia (succinylacetone), galactosemia (stop lactose; send GALT before any red-cell transfusion), GALD; parenteral vitamin K; hepatology today",
-            "kind": "floor"
+            "kind": "floor",
+            "notes": [
+              {
+                "k": "dontmiss",
+                "text": "Tyrosinemia type 1, galactosemia, GALD — INR out of proportion to the bilirubin in a young infant"
+              }
+            ]
           }
         },
         {
@@ -68,7 +84,35 @@
             "text": "Cholestasis until proven otherwise: parenteral vitamin K and fractionated bilirubin today; call hepatology",
             "kind": "step",
             "link_card_id": "chol_0_3m",
-            "link_label": "Cholestasis 0–3 months"
+            "link_label": "Cholestasis 0–3 months",
+            "orders": [
+              {
+                "label": "Blood — before vitamin K",
+                "items": [
+                  "PT/INR — repeat by clean venipuncture",
+                  "aPTT, fibrinogen",
+                  "CBC with platelets",
+                  "Factors V, VII, VIII",
+                  "PIVKA-II where available"
+                ]
+              },
+              {
+                "label": "Liver and context",
+                "items": [
+                  "Total and direct (conjugated) bilirubin",
+                  "ALT, AST, GGT, albumin",
+                  "Glucose",
+                  "Ammonia if drowsy or confused",
+                  "Blood culture if febrile or unwell"
+                ]
+              }
+            ],
+            "notes": [
+              {
+                "text": "Newborn: judge the INR against neonatal ranges from the same lab — vitamin K-dependent factors start near half of adult levels (Andrew 1987).",
+                "k": "info"
+              }
+            ]
           },
           "next": "trial"
         },
@@ -102,6 +146,28 @@
         }
       ],
       "q": "Repeat INR by clean venipuncture — today?",
+      "orders": [
+        {
+          "label": "Blood — before vitamin K",
+          "items": [
+            "PT/INR — repeat by clean venipuncture",
+            "aPTT, fibrinogen",
+            "CBC with platelets",
+            "Factors V, VII, VIII",
+            "PIVKA-II where available"
+          ]
+        },
+        {
+          "label": "Liver and context",
+          "items": [
+            "Total and direct (conjugated) bilirubin",
+            "ALT, AST, GGT, albumin",
+            "Glucose",
+            "Ammonia if drowsy or confused",
+            "Blood culture if febrile or unwell"
+          ]
+        }
+      ],
       "options": [
         {
           "label": "Normal on repeat, no vitamin K given",
@@ -127,26 +193,52 @@
           "text": "Before the dose, send factors V, VII, VIII and fibrinogen (and PIVKA-II where available) — factor VII changes within hours of vitamin K."
         },
         {
-          "text": "Give vitamin K subcutaneously or IV, not by mouth: from 1 mg in infants to 10 mg in older teens, by age and weight (NASPGHAN 2022; Mouzaki 2019). Subcutaneous makes sure the dose is given; IV and IM carry a boxed warning for rare severe reactions, including anaphylaxis. Limited infant dosing data — confirm the dose with pharmacy."
-        },
-        {
           "text": "INR > 1.5, or any infant: call hepatology today while you give vitamin K.",
           "k": "warn"
         },
         {
-          "text": "Recheck the INR the next day.",
+          "k": "pitfall",
+          "text": "For a prolonged INR, give vitamin K subcutaneously or IV, not by mouth (lesson 01-03; NASPGHAN 2022)."
+        },
+        {
+          "text": "Dose by age and weight: from 1 mg in infants to 10 mg in older teens (NASPGHAN 2022; Mouzaki 2019). Subcutaneous makes sure the dose is given; IV only if subcutaneous is not feasible, slowly (≤ 1 mg/min) — IV and IM carry a boxed warning for rare severe reactions, including anaphylaxis (FDA label). Limited infant dosing data — confirm the dose with pharmacy."
+        },
+        {
+          "text": "Recheck the INR 2–4 hours after the dose: shortening supports deficiency; no shortening points to liver failure or another coagulation disorder (FDA label, newborn data; extrapolated to older children — expert opinion). Recheck again the next day.",
           "link_calc_id": "c_vitk_inr",
-          "link_label": "Read the response"
+          "link_label": "INR response to vitamin K"
+        },
+        {
+          "k": "pearl",
+          "text": "Give parenteral vitamin K before you call any INR synthetic failure."
         }
       ],
-      "q": "INR the next day?",
+      "q": "INR after the dose?",
+      "orders": [
+        {
+          "label": "Treat and recheck",
+          "items": [
+            "Vitamin K subcutaneous or IV, 1 mg (infant) to 10 mg (older teen) — not oral; confirm the infant dose with pharmacy",
+            "Call hepatology today if INR > 1.5 or an infant",
+            "INR 2–4 hours after the dose",
+            "INR the next day"
+          ]
+        }
+      ],
       "options": [
         {
-          "label": "Normal for age",
+          "label": "Normal for age — at 2–4 hours or the next day",
           "next": "corrected"
         },
         {
-          "label": "Still prolonged",
+          "label": "Shortening at 2–4 hours, not yet normal",
+          "out": {
+            "kind": "step",
+            "text": "Supports deficiency: recheck the INR the next day — then answer again"
+          }
+        },
+        {
+          "label": "No shortening at 2–4 hours, or still prolonged the next day",
           "next": "failure"
         }
       ]
@@ -157,6 +249,10 @@
       "notes": [
         {
           "text": "Vitamin K deficiency, not synthetic failure."
+        },
+        {
+          "k": "pearl",
+          "text": "PIVKA-II stays high for days after vitamin K — it can still prove deficiency once the INR has corrected."
         }
       ],
       "q": "Which fits?",
@@ -168,21 +264,51 @@
             "text": "Fractionated bilirubin and stool color today; call hepatology — vitamin K deficiency can be the first sign of biliary atresia",
             "kind": "step",
             "link_card_id": "chol_0_3m",
-            "link_label": "Cholestasis 0–3 months"
+            "link_label": "Cholestasis 0–3 months",
+            "notes": [
+              {
+                "k": "dontmiss",
+                "text": "Late vitamin K deficiency bleeding — often the first sign of biliary atresia or α1-antitrypsin deficiency in a breastfed infant"
+              }
+            ]
           }
         },
         {
           "label": "Cystic fibrosis, malabsorption, antibiotics, poor intake",
           "out": {
             "text": "Treat the cause; recheck INR",
-            "kind": "dc"
+            "kind": "dc",
+            "notes": [
+              {
+                "k": "dontmiss",
+                "text": "Cystic fibrosis or malabsorption on antibiotics — deficiency, not failure"
+              }
+            ]
           }
         },
         {
           "label": "Known cholestasis",
           "out": {
             "text": "Daily vitamin K 2–5 mg (Mouzaki 2019); INR every visit and before procedures",
-            "kind": "dc"
+            "kind": "dc",
+            "notes": [
+              {
+                "k": "pitfall",
+                "text": "A normal INR does not mean adequate vitamin K for bone (Mouzaki 2019)."
+              },
+              {
+                "k": "pitfall",
+                "text": "In biliary atresia the INR often stays normal long after the child stops growing. A normal INR is not a reason to delay transplant referral."
+              },
+              {
+                "k": "pitfall",
+                "text": "A near-normal INR keeps PELD low in cholestatic disease, so the score understates risk."
+              },
+              {
+                "k": "pearl",
+                "text": "In cholestasis, recheck the INR before any procedure — especially during a cholangitis admission."
+              }
+            ]
           }
         },
         {
@@ -199,6 +325,18 @@
       "h": "Still prolonged: read the factors",
       "notes": [
         {
+          "k": "dontmiss",
+          "text": "Acute liver failure — INR not corrected by vitamin K"
+        },
+        {
+          "k": "dontmiss",
+          "text": "DIC from sepsis or shock — factors V and VIII both low"
+        },
+        {
+          "k": "dontmiss",
+          "text": "Thrombosis despite a high INR — portal vein thrombosis in chronic liver disease"
+        },
+        {
           "text": "Vitamin K deficiency: factor VII low — falls first; factor V, factor VIII and fibrinogen normal; INR corrects within a day."
         },
         {
@@ -211,16 +349,24 @@
           "text": "Order factors V, VII and VIII together: the pattern, not one level, gives the answer (Tripodi 2011; Pereira 1992)."
         },
         {
-          "text": "Before a procedure: the INR does not predict procedural bleeding (Intagliata 2023). Do not give plasma to correct the number.",
-          "k": "info"
-        },
-        {
           "text": "Before a procedure: check platelets and fibrinogen; treat infection and kidney injury first.",
           "k": "info"
         },
         {
           "text": "Liver biopsy: ESPGHAN still asks for correction or a transjugular or laparoscopic route above INR 1.5 — agree the plan with the proceduralist.",
           "k": "info"
+        },
+        {
+          "k": "pearl",
+          "text": "Factor V is the hepatocyte's readout: low factor V means failure; normal factor V with low factor VII means vitamin K."
+        },
+        {
+          "k": "pitfall",
+          "text": "Plasma before a procedure treats the INR, not the patient: it rarely normalizes the number and adds volume (Youssef 2003; Rassi 2020). The INR did not predict procedural bleeding (Intagliata 2023)."
+        },
+        {
+          "k": "pitfall",
+          "text": "A high INR is not protection from clotting and not, on its own, a reason to withhold thromboprophylaxis."
         }
       ],
       "q": "Which fits?",

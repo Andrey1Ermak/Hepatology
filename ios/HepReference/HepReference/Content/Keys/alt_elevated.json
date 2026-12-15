@@ -46,7 +46,7 @@
       "hint": "Several fit? Take the top one, and act on every line that fits.",
       "options": [
         {
-          "label": "Encephalopathy, hypoglycemia, renal failure or shock — or INR ≥ 1.5 with encephalopathy, ≥ 2.0 without, not corrected by IV vitamin K",
+          "label": "Encephalopathy, hypoglycemia, renal failure or shock — or INR ≥ 1.5 with encephalopathy, ≥ 2.0 without, not corrected by parenteral vitamin K",
           "out": {
             "text": "Call NICU / transplant center now",
             "kind": "picu"
@@ -68,7 +68,7 @@
         {
           "label": "INR > 1.5",
           "out": {
-            "text": "IV vitamin K, recheck INR; same-day hepatology / NICU",
+            "text": "Vitamin K 1 mg subcutaneously (IV only if needed, slowly), recheck INR in 2–4 hours; same-day hepatology / NICU",
             "kind": "step",
             "link_card_id": "inr_prolonged"
           },
@@ -116,7 +116,7 @@
         {
           "label": "INR > 1.5",
           "out": {
-            "text": "IV vitamin K, recheck INR; same-day hepatology / NICU",
+            "text": "Vitamin K 1 mg subcutaneously (IV only if needed, slowly), recheck INR in 2–4 hours; same-day hepatology / NICU",
             "kind": "step",
             "link_card_id": "inr_prolonged"
           },
@@ -202,7 +202,7 @@
       "hint": "Several fit? Take the top one, and act on every line that fits.",
       "options": [
         {
-          "label": "Encephalopathy, hypoglycemia, renal failure or shock — or INR ≥ 1.5 with encephalopathy, ≥ 2.0 without, not corrected by IV vitamin K",
+          "label": "Encephalopathy, hypoglycemia, renal failure or shock — or INR ≥ 1.5 with encephalopathy, ≥ 2.0 without, not corrected by parenteral vitamin K",
           "out": {
             "text": "Call PICU / transplant center now",
             "kind": "picu"
@@ -239,7 +239,7 @@
         {
           "label": "INR > 1.5 without encephalopathy",
           "out": {
-            "text": "Give IV vitamin K and recheck INR; same-day hepatology",
+            "text": "Give vitamin K 1 mg subcutaneously (IV only if needed, slowly) and recheck INR in 2–4 hours; same-day hepatology",
             "link_card_id": "inr_prolonged"
           },
           "next": "infant_test"
@@ -273,7 +273,7 @@
         {
           "label": "INR > 1.5 without encephalopathy",
           "out": {
-            "text": "Give IV vitamin K and recheck INR; same-day hepatology",
+            "text": "Give vitamin K 1 mg subcutaneously (IV only if needed, slowly) and recheck INR in 2–4 hours; same-day hepatology",
             "link_card_id": "inr_prolonged"
           },
           "next": "infant_test"
@@ -624,7 +624,7 @@
       "hint": "Several fit? Take the top one, and act on every line that fits.",
       "options": [
         {
-          "label": "Encephalopathy, hypoglycemia, renal failure or shock — or INR ≥ 1.5 with encephalopathy, ≥ 2.0 without, not corrected by IV vitamin K",
+          "label": "Encephalopathy, hypoglycemia, renal failure or shock — or INR ≥ 1.5 with encephalopathy, ≥ 2.0 without, not corrected by parenteral vitamin K",
           "out": {
             "text": "Call PICU / transplant center now",
             "kind": "picu"
@@ -651,7 +651,7 @@
         {
           "label": "INR > 1.5 without encephalopathy",
           "out": {
-            "text": "Give IV vitamin K and recheck INR; same-day hepatology",
+            "text": "Give vitamin K subcutaneously (dose by age and weight; IV only if needed, slowly) and recheck INR in 2–4 hours; same-day hepatology",
             "link_card_id": "inr_prolonged"
           },
           "next": "child_test"
@@ -685,7 +685,7 @@
         {
           "label": "INR > 1.5 without encephalopathy",
           "out": {
-            "text": "Give IV vitamin K and recheck INR; same-day hepatology",
+            "text": "Give vitamin K subcutaneously (dose by age and weight; IV only if needed, slowly) and recheck INR in 2–4 hours; same-day hepatology",
             "link_card_id": "inr_prolonged"
           },
           "next": "child_test"
@@ -1048,7 +1048,7 @@
       "hint": "Several fit? Take the top one, and act on every line that fits.",
       "options": [
         {
-          "label": "Encephalopathy, hypoglycemia, renal failure or shock — or INR ≥ 1.5 with encephalopathy, ≥ 2.0 without, not corrected by IV vitamin K",
+          "label": "Encephalopathy, hypoglycemia, renal failure or shock — or INR ≥ 1.5 with encephalopathy, ≥ 2.0 without, not corrected by parenteral vitamin K",
           "out": {
             "text": "Call PICU / transplant center now",
             "kind": "picu"
@@ -1075,7 +1075,7 @@
         {
           "label": "INR > 1.5 without encephalopathy",
           "out": {
-            "text": "Give IV vitamin K and recheck INR; same-day hepatology",
+            "text": "Give vitamin K subcutaneously (dose by age and weight; IV only if needed, slowly) and recheck INR in 2–4 hours; same-day hepatology",
             "link_card_id": "inr_prolonged"
           },
           "next": "teen_test"
@@ -1109,7 +1109,7 @@
         {
           "label": "INR > 1.5 without encephalopathy",
           "out": {
-            "text": "Give IV vitamin K and recheck INR; same-day hepatology",
+            "text": "Give vitamin K subcutaneously (dose by age and weight; IV only if needed, slowly) and recheck INR in 2–4 hours; same-day hepatology",
             "link_card_id": "inr_prolonged"
           },
           "next": "teen_test"

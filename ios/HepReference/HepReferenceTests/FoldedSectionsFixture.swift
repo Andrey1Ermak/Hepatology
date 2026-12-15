@@ -448,6 +448,292 @@ enum FoldedSectionsFixture {
     "k": "pitfall"
    }
   ]
+ },
+ {
+  "card": "ggt_isolated",
+  "workup": [
+   {
+    "label": "Repeat — confirm it is isolated",
+    "items": [
+     "GGT, ALT, AST, ALP",
+     "Total and direct bilirubin",
+     "CBC with platelets"
+    ]
+   },
+   {
+    "label": "If still raised and unexplained",
+    "items": [
+     "Abdominal ultrasound with Doppler",
+     "ANA, SMA, anti-LKM1",
+     "IgG",
+     "Fecal calprotectin"
+    ]
+   }
+  ],
+  "dont_miss": [
+   {
+    "text": "Primary or autoimmune sclerosing cholangitis — IBD may be silent",
+    "fragments": [
+     "Primary or autoimmune sclerosing cholangitis — IBD may be silent"
+    ]
+   },
+   {
+    "text": "Choledochal cyst or stones — ultrasound",
+    "fragments": [
+     "Choledochal cyst or stones — ultrasound"
+    ]
+   },
+   {
+    "text": "Autoimmune hepatitis — autoantibodies, IgG",
+    "fragments": [
+     "Autoimmune hepatitis — autoantibodies, IgG"
+    ]
+   },
+   {
+    "text": "Alagille syndrome — murmur, face, vertebrae, eyes",
+    "fragments": [
+     "Alagille syndrome — murmur, face, vertebrae, eyes"
+    ]
+   },
+   {
+    "text": "MDR3 deficiency (PFIC3, ABCB4) — the high-GGT PFIC: ducts patent on imaging, a big spleen is common; genetic panel including ABCB4",
+    "fragments": [
+     "MDR3 deficiency (PFIC3, ABCB4) — the high-GGT PFIC: ducts patent on imaging, a big spleen is common; genetic panel including ABCB4"
+    ]
+   },
+   {
+    "text": "Cystic fibrosis liver disease",
+    "fragments": [
+     "Cystic fibrosis liver disease"
+    ]
+   },
+   {
+    "text": "Valproate toxicity — check ALT, INR and ammonia",
+    "fragments": [
+     "Valproate toxicity — check ALT, INR and ammonia"
+    ]
+   },
+   {
+    "text": "Drug-induced liver injury — once ALT or bilirubin rise",
+    "fragments": [
+     "Drug-induced liver injury — once ALT or bilirubin rise"
+    ]
+   }
+  ],
+  "pearls": [
+   {
+    "text": "GGT is high in young infants but lowest through childhood (1–10 years in CALIPER). A value \"normal\" for an adult can be raised in a toddler (lesson 01-01; CALIPER).",
+    "fragments": [
+     "GGT is high in young infants",
+     "lowest through childhood (1–10 years in CALIPER)",
+     "can be raised in a toddler (lesson 01-01; CALIPER)"
+    ],
+    "k": "pitfall"
+   },
+   {
+    "text": "Well child on carbamazepine, phenytoin or phenobarbital with GGT alone up: likely enzyme induction. No workup unless GGT keeps rising or ALT or bilirubin rise (expert opinion).",
+    "fragments": [
+     "Carbamazepine, phenytoin or phenobarbital, child well",
+     "Likely enzyme induction — no workup (expert opinion)",
+     "investigate if GGT keeps rising, or ALT or bilirubin rise"
+    ],
+    "k": "pearl"
+   },
+   {
+    "text": "Obese teen with \"isolated\" GGT: check ALT against 26 (boys) or 22 (girls) — if above, it is not isolated (AASLD 2025).",
+    "fragments": [
+     "Obese teen with \"isolated\" GGT: check ALT against 26 (boys) or 22 (girls) — if above, it is not isolated (AASLD 2025)."
+    ],
+    "k": "pitfall"
+   },
+   {
+    "text": "Every child with IBD: check GGT every 3–6 months. PSC is often found this way (van Rheenen 2025).",
+    "fragments": [
+     "Every child with IBD: check GGT every 3–6 months. PSC is often found this way (van Rheenen 2025)."
+    ],
+    "k": "pearl"
+   },
+   {
+    "text": "In IBD, GGT < 2 × ULN makes PSC unlikely enough to skip MRCP — but a rise lasting > 1 month still needs a cause workup, and GGT checks continue (Berhane 2025; van Rheenen 2025).",
+    "fragments": [
+     "In IBD, GGT < 2 × ULN makes PSC unlikely enough to skip MRCP — but a rise lasting > 1 month still needs a cause workup, and GGT checks continue (Berhane 2025; van Rheenen 2025)."
+    ],
+    "k": "pearl"
+   },
+   {
+    "text": "A normal ultrasound does not exclude sclerosing cholangitis. MRCP is the test (ACG 2017; van Rheenen 2025).",
+    "fragments": [
+     "A normal ultrasound does not exclude sclerosing cholangitis. MRCP is the test (ACG 2017; van Rheenen 2025)."
+    ],
+    "k": "pitfall"
+   }
+  ]
+ },
+ {
+  "card": "inr_prolonged",
+  "workup": [
+   {
+    "label": "Blood — before vitamin K",
+    "items": [
+     "PT/INR — repeat by clean venipuncture",
+     "aPTT, fibrinogen",
+     "CBC with platelets",
+     "Factors V, VII, VIII",
+     "PIVKA-II where available"
+    ]
+   },
+   {
+    "label": "Liver and context",
+    "items": [
+     "Total and direct (conjugated) bilirubin",
+     "ALT, AST, GGT, albumin",
+     "Glucose",
+     "Ammonia if drowsy or confused",
+     "Blood culture if febrile or unwell"
+    ]
+   },
+   {
+    "label": "Treat and recheck",
+    "items": [
+     "Vitamin K subcutaneous or IV, 1 mg (infant) to 10 mg (older teen) — not oral; confirm the infant dose with pharmacy",
+     "Call hepatology today if INR > 1.5 or an infant",
+     "INR the next day"
+    ]
+   }
+  ],
+  "dont_miss": [
+   {
+    "text": "Late vitamin K deficiency bleeding — often the first sign of biliary atresia or α1-antitrypsin deficiency in a breastfed infant",
+    "fragments": [
+     "Late vitamin K deficiency bleeding — often the first sign of biliary atresia or α1-antitrypsin deficiency in a breastfed infant"
+    ]
+   },
+   {
+    "text": "Acute liver failure — INR not corrected by vitamin K",
+    "fragments": [
+     "Acute liver failure — INR not corrected by vitamin K"
+    ]
+   },
+   {
+    "text": "Tyrosinemia type 1, galactosemia, GALD — INR out of proportion to the bilirubin in a young infant",
+    "fragments": [
+     "Tyrosinemia type 1, galactosemia, GALD — INR out of proportion to the bilirubin in a young infant"
+    ]
+   },
+   {
+    "text": "DIC from sepsis or shock — factors V and VIII both low",
+    "fragments": [
+     "DIC from sepsis or shock — factors V and VIII both low"
+    ]
+   },
+   {
+    "text": "Cystic fibrosis or malabsorption on antibiotics — deficiency, not failure",
+    "fragments": [
+     "Cystic fibrosis or malabsorption on antibiotics — deficiency, not failure"
+    ]
+   },
+   {
+    "text": "Thrombosis despite a high INR — portal vein thrombosis in chronic liver disease",
+    "fragments": [
+     "Thrombosis despite a high INR — portal vein thrombosis in chronic liver disease"
+    ]
+   }
+  ],
+  "pearls": [
+   {
+    "text": "Give parenteral vitamin K before you call any INR synthetic failure. Recheck the next day.",
+    "fragments": [
+     "Give parenteral vitamin K before you call any INR synthetic failure.",
+     "Recheck again the next day"
+    ],
+    "k": "pearl"
+   },
+   {
+    "text": "For a prolonged INR, give vitamin K subcutaneously or IV, not by mouth (lesson 01-03; NASPGHAN 2022).",
+    "fragments": [
+     "For a prolonged INR, give vitamin K subcutaneously or IV, not by mouth (lesson 01-03; NASPGHAN 2022)."
+    ],
+    "k": "pitfall"
+   },
+   {
+    "text": "Factor V is the hepatocyte's readout: low factor V means failure; normal factor V with low factor VII means vitamin K.",
+    "fragments": [
+     "Factor V is the hepatocyte's readout: low factor V means failure; normal factor V with low factor VII means vitamin K."
+    ],
+    "k": "pearl"
+   },
+   {
+    "text": "PIVKA-II stays high for days after vitamin K — it can still prove deficiency once the INR has corrected.",
+    "fragments": [
+     "PIVKA-II stays high for days after vitamin K — it can still prove deficiency once the INR has corrected."
+    ],
+    "k": "pearl"
+   },
+   {
+    "text": "A normal INR does not mean adequate vitamin K for bone (Mouzaki 2019).",
+    "fragments": [
+     "A normal INR does not mean adequate vitamin K for bone (Mouzaki 2019)."
+    ],
+    "k": "pitfall"
+   },
+   {
+    "text": "Plasma before a procedure treats the INR, not the patient: it rarely normalizes the number and adds volume (Youssef 2003; Rassi 2020). The INR did not predict procedural bleeding (Intagliata 2023).",
+    "fragments": [
+     "Plasma before a procedure treats the INR, not the patient: it rarely normalizes the number and adds volume (Youssef 2003; Rassi 2020). The INR did not predict procedural bleeding (Intagliata 2023)."
+    ],
+    "k": "pitfall"
+   },
+   {
+    "text": "In cholestasis, recheck the INR before any procedure — especially during a cholangitis admission.",
+    "fragments": [
+     "In cholestasis, recheck the INR before any procedure — especially during a cholangitis admission."
+    ],
+    "k": "pearl"
+   },
+   {
+    "text": "A high INR is not protection from clotting and not, on its own, a reason to withhold thromboprophylaxis.",
+    "fragments": [
+     "A high INR is not protection from clotting and not, on its own, a reason to withhold thromboprophylaxis."
+    ],
+    "k": "pitfall"
+   },
+   {
+    "text": "Newborns start with about half the adult vitamin K-dependent factors. Read a neonatal INR against neonatal ranges (Andrew 1987).",
+    "fragments": [
+     "judge the INR against neonatal ranges",
+     "vitamin K-dependent factors start near half of adult levels (Andrew 1987)"
+    ],
+    "k": "pearl"
+   },
+   {
+    "text": "In biliary atresia the INR often stays normal long after the child stops growing. A normal INR is not a reason to delay transplant referral.",
+    "fragments": [
+     "In biliary atresia the INR often stays normal long after the child stops growing. A normal INR is not a reason to delay transplant referral."
+    ],
+    "k": "pitfall"
+   },
+   {
+    "text": "A near-normal INR keeps PELD low in cholestatic disease, so the score understates risk.",
+    "fragments": [
+     "A near-normal INR keeps PELD low in cholestatic disease, so the score understates risk."
+    ],
+    "k": "pitfall"
+   },
+   {
+    "text": "Alagille syndrome bleeds with a normal INR: 38 of 174 children (22%) had a major bleed without liver failure, with normal median platelets and prothrombin time (Lykavieris 2003).",
+    "fragments": [
+     "Alagille syndrome bleeds with a normal INR: 38 of 174 children (22%) had a major bleed without liver failure, with normal median platelets and prothrombin time (Lykavieris 2003)."
+    ],
+    "k": "pitfall"
+   },
+   {
+    "text": "Alagille syndrome and a head injury with headache, vomiting or drowsiness: emergency head imaging and IV vitamin K, whatever the INR (expert opinion; Ayoub 2023).",
+    "fragments": [
+     "Alagille syndrome and a head injury with headache, vomiting or drowsiness: emergency head imaging and IV vitamin K, whatever the INR (expert opinion; Ayoub 2023)."
+    ],
+    "k": "pitfall"
+   }
+  ]
  }
 ]
 """#

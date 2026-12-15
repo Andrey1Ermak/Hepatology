@@ -74,8 +74,12 @@
           "link_label": "GGT × ULN"
         },
         {
-          "text": "Use the lab's range for age: GGT is high in young infants and lowest through childhood (1–10 years) — below adult values.",
-          "k": "info"
+          "k": "pitfall",
+          "text": "GGT is high in young infants and lowest through childhood (1–10 years in CALIPER) — below adult values. A GGT \"normal\" for an adult can be raised in a toddler (lesson 01-01; CALIPER)."
+        },
+        {
+          "k": "pitfall",
+          "text": "Obese teen with \"isolated\" GGT: check ALT against 26 (boys) or 22 (girls) — if above, it is not isolated (AASLD 2025)."
         }
       ],
       "q": "ALT on the same panel?",
@@ -96,6 +100,16 @@
     {
       "id": "cause",
       "h": "Is there a known cause?",
+      "notes": [
+        {
+          "k": "dontmiss",
+          "text": "Valproate toxicity — check ALT, INR and ammonia"
+        },
+        {
+          "k": "dontmiss",
+          "text": "Drug-induced liver injury — once ALT or bilirubin rise"
+        }
+      ],
       "q": "Which fits?",
       "hint": "Several fit? Take the top one.",
       "options": [
@@ -154,10 +168,20 @@
       "h": "Unexplained: repeat once",
       "notes": [
         {
-          "text": "Repeat once with ALT, AST, ALP, bilirubin and platelets — within 3 months (expert opinion)."
+          "text": "Repeat once, within 3 months (expert opinion)."
         }
       ],
       "q": "On the repeat?",
+      "orders": [
+        {
+          "label": "Repeat — confirm it is isolated",
+          "items": [
+            "GGT, ALT, AST, ALP",
+            "Total and direct bilirubin",
+            "CBC with platelets"
+          ]
+        }
+      ],
       "options": [
         {
           "label": "Normal on repeat",
@@ -177,14 +201,47 @@
       "h": "Still raised: look for the cause",
       "notes": [
         {
-          "text": "Still raised: abdominal ultrasound with Doppler; ANA, SMA, anti-LKM1, IgG; fecal calprotectin."
+          "k": "dontmiss",
+          "text": "Primary or autoimmune sclerosing cholangitis — IBD may be silent"
         },
         {
-          "text": "Examine for Alagille features: heart murmur, typical face, butterfly vertebrae, posterior embryotoxon. Sweat test if cystic fibrosis is possible."
+          "k": "dontmiss",
+          "text": "Choledochal cyst or stones — ultrasound"
+        },
+        {
+          "k": "dontmiss",
+          "text": "Autoimmune hepatitis — autoantibodies, IgG"
+        },
+        {
+          "k": "dontmiss",
+          "text": "Alagille syndrome — murmur, face, vertebrae, eyes (butterfly vertebrae on spine X-ray; posterior embryotoxon on slit lamp)"
+        },
+        {
+          "k": "dontmiss",
+          "text": "MDR3 deficiency (PFIC3, ABCB4) — the high-GGT PFIC: ducts patent on imaging, a big spleen is common; genetic panel including ABCB4"
+        },
+        {
+          "k": "dontmiss",
+          "text": "Cystic fibrosis liver disease — sweat test if possible"
+        },
+        {
+          "k": "pitfall",
+          "text": "A normal ultrasound does not exclude sclerosing cholangitis. MRCP is the test (ACG 2017; van Rheenen 2025)."
         }
       ],
       "q": "What did it show?",
       "hint": "Several fit? Take the top one.",
+      "orders": [
+        {
+          "label": "If still raised and unexplained",
+          "items": [
+            "Abdominal ultrasound with Doppler",
+            "ANA, SMA, anti-LKM1",
+            "IgG",
+            "Fecal calprotectin"
+          ]
+        }
+      ],
       "options": [
         {
           "label": "Abdominal pain with dilated ducts or stones",
@@ -228,7 +285,11 @@
       "h": "Child with IBD",
       "notes": [
         {
-          "text": "Check GGT every 3–6 months in every child with IBD — PSC is often silent."
+          "text": "Every child with IBD: check GGT every 3–6 months. PSC is often found this way (van Rheenen 2025)."
+        },
+        {
+          "k": "pearl",
+          "text": "In IBD, GGT < 2 × ULN makes PSC unlikely enough to skip MRCP — but a rise lasting > 1 month still needs a cause workup, and GGT checks continue (Berhane 2025; van Rheenen 2025)."
         },
         {
           "text": "In the study behind the 2 × ULN cut-off, ULN was 50 U/L (2 × ULN = 100 U/L).",

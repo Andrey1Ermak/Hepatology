@@ -35,7 +35,8 @@
     "aga_2019_coag",
     "espghan_2015_biopsy",
     "espghan_2016_vkdb",
-    "aap_2022_vitk"
+    "aap_2022_vitk",
+    "fda_phytonadione_label"
   ],
   "plan": [
     {
@@ -83,113 +84,9 @@
       "key_id": "inr_prolonged"
     },
     {
-      "t": "workup",
-      "h": "First contact",
-      "groups": [
-        {
-          "label": "Blood — before vitamin K",
-          "items": [
-            "PT/INR — repeat by clean venipuncture",
-            "aPTT, fibrinogen",
-            "CBC with platelets",
-            "Factors V, VII, VIII",
-            "PIVKA-II where available"
-          ]
-        },
-        {
-          "label": "Liver and context",
-          "items": [
-            "Total and direct (conjugated) bilirubin",
-            "ALT, AST, GGT, albumin",
-            "Glucose",
-            "Ammonia if drowsy or confused",
-            "Blood culture if febrile or unwell"
-          ]
-        },
-        {
-          "label": "Treat and recheck",
-          "items": [
-            "Vitamin K subcutaneous or IV, 1 mg (infant) to 10 mg (older teen) — not oral; confirm the infant dose with pharmacy",
-            "Call hepatology today if INR > 1.5 or an infant",
-            "INR the next day"
-          ]
-        }
-      ]
-    },
-    {
-      "t": "list",
-      "h": "Don't miss",
-      "items": [
-        "Late vitamin K deficiency bleeding — often the first sign of biliary atresia or α1-antitrypsin deficiency in a breastfed infant",
-        "Acute liver failure — INR not corrected by vitamin K",
-        "Tyrosinemia type 1, galactosemia, GALD — INR out of proportion to the bilirubin in a young infant",
-        "DIC from sepsis or shock — factors V and VIII both low",
-        "Cystic fibrosis or malabsorption on antibiotics — deficiency, not failure",
-        "Thrombosis despite a high INR — portal vein thrombosis in chronic liver disease"
-      ]
-    },
-    {
       "t": "text",
       "h": "Why",
       "text": "The liver makes almost every clotting factor, and most of the brakes: antithrombin, protein C and protein S. Factor VIII and von Willebrand factor come from endothelium. Vitamin K lets the liver finish factors II, VII, IX and X; it is absorbed with bile, so cholestasis can starve the liver of it while every hepatocyte works (Tripodi 2011).\n\nFactor VII has the shortest half-life, about 5 hours. It sets the prothrombin time, so the INR moves within hours of a change in synthesis or vitamin K. Albumin, with a half-life of about 3 weeks, is the slow clock.\n\nThree causes give a long INR. Vitamin K deficiency: factor VII low, factor V normal, and the INR corrects within hours to a day after parenteral vitamin K. Liver failure: factor V low (it needs no vitamin K, so it reads the hepatocyte), factor VIII normal or high, no real change with vitamin K. DIC: factors V and VIII both low, fibrinogen falling (Pereira 1992; Tripodi 2011).\n\nThe INR was built to monitor warfarin. It ignores the falling anticoagulants, platelets and fibrinolysis, so it measures prognosis — PELD, MELD, the PALF definition — not bleeding risk. The same blood can read 1.4 in one lab and 1.9 in another. Liver disease lowers both sides of the balance: patients still clot, and portal vein thrombosis occurs at an INR of 2.\n\nIn infants, birth prophylaxis does not protect the cholestatic baby. In the Dutch registry, 25 of 30 breastfed infants with biliary atresia on daily low-dose oral vitamin K had bled by diagnosis; formula-fed infants rarely did (van Hasselt 2008). A late bleed, at 3–8 weeks and often intracranial, is a cholestasis screening failure (Shearer 2009)."
-    },
-    {
-      "t": "pearls",
-      "h": "Pearls & pitfalls",
-      "items": [
-        {
-          "k": "pearl",
-          "text": "Give parenteral vitamin K before you call any INR synthetic failure. Recheck the next day."
-        },
-        {
-          "k": "pitfall",
-          "text": "For a prolonged INR, give vitamin K subcutaneously or IV, not by mouth (lesson 01-03; NASPGHAN 2022)."
-        },
-        {
-          "k": "pearl",
-          "text": "Factor V is the hepatocyte's readout: low factor V means failure; normal factor V with low factor VII means vitamin K."
-        },
-        {
-          "k": "pearl",
-          "text": "PIVKA-II stays high for days after vitamin K — it can still prove deficiency once the INR has corrected."
-        },
-        {
-          "k": "pitfall",
-          "text": "A normal INR does not mean adequate vitamin K for bone (Mouzaki 2019)."
-        },
-        {
-          "k": "pitfall",
-          "text": "Plasma before a procedure treats the INR, not the patient: it rarely normalizes the number and adds volume (Youssef 2003; Rassi 2020). The INR did not predict procedural bleeding (Intagliata 2023)."
-        },
-        {
-          "k": "pearl",
-          "text": "In cholestasis, recheck the INR before any procedure — especially during a cholangitis admission."
-        },
-        {
-          "k": "pitfall",
-          "text": "A high INR is not protection from clotting and not, on its own, a reason to withhold thromboprophylaxis."
-        },
-        {
-          "k": "pearl",
-          "text": "Newborns start with about half the adult vitamin K-dependent factors. Read a neonatal INR against neonatal ranges (Andrew 1987)."
-        },
-        {
-          "k": "pitfall",
-          "text": "In biliary atresia the INR often stays normal long after the child stops growing. A normal INR is not a reason to delay transplant referral."
-        },
-        {
-          "k": "pitfall",
-          "text": "A near-normal INR keeps PELD low in cholestatic disease, so the score understates risk."
-        },
-        {
-          "k": "pitfall",
-          "text": "Alagille syndrome bleeds with a normal INR: 38 of 174 children (22%) had a major bleed without liver failure, with normal median platelets and prothrombin time (Lykavieris 2003)."
-        },
-        {
-          "k": "pitfall",
-          "text": "Alagille syndrome and a head injury with headache, vomiting or drowsiness: emergency head imaging and IV vitamin K, whatever the INR (expert opinion; Ayoub 2023)."
-        }
-      ]
     },
     {
       "t": "guideline_compare",
