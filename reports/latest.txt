@@ -1,1 +1,1 @@
-15.12: урок 06-11 в Inbox; First contact, Don't miss и Pearls перенесены в ключи ggt_isolated и inr_prolonged; витамин K — п/к с повтором МНО через 2–4 ч; 258 тестов зелёные.
+16.12: урок 06-12 в Inbox; First contact, Don't miss и Pearls перенесены в ключ unconj_bili (Вильсон добавлен и на шаг гемолиза); маркер списка растёт с Dynamic Type; 259 тестов зелёные.

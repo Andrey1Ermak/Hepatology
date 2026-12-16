@@ -378,7 +378,7 @@ private struct KeyNotesView: View {
     private func line(_ note: KeyNote) -> some View {
         VStack(alignment: .leading, spacing: Spacing.xs) {
             HStack(alignment: .top, spacing: Spacing.xs) {
-                SquareBullet(color: Color.hepNavy, size: Spacing.xs, topInset: 5)
+                SquareBullet(color: Color.hepNavy, size: Spacing.xs, topInset: 5, relativeTo: .caption)
                 Text(CardMarkup.attributedString(note.text))
                     .font(.hepCaption)
                     .foregroundStyle(Color.hepInk)
@@ -544,7 +544,7 @@ struct KeyOrdersView: View {
                             .accessibilityAddTraits(.isHeader)
                         ForEach(Array(group.items.enumerated()), id: \.offset) { _, item in
                             HStack(alignment: .top, spacing: Spacing.xs) {
-                                SquareBullet(color: Color.hepNavy, size: Spacing.xs, topInset: 5)
+                                SquareBullet(color: Color.hepNavy, size: Spacing.xs, topInset: 5, relativeTo: .caption)
                                 Text(CardMarkup.attributedString(item))
                                     .font(.hepCaption)
                                     .foregroundStyle(Color.hepInk)

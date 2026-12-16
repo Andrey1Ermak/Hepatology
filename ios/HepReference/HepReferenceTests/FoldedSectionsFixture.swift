@@ -734,6 +734,159 @@ enum FoldedSectionsFixture {
     "k": "pitfall"
    }
   ]
+ },
+ {
+  "card": "unconj_bili",
+  "workup": [
+   {
+    "label": "Bilirubin — know the method",
+    "items": [
+     "Total and direct (or conjugated) bilirubin — non-hemolyzed sample",
+     "ALT, AST, GGT, ALP, albumin"
+    ]
+   },
+   {
+    "label": "Hemolysis",
+    "items": [
+     "CBC with reticulocyte count and blood film",
+     "LDH, haptoglobin",
+     "Direct antiglobulin test (DAT); infant: blood group of mother and infant",
+     "Glucose-6-phosphate dehydrogenase (G6PD) activity"
+    ]
+   },
+   {
+    "label": "Infant",
+    "items": [
+     "Newborn screen result (hypothyroidism, galactosemia, tyrosinemia)",
+     "Thyroid-stimulating hormone (TSH), free T4",
+     "Weight trajectory and stool color — look yourself"
+    ]
+   },
+   {
+    "label": "Only if above the Gilbert range or jaundiced since infancy",
+    "items": [
+     "UGT1A1 sequencing — via hepatology"
+    ]
+   }
+  ],
+  "dont_miss": [
+   {
+    "text": "Conjugated hyperbilirubinemia hidden by a large total — read the direct value, never the ratio",
+    "fragments": [
+     "Conjugated hyperbilirubinemia hidden by a large total — read the direct value, never the ratio"
+    ]
+   },
+   {
+    "text": "Crigler–Najjar type I — bilirubin rises ~4 mg/dL a day from birth; kernicterus in the first weeks",
+    "fragments": [
+     "Crigler–Najjar type I — bilirubin rises ~4 mg/dL a day from birth; kernicterus in the first weeks"
+    ]
+   },
+   {
+    "text": "Hemolysis — G6PD deficiency, hereditary spherocytosis, immune hemolysis",
+    "fragments": [
+     "Hemolysis — G6PD deficiency, hereditary spherocytosis, immune hemolysis"
+    ]
+   },
+   {
+    "text": "Pigment gallstones in chronic hemolysis — right upper quadrant pain or fever",
+    "fragments": [
+     "Pigment gallstones in chronic hemolysis — right upper quadrant pain or fever"
+    ]
+   },
+   {
+    "text": "Congenital hypothyroidism in a jaundiced infant",
+    "fragments": [
+     "Congenital hypothyroidism in a jaundiced infant"
+    ]
+   },
+   {
+    "text": "Sepsis in a lethargic, jaundiced infant",
+    "fragments": [
+     "Sepsis in a lethargic, jaundiced infant"
+    ]
+   },
+   {
+    "text": "Acute Wilson disease — Coombs-negative hemolysis with jaundice and low ALP",
+    "fragments": [
+     "Acute Wilson disease — Coombs-negative hemolysis with jaundice and low ALP"
+    ]
+   },
+   {
+    "text": "Low albumin or displacing drugs (ceftriaxone, sulfonamides) — free bilirubin rises while the total looks unchanged",
+    "fragments": [
+     "Low albumin or displacing drugs (ceftriaxone, sulfonamides) — free bilirubin rises while the total looks unchanged"
+    ]
+   }
+  ],
+  "pearls": [
+   {
+    "text": "Never use the \"direct > 20% of total\" rule. In 79% of newborns with biliary atresia, direct bilirubin was ≤ 20% of the total (Harpavat 2011, lesson 01-02).",
+    "fragments": [
+     "Never use the \"direct > 20% of total\" rule. In 79% of newborns with biliary atresia, direct bilirubin was ≤ 20% of the total (Harpavat 2011, lesson 01-02)."
+    ],
+    "k": "pitfall"
+   },
+   {
+    "text": "When comparing total bilirubin with the phototherapy or exchange thresholds, do not subtract the direct value. Direct or conjugated above 50% of the total in severe jaundice: call an expert (AAP 2022).",
+    "fragments": [
+     "When comparing total bilirubin with the phototherapy or exchange thresholds, do not subtract the direct value. Direct or conjugated above 50% of the total in severe jaundice: call an expert (AAP 2022)."
+    ],
+    "k": "pitfall"
+   },
+   {
+    "text": "A hemolyzed sample lowers the measured direct bilirubin and can hide cholestasis. Redraw.",
+    "fragments": [
+     "A hemolyzed sample lowers the measured direct bilirubin and can hide cholestasis.",
+     "Redraw rather than reassure"
+    ],
+    "k": "pitfall"
+   },
+   {
+    "text": "Fasting, fever, exercise or illness can double a Gilbert bilirubin. Label nothing until a repeat when the child is well and fed.",
+    "fragments": [
+     "Fasting, fever,",
+     "can double a Gilbert bilirubin",
+     "Label nothing until a repeat when the child is well and fed."
+    ],
+    "k": "pearl"
+   },
+   {
+    "text": "Gilbert needs no genetic test. Reassure, stop testing, and record it: UGT1A1*28/*28 calls for a lower irinotecan starting dose, and atazanavir causes visible jaundice, most in *28/*28.",
+    "fragments": [
+     "Gilbert needs no genetic test. Reassure, stop testing, and record it: UGT1A1*28/*28 calls for a lower irinotecan starting dose, and atazanavir causes visible jaundice, most in *28/*28."
+    ],
+    "k": "pearl"
+   },
+   {
+    "text": "The standard Gilbert test counts TA repeats. It misses *6 (p.G71R), the common variant in East Asian children — ask for sequencing.",
+    "fragments": [
+     "The standard Gilbert test counts TA repeats. It misses *6 (p.G71R), the common variant in East Asian children — ask for sequencing."
+    ],
+    "k": "pitfall"
+   },
+   {
+    "text": "G6PD deficiency alone or a Gilbert-type promoter alone did not raise neonatal jaundice; together they did: 31.6% with one variant allele and 50% with two, versus 9.7% with the normal promoter (Kaplan 1997).",
+    "fragments": [
+     "G6PD deficiency alone or a Gilbert-type promoter alone did not raise neonatal jaundice; together they did: 31.6% with one variant allele and 50% with two, versus 9.7% with the normal promoter (Kaplan 1997)."
+    ],
+    "k": "pearl"
+   },
+   {
+    "text": "Phenobarbital lowers bilirubin by more than 30% in Crigler–Najjar type II, not in type I (lesson 01-02). Use it only under hepatology.",
+    "fragments": [
+     "Phenobarbital lowers bilirubin by more than 30% in Crigler–Najjar type II, not in type I (lesson 01-02). Use it only under hepatology."
+    ],
+    "k": "pearl"
+   },
+   {
+    "text": "In Crigler–Najjar type I, phototherapy fails in adolescence, not infancy, as the body outgrows the light (Strauss 2020). Plan transplant early.",
+    "fragments": [
+     "In Crigler–Najjar type I, phototherapy fails in adolescence, not infancy, as the body outgrows the light (Strauss 2020). Plan transplant early."
+    ],
+    "k": "pitfall"
+   }
+  ]
  }
 ]
 """#

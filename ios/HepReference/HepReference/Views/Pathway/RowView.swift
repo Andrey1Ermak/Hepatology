@@ -24,7 +24,7 @@ struct RowView: View {
     var body: some View {
         HStack(alignment: .top, spacing: Spacing.xs) {
             if bullet {
-                SquareBullet(color: Color.hepNavy, size: Spacing.xs, topInset: 5)
+                SquareBullet(color: Color.hepNavy, size: Spacing.xs, topInset: 5, relativeTo: .caption)
             }
             Group {
                 if let label {

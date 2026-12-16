@@ -77,7 +77,7 @@ struct CalcBullet: View {
 
     var body: some View {
         HStack(alignment: .top, spacing: Spacing.s) {
-            SquareBullet(color: Color.hepNavy, size: Spacing.xs, topInset: 5)
+            SquareBullet(color: Color.hepNavy, size: Spacing.xs, topInset: 5, relativeTo: .caption)
             Text(text).font(.hepCaption).foregroundStyle(Color.hepInk)
                 .fixedSize(horizontal: false, vertical: true)
         }

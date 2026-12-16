@@ -184,4 +184,15 @@ final class DesignSystemTests: XCTestCase {
         }
         return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b)
     }
+
+    /// The square list marker grows with the text (c_vitamins review item 3):
+    /// default size at scale 1, proportional above and below it.
+    func testSquareBulletScalesWithDynamicType() {
+        let base = SquareBullet.metrics(size: 5, topInset: 7, scale: 1)
+        XCTAssertEqual(base.size, 5)
+        XCTAssertEqual(base.topInset, 7)
+        let ax = SquareBullet.metrics(size: 5, topInset: 7, scale: 2)
+        XCTAssertEqual(ax.size, 10)
+        XCTAssertEqual(ax.topInset, 14)
+    }
 }

@@ -40,6 +40,22 @@
         {
           "text": "Bilirubin:albumin molar ratio 1.0 ≈ total bilirubin (mg/dL) ÷ albumin (g/dL) of 8.8.",
           "k": "info"
+        },
+        {
+          "text": "Sepsis in a lethargic, jaundiced infant",
+          "k": "dontmiss"
+        },
+        {
+          "text": "Crigler–Najjar type I — bilirubin rises ~4 mg/dL a day from birth; kernicterus in the first weeks",
+          "k": "dontmiss"
+        },
+        {
+          "text": "Low albumin or displacing drugs (ceftriaxone, sulfonamides) — free bilirubin rises while the total looks unchanged",
+          "k": "dontmiss"
+        },
+        {
+          "text": "When comparing total bilirubin with the phototherapy or exchange thresholds, do not subtract the direct value. Direct or conjugated above 50% of the total in severe jaundice: call an expert (AAP 2022).",
+          "k": "pitfall"
         }
       ],
       "q": "Any of these now?",
@@ -87,17 +103,22 @@
       "h": "Is it really unconjugated?",
       "notes": [
         {
+          "text": "Conjugated hyperbilirubinemia hidden by a large total",
+          "k": "dontmiss"
+        },
+        {
           "text": "Jaundiced after 2 weeks of age, breastfed or not: fractionate — total and direct (or conjugated) bilirubin."
         },
         {
           "text": "Know your lab's method: direct-reacting and conjugated bilirubin are different tests with different cut-offs."
         },
         {
-          "text": "Never divide. Read the direct or conjugated value itself — the 20% rule misses biliary atresia.",
-          "k": "warn"
+          "text": "Never use the \"direct > 20% of total\" rule. In 79% of newborns with biliary atresia, direct bilirubin was ≤ 20% of the total (Harpavat 2011, lesson 01-02). Read the direct or conjugated value itself.",
+          "k": "pitfall"
         },
         {
-          "text": "Hemolyzed sample? It lowers the measured direct bilirubin. Redraw rather than reassure."
+          "text": "A hemolyzed sample lowers the measured direct bilirubin and can hide cholestasis. Redraw rather than reassure.",
+          "k": "pitfall"
         }
       ],
       "q": "Stools and direct bilirubin?",
@@ -126,6 +147,15 @@
           "label": "Direct or conjugated normal, stools pigmented",
           "next": "infant_hemolysis"
         }
+      ],
+      "orders": [
+        {
+          "label": "Bilirubin — know the method",
+          "items": [
+            "Total and direct (or conjugated) bilirubin — non-hemolyzed sample",
+            "ALT, AST, GGT, ALP, albumin"
+          ]
+        }
       ]
     },
     {
@@ -133,11 +163,12 @@
       "h": "Hemolysis?",
       "notes": [
         {
-          "text": "CBC with reticulocytes, blood film, direct antiglobulin (Coombs) test (DAT), blood group of mother and infant, glucose-6-phosphate dehydrogenase (G6PD) activity (First contact)."
+          "text": "Hemolysis — G6PD deficiency, hereditary spherocytosis, immune hemolysis",
+          "k": "dontmiss"
         },
         {
-          "text": "G6PD deficiency plus a Gilbert-type UGT1A1 variant raises the risk of severe jaundice (Kaplan 1997).",
-          "k": "info"
+          "text": "G6PD deficiency alone or a Gilbert-type promoter alone did not raise neonatal jaundice; together they did: 31.6% with one variant allele and 50% with two, versus 9.7% with the normal promoter (Kaplan 1997).",
+          "k": "pearl"
         }
       ],
       "q": "Signs of hemolysis?",
@@ -160,12 +191,27 @@
           "label": "No hemolysis",
           "next": "infant_screen"
         }
+      ],
+      "orders": [
+        {
+          "label": "Hemolysis",
+          "items": [
+            "CBC with reticulocyte count and blood film",
+            "LDH, haptoglobin",
+            "Direct antiglobulin test (DAT); infant: blood group of mother and infant",
+            "Glucose-6-phosphate dehydrogenase (G6PD) activity"
+          ]
+        }
       ]
     },
     {
       "id": "infant_screen",
       "h": "Screen, thyroid, feeding",
       "notes": [
+        {
+          "text": "Congenital hypothyroidism in a jaundiced infant",
+          "k": "dontmiss"
+        },
         {
           "text": "Review the newborn screen: hypothyroidism, galactosemia, tyrosinemia (expert opinion)."
         }
@@ -190,6 +236,16 @@
           "label": "Normal",
           "next": "infant_well"
         }
+      ],
+      "orders": [
+        {
+          "label": "Infant",
+          "items": [
+            "Newborn screen result (hypothyroidism, galactosemia, tyrosinemia)",
+            "Thyroid-stimulating hormone (TSH), free T4",
+            "Weight trajectory and stool color — look yourself"
+          ]
+        }
       ]
     },
     {
@@ -203,6 +259,10 @@
           "text": "Liver test norms for age: see Age-Based Liver Test Norms.",
           "link_card_id": "ref_norms",
           "link_label": "Age-Based Liver Test Norms"
+        },
+        {
+          "text": "Phenobarbital lowers bilirubin by more than 30% in Crigler–Najjar type II, not in type I (lesson 01-02). Use it only under hepatology.",
+          "k": "pearl"
         }
       ],
       "q": "Which fits?",
@@ -212,7 +272,15 @@
           "label": "Formula-fed, or still jaundiced at 3 months (expert opinion; breast-milk jaundice lasts up to 3 months, AAP 2022), or bilirubin rising",
           "out": {
             "kind": "dc",
-            "text": "Hepatology clinic: repeat fractionated bilirubin; consider UGT1A1 sequencing (Crigler–Najjar type II)"
+            "text": "Hepatology clinic: repeat fractionated bilirubin; consider UGT1A1 sequencing (Crigler–Najjar type II)",
+            "orders": [
+              {
+                "label": "If Crigler–Najjar type II is suspected",
+                "items": [
+                  "UGT1A1 sequencing — via hepatology"
+                ]
+              }
+            ]
           }
         },
         {
@@ -269,6 +337,20 @@
           "label": "Well",
           "next": "child_conj"
         }
+      ],
+      "notes": [
+        {
+          "text": "Acute Wilson disease — Coombs-negative hemolysis with jaundice and low ALP",
+          "k": "dontmiss"
+        },
+        {
+          "text": "Low albumin or displacing drugs (ceftriaxone, sulfonamides) — free bilirubin rises while the total looks unchanged",
+          "k": "dontmiss"
+        },
+        {
+          "text": "In Crigler–Najjar type I, phototherapy fails in adolescence, not infancy, as the body outgrows the light (Strauss 2020). Plan transplant early.",
+          "k": "pitfall"
+        }
       ]
     },
     {
@@ -276,10 +358,15 @@
       "h": "Is it really unconjugated?",
       "notes": [
         {
+          "text": "Conjugated hyperbilirubinemia hidden by a large total — read the direct value, never the ratio",
+          "k": "dontmiss"
+        },
+        {
           "text": "Fractionate: total and direct (or conjugated) bilirubin. Know which method your lab runs."
         },
         {
-          "text": "Hemolyzed sample? It lowers the measured direct bilirubin. Redraw rather than reassure."
+          "text": "A hemolyzed sample lowers the measured direct bilirubin and can hide cholestasis. Redraw rather than reassure.",
+          "k": "pitfall"
         },
         {
           "text": "AST and LDH also rise with hemolysis; ALP is high in growing children — read it against age norms."
@@ -307,6 +394,15 @@
           "label": "Direct normal, enzymes normal",
           "next": "child_hemolysis"
         }
+      ],
+      "orders": [
+        {
+          "label": "Bilirubin — know the method",
+          "items": [
+            "Total and direct (or conjugated) bilirubin — non-hemolyzed sample",
+            "ALT, AST, GGT, ALP, albumin"
+          ]
+        }
       ]
     },
     {
@@ -314,11 +410,16 @@
       "h": "Hemolysis?",
       "notes": [
         {
-          "text": "CBC with reticulocytes, blood film, LDH, haptoglobin, direct antiglobulin test (DAT); glucose-6-phosphate dehydrogenase (G6PD) activity (First contact)."
+          "text": "Hemolysis — G6PD deficiency, hereditary spherocytosis, immune hemolysis",
+          "k": "dontmiss"
         },
         {
-          "text": "Chronic hemolysis with right upper quadrant pain or fever: think pigment gallstones — ultrasound.",
-          "k": "warn"
+          "text": "Acute Wilson disease — Coombs-negative hemolysis with jaundice and low ALP",
+          "k": "dontmiss"
+        },
+        {
+          "text": "Pigment gallstones in chronic hemolysis — right upper quadrant pain or fever: ultrasound.",
+          "k": "dontmiss"
         }
       ],
       "q": "Signs of hemolysis?",
@@ -327,12 +428,23 @@
           "label": "Anemia, high reticulocytes or LDH, low haptoglobin",
           "out": {
             "kind": "step",
-            "text": "Hematology: G6PD deficiency, hereditary spherocytosis, sickle cell disease, immune hemolysis"
+            "text": "Hematology: G6PD deficiency, hereditary spherocytosis, sickle cell disease, immune hemolysis. DAT negative or low ALP: think acute Wilson disease — INR now; call hepatology today. INR prolonged or any encephalopathy: call hepatology / transplant center now"
           }
         },
         {
           "label": "No hemolysis",
           "next": "child_drugs"
+        }
+      ],
+      "orders": [
+        {
+          "label": "Hemolysis",
+          "items": [
+            "CBC with reticulocyte count and blood film",
+            "LDH, haptoglobin",
+            "Direct antiglobulin test (DAT)",
+            "Glucose-6-phosphate dehydrogenase (G6PD) activity"
+          ]
         }
       ]
     },
@@ -345,6 +457,14 @@
         },
         {
           "text": "Fasting, fever, hard exercise or recent illness can double a Gilbert bilirubin — so can surgery or ICU stay."
+        },
+        {
+          "text": "Low albumin or displacing drugs (ceftriaxone, sulfonamides) — free bilirubin rises while the total looks unchanged",
+          "k": "dontmiss"
+        },
+        {
+          "text": "Label nothing until a repeat when the child is well and fed.",
+          "k": "pearl"
         }
       ],
       "q": "At the time of the test?",
@@ -369,6 +489,18 @@
           "text": "Liver test norms for age: see Age-Based Liver Test Norms.",
           "link_card_id": "ref_norms",
           "link_label": "Age-Based Liver Test Norms"
+        },
+        {
+          "text": "If UGT1A1 testing is needed (above the Gilbert range or jaundiced since infancy): The standard Gilbert test counts TA repeats. It misses *6 (p.G71R), the common variant in East Asian children — ask for sequencing.",
+          "k": "pitfall"
+        },
+        {
+          "text": "Gilbert needs no genetic test. Reassure, stop testing, and record it: UGT1A1*28/*28 calls for a lower irinotecan starting dose, and atazanavir causes visible jaundice, most in *28/*28.",
+          "k": "pearl"
+        },
+        {
+          "text": "Phenobarbital lowers bilirubin by more than 30% in Crigler–Najjar type II, not in type I (lesson 01-02). Use it only under hepatology.",
+          "k": "pearl"
         }
       ],
       "q": "On the repeat, when well?",
@@ -378,7 +510,15 @@
           "label": "Above the Gilbert range: persistently > 5 mg/dL when well, or jaundice since infancy (expert opinion); no hemolysis",
           "out": {
             "kind": "step",
-            "text": "Hepatology: UGT1A1 sequencing (not the TA-repeat test alone); phenobarbital trial only under hepatology (Crigler–Najjar type II)"
+            "text": "Hepatology: UGT1A1 sequencing (not the TA-repeat test alone); phenobarbital trial only under hepatology (Crigler–Najjar type II)",
+            "orders": [
+              {
+                "label": "Only if above the Gilbert range or jaundiced since infancy",
+                "items": [
+                  "UGT1A1 sequencing — via hepatology"
+                ]
+              }
+            ]
           }
         },
         {
