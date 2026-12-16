@@ -155,3 +155,8 @@ Primary sources named in the lesson (Foil 2021, Sandhaus 2016 Alpha-1 Foundation
 
 ### 06-11 · AATD XI: liver transplantation (synced 2026-12-15)
 - **Living donor candidates are typed by genotype, not serum level** (an MZ adult with inflammation can have a normal level); in a Pi*ZZ child both parents carry Z — test parents' siblings and unrelated volunteers early (EASL 2024: MZ donor only in reserve, never a known ZZ liver). → pearl → publish (merges with the 06-02 "after LT phenotype = donor's" line)
+
+### 06-12 · AATD XII: family and genetics (synced 2026-12-16)
+- **Cascade testing in AATD:** test relatives for the alleles found in the index child — targeted S/Z genotyping by default; sequence SERPINA1 when level and genotype disagree, the index carries a rare allele, or a parent reads "MM" with a ZZ child (null allele: Z/null looks ZZ and M/null looks MM on isoelectric focusing). EASL 2024: genotype is definitive; test the family even when the level is normal. → row "Alpha-1 antitrypsin" (merges with item 6 of the ref_genetics backlog task) → publish
+- **Carrier-screening panels may omit SERPINA1** (not in ACMG 2021 tables per the lesson — TODO(verify)): read the gene list before calling a panel negative. → pitfall → publish
+- **Unexpected-parentage disclosure is agreed before the sample** (ERS 2017; lesson). → counselling line
