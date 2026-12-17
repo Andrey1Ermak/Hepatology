@@ -23,6 +23,14 @@ else
   python3 ../../tools/print_trees.py || exit 1
 fi
 
+# Word review tables of every card (print/tables), D-2026-12-17-3: same rule. A warning
+# "not placed" means a new card text needs a line in tools/print_tables_map.json.
+if [ "${GITHUB_WORKFLOW:-}" = "CI" ]; then
+  python3 ../../tools/print_tables.py --check || exit 1
+else
+  python3 ../../tools/print_tables.py || exit 1
+fi
+
 xcodegen generate --quiet
 
 SIM="${HEP_SIM:-$(xcrun simctl list devices available | grep -oE 'iPhone [0-9]+( Pro)?( Max)? \(' | head -1 | sed 's/ ($//')}"
