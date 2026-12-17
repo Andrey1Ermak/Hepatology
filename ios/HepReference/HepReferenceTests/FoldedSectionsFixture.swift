@@ -887,6 +887,153 @@ enum FoldedSectionsFixture {
     "k": "pitfall"
    }
   ]
+ },
+ {
+  "card": "neo_jaundice",
+  "workup": [
+   {
+    "label": "Every infant still jaundiced at 2 weeks",
+    "items": [
+     "Total and direct (or conjugated) bilirubin — note the method and the lab's upper limit",
+     "Stool and urine color — look at a diaper yourself",
+     "Weight, feeding, newborn screen result"
+    ]
+   },
+   {
+    "label": "Direct or conjugated ≥ 1.0 mg/dL, or pale stool — today",
+    "items": [
+     "Urinalysis, urine culture and urine reducing substances — febrile or not",
+     "INR — if prolonged, parenteral vitamin K and recheck INR; ask whether vitamin K was given at birth",
+     "ALT, AST, GGT, ALP, albumin, glucose, CBC",
+     "Newborn screen result; TSH and free T4 (a TSH-only screen misses central hypothyroidism)",
+     "Blood culture if febrile or ill",
+     "Abdominal ultrasound, ideally fasting — scan non-fasting if hypoglycemic or hypopituitarism is possible; it must not delay the call to pediatric GI or hepatology"
+    ]
+   },
+   {
+    "label": "Unconjugated and prolonged",
+    "items": [
+     "TSH and free T4",
+     "CBC with reticulocytes, blood film, DAT; blood groups of mother and infant",
+     "Glucose-6-phosphate dehydrogenase (G6PD) activity if hemolysis or at-risk ancestry"
+    ]
+   }
+  ],
+  "dont_miss": [
+   {
+    "text": "Biliary atresia — conjugated bilirubin is high from the first days; stools may still look pigmented early",
+    "fragments": [
+     "Biliary atresia — conjugated bilirubin is high from the first days; stools may still look pigmented early"
+    ]
+   },
+   {
+    "text": "Sepsis or urinary tract infection in a jaundiced infant — culture the urine",
+    "fragments": [
+     "Sepsis or urinary tract infection in a jaundiced infant — culture the urine"
+    ]
+   },
+   {
+    "text": "Galactosemia — vomiting on milk feeds, E. coli sepsis, cataracts; the newborn screen can be late or missing",
+    "fragments": [
+     "Galactosemia — vomiting on milk feeds, E. coli sepsis, cataracts; the newborn screen can be late or missing"
+    ]
+   },
+   {
+    "text": "Congenital hypothyroidism — check the newborn screen, TSH and free T4",
+    "fragments": [
+     "Congenital hypothyroidism — check the newborn screen, TSH and free T4"
+    ]
+   },
+   {
+    "text": "Hypopituitarism — hypoglycemia, micropenis, midline defects, roving eyes",
+    "fragments": [
+     "Hypopituitarism — hypoglycemia, micropenis, midline defects, roving eyes"
+    ]
+   },
+   {
+    "text": "Vitamin K deficiency bleeding in a cholestatic, breastfed infant",
+    "fragments": [
+     "Vitamin K deficiency bleeding in a cholestatic, breastfed infant"
+    ]
+   },
+   {
+    "text": "Hemolysis behind early or fast-rising jaundice — G6PD deficiency, immune hemolysis",
+    "fragments": [
+     "Hemolysis behind early or fast-rising jaundice — G6PD deficiency, immune hemolysis"
+    ]
+   },
+   {
+    "text": "A raised direct value hidden by a large total, a falling total or a hemolyzed sample",
+    "fragments": [
+     "A raised direct value hidden by a large total, a falling total or a hemolyzed sample"
+    ]
+   }
+  ],
+  "pearls": [
+   {
+    "text": "\"Breastfed — recheck in two weeks.\" Breast-milk jaundice is unconjugated. Fractionate first; a thriving breastfed infant can have biliary atresia.",
+    "fragments": [
+     "\"Breastfed — recheck in two weeks.\" Breast-milk jaundice is unconjugated. Fractionate first; a thriving breastfed infant can have biliary atresia."
+    ],
+    "k": "pitfall"
+   },
+   {
+    "text": "Never divide. A direct bilirubin of 1.4 mg/dL on a total of 12 is a ratio of 0.12 — and still cholestasis.",
+    "fragments": [
+     "Never divide. A direct bilirubin of 1.4 mg/dL on a total of 12 is a ratio of 0.12 — and still cholestasis."
+    ],
+    "k": "pitfall"
+   },
+   {
+    "text": "A falling total can hide a rising direct value. Follow the direct or conjugated number, not the total.",
+    "fragments": [
+     "A falling total can hide a rising direct value. Follow the direct or conjugated number, not the total."
+    ],
+    "k": "pitfall"
+   },
+   {
+    "text": "Direct runs higher than conjugated (newborn 99th centile 2.1 vs 0.5 mg/dL, Davis 2011). Repeat with the same method, and compare like with like.",
+    "fragments": [
+     "Direct runs higher than conjugated (newborn 99th centile 2.1 vs 0.5 mg/dL, Davis 2011). Repeat with the same method, and compare like with like."
+    ],
+    "k": "pearl"
+   },
+   {
+    "text": "Lesson 02-01 calls a day-2 direct value of 1.1–1.2 mg/dL borderline, because direct runs higher than conjugated. The app still calls at ≥ 1.0 mg/dL: mean direct bilirubin was 1.4 mg/dL at 24–48 hours in atresia (Harpavat 2011), and a call costs less than a missed week.",
+    "fragments": [
+     "Lesson 02-01 calls a day-2 direct value of 1.1–1.2 mg/dL borderline, because direct runs higher than conjugated. The app still calls at ≥ 1.0 mg/dL: mean direct bilirubin was 1.4 mg/dL at 24–48 hours in atresia (Harpavat 2011), and a call costs less than a missed week."
+    ],
+    "k": "pearl"
+   },
+   {
+    "text": "A hemolyzed sample lowers the measured direct bilirubin. Redraw rather than reassure.",
+    "fragments": [
+     "A hemolyzed sample lowers the measured direct bilirubin. Redraw rather than reassure."
+    ],
+    "k": "pitfall"
+   },
+   {
+    "text": "A newborn direct value above the lab range is a signal, not a footnote. Repeat it within days and by the 2-week visit, and ask about the stools. A rising value needs a workup (AAP 2022).",
+    "fragments": [
+     "A newborn direct value above the lab range is a signal, not a footnote. Repeat it within days and by the 2-week visit, and ask about the stools. A rising value needs a workup (AAP 2022)."
+    ],
+    "k": "pearl"
+   },
+   {
+    "text": "\"Stools look yellow\" from parents is not enough. Look at a diaper yourself; pallor can be intermittent and early atresia stools can be pigmented.",
+    "fragments": [
+     "\"Stools look yellow\" from parents is not enough. Look at a diaper yourself; pallor can be intermittent and early atresia stools can be pigmented."
+    ],
+    "k": "pitfall"
+   },
+   {
+    "text": "Delta bilirubin shares albumin's half-life of about 3 weeks, so a direct value falls slowly after recovery. Judge by the conjugated value and the stool color (lesson 01-02).",
+    "fragments": [
+     "Delta bilirubin shares albumin's half-life of about 3 weeks, so a direct value falls slowly after recovery. Judge by the conjugated value and the stool color (lesson 01-02)."
+    ],
+    "k": "pearl"
+   }
+  ]
  }
 ]
 """#

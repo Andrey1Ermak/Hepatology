@@ -29,7 +29,13 @@
           "label": "High-pitched cry, arching, abnormal tone or poor suck in a deeply jaundiced infant",
           "out": {
             "kind": "picu",
-            "text": "Emergency department now: possible bilirubin encephalopathy — total and direct bilirubin and albumin now; intensive phototherapy now; neonatal team for urgent exchange transfusion; sepsis evaluation"
+            "text": "Emergency department now: possible bilirubin encephalopathy — total and direct bilirubin and albumin now; intensive phototherapy now; neonatal team for urgent exchange transfusion; sepsis evaluation",
+            "notes": [
+              {
+                "text": "Do not subtract the direct value when comparing the total with the exchange threshold. Direct or conjugated above 50% of the total: call an expert (AAP 2022).",
+                "k": "pitfall"
+              }
+            ]
           }
         },
         {
@@ -82,6 +88,20 @@
           "label": "Well and feeding",
           "next": "early_stool"
         }
+      ],
+      "notes": [
+        {
+          "text": "Sepsis or urinary tract infection in a jaundiced infant — culture the urine",
+          "k": "dontmiss"
+        },
+        {
+          "text": "Galactosemia — vomiting on milk feeds, E. coli sepsis, cataracts; the newborn screen can be late or missing",
+          "k": "dontmiss"
+        },
+        {
+          "text": "Vitamin K deficiency bleeding in a cholestatic, breastfed infant",
+          "k": "dontmiss"
+        }
       ]
     },
     {
@@ -89,7 +109,8 @@
       "h": "Look at the stool and urine",
       "notes": [
         {
-          "text": "Ask about stool and urine color at every visit, and look at a diaper yourself. Parents often call pale stools \"yellow\"."
+          "text": "\"Stools look yellow\" from parents is not enough. Look at a diaper yourself; pallor can be intermittent and early atresia stools can be pigmented. Use a stool color card. Ask about stool and urine color at every visit.",
+          "k": "pitfall"
         }
       ],
       "q": "Stool and urine color?",
@@ -100,7 +121,26 @@
             "kind": "step",
             "text": "Same-day pediatric hepatology: fractionated bilirubin and INR today — biliary atresia until proved otherwise. Look at the stool yourself",
             "link_card_id": "chol_0_3m",
-            "link_label": "Cholestasis 0–3 Months"
+            "link_label": "Cholestasis 0–3 Months",
+            "orders": [
+              {
+                "label": "Direct or conjugated ≥ 1.0 mg/dL, or pale stool — today",
+                "items": [
+                  "Urinalysis, urine culture and urine reducing substances — febrile or not",
+                  "INR — if prolonged, parenteral vitamin K and recheck INR; ask whether vitamin K was given at birth",
+                  "ALT, AST, GGT, ALP, albumin, glucose, CBC",
+                  "Newborn screen result; TSH and free T4 (a TSH-only screen misses central hypothyroidism)",
+                  "Blood culture if febrile or ill",
+                  "Abdominal ultrasound, ideally fasting — scan non-fasting if hypoglycemic or hypopituitarism is possible; it must not delay the call to pediatric GI or hepatology"
+                ]
+              }
+            ],
+            "notes": [
+              {
+                "text": "Hypopituitarism — hypoglycemia, micropenis, midline defects, roving eyes",
+                "k": "dontmiss"
+              }
+            ]
           }
         },
         {
@@ -117,15 +157,35 @@
           "text": "Look up every bilirubin drawn since birth. A direct or conjugated value is often reported beside the total and never read."
         },
         {
-          "text": "Read the number itself. Never divide by the total — the 20% rule misses biliary atresia.",
-          "k": "warn"
+          "text": "Never divide. A direct bilirubin of 1.4 mg/dL on a total of 12 is a ratio of 0.12 — and still cholestasis. The 20% rule misses biliary atresia.",
+          "k": "pitfall"
+        },
+        {
+          "text": "A falling total can hide a rising direct value. Follow the direct or conjugated number, not the total.",
+          "k": "pitfall"
         },
         {
           "text": "Direct and conjugated bilirubin are different tests: direct runs higher. Know your lab's method and its upper limit."
         },
         {
-          "text": "Days 1–3: a direct (diazo) value runs higher than a conjugated one (99th centile 2.1 vs 0.5 mg/dL, Davis 2011). Still call at ≥ 1.0 mg/dL; hepatology may repeat it as conjugated within days — never wait if stools are pale (expert opinion).",
-          "k": "info"
+          "text": "Biliary atresia — conjugated bilirubin is high from the first days; stools may still look pigmented early",
+          "k": "dontmiss"
+        },
+        {
+          "text": "A raised direct value hidden by a large total, a falling total or a hemolyzed sample",
+          "k": "dontmiss"
+        },
+        {
+          "text": "A hemolyzed sample lowers the measured direct bilirubin. Redraw rather than reassure.",
+          "k": "pitfall"
+        },
+        {
+          "text": "Lesson 02-01 calls a day-2 direct value of 1.1–1.2 mg/dL borderline, because direct runs higher than conjugated. The app still calls at ≥ 1.0 mg/dL: mean direct bilirubin was 1.4 mg/dL at 24–48 hours in atresia (Harpavat 2011), and a call costs less than a missed week. Days 1–3 a direct (diazo) value runs higher than a conjugated one: hepatology may repeat it as conjugated within days — never wait if stools are pale (expert opinion).",
+          "k": "pearl"
+        },
+        {
+          "text": "A newborn direct value above the lab range is a signal, not a footnote. Repeat it within days and by the 2-week visit, and ask about the stools. A rising value needs a workup (AAP 2022).",
+          "k": "pearl"
         }
       ],
       "q": "Direct or conjugated bilirubin?",
@@ -137,7 +197,26 @@
             "text": "Cholestasis: call pediatric GI or hepatology today. Urinalysis and urine culture. INR — if prolonged, parenteral vitamin K and recheck INR. Do not wait for an ultrasound",
             "link_card_id": "chol_0_3m",
             "link_calc_id": "c_conj_bili",
-            "link_label": "Conjugated bilirubin: cholestasis?"
+            "link_label": "Conjugated bilirubin: cholestasis?",
+            "orders": [
+              {
+                "label": "Direct or conjugated ≥ 1.0 mg/dL, or pale stool — today",
+                "items": [
+                  "Urinalysis, urine culture and urine reducing substances — febrile or not",
+                  "INR — if prolonged, parenteral vitamin K and recheck INR; ask whether vitamin K was given at birth",
+                  "ALT, AST, GGT, ALP, albumin, glucose, CBC",
+                  "Newborn screen result; TSH and free T4 (a TSH-only screen misses central hypothyroidism)",
+                  "Blood culture if febrile or ill",
+                  "Abdominal ultrasound, ideally fasting — scan non-fasting if hypoglycemic or hypopituitarism is possible; it must not delay the call to pediatric GI or hepatology"
+                ]
+              }
+            ],
+            "notes": [
+              {
+                "text": "Hypopituitarism — hypoglycemia, micropenis, midline defects, roving eyes",
+                "k": "dontmiss"
+              }
+            ]
           }
         },
         {
@@ -164,6 +243,13 @@
         },
         {
           "text": "Hemolysis (blood groups, DAT, CBC, reticulocytes, G6PD) if jaundice is early, rising fast, or near the threshold."
+        },
+        {
+          "text": "Hemolysis behind early or fast-rising jaundice — G6PD deficiency, immune hemolysis",
+          "k": "dontmiss"
+        },
+        {
+          "text": "Review the newborn screen result (thyroid, galactosemia)."
         }
       ],
       "q": "Which fits?",
@@ -179,7 +265,8 @@
         {
           "label": "Hemolysis, or a known unconjugated disorder in the family",
           "out": {
-            "text": "Unconjugated workup and follow-up",
+            "kind": "step",
+            "text": "Neonatal team today: hemolysis workup (blood groups, DAT, CBC, reticulocytes, G6PD); total bilirubin against the AAP 2022 phototherapy and escalation thresholds, repeated until it falls. Cause and later follow-up: unconjugated card",
             "link_card_id": "unconj_bili",
             "link_label": "Unconjugated Hyperbilirubinemia"
           }
@@ -203,7 +290,13 @@
           "label": "High-pitched cry, arching, abnormal tone or poor suck in a deeply jaundiced infant",
           "out": {
             "kind": "picu",
-            "text": "Emergency department now: possible bilirubin encephalopathy — total and direct bilirubin and albumin now; intensive phototherapy now; neonatal team for urgent exchange transfusion; sepsis evaluation"
+            "text": "Emergency department now: possible bilirubin encephalopathy — total and direct bilirubin and albumin now; intensive phototherapy now; neonatal or pediatric ICU team for urgent exchange transfusion; sepsis evaluation",
+            "notes": [
+              {
+                "text": "Do not subtract the direct value when comparing the total with the exchange threshold. Direct or conjugated above 50% of the total: call an expert (AAP 2022).",
+                "k": "pitfall"
+              }
+            ]
           }
         },
         {
@@ -240,6 +333,20 @@
           "label": "Well, feeding and gaining weight",
           "next": "late_fraction"
         }
+      ],
+      "notes": [
+        {
+          "text": "Sepsis or urinary tract infection in a jaundiced infant — culture the urine",
+          "k": "dontmiss"
+        },
+        {
+          "text": "Galactosemia — vomiting on milk feeds, E. coli sepsis, cataracts; the newborn screen can be late or missing",
+          "k": "dontmiss"
+        },
+        {
+          "text": "Vitamin K deficiency bleeding in a cholestatic, breastfed infant",
+          "k": "dontmiss"
+        }
       ]
     },
     {
@@ -259,7 +366,12 @@
           "text": "You cannot see the fraction: about 1 in 3 breastfed infants still look yellow at 3 weeks (Maisels 2014)."
         },
         {
-          "text": "Look at the stool yourself, and use a stool color card. Pale stools can come and go."
+          "text": "\"Breastfed — recheck in two weeks.\" Breast-milk jaundice is unconjugated. Fractionate first; a thriving breastfed infant can have biliary atresia.",
+          "k": "pitfall"
+        },
+        {
+          "text": "\"Stools look yellow\" from parents is not enough. Look at a diaper yourself; pallor can be intermittent and early atresia stools can be pigmented. Use a stool color card.",
+          "k": "pitfall"
         }
       ],
       "q": "Stool and urine color?",
@@ -270,12 +382,41 @@
             "kind": "step",
             "text": "Same-day pediatric hepatology: fractionated bilirubin and INR today — biliary atresia until proved otherwise. Look at the stool yourself",
             "link_card_id": "chol_0_3m",
-            "link_label": "Cholestasis 0–3 Months"
+            "link_label": "Cholestasis 0–3 Months",
+            "orders": [
+              {
+                "label": "Direct or conjugated ≥ 1.0 mg/dL, or pale stool — today",
+                "items": [
+                  "Urinalysis, urine culture and urine reducing substances — febrile or not",
+                  "INR — if prolonged, parenteral vitamin K and recheck INR; ask whether vitamin K was given at birth",
+                  "ALT, AST, GGT, ALP, albumin, glucose, CBC",
+                  "Newborn screen result; TSH and free T4 (a TSH-only screen misses central hypothyroidism)",
+                  "Blood culture if febrile or ill",
+                  "Abdominal ultrasound, ideally fasting — scan non-fasting if hypoglycemic or hypopituitarism is possible; it must not delay the call to pediatric GI or hepatology"
+                ]
+              }
+            ],
+            "notes": [
+              {
+                "text": "Hypopituitarism — hypoglycemia, micropenis, midline defects, roving eyes",
+                "k": "dontmiss"
+              }
+            ]
           }
         },
         {
           "label": "Pigmented stools",
           "next": "late_direct"
+        }
+      ],
+      "orders": [
+        {
+          "label": "Every infant still jaundiced at 2 weeks",
+          "items": [
+            "Total and direct (or conjugated) bilirubin — note the method and the lab's upper limit",
+            "Stool and urine color — look at a diaper yourself",
+            "Weight, feeding, newborn screen result"
+          ]
         }
       ]
     },
@@ -284,8 +425,32 @@
       "h": "Conjugated or not?",
       "notes": [
         {
-          "text": "Read the direct or conjugated value itself, never the ratio. A hemolyzed sample lowers the direct value — redraw rather than reassure.",
-          "k": "warn"
+          "text": "Never divide. A direct bilirubin of 1.4 mg/dL on a total of 12 is a ratio of 0.12 — and still cholestasis.",
+          "k": "pitfall"
+        },
+        {
+          "text": "A hemolyzed sample lowers the measured direct bilirubin. Redraw rather than reassure.",
+          "k": "pitfall"
+        },
+        {
+          "text": "A falling total can hide a rising direct value. Follow the direct or conjugated number, not the total.",
+          "k": "pitfall"
+        },
+        {
+          "text": "Biliary atresia — conjugated bilirubin is high from the first days; stools may still look pigmented early",
+          "k": "dontmiss"
+        },
+        {
+          "text": "A raised direct value hidden by a large total, a falling total or a hemolyzed sample",
+          "k": "dontmiss"
+        },
+        {
+          "text": "Direct runs higher than conjugated (newborn 99th centile 2.1 vs 0.5 mg/dL, Davis 2011). Repeat with the same method, and compare like with like.",
+          "k": "pearl"
+        },
+        {
+          "text": "Delta bilirubin shares albumin's half-life of about 3 weeks, so a direct value falls slowly after recovery. Judge by the conjugated value and the stool color (lesson 01-02).",
+          "k": "pearl"
         }
       ],
       "q": "Direct or conjugated bilirubin?",
@@ -297,7 +462,26 @@
             "text": "Cholestasis: call pediatric GI or hepatology today — same-day visit if stools are pale or the value is rising. Urinalysis and urine culture. INR — if prolonged, parenteral vitamin K and recheck INR. Do not wait for an ultrasound",
             "link_card_id": "chol_0_3m",
             "link_calc_id": "c_conj_bili",
-            "link_label": "Conjugated bilirubin: cholestasis?"
+            "link_label": "Conjugated bilirubin: cholestasis?",
+            "orders": [
+              {
+                "label": "Direct or conjugated ≥ 1.0 mg/dL, or pale stool — today",
+                "items": [
+                  "Urinalysis, urine culture and urine reducing substances — febrile or not",
+                  "INR — if prolonged, parenteral vitamin K and recheck INR; ask whether vitamin K was given at birth",
+                  "ALT, AST, GGT, ALP, albumin, glucose, CBC",
+                  "Newborn screen result; TSH and free T4 (a TSH-only screen misses central hypothyroidism)",
+                  "Blood culture if febrile or ill",
+                  "Abdominal ultrasound, ideally fasting — scan non-fasting if hypoglycemic or hypopituitarism is possible; it must not delay the call to pediatric GI or hepatology"
+                ]
+              }
+            ],
+            "notes": [
+              {
+                "text": "Hypopituitarism — hypoglycemia, micropenis, midline defects, roving eyes",
+                "k": "dontmiss"
+              }
+            ]
           }
         },
         {
@@ -324,6 +508,14 @@
         },
         {
           "text": "Weight trajectory and feeding. CBC with reticulocytes and DAT if pale, or if jaundice is deepening."
+        },
+        {
+          "text": "Congenital hypothyroidism — check the newborn screen, TSH and free T4",
+          "k": "dontmiss"
+        },
+        {
+          "text": "Hemolysis behind early or fast-rising jaundice — G6PD deficiency, immune hemolysis",
+          "k": "dontmiss"
         }
       ],
       "q": "Which fits?",
@@ -341,6 +533,7 @@
         {
           "label": "Hemolysis, high TSH or low free T4, poor weight gain, formula-fed, bilirubin rising, or still jaundiced at 3 months (expert opinion)",
           "out": {
+            "kind": "step",
             "text": "Work up the cause; hepatology clinic for persistent jaundice",
             "link_card_id": "unconj_bili",
             "link_label": "Unconjugated Hyperbilirubinemia"
@@ -352,6 +545,16 @@
             "kind": "dc",
             "text": "Likely breast-milk jaundice: keep breastfeeding. Still jaundiced → recheck total and direct bilirubin in 2–4 weeks (expert opinion). Pale stool or dark urine → same day"
           }
+        }
+      ],
+      "orders": [
+        {
+          "label": "Unconjugated and prolonged",
+          "items": [
+            "TSH and free T4",
+            "CBC with reticulocytes, blood film, DAT; blood groups of mother and infant",
+            "Glucose-6-phosphate dehydrogenase (G6PD) activity if hemolysis or at-risk ancestry"
+          ]
         }
       ]
     }

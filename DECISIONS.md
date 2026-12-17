@@ -1091,3 +1091,15 @@
 **Альтернативы:** общие группы на одном шаге (на пути младенца не было бы LDH/гаптоглобина рядом с решением); Wilson только в child_sick (здоровый на вид подросток с Кумбс-отрицательным гемолизом уходил бы к гематологу без подсказки).
 **Почему:** правило сохранности F-2026-12-04-1, F-2026-12-12-6; клиническое ревью 2026-12-16. Сверка — `reports/2026-12-16-fold-reconciliation.md`.
 **Где:** `Keys/unconj_bili.json`, `Cards/unconj_bili.json`, `HepReferenceTests/FoldedSectionsFixture.swift`.
+
+### D-2026-12-17-1 · neo_jaundice · Размещение перенесённых разделов (F-2026-12-12-1…3)
+**Решение:** First contact, Don't miss и Pearls перенесены в ключ по двум возрастным путям. «Every infant still jaundiced at 2 weeks» — orders шага late_fraction. «Direct or conjugated ≥ 1.0 mg/dL, or pale stool — today» — orders всех четырёх исходов холестаза (бледный стул и ≥ 1,0 на обоих путях); там же dontmiss «Hypopituitarism». «Unconjugated and prolonged» — orders шага late_unconj. Сепсис/ИМП, галактоземия и VKDB — dontmiss на обоих шагах «sick». Предупреждения warn «never divide» и «hemolyzed sample» стали ловушками (они тоже видны всегда). Заметка «Days 1–3» объединена с жемчужиной урока 02-01. Таблица «было → стало» — reports/2026-12-17-fold-reconciliation.md.
+**Альтернативы:** один набор orders на шаге early_direct/late_direct — отклонено: при бледном стуле путь туда не доходит.
+**Почему:** назначения должны стоять там, где принимается решение, на каждом пути (F-2026-12-12-1).
+**Где:** Content/Keys/neo_jaundice.json, Cards/neo_jaundice.json, HepReferenceTests/FoldedSectionsFixture.swift.
+
+### D-2026-12-17-2 · neo_jaundice, unconj_bili · Обменное переливание при энцефалопатии; гемолиз у новорождённого
+**Решение:** (1) unconj_bili, шаг infant_sick: «signs of encephalopathy with a high bilirubin: urgent exchange transfusion (AAP 2022; beyond the newborn period, expert opinion)». Ответ оставлен широким: при летаргии без высокого билирубина тот же экстренный путь ведёт к оценке сепсиса. В neo_jaundice на исходе «энцефалопатия» добавлена ловушка AAP 2022: не вычитать прямой билирубин, а при прямом > 50 % общего звать эксперта; после 2 недель — «neonatal or pediatric ICU team». (2) early_unconj, ответ «Hemolysis…»: вместо голой ссылки — «Neonatal team today», назначения по гемолизу и повторение билирубина против порогов AAP 2022, затем ссылка на unconj_bili.
+**Альтернативы:** безусловное «urgent exchange transfusion» — отклонено клиническим рецензентом: у 4-месячного с сепсисом и низким билирубином это неверно, а «neonatal team» не подходит младенцу. Альтернатива «prepare for exchange», как было, тоже отклонена: она мягче, чем AAP 2022.
+**Почему:** AAP 2022 CPG (Kemper, Pediatrics 2022;150:e2022058859) — по сводке AAFP 2023 (aafp.org/afp/2023/0600): «Urgent exchange transfusion is needed for … any infant showing signs of acute bilirubin encephalopathy». Полный текст AAP в этом прогоне не открылся (PMC — капча); конспект aap_2022_hyperbili обменного переливания не касается. Строка выражает ту же мысль без нового числа.
+**Где:** Content/Keys/unconj_bili.json, Content/Keys/neo_jaundice.json.

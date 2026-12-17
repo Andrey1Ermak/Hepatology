@@ -65,7 +65,7 @@
           "label": "Poor feeding, lethargy, high-pitched cry, arching or abnormal tone",
           "out": {
             "kind": "picu",
-            "text": "Emergency department now → NICU/PICU: possible bilirubin encephalopathy — emergency phototherapy, prepare for exchange; sepsis evaluation"
+            "text": "Emergency department now → NICU/PICU: possible bilirubin encephalopathy or sepsis — total and direct bilirubin, albumin and glucose now; intensive phototherapy now if the total is at or near the AAP 2022 threshold; signs of encephalopathy with a high bilirubin: urgent exchange transfusion (AAP 2022; beyond the newborn period, expert opinion); sepsis evaluation"
           }
         },
         {
