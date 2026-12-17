@@ -148,3 +148,11 @@ Positions for ACG/BSG/AASLD/ESPGHAN from lesson 01-01 slides 6, 16–18; SEGHNP 
 - `ages` all four; age_switch default = first option (D-2026-10-22-1) — order teen → child → infant → neo? Keep §5.1 order neo → teen for consistency with other cards; check the integrity gate.
 - No published number without a source: every threshold above carries one; ESPGHAN SIG 2026 positions stay TODO(verify) until the full text is read — if still closed on day 16, show them as "per lesson summary" only in guideline_compare `note`, not in the Duty layer (the Duty layer uses AASLD/SEGHNP).
 - Synonyms: "transaminitis", "hypertransaminasemia", "raised LFTs", "elevated liver enzymes".
+
+## Inbox
+
+### 06-13 · AATD XIII: the differential — Pi*MZ plus another disease; other ER storage diseases (synced 2026-12-17)
+Published key stays correct (AAT level + Pi type in the level-2 work-up). Candidates for the next alt_elevated revision — TODO(verify) against Asselta 2020 / Callea 2017 / Starosta 2021 before publishing:
+- **Low fibrinogen with normal INR and albumin in a well child with raised ALT → hereditary fibrinogen storage disease (FGG, autosomal dominant or de novo):** five published children 2–3.5 y had fibrinogen 29–89 mg/dL (normal ≥ ~200), ALT 35–530, PT/PTT/INR normal; very low LDL/apoB possible. Next: parents' fibrinogen the same week, then FGG; biopsy type I inclusions. Do not read as liver failure. → dontmiss/pitfall on the lean, well, persistent-ALT branch → publish
+- **Lean child with persistent ALT and Pi*MZ:** MZ adds little — keep looking (CK, celiac, ceruloplasmin, autoantibodies, fibrinogen, then genes). → pitfall → publish
+- **Cheap protein screen (slide 18):** one hepatocyte protein low with others normal → that protein's gene; several low with normal INR (antithrombin, ceruloplasmin, AAT isoforms) → congenital disorder of glycosylation (CDG) → transferrin isoforms; all low with high INR → liver failure. In a 39-patient US CDG cohort ALT high in 49%, AST in 70% (Starosta 2021). Send transferrin isoforms before calling an ALT rise cryptogenic. → level-2 orders → publish

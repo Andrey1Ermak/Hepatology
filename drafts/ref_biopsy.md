@@ -45,6 +45,12 @@ Reference card C (task: day 22). Inbox is filled by daily lesson sync (§3.4).
 
 ### 06-03 · AATD III: neonatal cholestasis in Pi*ZZ (synced 2026-12-07)
 - Infant Pi*ZZ biopsy: non-specific neonatal hepatitis (giant cells, cholestasis), ductular reaction that can look obstructive, a minority with duct paucity; PAS-D globules may be absent or scanty before ~12 weeks — the genotype makes the diagnosis, not the biopsy. Severe duct reduplication, severe fibrosis, bridging septa or cirrhosis on the first biopsy were commoner in children later transplanted (Francavilla 2000). Next lesson (06-04) covers histology — merge then. → publish after 06-04
+
+### 06-13 · AATD XIII: the differential — Pi*MZ plus another disease; other ER storage diseases (synced 2026-12-17)
+- **Name the inclusion (slide 16; Callea 2017; Lu 2021; Deniz 2021; AASLD Pathology Pearls 2026):** order together PAS, PAS-D and immunostains for AAT, fibrinogen and HBsAg; plan tissue for electron microscopy before the biopsy. AAT globules PAS-D positive (often absent < 12 wk); fibrinogen type I PAS-D negative (anti-fibrinogen, EM fingerprint tubules, FGG); HBV ground glass PAS-D negative (HBsAg stain + serology); drug-related ground glass PAS+ digested (transplant/oncology, polypharmacy); polyglucosan (GSD IV, Lafora) PAS+ partly diastase-resistant. → "What to ask the pathologist" list → publish (TODO(verify) against Callea 2017 / AASLD pearls)
+- **Fibrinogen inclusions — only type I is hereditary (slide 13; Asselta 2020; Callea 2017/2021):** type I (round/polygonal pink, PAS-D negative, fibrinogen + apoB, EM fingerprint, serum fibrinogen low) = FGG; types II/III ground glass / pale bodies staining for fibrinogen + CRP + C4d with normal serum fibrinogen = acquired, reversible (hepatitis, cholangitis). A positive fibrinogen stain alone is not enough: ask for serum level, EM, gene. → pitfall
+- **PAS-D globule in a non-ZZ liver:** in adult explants usually a Z allele (18/18 Bukhari 2024; 11/16 Iezzoni 1997, 4 MM) — send the genotype, still look for the cause of cirrhosis. Children not studied. → pitfall
+
 ## Build notes (day 22, 2026-11-07)
 - Card built from lessons 01-04, 01-05, 01-06 (slides + chapters) and the 03-03 Inbox above; JSON is the source of truth (`Content/Cards/ref_biopsy.json`).
 - **Not published:** the "1.7% complication rate" from the 03-03 Inbox (attributed by the lesson to Fawaz 2017; source not confirmed) — replaced by the primary pediatric series (Matos 2012, Westheim 2012, Cohen 1992, Short 2013).

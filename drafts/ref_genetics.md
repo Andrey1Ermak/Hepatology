@@ -110,6 +110,10 @@
 - A1AT note: add that phenotyping misses Mmalton/Siiyama and null alleles; genotype (targeted S/Z PCR checked against the level, sequence if discordant) is definitive (Fromme 2025). → publish at card 28 build, TODO(verify) against EASL 2024.
 - Pi*MZ is a modifier, not a "pure carrier": counts with MASLD, alcohol, CF (UK Biobank, Fromme 2025).
 
+### 06-13 · AATD XIII: the differential — Pi*MZ plus another disease; other ER storage diseases (synced 2026-12-17)
+- **Pi*MZ with a level far below the MZ range (close to ZZ) → hidden null/rare second allele → SERPINA1 sequencing** (an S/Z kit cannot see it). → line under AATD
+- **Single-protein clues before the panel (slide 18):** low fibrinogen + normal INR → FGG; low ceruloplasmin + negative ATP7B → TMEM199/CCDC115/ATP6AP1 (transferrin isoforms first). → "test first" list
+
 ## Build notes (day 24, 2026-11-09)
 - Sources read: lessons 01-11, 02-12 (+ Inbox 02-14, 03-02, 04-01, 04-02); EASL 2024 full text (general recommendations: NGS early in infants/children; Sanger discouraged except ABCB4 in small-duct PSC; WGS if WES negative; reanalyse ≥ every 3 years; counselling before testing; incidental findings agreed in advance; VUS upgrade via family testing, in vitro data; ALGS biopsy useful with a VUS).
 - 20 primary citations checked against Europe PMC/Crossref abstracts (13 confirmed, 5 partly, 2 not in abstract) — see D-2026-11-09-2.

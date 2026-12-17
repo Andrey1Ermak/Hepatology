@@ -92,7 +92,7 @@
     {"day": 10, "topic": "New therapies", "cards": [], "lesson": "2026-12-14"},
     {"day": 11, "topic": "Transplant", "cards": [], "lesson": "2026-12-15"},
     {"day": 12, "topic": "Family and genetics", "cards": [], "lesson": "2026-12-16"},
-    {"day": 13, "topic": "Differential diagnosis", "cards": []},
+    {"day": 13, "topic": "Differential diagnosis", "cards": [], "lesson": "2026-12-17"},
     {"day": 14, "topic": "Synthesis and self-test", "cards": []}
   ]},
   {"block": 7, "title": "Wilson disease", "start": "2026-12-21", "days": [

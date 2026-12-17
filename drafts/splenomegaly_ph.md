@@ -82,3 +82,6 @@ Main home is `hps_poph` (32); here only the link from portal hypertension to the
 
 ### 06-11 · AATD XI: liver transplantation (synced 2026-12-15)
 - **Refer at the spleen:** in ChiLDReN Pi*ZZ children portal hypertension preceded every transplant (29 of 30 had it at entry; Teckman 2020 — TODO(verify)); a big spleen or falling platelets with a normal bilirubin already merits a transplant-center visit. → outcome note → publish at build
+
+### 06-13 · AATD XIII: the differential — Pi*MZ plus another disease; other ER storage diseases (synced 2026-12-17)
+- **CF + Pi*Z:** OR 5.04 for cirrhosis with portal hypertension (Bartlett JAMA 2009); in a CF teen with spleen 3 cm, platelets 118 and MZ the right reading is "accelerator", not "carrier, not relevant". TODO(verify). → pitfall

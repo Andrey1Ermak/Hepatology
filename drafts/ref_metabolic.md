@@ -21,6 +21,9 @@ Card not built yet (trigger reached 2026-10-22: lesson 02-14; backlog day 31). I
 - **Peroxisomal door:** cholestasis + hypotonia/seizures, or C27 intermediates (DHCA, THCA) on the urine profile → VLCFA (C26:0, C26/C22), phytanic/pristanic acid, pipecolic acid, plasmalogens the same day; PEX panel; adrenal screen. Raised GGT common in Zellweger spectrum. TODO(verify) Braverman 2016.
 - **CTX:** plasma cholestanol + CYP27A1 when neonatal cholestasis history plus cataracts, diarrhea or tendon xanthomas.
 
+### 06-13 · AATD XIII: the differential — Pi*MZ plus another disease; other ER storage diseases (synced 2026-12-17)
+- **Transferrin isoforms (CDG screen) is cheap — send before calling liver disease cryptogenic:** ALT high in 49% and AST in 70% of 39 US CDG patients (Starosta 2021); antithrombin low in 97% and abnormal AAT isoforms in all but one of 48 type I CDG (Stibler 1998). MPI-CDG: oral mannose (treatable). TODO(verify). → "add when" row
+
 ## Card draft (day 31, 2026-11-16)
 
 Built as `Content/Cards/ref_metabolic.json` (reference card, free-form). Scope per CLAUDE.md §4.3 F: what to draw before infusions, feeding changes and transfusion.

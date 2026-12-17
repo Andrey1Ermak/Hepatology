@@ -13,3 +13,6 @@ Adult data (Strnad Gut 2019; Schneider Gastroenterology 2020; Hakim Hepatol Comm
 ### 06-07 · AATD VII: modifiers of phenotype (synced 2026-12-11)
 - **PNPLA3 does not matter in the lean ZZ liver** (478 Pi*ZZ adults, no stiffness/CAP/FIB-4 difference — Volkert 2024), but in carriers Pi*MZ (OR ~1.5) and PNPLA3 I148M (OR ~1.5) weigh about the same for cirrhosis (UK Biobank). Obesity and MZ add rather than multiply (interaction p = 0.33). Adult data. → Why (one line, "Z allele as a second hit in MASLD")
 - **Z livers store more fat but secrete less:** lower serum TG/LDL, more steatosis by CAP (39% vs 31%) — adult data; do not read low lipids as low risk. TODO(verify).
+
+### 06-13 · AATD XIII: the differential — Pi*MZ plus another disease; other ER storage diseases (synced 2026-12-17)
+- **Pediatric MASLD and Z/S carriage:** 260 biopsy-proven children — no worse NAS or fibrosis in Z or S carriers (Khan JPGN 2023; mostly MS, type 2 error possible). Adults: Z enriched in MASLD cirrhosis. Counselling for an obese MZ teen: no proven harm today, real risk in adulthood, one modifiable factor (weight; no alcohol). No different drug. → pearl
