@@ -15,20 +15,17 @@
       "hint": "Several fit? Take the top one, and act on every line that fits.",
       "options": [
         {
-          "label": "New lethargy, apnea, feed intolerance or temperature instability, or a sudden rise in direct bilirubin in a stable infant",
+          "label": "Active bleeding — oozing from lines or heel sticks, blood in stool or gastric aspirate, bulging fontanelle",
           "out": {
-            "kind": "floor",
-            "text": "Sepsis until proved otherwise: blood culture (line and peripheral), catheter urine culture, antibiotics now; think NEC. The bilirubin follows the infection"
-          },
-          "next": "stool"
-        },
-        {
-          "label": "INR prolonged or any bleeding",
-          "out": {
-            "kind": "step",
-            "text": "Parenteral vitamin K now — IV; confirm the dose with pharmacy. Recheck INR. Not correcting → liver failure: call a transplant center",
+            "kind": "picu",
+            "text": "Emergency now: give vitamin K IV now, slowly (≤ 1 mg/min); benzyl alcohol-free product; confirm the preterm dose with pharmacy. CBC with platelets and fibrinogen with the first INR. Head imaging if neurologic signs or a bulging fontanelle — vitamin K deficiency bleeding until proved otherwise. Plasma or PCC for severe bleeding or intracranial hemorrhage. Recheck INR in 2–4 hours: not shortening → check fibrinogen, platelets and D-dimer (DIC); otherwise liver failure or another coagulation disorder — call a transplant center (intestinal-failure center if IFALD). Recheck INR the next day; not correcting → liver failure: call a transplant center",
             "link_card_id": "inr_prolonged",
-            "link_label": "Prolonged INR"
+            "link_label": "Prolonged INR",
+            "notes": [
+              {
+                "text": "After plasma or PCC, the INR recheck no longer tests the response to vitamin K."
+              }
+            ]
           },
           "next": "stool"
         },
@@ -37,6 +34,24 @@
           "out": {
             "kind": "picu",
             "text": "IFALD with portal hypertension: refer to an intestinal-failure center now; fish-oil lipid; assess fibrosis — bilirubin alone misleads"
+          },
+          "next": "stool"
+        },
+        {
+          "label": "New lethargy, apnea, feed intolerance or temperature instability, or a sudden rise in direct bilirubin in a stable infant",
+          "out": {
+            "kind": "floor",
+            "text": "Sepsis until proved otherwise: blood culture (line and peripheral), catheter urine culture, antibiotics now; think NEC. The bilirubin follows the infection"
+          },
+          "next": "stool"
+        },
+        {
+          "label": "INR prolonged, no bleeding",
+          "out": {
+            "kind": "step",
+            "text": "Give vitamin K now, subcutaneously; IV, slowly (≤ 1 mg/min), if edematous or poorly perfused, or if subcutaneous is not feasible. Not by mouth. Benzyl alcohol-free product; confirm the preterm dose with pharmacy. Recheck INR in 2–4 hours: not shortening → check fibrinogen, platelets and D-dimer (DIC); otherwise liver failure or another coagulation disorder — call a transplant center (intestinal-failure center if IFALD). Recheck INR the next day; not correcting → liver failure: call a transplant center",
+            "link_card_id": "inr_prolonged",
+            "link_label": "Prolonged INR"
           },
           "next": "stool"
         },

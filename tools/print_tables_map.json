@@ -97,7 +97,7 @@
   {"kind": "orders", "starts": "Prolonged cholestasis or long PN · Genetic testing only if cholestasis persists off PN or the phenotype looks genetic", "step": "treat"},
   {"kind": "dontmiss", "starts": "Biliary atresia — more common in preterm infa", "step": "stool", "answer": "Pale, clay-colored or white stools"},
   {"kind": "dontmiss", "starts": "Sepsis — line, urine and NEC-related; a new r", "step": "sick", "answer": "New lethargy, apnea, feed intolerance or"},
-  {"kind": "dontmiss", "starts": "Vitamin K deficiency bleeding — cholestasis p", "step": "sick", "answer": "INR prolonged or any bleeding"},
+  {"kind": "dontmiss", "starts": "Vitamin K deficiency bleeding — cholestasis p", "step": "sick", "answer": "INR prolonged"},
   {"kind": "dontmiss", "starts": "Central hypothyroidism and hypopituitarism — ", "step": "fit"},
   {"kind": "dontmiss", "starts": "Galactosemia — once milk feeds start; GALT is", "step": "fit"},
   {"kind": "dontmiss", "starts": "Congenital CMV — sick preterm with cholestasi", "step": "fit"},
