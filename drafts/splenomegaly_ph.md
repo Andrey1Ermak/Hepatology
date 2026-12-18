@@ -85,3 +85,6 @@ Main home is `hps_poph` (32); here only the link from portal hypertension to the
 
 ### 06-13 · AATD XIII: the differential — Pi*MZ plus another disease; other ER storage diseases (synced 2026-12-17)
 - **CF + Pi*Z:** OR 5.04 for cirrhosis with portal hypertension (Bartlett JAMA 2009); in a CF teen with spleen 3 cm, platelets 118 and MZ the right reading is "accelerator", not "carrier, not relevant". TODO(verify). → pitfall
+
+### 06-14 · Block 6 synthesis (synced 2026-12-18)
+- Well Pi*ZZ child with normal enzymes: definite portal hypertension = spleen > 2 cm below the costal margin plus platelets < 150,000 (ChiLDReN; Shneider 2012 definition — TODO(verify)). 29% of native-liver Z children had it with few symptoms; chemistries could not identify it; it preceded 29 of 30 transplants (Teckman 2023 — TODO(verify)). Never discharge a Z child for normal enzymes; refer at portal hypertension, not decompensation. → dontmiss at card build

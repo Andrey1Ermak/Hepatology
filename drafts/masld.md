@@ -16,3 +16,6 @@ Adult data (Strnad Gut 2019; Schneider Gastroenterology 2020; Hakim Hepatol Comm
 
 ### 06-13 · AATD XIII: the differential — Pi*MZ plus another disease; other ER storage diseases (synced 2026-12-17)
 - **Pediatric MASLD and Z/S carriage:** 260 biopsy-proven children — no worse NAS or fibrosis in Z or S carriers (Khan JPGN 2023; mostly MS, type 2 error possible). Adults: Z enriched in MASLD cirrhosis. Counselling for an obese MZ teen: no proven harm today, real risk in adulthood, one modifiable factor (weight; no alcohol). No different drug. → pearl
+
+### 06-14 · Block 6 synthesis (synced 2026-12-18)
+- Case: 15-y Pi*MZ, BMI 36, ALT 110, HbA1c 6.2%, stiffness 9.8 kPa → diagnosis is MASLD with Pi*MZ as a modifier (never "MZ liver disease"); treat weight and glucose; re-stage in a year; test the MZ father (alcohol) and refer him. Pediatric biopsy cohort (Khan 2023, n = 260): Z/S carriage did not worsen fibrosis; adults: MZ cirrhosis OR ~7 in NAFLD (Strnad 2019). → case/pitfall at card build
