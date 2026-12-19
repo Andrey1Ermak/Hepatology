@@ -153,7 +153,7 @@ Positions for ACG/BSG/AASLD/ESPGHAN from lesson 01-01 slides 6, 16–18; SEGHNP 
 
 ### 07-01 · Wilson disease I: copper physiology (synced 2026-12-19)
 Published key is consistent: ceruloplasmin is ordered "age ≥ 3 y" in the infant and child panels. Candidate for the next revision:
-- **Infant pitfall:** ceruloplasmin is physiologically low in early infancy — do not send it as a Wilson screen in an infant with jaundice; repeat liver tests and test later if they stay abnormal (lesson 07-01, AASLD 2022 / ESPGHAN 2018 — TODO(verify) wording). → pitfall on infant_weigh → publish
+- **Infant pitfall:** ceruloplasmin is physiologically low in early infancy — do not send it as a Wilson screen in an infant with jaundice; repeat liver tests and test later if they stay abnormal (lesson 07-01, slide 10 — physiology, ATSDR ch. 3; TODO(verify) a guideline statement in AASLD 2022 / ESPGHAN 2018 / EASL–ERN 2025 before publishing). → pitfall on infant_weigh → publish
 - **Child tier 2:** urine copper > 40 µg/24 h in a child is not "carrier only" — genetics (ATP7B) and, if unclear, liver copper. → tier 2 text → publish at wilson build
 
 ### 06-13 · AATD XIII: the differential — Pi*MZ plus another disease; other ER storage diseases (synced 2026-12-17)

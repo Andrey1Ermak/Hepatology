@@ -32,6 +32,7 @@
     "aasld_2025_masld_peds",
     "safety_2010",
     "naspghan_espghan_2017_nc",
+    "aap_2025_ba_primary_care",
     "bsg_2018_lft",
     "colantonio_2012_caliper",
     "blohm_1998_afp",
@@ -69,7 +70,7 @@
       "t": "note",
       "k": "info",
       "h": "Direct bilirubin in infants",
-      "text": "Direct or conjugated bilirubin ≥ 1.0 mg/dL (17 µmol/L) is abnormal at any total: start the cholestasis workup and refer to pediatric hepatology (NASPGHAN/ESPGHAN 2017). This is a disease threshold, not a normal range. Conjugated assays read lower: a direct or conjugated result above your laboratory's upper limit counts even below 1.0 mg/dL (expert opinion)."
+      "text": "Direct or conjugated bilirubin ≥ 1.0 mg/dL (17 µmol/L) is abnormal at any total: start the cholestasis workup and refer to pediatric hepatology (NASPGHAN/ESPGHAN 2017). This is a disease threshold, not a normal range. Conjugated assays read lower: a direct or conjugated result above your laboratory's upper limit counts even below 1.0 mg/dL (expert opinion). At 2–4 weeks such a value needs follow-up, not an urgent call (AAP 2025)."
     },
     {
       "t": "lab_norms",
@@ -139,7 +140,7 @@
       "items": [
         {
           "k": "pitfall",
-          "text": "Direct is not conjugated: conjugated assays read lower. Above your laboratory's upper limit counts even below 1.0 mg/dL."
+          "text": "Direct is not conjugated: conjugated assays read lower. Above your laboratory's upper limit counts even below 1.0 mg/dL; at 2–4 weeks, follow up rather than call urgently (AAP 2025)."
         },
         {
           "k": "pitfall",

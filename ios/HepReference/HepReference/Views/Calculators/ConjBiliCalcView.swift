@@ -85,7 +85,7 @@ struct ConjBiliCalcView: View {
         switch v {
         case .paleStool: "Same day"
         case .cholestasis: "Cholestasis"
-        case .aboveLabRangeNewborn, .aboveLabRangeOlder: "Above lab range"
+        case .aboveLabRangeNewborn, .aboveLabRange2to4Weeks, .aboveLabRangeOlder: "Above lab range"
         case .withinLabRange: "Within lab range"
         case .belowThresholdNoULN: "Below threshold"
         }
@@ -95,17 +95,19 @@ struct ConjBiliCalcView: View {
         let t = unit.thresholdLabel
         return switch v {
         case .paleStool:
-            Verdict(band: .hi, text: "Pale stool or dark urine overrides the number. Fractionated bilirubin, INR and pediatric hepatology today: biliary atresia until proven otherwise.")
+            Verdict(band: v.band, text: "Pale stool or dark urine overrides the number. Fractionated bilirubin, INR and pediatric hepatology today: biliary atresia until proven otherwise.")
         case .cholestasis:
-            Verdict(band: .hi, text: "Abnormal at any total bilirubin. Call pediatric GI or hepatology today. Do not wait for an ultrasound or other tests. Check INR now; if prolonged, give vitamin K. Sick or poorly feeding infant: sepsis workup with urine culture, and glucose. Look at the stool yourself.")
+            Verdict(band: v.band, text: "Abnormal at any total bilirubin. Call pediatric GI or hepatology today. Do not wait for an ultrasound or other tests. Check INR now; if prolonged, give vitamin K. Sick or poorly feeding infant: sepsis workup with urine culture, and glucose. Look at the stool yourself.")
         case .aboveLabRangeNewborn:
-            Verdict(band: .mid, text: "Not normal, even if only slightly above the range: early biliary atresia can look like this. Repeat by the 2-week visit and ask about stool color. Higher than the first value, or \(t) or more → hepatology today (expert opinion).")
+            Verdict(band: v.band, text: "Not normal, even if only slightly above the range: early biliary atresia can look like this. Repeat by the 2-week visit and ask about stool color. Higher than the first value, or \(t) or more → hepatology today (expert opinion).")
         case .aboveLabRangeOlder:
-            Verdict(band: .hi, text: "Above the lab's range in an infant 2 weeks or older: not normal. Discuss with pediatric hepatology today (expert opinion), check INR, and look at the stool yourself.")
+            Verdict(band: v.band, text: "Above the lab's range in an infant older than 4 weeks: not normal. Discuss with pediatric hepatology today (expert opinion), check INR, and look at the stool yourself.")
+        case .aboveLabRange2to4Weeks:
+            Verdict(band: v.band, text: "Not normal, but biliary atresia is unlikely at this value: no urgent call (AAP 2025). Stool color card; still jaundiced → repeat within 1–2 weeks (expert opinion). Rising, \(t) or more, or pale stool → hepatology today.")
         case .withinLabRange:
-            Verdict(band: .lo, text: "Not cholestasis on this value. Still jaundiced, pale stool or dark urine → repeat the fractionated bilirubin.")
+            Verdict(band: v.band, text: "Not cholestasis on this value. Still jaundiced, pale stool or dark urine → repeat the fractionated bilirubin.")
         case .belowThresholdNoULN:
-            Verdict(band: .mid, text: "Below \(t). Any value above the lab's own range is not normal: enter the lab's upper limit to check.")
+            Verdict(band: v.band, text: "Below \(t). Any value above the lab's own range is not normal: enter the lab's upper limit to check.")
         }
     }
 
@@ -126,7 +128,7 @@ struct ConjBiliCalcView: View {
 
     private var footer: some View {
         VStack(alignment: .leading, spacing: Spacing.xs) {
-            Text("Cholestasis: direct or conjugated bilirubin of 1.0 mg/dL (17 µmol/L) or more at any total (NASPGHAN/ESPGHAN 2017: above 1.0; the line itself is counted as abnormal). 1 mg/dL = 17.1 µmol/L. Values above the lab's range: in Harpavat 2011 every newborn with biliary atresia who was tested had one.")
+            Text("Cholestasis: direct or conjugated bilirubin of 1.0 mg/dL (17 µmol/L) or more at any total (NASPGHAN/ESPGHAN 2017: above 1.0; the line itself is counted as abnormal). 1 mg/dL = 17.1 µmol/L. Values above the lab's range: in Harpavat 2011 every newborn with biliary atresia who was tested had one. AAP 2025: a value of 1.0 mg/dL or more at 2–4 weeks needs an urgent GI consult; above the range but below 1.0 at that age does not.")
                 .font(.hepCaption)
                 .foregroundStyle(Color.hepMuted)
                 .fixedSize(horizontal: false, vertical: true)

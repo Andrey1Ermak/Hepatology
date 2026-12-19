@@ -26,6 +26,7 @@
   "guidelines": [
     "aap_2022_hyperbili",
     "naspghan_espghan_2017_nc",
+    "aap_2025_ba_primary_care",
     "bsg_2018_lft"
   ],
   "plan": [
@@ -105,7 +106,7 @@
             "bsg_2018_lft": "Not addressed (adult guideline)"
           },
           "verdict": "differs",
-          "note": "AAP 2022 sets no cut-off of its own; 0.3 mg/dL conjugated has been used in studies but is not a rule. The app calls direct or conjugated ≥ 1.0 mg/dL abnormal, and conjugated above the lab's upper limit too."
+          "note": "AAP 2022 sets no cut-off of its own; 0.3 mg/dL conjugated has been used in studies but is not a rule. The app calls direct or conjugated ≥ 1.0 mg/dL abnormal, and conjugated above the lab's upper limit too; at 2–4 weeks that value needs follow-up, not an urgent call (AAP 2025)."
         },
         {
           "topic": "Confirming Gilbert syndrome",

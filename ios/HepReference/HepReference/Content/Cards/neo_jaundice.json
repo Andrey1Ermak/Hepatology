@@ -109,10 +109,11 @@
           "positions": {
             "naspghan_espghan_2017_nc": "Direct > 1.0 mg/dL (17 µmol/L), at any total",
             "aap_2022_hyperbili": "No cut-off of its own: quotes direct > 1.0 mg/dL (NASPGHAN/ESPGHAN) and 0.3 mg/dL conjugated (about the 95th percentile) that has been used; repeat a single raised value within days to 2 weeks; a rising value needs a workup",
+            "aap_2025_ba_primary_care": "Direct or conjugated ≥ 1.0 mg/dL at 2–4 weeks → urgent pediatric GI consult. Before 2 weeks, anything above the lab range is high. At 2–4 weeks, above the range but below 1.0 → no urgent consult; monitor clinically",
             "nice_cg98_2010": "Conjugated > 25 µmol/L (≈ 1.5 mg/dL): follow expert advice"
           },
           "verdict": "differs",
-          "note": "The app uses ≥ 1.0 mg/dL (17 µmol/L) for direct or conjugated bilirubin, and treats any value above the lab's own range as not normal (expert opinion; Harpavat 2011). Lesson 02-01 calls a day-2 direct value of 1.2 mg/dL ordinary, because direct includes delta bilirubin; the app still calls at ≥ 1.0 (mean 1.4 mg/dL at 24–48 hours in atresia, Harpavat 2011)."
+          "note": "The app uses ≥ 1.0 mg/dL (17 µmol/L) for direct or conjugated bilirubin, and treats any value above the lab's own range as not normal (Harpavat 2011). Above the range but below 1.0 at 2–4 weeks: no urgent call, follow up (AAP 2025); older than 4 weeks: hepatology today (expert opinion). Lesson 02-01 calls a day-2 direct value of 1.2 mg/dL ordinary, because direct includes delta bilirubin; the app still calls at ≥ 1.0 (mean 1.4 mg/dL at 24–48 hours in atresia, Harpavat 2011)."
         },
         {
           "topic": "Stool and urine color",

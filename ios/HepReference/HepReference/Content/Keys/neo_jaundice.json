@@ -485,7 +485,16 @@
           }
         },
         {
-          "label": "Above the lab's upper limit but below 1.0 mg/dL",
+          "label": "Above the lab's upper limit but below 1.0 mg/dL — 2 to 4 weeks old",
+          "out": {
+            "kind": "dc",
+            "text": "Not normal, but biliary atresia is unlikely at this value: no urgent call needed (AAP 2025). Teach the family to check every stool against a stool color card. Still jaundiced → repeat total and direct (same method) within 1–2 weeks (expert opinion). Pale stool, a rising value or ≥ 1.0 mg/dL → pediatric hepatology today",
+            "link_calc_id": "c_conj_bili",
+            "link_label": "Conjugated bilirubin: cholestasis?"
+          }
+        },
+        {
+          "label": "Above the lab's upper limit but below 1.0 mg/dL — older than 4 weeks",
           "out": {
             "kind": "step",
             "text": "Not normal: discuss with pediatric hepatology today and repeat within days (expert opinion)",

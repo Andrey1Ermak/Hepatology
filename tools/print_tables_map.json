@@ -128,13 +128,13 @@
   {"kind": "why", "starts": "Gilbert syndrome, Crigler–Najjar type II and ", "step": "child_repeat"},
   {"kind": "why", "starts": "In type I, activity is absent. In 28 untreate", "step": "infant_sick", "answer": "Known Crigler–Najjar with fever, vomitin"},
   {"kind": "guidelines", "starts": "When to fractionate a jaundiced infant", "step": "infant_conj"},
-  {"kind": "guidelines", "starts": "What counts as abnormal direct or conjugated bilirubin", "step": "infant_conj", "answer": "Direct or conjugated ≥ 1.0 mg/dL, or dir"},
+  {"kind": "guidelines", "starts": "What counts as abnormal direct or conjugated bilirubin", "step": "infant_conj", "answer": "Direct or conjugated ≥ 1.0 mg/dL at any total"},
   {"kind": "guidelines", "starts": "Confirming Gilbert syndrome", "step": "child_repeat", "answer": "Gilbert pattern: unconjugated, mean 2.8 "},
   {"kind": "guidelines", "starts": "When to look for Crigler–Najjar", "step": "child_repeat", "answer": "Above the Gilbert range: persistently > "},
   {"kind": "case", "starts": "unconj_bili_c1", "step": "child_drugs", "answer": "Unwell, fasting or recently ill"},
   {"kind": "case", "starts": "unconj_bili_c2", "step": "infant_sick", "answer": "Any of: total at or near the AAP 2022 ph"},
   {"kind": "case", "starts": "unconj_bili_c3", "step": "infant_well", "answer": "Thriving breastfed infant, normal exam, "},
-  {"kind": "case", "starts": "unconj_bili_c4", "step": "infant_conj", "answer": "Direct or conjugated ≥ 1.0 mg/dL, or dir"}
+  {"kind": "case", "starts": "unconj_bili_c4", "step": "infant_conj", "answer": "Direct or conjugated ≥ 1.0 mg/dL at any total"}
  ],
  "alt_elevated": [
   {"kind": "norms", "starts": "ALT norms for age", "step": "teen_test"},

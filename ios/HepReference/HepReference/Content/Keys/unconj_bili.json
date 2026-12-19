@@ -134,11 +134,21 @@
           }
         },
         {
-          "label": "Direct or conjugated ≥ 1.0 mg/dL, or direct or conjugated above the lab's upper limit (expert opinion) — at any total",
+          "label": "Direct or conjugated ≥ 1.0 mg/dL at any total, or above the lab's upper limit after 4 weeks of age (expert opinion)",
           "out": {
             "kind": "step",
             "text": "Cholestasis, not this card: call pediatric hepatology today, to be seen this week — biliary atresia until proved otherwise",
             "link_card_id": "chol_0_3m",
+            "link_calc_id": "c_conj_bili",
+            "link_label": "Conjugated bilirubin: cholestasis?"
+          }
+        },
+        {
+          "label": "Above the lab's upper limit but below 1.0 mg/dL, under 4 weeks old",
+          "out": {
+            "kind": "dc",
+            "text": "Follow the Neonatal Jaundice key. Under 2 weeks: repeat by the 2-week visit. 2–4 weeks: biliary atresia is unlikely at this value, no urgent call (AAP 2025); stool color card; still jaundiced → repeat within 1–2 weeks (expert opinion). Pale stool, a rising value or ≥ 1.0 mg/dL → pediatric hepatology today",
+            "link_card_id": "neo_jaundice",
             "link_calc_id": "c_conj_bili",
             "link_label": "Conjugated bilirubin: cholestasis?"
           }

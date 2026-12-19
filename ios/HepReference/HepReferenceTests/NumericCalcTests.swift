@@ -340,12 +340,26 @@ final class ConjBiliCalcTests: XCTestCase {
     /// the range (AAP 2025: abnormal even by 0.1); at the limit → within.
     func testLabUpperLimit() throws {
         XCTAssertEqual(try XCTUnwrap(ConjBiliCalc.compute(direct: 0.4, unit: .mgdl, labULN: 0.3, age: .under2Weeks)).verdict, .aboveLabRangeNewborn)
-        // 2 weeks or older, or age not given: hepatology today (as card 6).
-        XCTAssertEqual(try XCTUnwrap(ConjBiliCalc.compute(direct: 0.5, unit: .mgdl, labULN: 0.3, age: .twoWeeksOrOlder)).verdict, .aboveLabRangeOlder)
+        // 2–4 weeks: no urgent call (AAP 2025); older, or age not given:
+        // hepatology today (as card 6) — D-2026-12-19-1.
+        XCTAssertEqual(try XCTUnwrap(ConjBiliCalc.compute(direct: 0.5, unit: .mgdl, labULN: 0.3, age: .twoToFourWeeks)).verdict, .aboveLabRange2to4Weeks)
+        XCTAssertEqual(try XCTUnwrap(ConjBiliCalc.compute(direct: 0.5, unit: .mgdl, labULN: 0.3, age: .olderThan4Weeks)).verdict, .aboveLabRangeOlder)
         XCTAssertEqual(try XCTUnwrap(ConjBiliCalc.compute(direct: 0.5, unit: .mgdl, labULN: 0.3)).verdict, .aboveLabRangeOlder)
         XCTAssertEqual(try XCTUnwrap(ConjBiliCalc.compute(direct: 0.3, unit: .mgdl, labULN: 0.3)).verdict, .withinLabRange)
         // The absolute threshold wins over a generous lab range.
         XCTAssertEqual(try XCTUnwrap(ConjBiliCalc.compute(direct: 1.1, unit: .mgdl, labULN: 1.5)).verdict, .cholestasis)
+    }
+
+    /// Red where the call is today; above the lab's range at 2–4 weeks is
+    /// amber (AAP 2025, D-2026-12-19-1).
+    func testVerdictBands() {
+        XCTAssertEqual(ConjBiliCalc.Verdict.paleStool.band, .hi)
+        XCTAssertEqual(ConjBiliCalc.Verdict.cholestasis.band, .hi)
+        XCTAssertEqual(ConjBiliCalc.Verdict.aboveLabRangeNewborn.band, .mid)
+        XCTAssertEqual(ConjBiliCalc.Verdict.aboveLabRange2to4Weeks.band, .mid)
+        XCTAssertEqual(ConjBiliCalc.Verdict.aboveLabRangeOlder.band, .hi)
+        XCTAssertEqual(ConjBiliCalc.Verdict.belowThresholdNoULN.band, .mid)
+        XCTAssertEqual(ConjBiliCalc.Verdict.withinLabRange.band, .lo)
     }
 
     func testPaleStoolOverridesNumber() throws {
