@@ -4,6 +4,11 @@ Reference card C (task: day 22). Inbox is filled by daily lesson sync (§3.4).
 
 ## Inbox
 
+### 07-01 · Wilson disease I: copper physiology (synced 2026-12-19)
+- **Ask for quantitative liver copper** (dry weight, dedicated core in a metal-free container) when Wilson is possible: > 250 µg/g points to Wilson (AASLD 2022; Leipzig 50–250 = 1 point); normal < 50. TODO(verify) handling instructions against AASLD 2022 full text. → pathologist workup → publish
+- **Negative rhodanine does not exclude Wilson in a young child** — early copper is cytoplasmic (metallothionein) and does not stain. → pitfall → publish
+- **High copper in a cholestatic liver** (PFIC, biliary atresia, Alagille, PSC) or in early infancy is downstream copper, not Wilson. In cirrhosis copper is uneven — a small core can fall in the grey zone. → pitfall
+
 ### 03-03 · Biliary atresia: diagnosis (synced 2026-10-25)
 - **Infant cholestasis — what the pathologist reads:** obstructive pattern (ductular proliferation, bile plugs, portal edema and fibrosis, preserved lobule) vs hepatitic (lobular disarray, giant cells, portal inflammation). Overlap: giant cells in 20–50% of atresia; A1AT, Alagille, PFIC3, CF and PN give ductular change.
 - Accuracy: 90–95% with experienced pediatric pathologists (Fawaz 2017, 1B); obstruction calls in proven atresia 79–98% across consortium pathologists, PPV 90.7% (Russo 2016); AUC 0.84 in ChiLDReN (Pandurangi 2024). → Ask for an experienced pediatric liver pathologist.

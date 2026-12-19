@@ -151,6 +151,11 @@ Positions for ACG/BSG/AASLD/ESPGHAN from lesson 01-01 slides 6, 16–18; SEGHNP 
 
 ## Inbox
 
+### 07-01 · Wilson disease I: copper physiology (synced 2026-12-19)
+Published key is consistent: ceruloplasmin is ordered "age ≥ 3 y" in the infant and child panels. Candidate for the next revision:
+- **Infant pitfall:** ceruloplasmin is physiologically low in early infancy — do not send it as a Wilson screen in an infant with jaundice; repeat liver tests and test later if they stay abnormal (lesson 07-01, AASLD 2022 / ESPGHAN 2018 — TODO(verify) wording). → pitfall on infant_weigh → publish
+- **Child tier 2:** urine copper > 40 µg/24 h in a child is not "carrier only" — genetics (ATP7B) and, if unclear, liver copper. → tier 2 text → publish at wilson build
+
 ### 06-13 · AATD XIII: the differential — Pi*MZ plus another disease; other ER storage diseases (synced 2026-12-17)
 Published key stays correct (AAT level + Pi type in the level-2 work-up). Candidates for the next alt_elevated revision — TODO(verify) against Asselta 2020 / Callea 2017 / Starosta 2021 before publishing:
 - **Low fibrinogen with normal INR and albumin in a well child with raised ALT → hereditary fibrinogen storage disease (FGG, autosomal dominant or de novo):** five published children 2–3.5 y had fibrinogen 29–89 mg/dL (normal ≥ ~200), ALT 35–530, PT/PTT/INR normal; very low LDL/apoB possible. Next: parents' fibrinogen the same week, then FGG; biopsy type I inclusions. Do not read as liver failure. → dontmiss/pitfall on the lean, well, persistent-ALT branch → publish
