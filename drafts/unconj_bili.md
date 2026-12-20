@@ -76,3 +76,7 @@ Light sync (no safety change to the published card — reviewer to confirm). Eve
   - Expert-centre outcomes (Strauss 2006, TODO(verify)): no bilirubin-induced neurologic injury in 20 patients / 200 patient-years, mean bilirubin 16 ± 5 mg/dL, molar ratio 0.44, 4 of 20 transplanted → supports "phototherapy is dosed like a drug" (irradiance, surface area, hours).
   - Gene therapy detail: the low dose (2 × 10¹² vg/kg) failed; the high dose needed sirolimus + steroids; mild ALT rises in 4 of 5 treated with steroids (D'Antiga 2023). Hepatocyte infusion (Fox 1998) and mRNA (mice) — background only.
   - Infant pathway step 5 (expert opinion): a thriving breastfed baby is rechecked when bilirubin is "well below the phototherapy threshold"; a baby still > 15 mg/dL at 2 weeks may pass that test. → publish: add "and below about 15 mg/dL" (lesson slides 8, 21 — expert opinion; label as such).
+
+### 07-02 · Wilson disease II: clinical phenotypes in children (synced 2026-12-20)
+Published key consistent (child_hemolysis: "DAT negative or low ALP: think acute Wilson disease"). Candidate:
+- **Episodic Coombs-negative hemolysis can precede liver signs by years** (7% of > 300 patients in Walshe's series, mean age 12.6; Alkhouri 2023) — a teen with unexplained recurrent DAT-negative hemolysis gets liver tests and ceruloplasmin even if well. → pearl → publish at next revision (TODO(verify) Walshe figure)

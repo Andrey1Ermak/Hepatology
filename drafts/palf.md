@@ -4,6 +4,11 @@ Card not built yet. Inbox is filled by daily lesson sync (§3.4).
 
 ## Inbox
 
+### 07-02 · Wilson disease II: clinical phenotypes in children (synced 2026-12-20)
+Trigger for the card: lesson 12-14. TODO(verify) against Korman 2008, Dhawan 2005 full texts and AASLD 2022.
+- **Wilsonian ALF signature:** Coombs-negative hemolysis, ALP:bilirubin < 4, AST:ALT > 2.2, aminotransferases often < 2,000 U/L, AKI, INR not correcting with vitamin K; ceruloplasmin may be normal; K–F ring in > 50% in mostly adult series, 17% of children with ALF (Güngör 2018) — do not wait for slit lamp. Ratios are a prompt, not proof: small series, and in 40 children with Wilson ALF sensitivity fell to 32.5% (Yasmin 2022, as on the published alt_elevated pearl). Usually adolescent girls. → cause list by age (child/teen) + dontmiss
+- **Revised King's Wilson Index ≥ 11** predicts death without transplant (sens 93%, spec 98%, 74 children; Dhawan 2005); recovered children scored ≤ 6. Chelation does not rescue a failing liver; plasmapheresis/albumin dialysis only bridge. → "call transplant center now" outcome; calculator decision at the build (not in §4.4)
+
 ### 06-13 · AATD XIII: the differential — Pi*MZ plus another disease; other ER storage diseases (synced 2026-12-17)
 Trigger for the card: lesson 12-14. TODO(verify) against Staufner Genet Med 2020 before the build.
 - **NBAS deficiency:** recurrent acute liver failure with fever, well between crises; 9 of 10 deaths from liver failure; short stature, optic atrophy, Pelger–Huët cells in some. Treat fever at once (antipyretics early); gene; 6 transplanted with no later crises. → etiology list (infant/child, recurrent, fever-triggered) → publish

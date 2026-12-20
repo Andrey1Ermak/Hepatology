@@ -151,6 +151,12 @@ Positions for ACG/BSG/AASLD/ESPGHAN from lesson 01-01 slides 6, 16–18; SEGHNP 
 
 ## Inbox
 
+### 07-02 · Wilson disease II: clinical phenotypes in children (synced 2026-12-20)
+Published key is consistent: ceruloplasmin in tier 1 from age 3 ("rarely younger"); low ALP / Coombs-negative hemolysis → acute Wilson with Korman ratios. No safety change. Candidates for the next revision (TODO(verify) against AASLD 2022 / ESPGHAN 2018):
+- **Child branch, persistent ALT:** a well child with ALT raised for months is the commonest Wilson presentation (85% of a mild pediatric cohort referred for raised ALT; Nicastro 2010) — "recheck in a year" is the trap. Raised ALT reported at 9 and 13 months: team proposal (not in the lesson): consider ceruloplasmin below 3 y if ALT stays unexplained (ESPGHAN 2018 "beyond infancy"). → pitfall → publish (decide the age wording against ESPGHAN 2018 full text)
+- **Teen branch:** steatosis does not exclude Wilson (50–80% of pediatric Wilson biopsies) — copper in the MASLD work-up, especially lean or young; autoantibodies + IgG do not exclude Wilson — copper before steroids; school decline/behavior change + raised ALT → ceruloplasmin + slit lamp. → dontmiss/pitfall → publish
+- **Cirrhosis at diagnosis in 39.5% of Wilson patients ≤ 18 y (Ferenci 2019):** a normal-looking child can be cirrhotic — platelets and spleen size in tier 2. → pearl
+
 ### 07-01 · Wilson disease I: copper physiology (synced 2026-12-19)
 Published key is consistent: ceruloplasmin is ordered "age ≥ 3 y" in the infant and child panels. Candidate for the next revision:
 - **Infant pitfall:** ceruloplasmin is physiologically low in early infancy — do not send it as a Wilson screen in an infant with jaundice; repeat liver tests and test later if they stay abnormal (lesson 07-01, slide 10 — physiology, ATSDR ch. 3; TODO(verify) a guideline statement in AASLD 2022 / ESPGHAN 2018 / EASL–ERN 2025 before publishing). → pitfall on infant_weigh → publish

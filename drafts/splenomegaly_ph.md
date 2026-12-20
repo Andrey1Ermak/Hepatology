@@ -88,3 +88,6 @@ Main home is `hps_poph` (32); here only the link from portal hypertension to the
 
 ### 06-14 · Block 6 synthesis (synced 2026-12-18)
 - Well Pi*ZZ child with normal enzymes: definite portal hypertension = spleen > 2 cm below the costal margin plus platelets < 150,000 (ChiLDReN; Shneider 2012 definition — TODO(verify)). 29% of native-liver Z children had it with few symptoms; chemistries could not identify it; it preceded 29 of 30 transplants (Teckman 2023 — TODO(verify)). Never discharge a Z child for normal enzymes; refer at portal hypertension, not decompensation. → dontmiss at card build
+
+### 07-02 · Wilson disease II: clinical phenotypes in children (synced 2026-12-20)
+- **Wilson disease as a cause of cirrhotic PH in a well-looking child:** 39.5% of Wilson patients ≤ 18 y cirrhotic at diagnosis (Ferenci 2019); varices in 16/33 scoped Turkish children, splenomegaly 45% (Güngör 2018). Hypersplenism (low platelets/WBC) can be the first abnormal count — points to cirrhosis, not marrow. → cause list: ceruloplasmin in the cirrhosis branch beyond infancy. TODO(verify)

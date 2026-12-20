@@ -19,3 +19,6 @@ Adult data (Strnad Gut 2019; Schneider Gastroenterology 2020; Hakim Hepatol Comm
 
 ### 06-14 · Block 6 synthesis (synced 2026-12-18)
 - Case: 15-y Pi*MZ, BMI 36, ALT 110, HbA1c 6.2%, stiffness 9.8 kPa → diagnosis is MASLD with Pi*MZ as a modifier (never "MZ liver disease"); treat weight and glucose; re-stage in a year; test the MZ father (alcohol) and refer him. Pediatric biopsy cohort (Khan 2023, n = 260): Z/S carriage did not worsen fibrosis; adults: MZ cirrhosis OR ~7 in NAFLD (Strnad 2019). → case/pitfall at card build
+
+### 07-02 · Wilson disease II: clinical phenotypes in children (synced 2026-12-20)
+- **Wilson disease mimics MASLD:** steatosis in 50–80% of pediatric Wilson biopsies, can look like MASH. Clue: lean child, young age, steatosis out of proportion to weight. Ceruloplasmin in the "exclude before diagnosis" list (AASLD 2022 via Alkhouri 2023; lesson case: girl 9, BMI > 95th centile — copper before diet). TODO(verify) vs AASLD 2025 pediatric MASLD guidance (library note aasld_2025_masld_peds). → exclude list → publish at build
