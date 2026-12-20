@@ -207,7 +207,7 @@
         {
           "label": "Recurrent or hard-to-treat cholangitis, multiple bile lakes, or bilirubin that does not return to its pre-episode level",
           "out": {
-            "text": "Refer to a transplant center now — recurrent cholangitis is a transplant-referral trigger (expert opinion; lessons 03-07, 03-08, 03-12)",
+            "text": "Refer to a transplant center now — recurrent cholangitis despite treatment is a reason for transplant evaluation (AASLD/AST/NASPGHAN 2026); bile lakes or bilirubin not recovering: expert opinion (lessons 03-07, 03-08, 03-12)",
             "kind": "picu",
             "link_card_id": "chol_0_3m",
             "link_label": "Cholestasis 0–3 Months"

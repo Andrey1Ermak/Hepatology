@@ -67,3 +67,6 @@ This is the main lesson for the card. Every number — TODO(verify) against the 
 
 ### 06-11 · AATD XI: liver transplantation (synced 2026-12-15)
 - Low SpO2 in a Z child with portal hypertension is HPS, not emphysema; screen at every visit; transplant treats HPS. The lesson cites "work-up below 97%" from Squires 2014 — superseded: AASLD/AST/NASPGHAN 2026 gives no SpO2 number (statement 9: pulse oximetry upright and supine). Keep D-2026-11-01-4. → pitfall at build
+
+### Library note aasld_ast_naspghan_2026_lt_eval (applied 2026-12-20)
+Full text settles the oximetry conflict (D-2026-11-01-4): statement 9 (Strong, Level 2) — screen all LT candidates, and in the text all children with chronic liver disease, by pulse oximetry **upright and supine**; **no SpO2 number** anywhere (pulse oximetry called insensitive in children). The "< 97% (AASLD/AST/NASPGHAN 2026)" attribution is wrong; the only sourced threshold is ILTS < 96%, adult-derived. Orthodeoxia ≥ 4% and mPAP > 50 are not in this guideline. Positive screen → contrast TTE (bubbles in left atrium within 3–6 cycles); 99mTc-MAA may be more sensitive. Statement 10: echo with Doppler + ECG in all candidates; Table 5: severe PoPH unresponsive to therapy = absolute contraindication (no mPAP value). → publish at build with these attributions.

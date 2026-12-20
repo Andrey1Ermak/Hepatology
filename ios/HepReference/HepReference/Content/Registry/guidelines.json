@@ -1,4 +1,12 @@
 [
+  {"id": "aasld_ast_naspghan_2026_lt_eval",
+   "title": "AASLD/AST/NASPGHAN Practice Guideline on Pediatric Liver Transplantation: Candidate Evaluation",
+   "society": "AASLD/AST/NASPGHAN",
+   "year": 2026,
+   "citation": "Martinez M, Adeyemi A, Chu J, et al. Hepatology 2026",
+   "url": "https://doi.org/10.1097/HEP.0000000000001805",
+   "checked": "2026-12",
+   "supersedes": null},
   {"id": "aasld_2025_masld_peds",
    "title": "AASLD Practice Statement on the evaluation and management of metabolic dysfunction-associated steatotic liver disease in children",
    "society": "AASLD",

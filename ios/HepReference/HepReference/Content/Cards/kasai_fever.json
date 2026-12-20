@@ -32,6 +32,7 @@
     "kelley_quon_2022_kasai",
     "alatas_2023_prophylaxis_meta",
     "chen_2026_prophylaxis_meta",
+    "aasld_ast_naspghan_2026_lt_eval",
     "fda_ceftriaxone_label",
     "fda_tmp_smx_label"
   ],
@@ -205,10 +206,11 @@
           "positions": {
             "bard_delphi_2022": "Give for 6–12 months; agent not specified",
             "alatas_2023_prophylaxis_meta": "No clear reduction in cholangitis (meta-analysis)",
-            "chen_2026_prophylaxis_meta": "Cholangitis 56.9% vs 56.6% with and without (OR 0.88, 95% CI 0.41–1.92); native-liver survival higher with prophylaxis in a subset of studies (54% vs 36%)"
+            "chen_2026_prophylaxis_meta": "Cholangitis 56.9% vs 56.6% with and without (OR 0.88, 95% CI 0.41–1.92); native-liver survival higher with prophylaxis in a subset of studies (54% vs 36%)",
+            "aasld_ast_naspghan_2026_lt_eval": "Not addressed. Recurrent cholangitis despite maximal medical therapy is a reason for transplant evaluation"
           },
           "verdict": "gap",
-          "note": "Consensus practice versus null meta-analyses of weak studies; the survival signal comes from few studies. The North American transplant-evaluation guideline (AASLD/AST/NASPGHAN, 2014; updated 2026) is reported to support prophylaxis — pending its full text, so this verdict is provisional. The app treats prophylaxis as optional: one agent, a written stop date, and never a reason to skip cultures."
+          "note": "Consensus practice versus null meta-analyses of weak studies; the survival signal comes from few studies. The North American transplant-evaluation guideline (AASLD/AST/NASPGHAN 2026) does not address prophylaxis; it only makes recurrent cholangitis a reason for transplant evaluation. The app treats prophylaxis as optional: one agent, a written stop date, and never a reason to skip cultures."
         }
       ]
     },
