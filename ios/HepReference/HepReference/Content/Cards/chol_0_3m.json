@@ -41,7 +41,8 @@
     "fda_acyclovir_label",
     "kimberlin_2001_hsv_highdose",
     "fda_phytonadione_label",
-    "aasld_ast_naspghan_2026_lt_eval"
+    "aasld_ast_naspghan_2026_lt_eval",
+    "fighs_2025_infant_cholestasis"
   ],
   "plan": [
     {
@@ -82,7 +83,8 @@
     "ref_imaging",
     "ref_biopsy",
     "ref_genetics",
-    "ref_metabolic"
+    "ref_metabolic",
+    "chol_3_12m"
   ],
   "status": "reviewed",
   "blocks": [
@@ -276,7 +278,8 @@
           "topic": "HIDA",
           "positions": {
             "naspghan_espghan_2017_nc": "Selective use: excretion argues against atresia",
-            "espr_2021_ba_imaging": "Not useful for diagnosing atresia"
+            "espr_2021_ba_imaging": "Not useful for diagnosing atresia",
+            "fighs_2025_infant_cholestasis": "Optional imaging; variable sensitivity and predictive value; not universally adopted"
           },
           "verdict": "differs",
           "note": "Both agree non-excretion proves nothing. The app treats HIDA as optional and never lets it delay biopsy or cholangiogram."
@@ -284,7 +287,8 @@
         {
           "topic": "MMP-7",
           "positions": {
-            "naspghan_espghan_2017_nc": "Not addressed (published before validated assays)"
+            "naspghan_espghan_2017_nc": "Not addressed (published before validated assays)",
+            "fighs_2025_infant_cholestasis": "Emerging test; no cut-off; needs prospective validation"
           },
           "verdict": "gap",
           "note": "Serum MMP-7 is the most promising atresia biomarker, but the cut-off depends on the assay platform. The app gives no number: read it against the lab's validated cut-off, and never let a low value override pale stools."
@@ -293,7 +297,8 @@
           "topic": "Genetics vs cholangiogram timing",
           "positions": {
             "naspghan_espghan_2017_nc": "Expedite the atresia workup; no explicit rule",
-            "easl_2024_genetic_cholestasis": "Not addressed"
+            "easl_2024_genetic_cholestasis": "Not addressed",
+            "fighs_2025_infant_cholestasis": "Atresia workup and genetic testing can run concurrently or sequentially"
           },
           "verdict": "gap",
           "note": "No guideline says a pending result must not delay the cholangiogram. Do not let it."
@@ -301,7 +306,8 @@
         {
           "topic": "Steroids after the Kasai",
           "positions": {
-            "naspghan_espghan_2017_nc": "Not addressed"
+            "naspghan_espghan_2017_nc": "Not addressed",
+            "fighs_2025_infant_cholestasis": "Steroids, IVIG and rituximab largely unsuccessful"
           },
           "verdict": "gap",
           "note": "The START trial found no significant gain in bile drainage at 6 months with steroids (Bezerra 2014). Adjuvant therapy is a surgical-center decision."

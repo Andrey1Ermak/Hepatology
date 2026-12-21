@@ -51,6 +51,11 @@
           "link_label": "Conjugated bilirubin: cholestasis?"
         },
         {
+          "t": "row",
+          "text": "Older than 3 months with cholestasis: follow Cholestasis 3–12 Months.",
+          "link_card_id": "chol_3_12m"
+        },
+        {
           "t": "out",
           "cond": "Direct or conjugated normal, stools pigmented",
           "subtext": "Unconjugated — go to step 2"

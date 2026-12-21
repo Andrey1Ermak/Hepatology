@@ -38,7 +38,7 @@ final class FoldedSectionsTests: XCTestCase {
     }
 
     private func keys(of card: Card) throws -> [DecisionKey] {
-        XCTAssertFalse(card.keyIds.isEmpty, "\(card.id): a folded card needs its key")
+        XCTAssertFalse(card.keyIds.isEmpty, "\(card.id): a card whose key carries its sections needs its key")
         return try card.keyIds.map { try XCTUnwrap(DecisionKey.load(keyId: $0, bundle: bundle), $0) }
     }
 
@@ -79,6 +79,30 @@ final class FoldedSectionsTests: XCTestCase {
                 default: break
                 }
             }
+        }
+    }
+
+    /// A card born in the final anatomy (D-2026-12-21-1) is not also in the
+    /// frozen fixture, and its key carries all three folded sections.
+    func testBornInKeyCardsCarryTheSectionsInTheirKey() throws {
+        let frozen = Set(try fixture().map(\.card))
+        XCTAssertTrue(FoldedSectionsFixture.bornInKey.isDisjoint(with: frozen))
+        for id in FoldedSectionsFixture.bornInKey {
+            let card = try card(id)
+            let keys = try keys(of: card)
+            XCTAssertFalse(keys.flatMap(\.allOrders).isEmpty, "\(id): key has no orders")
+            let notes = keys.flatMap(\.allNotes)
+            XCTAssertTrue(notes.contains { $0.k == .dontmiss }, "\(id): key has no dontmiss note")
+            XCTAssertTrue(notes.contains { $0.k == .pearl || $0.k == .pitfall }, "\(id): key has no pearl or pitfall")
+            for block in card.blocks {
+                if case .workup = block { XCTFail("\(id): born in the key, yet has a First contact block") }
+                if case .pearls = block { XCTFail("\(id): born in the key, yet has a Pearls block") }
+                if case .list = block, CardAnatomy.section(named: block.displayHeading?.replacingOccurrences(of: "\u{2019}", with: "'")) == "Don't miss" {
+                    XCTFail("\(id): born in the key, yet has a Don't miss block")
+                }
+                if case .ageSwitch = block { XCTFail("\(id): born in the key, yet has an age switch") }
+            }
+            XCTAssertTrue(card.pathIds.isEmpty, "\(id): born in the key, yet has a pathway")
         }
     }
 

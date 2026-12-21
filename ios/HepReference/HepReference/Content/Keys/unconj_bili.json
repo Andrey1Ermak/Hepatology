@@ -119,6 +119,11 @@
         {
           "text": "A hemolyzed sample lowers the measured direct bilirubin and can hide cholestasis. Redraw rather than reassure.",
           "k": "pitfall"
+        },
+        {
+          "text": "Older than 3 months with cholestasis: follow Cholestasis 3–12 Months.",
+          "link_card_id": "chol_3_12m",
+          "link_label": "Cholestasis 3–12 Months"
         }
       ],
       "q": "Stools and direct bilirubin?",

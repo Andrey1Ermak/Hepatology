@@ -8,12 +8,23 @@ import Foundation
 /// survive in the key (the whole line when it moved verbatim; its facts
 /// when it was merged into a note that was already there).
 enum FoldedSectionsFixture {
-    /// The cards folded so far — the only ones whose key may stand in for
-    /// First contact, Don't miss and Pearls in the anatomy gate.
+    /// The cards folded so far, with their old text frozen below. Together
+    /// with `bornInKey` they make `keyCarriedCardIds`.
     static var cardIds: Set<String> {
         let entries = (try? JSONSerialization.jsonObject(with: Data(json.utf8))) as? [[String: Any]] ?? []
         return Set(entries.compactMap { $0["card"] as? String })
     }
+
+    /// Cards built in the final anatomy from day one (F-2026-12-12-6,
+    /// D-2026-12-21-1): they never had separate First contact, Don't miss
+    /// or Pearls blocks, so there is nothing to freeze — but the anatomy
+    /// gate still demands that their key carry orders, dontmiss notes and
+    /// pearl or pitfall notes.
+    static let bornInKey: Set<String> = ["chol_3_12m"]
+
+    /// Cards whose key may stand in for First contact, Don't miss and
+    /// Pearls in the anatomy gate.
+    static let keyCarriedCardIds: Set<String> = cardIds.union(bornInKey)
 
     static let json = #"""
 [

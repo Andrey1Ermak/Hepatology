@@ -252,5 +252,19 @@
   {"kind": "case", "starts": "kasai_fever_c1", "step": "bard", "answer": "2 from A and 2 from B, or suspected with"},
   {"kind": "case", "starts": "kasai_fever_c2", "step": "bard", "answer": "1 from A and 1 from B"},
   {"kind": "case", "starts": "kasai_fever_c3", "step": "after", "answer": "Recurrent or hard-to-treat cholangitis, "}
+ ],
+ "chol_3_12m": [
+  {"kind": "why", "starts": "Past 3 months the question changes. Most in", "step": "late"},
+  {"kind": "why", "starts": "With pigmented stools, GGT and serum bile ac", "step": "ggt"},
+  {"kind": "why", "starts": "Genes now make most of these diagnoses. Bio", "step": "high"},
+  {"kind": "why", "starts": "Whatever the cause, the same care runs along", "step": "care"},
+  {"kind": "guidelines", "starts": "IBAT inhibitor for itch in Alagille syndrome", "step": "high", "answer": "Murmur, butterfly vertebra, posterior em"},
+  {"kind": "guidelines", "starts": "Liver biopsy in Alagille syndrome", "step": "high", "answer": "Murmur, butterfly vertebra, posterior em"},
+  {"kind": "guidelines", "starts": "UDCA in MDR3 deficiency (ABCB4)", "step": "high", "answer": "Big spleen, mother with cholestasis of p"},
+  {"kind": "guidelines", "starts": "Genetic testing in unexplained infant cholestasis", "step": "high", "answer": "No clue"},
+  {"kind": "guidelines", "starts": "Kasai in a late-presenting infant", "step": "late"},
+  {"kind": "case", "starts": "chol_3_12m_c1", "step": "late", "answer": "Compensated — no ascites, INR corrects w"},
+  {"kind": "case", "starts": "chol_3_12m_c2", "step": "high", "answer": "Murmur, butterfly vertebra, posterior em"},
+  {"kind": "case", "starts": "chol_3_12m_c3", "step": "ggt", "answer": "GGT normal or low, serum bile acids low o"}
  ]
 }

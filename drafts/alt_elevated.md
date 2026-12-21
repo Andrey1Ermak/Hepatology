@@ -152,7 +152,7 @@ Positions for ACG/BSG/AASLD/ESPGHAN from lesson 01-01 slides 6, 16–18; SEGHNP 
 ## Inbox
 
 ### 07-03 · Wilson disease III: laboratory diagnosis (synced 2026-12-21)
-- **Infant / toddler (→ pitfall, infant branch):** ceruloplasmin is physiologically low under 6 months (Lu 2022; 23% of infants 1–5 mo below 20 mg/dL) — confirms published «Ceruloplasmin (age ≥ 3 y)»; no change needed. If one was sent in infancy, repeat after the first birthday.
+- **Infant / toddler (→ pitfall, infant branch):** ceruloplasmin is physiologically low under 6 months (Lu 2022; 23% of infants 1–5 mo below 20 mg/dL in a Chinese hospital series — Lu 2022 / Xu 2018, TODO(verify) which) — confirms published «Ceruloplasmin (age ≥ 3 y)»; no change needed. If one was sent in infancy, repeat after the first birthday.
 - **Tier 2 orders (→ publish at wilson build):** with ceruloplasmin also albumin, urine protein, CRP; ask whether the girl takes estrogen. 24-h urine copper: copper-free container from the lab, report volume + creatinine; no spot urine copper; collect before any chelator.
 - **Reading:** < 20 mg/dL = investigate; < 10 = Wilson until shown otherwise; 20–25 by immunoassay in unexplained hepatitis = grey (Nicastro 2010; Merle 2009). Urine copper > 40 µg/day in children = go on (AASLD 2022). TODO(verify) at the wilson build; the published tier text («24-h urine copper and slit-lamp exam if ceruloplasmin is low or Wilson is suspected») stays correct.
 

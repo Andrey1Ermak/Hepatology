@@ -106,7 +106,7 @@ final class ContentIntegrityTests: XCTestCase {
             // First contact, its dontmiss notes for Don't miss, its pearl and
             // pitfall notes for Pearls; FoldedSectionsTests holds what they
             // carried before.
-            let keys = FoldedSectionsFixture.cardIds.contains(card.id)
+            let keys = FoldedSectionsFixture.keyCarriedCardIds.contains(card.id)
                 ? card.keyIds.compactMap { DecisionKey.load(keyId: $0, bundle: bundle) } : []
             let notes = keys.flatMap(\.allNotes)
             var carriedByKey: Set<String> = []
@@ -819,9 +819,10 @@ final class ContentIntegrityTests: XCTestCase {
 
     func testEveryAlgorithmCardFollowsTheAnatomy() throws {
         for card in try allCards() {
-            // Only a card whose old sections are frozen in the fixture may
-            // let its key stand in for them (FoldedSectionsTests).
-            let keys = FoldedSectionsFixture.cardIds.contains(card.id)
+            // Only a card whose old sections are frozen in the fixture, or a
+            // card born in the key (`bornInKey`), may let its key stand in
+            // for them (FoldedSectionsTests).
+            let keys = FoldedSectionsFixture.keyCarriedCardIds.contains(card.id)
                 ? card.keyIds.compactMap { DecisionKey.load(keyId: $0, bundle: bundle) } : []
             for violation in ContentGate.anatomyViolations(of: card, keys: keys) {
                 XCTFail(violation)

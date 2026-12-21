@@ -485,7 +485,7 @@
           "label": "Total bilirubin not below 2 mg/dL by 3 months, or any complication — growth failure, ascites, varices, recurrent cholangitis, hypoxemia",
           "out": {
             "kind": "picu",
-            "text": "Refer to a transplant center now. Bilirubin not below 2 mg/dL by 3 months: high risk of early progression (Shneider 2016); timing is expert opinion. Any complication: transplant evaluation, whatever the bilirubin (AASLD/AST/NASPGHAN 2026)"
+            "text": "Refer to a transplant center now. Bilirubin not below 2 mg/dL by 3 months: high risk of early progression (Shneider 2016); timing is expert opinion. Any complication: transplant evaluation, whatever the bilirubin (AASLD/AST/NASPGHAN 2026, statement 55)"
           }
         },
         {

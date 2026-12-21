@@ -1,11 +1,18 @@
 # chol_3_12m — Cholestasis 3–12 Months (draft)
 
-Card not built yet (trigger: lesson 05-14). Inbox is filled by daily lesson sync (§3.4).
+Built 2026-12-21 (day 38) in the final anatomy: one decision key (Content/Keys/chol_3_12m.json) with orders and dontmiss/pearl/pitfall notes; Why, Guidelines and Test yourself in the card JSON (hidden by flags). Decisions: D-2026-12-21-1…3.
+
+## Card build 2026-12-21 — what went in, what stays
+- Key: sick → stool (late atresia, Kasai) → late / after → ggt (GGT + bile acids) → high (Alagille, ABCB4, A1AT, metabolic, no clue) → care (vitamins, growth, itch, decompensation).
+- Sources used: Fawaz 2017, EASL 2024, AASLD/AST/NASPGHAN 2026 (statements 31, 32, 54, 57), FISPGHAN 2025, Mouzaki 2019, Schreiber 2007, Fanna 2019, Shneider 2016, Kaye 2010, Emerick 1999, Lykavieris 2003, Ayoub 2023, Gonzales 2023, Schatz 2018, Arnell 2012, FDA IBAT labels 2025, AASLD Wilson 2022.
+- Not published (TODO(verify) remains below): itch-drug doses (rifampin, sertraline, naltrexone, cholestyramine, UDCA, IBAT); GALA bilirubin bands and bile-acid threshold; Sokol 2023 week-48 targets; KDIGO bicarbonate threshold; MRA schedule; Alagille surveillance schedule; nutrition percentages (130%, MCT share).
+- Links to add when the cards exist: chol_low_ggt (5), aatd (28), hepatomegaly (14), splenomegaly_ph (15).
+
 
 ## Inbox
 
 ### 07-03 · Wilson disease III: laboratory diagnosis (synced 2026-12-21)
-- **No copper tests in the cholestatic infant (→ pitfall):** ceruloplasmin is physiologically low under 6 months (Lu 2022: mean 25.5 ± 10.1 mg/dL; 23% of infants 1–5 mo < 20 mg/dL); infant cholestasis also raises urine and liver copper. Do not send ceruloplasmin or urine copper as part of a 3–12-month cholestasis work-up; if a low value came back, it is not Wilson evidence — repeat after the first birthday. Sibling of a Wilson patient → ATP7B for the family variants, not biochemistry. → publish (pitfall in the key, lesson-sourced; AASLD 2022 «low in infancy» as the guideline anchor)
+- **No copper tests in the cholestatic infant (→ pitfall):** ceruloplasmin is physiologically low under 6 months (Lu 2022: mean 25.5 ± 10.1 mg/dL < 6 mo; 23% of infants 1–5 mo < 20 mg/dL in a Chinese hospital series — Lu 2022 / Xu 2018, TODO(verify) which); cholestasis also raises urine copper. Do not send ceruloplasmin or urine copper as part of a 3–12-month cholestasis work-up; if a low value came back, it is not Wilson evidence — repeat after the first birthday. Sibling of a Wilson patient → ATP7B for the family variants, not biochemistry. → publish (pitfall in the key, lesson-sourced; AASLD 2022 «low in infancy» as the guideline anchor)
 
 ### 02-11 · Syndromic cholestasis (synced 2026-10-19)
 - The exam (face, heart, vertebrae, eyes per §4.2) extends to joints, skin, kidneys, glucose: they point to a karyotype, sterol profile or genome rather than another liver panel.

@@ -1,0 +1,182 @@
+{
+  "id": "chol_3_12m",
+  "title": "Cholestasis 3–12 Months",
+  "code": "NASPGHAN/ESPGHAN 2017 · EASL 2024 · AASLD/AST/NASPGHAN 2026",
+  "cat": "jaundice",
+  "acu": "urg",
+  "tags": [
+    "cholestasis",
+    "infant cholestasis",
+    "late biliary atresia",
+    "kasai",
+    "Alagille",
+    "JAG1",
+    "NOTCH2",
+    "PFIC",
+    "low GGT",
+    "bile acid synthesis defect",
+    "ABCB4",
+    "MDR3",
+    "alpha-1 antitrypsin",
+    "NICCD",
+    "citrin",
+    "IBAT inhibitor",
+    "pruritus",
+    "conjugated bilirubin"
+  ],
+  "ages": [
+    "infant"
+  ],
+  "entry": "symptom",
+  "guidelines": [
+    "naspghan_espghan_2017_nc",
+    "easl_2024_genetic_cholestasis",
+    "aasld_ast_naspghan_2026_lt_eval",
+    "fighs_2025_infant_cholestasis",
+    "mouzaki_2019_nutrition",
+    "naspghan_2022_palf",
+    "aasld_2022_wilson",
+    "fda_phytonadione_label",
+    "fda_2025_ibat_labels",
+    "schreiber_2007_ba_canada",
+    "fanna_2019_ba_france",
+    "shneider_2016_ba_3mo",
+    "kaye_2010_alagille_kasai",
+    "emerick_1999_alagille",
+    "lykavieris_2003_algs_bleeding",
+    "ayoub_2023_algs_adults",
+    "gonzales_2023_abcb4",
+    "schatz_2018_abcb4",
+    "arnell_2012_t21"
+  ],
+  "plan": [
+    {
+      "block": 2,
+      "days": [
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "block": 3,
+      "days": [
+        1,
+        4,
+        12,
+        14
+      ]
+    },
+    {
+      "block": 4,
+      "days": [
+        1,
+        2,
+        3,
+        5,
+        7,
+        8,
+        14
+      ]
+    },
+    {
+      "block": 5,
+      "days": [
+        1,
+        4,
+        7,
+        14
+      ]
+    },
+    {
+      "block": 6,
+      "days": [
+        3
+      ]
+    }
+  ],
+  "related": [
+    "chol_0_3m",
+    "inr_prolonged",
+    "kasai_fever",
+    "ref_imaging",
+    "ref_biopsy",
+    "ref_genetics",
+    "ref_metabolic"
+  ],
+  "status": "reviewed",
+  "blocks": [
+    {
+      "t": "key",
+      "h": "Algorithm",
+      "key_id": "chol_3_12m"
+    },
+    {
+      "t": "text",
+      "h": "Why",
+      "text": "Past 3 months the question changes. Most infants with biliary atresia have been found; the one who has not is now a late presenter, and a compensated liver still deserves a Kasai — the 2026 transplant guideline puts the Kasai first and reserves primary transplant evaluation for a decompensated liver.\n\nWith pigmented stools, GGT and serum bile acids sort the rest. High GGT means duct injury: Alagille syndrome (JAG1, rarely NOTCH2), MDR3 deficiency (ABCB4), alpha-1 antitrypsin deficiency, cystic fibrosis. Low or normal GGT with high bile acids means a secretion defect (PFIC types, ARC); low GGT with low bile acids and little itch means a bile acid synthesis defect — rare, and treatable with oral cholic acid.\n\nGenes now make most of these diagnoses. Biopsy keeps a place when the result will change the plan, but in Alagille syndrome the ducts may still be present before 6 months, and once the variant is known a biopsy adds nothing (EASL 2024).\n\nWhatever the cause, the same care runs alongside: calories, fat-soluble vitamins, growth measured by length and arm rather than weight, and itch treated as a disease. Decompensation, growth failure or itch that resists treatment are reasons to involve a transplant center early (AASLD/AST/NASPGHAN 2026)."
+    },
+    {
+      "t": "guideline_compare",
+      "h": "Guidelines",
+      "rows": [
+        {
+          "topic": "IBAT inhibitor for itch in Alagille syndrome",
+          "positions": {
+            "easl_2024_genetic_cholestasis": "Offer when available (strong)",
+            "naspghan_espghan_2017_nc": "Not addressed (predates approval)"
+          },
+          "verdict": "material",
+          "note": "The app offers it early, as EASL does — never after hepatic decompensation (FDA labels, 2025)."
+        },
+        {
+          "topic": "Liver biopsy in Alagille syndrome",
+          "positions": {
+            "easl_2024_genetic_cholestasis": "Not recommended for prognosis or management",
+            "naspghan_espghan_2017_nc": "Biopsy is part of the infant cholestasis workup"
+          },
+          "verdict": "differs",
+          "note": "Different questions: biopsy can help an undiagnosed infant; once JAG1 or NOTCH2 is known, it adds nothing."
+        },
+        {
+          "topic": "UDCA in MDR3 deficiency (ABCB4)",
+          "positions": {
+            "easl_2024_genetic_cholestasis": "Recommended with at least one missense variant (strong)",
+            "naspghan_espghan_2017_nc": "Not addressed"
+          },
+          "verdict": "differs",
+          "note": "Genotype predicts response (Gonzales 2023). The app follows EASL."
+        },
+        {
+          "topic": "Genetic testing in unexplained infant cholestasis",
+          "positions": {
+            "naspghan_espghan_2017_nc": "Part of the workup once atresia is excluded",
+            "easl_2024_genetic_cholestasis": "Gene panel or exome first; reanalyze at least every 3 years",
+            "fighs_2025_infant_cholestasis": "Run alongside or after the atresia workup"
+          },
+          "verdict": "aligned",
+          "note": "A pending gene result never delays a cholangiogram when atresia is still possible."
+        },
+        {
+          "topic": "Kasai in a late-presenting infant",
+          "positions": {
+            "aasld_ast_naspghan_2026_lt_eval": "Kasai first; primary transplant evaluation only for decompensated disease at presentation",
+            "naspghan_espghan_2017_nc": "No age limit given"
+          },
+          "verdict": "aligned",
+          "note": "No age is too late for a compensated liver (Schreiber 2007; Fanna 2019)."
+        }
+      ]
+    },
+    {
+      "t": "case",
+      "h": "Test yourself",
+      "case_ids": [
+        "chol_3_12m_c1",
+        "chol_3_12m_c2",
+        "chol_3_12m_c3"
+      ]
+    }
+  ]
+}
