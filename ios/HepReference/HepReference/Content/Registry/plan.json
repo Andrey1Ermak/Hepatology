@@ -98,7 +98,7 @@
   {"block": 7, "title": "Wilson disease", "start": "2026-12-21", "days": [
     {"day": 1, "topic": "Copper physiology", "cards": [], "lesson": "2026-12-19"},
     {"day": 2, "topic": "Clinical phenotypes in children", "cards": [], "lesson": "2026-12-20"},
-    {"day": 3, "topic": "Laboratory diagnosis", "cards": []},
+    {"day": 3, "topic": "Laboratory diagnosis", "cards": [], "lesson": "2026-12-21"},
     {"day": 4, "topic": "Leipzig score and biopsy", "cards": []},
     {"day": 5, "topic": "Genetics", "cards": []},
     {"day": 6, "topic": "Fulminant Wilson disease", "cards": []},

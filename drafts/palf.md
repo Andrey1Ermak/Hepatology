@@ -4,6 +4,9 @@ Card not built yet. Inbox is filled by daily lesson sync (§3.4).
 
 ## Inbox
 
+### 07-03 · Wilson disease III: laboratory diagnosis (synced 2026-12-21)
+- **Wilson ALF labs (→ sick/etiology step):** ceruloplasmin < 20 had 100% sensitivity but 72.7% specificity in ALF (Spirea 2025, 33 ALF, 24 < 18 y); 66% of 125 liver-failure patients had ceruloplasmin < 20 — a low value in ALF is not diagnostic. REC > 14.4% separated 11 Wilson from 22 others perfectly but took 3–7 days. Save serum for REC before plasma; decide on the transplant call from ALP:bilirubin, AST:ALT, hemolysis and INR — never wait for REC. TODO(verify) Spirea 2025.
+
 ### 07-02 · Wilson disease II: clinical phenotypes in children (synced 2026-12-20)
 Trigger for the card: lesson 12-14. TODO(verify) against Korman 2008, Dhawan 2005 full texts and AASLD 2022.
 - **Wilsonian ALF signature:** Coombs-negative hemolysis, ALP:bilirubin < 4, AST:ALT > 2.2, aminotransferases often < 2,000 U/L, AKI, INR not correcting with vitamin K; ceruloplasmin may be normal; K–F ring in > 50% in mostly adult series, 17% of children with ALF (Güngör 2018) — do not wait for slit lamp. Ratios are a prompt, not proof: small series, and in 40 children with Wilson ALF sensitivity fell to 32.5% (Yasmin 2022, as on the published alt_elevated pearl). Usually adolescent girls. → cause list by age (child/teen) + dontmiss

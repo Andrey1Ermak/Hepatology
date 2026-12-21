@@ -4,6 +4,9 @@
 
 ## Inbox
 
+### 07-03 · Wilson disease III: laboratory diagnosis (synced 2026-12-21)
+- **Wilson sibling:** test the index patient's two ATP7B variants first; two = affected, one = carrier even with ceruloplasmin 15–16 mg/dL (17.9% of heterozygotes have low ceruloplasmin, Djebrani-Oussedik 2025). In a well sibling, REC ~12% does not outvote two pathogenic variants. Do not start zinc on ceruloplasmin alone. TODO(verify).
+
 ### 02-12 · Genetics in the infant (synced 2026-10-20)
 - Yield is a property of the patient, not the test: 4.3% (preterm) to 71% (suspected genetic cholestasis) with similar panel or exome technology (slide 4: Togawa 2016, Wang H 2022, Karpen 2021, Hoskins 2026).
 - Panel vs genome: GEMINI (Maron 2023, n = 400 infants, both tests on the same sample) — genome 49% vs targeted panel 27%; 95 diagnoses only by genome vs 9 only by panel; urgent turnaround 80 h vs 99 h. Exome and genome performed alike in NSIGHT2; trio vs singleton changed yield by about 1 point.

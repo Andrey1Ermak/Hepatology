@@ -4,6 +4,9 @@ Card not built yet (trigger: lesson 05-14). Inbox is filled by daily lesson sync
 
 ## Inbox
 
+### 07-03 · Wilson disease III: laboratory diagnosis (synced 2026-12-21)
+- **No copper tests in the cholestatic infant (→ pitfall):** ceruloplasmin is physiologically low under 6 months (Lu 2022: mean 25.5 ± 10.1 mg/dL; 23% of infants 1–5 mo < 20 mg/dL); infant cholestasis also raises urine and liver copper. Do not send ceruloplasmin or urine copper as part of a 3–12-month cholestasis work-up; if a low value came back, it is not Wilson evidence — repeat after the first birthday. Sibling of a Wilson patient → ATP7B for the family variants, not biochemistry. → publish (pitfall in the key, lesson-sourced; AASLD 2022 «low in infancy» as the guideline anchor)
+
 ### 02-11 · Syndromic cholestasis (synced 2026-10-19)
 - The exam (face, heart, vertebrae, eyes per §4.2) extends to joints, skin, kidneys, glucose: they point to a karyotype, sterol profile or genome rather than another liver panel.
 - Other syndromic causes: Alagille (JAG1, NOTCH2 — commonest syndromic cholestasis, block 4); tricho-hepato-enteric (TTC37, SKIV2L: intractable diarrhea, woolly hair, immunodeficiency); NISCH (CLDN1: ichthyosis, scalp hypotrichosis, sclerosing cholangitis); Zellweger spectrum (VLCFA).

@@ -4,6 +4,9 @@ Card not built yet (trigger reached 2026-10-22: lesson 02-14; backlog day 31). I
 
 ## Inbox
 
+### 07-03 · Wilson disease III: laboratory diagnosis (synced 2026-12-21)
+- **Low ceruloplasmin with ATP7B negative / multisystem disease:** CDG (two glycosylation cases reached a Leipzig score of 4; a CDG control had REC 19.1%), Menkes, aceruloplasminemia, protein loss (nephrotic syndrome, PLE), malnutrition. Transferrin isoforms if multisystem (lesson slide 18). TODO(verify) Djebrani-Oussedik 2025.
+
 ### 02-14 · Block 2 synthesis (synced 2026-10-22)
 - **Before blood products:** red-cell GALT (donor cells make it falsely normal for months), succinylacetone (not tyrosine) (lesson 02-14 case 2, slides 11, 19).
 - **Before the formula switch:** urine reducing substances turn negative once lactose stops — collect the urine first, but never delay stopping lactose. Fawaz 2017 treats the test as unreliable; GALT is the diagnostic test.
