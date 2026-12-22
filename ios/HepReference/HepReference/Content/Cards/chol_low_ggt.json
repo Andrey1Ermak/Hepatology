@@ -1,0 +1,193 @@
+{
+  "id": "chol_low_ggt",
+  "title": "Low-GGT Cholestasis",
+  "code": "EASL 2024 · NASPGHAN/ESPGHAN 2017 · NAPPED",
+  "cat": "jaundice",
+  "acu": "urg",
+  "tags": [
+    "low GGT",
+    "normal GGT",
+    "cholestasis",
+    "PFIC",
+    "FIC1",
+    "ATP8B1",
+    "BSEP",
+    "ABCB11",
+    "TJP2",
+    "MYO5B",
+    "NR1H4",
+    "FXR",
+    "USP53",
+    "BRIC",
+    "bile acid synthesis defect",
+    "cholic acid",
+    "ARC",
+    "VPS33B",
+    "Dubin-Johnson",
+    "Rotor",
+    "IBAT inhibitor",
+    "odevixibat",
+    "maralixibat",
+    "biliary diversion",
+    "serum bile acids",
+    "pruritus"
+  ],
+  "ages": [
+    "neo",
+    "infant",
+    "child",
+    "teen"
+  ],
+  "entry": "lab",
+  "guidelines": [
+    "easl_2024_genetic_cholestasis",
+    "naspghan_espghan_2017_nc",
+    "fighs_2025_infant_cholestasis",
+    "mckiernan_2024_pfic",
+    "van_wessel_2020_napped",
+    "van_wessel_2021_napped_fic1",
+    "felzen_2023_bsep_compound",
+    "bull_2018_fic1_bsep_surgery",
+    "gomez_ospina_2016_fxr",
+    "strautnieks_2008_bsep",
+    "wang_2016_ggt_pfic",
+    "gissen_2004_vps33b",
+    "heubi_2007_basd",
+    "fda_cholbam_label",
+    "fda_2025_ibat_labels",
+    "fda_bylvay_label",
+    "van_ooteghem_2002_bric",
+    "braslavsky_2011_pituitary",
+    "mouzaki_2019_nutrition",
+    "naspghan_2022_palf",
+    "aasld_ast_naspghan_2026_lt_eval",
+    "jara_2009_bsep_recurrence",
+    "fda_phytonadione_label",
+    "squires_2006_palf",
+    "espghan_2015_biopsy",
+    "welling_2017_galnet",
+    "aasld_2022_wilson"
+  ],
+  "plan": [
+    {
+      "block": 2,
+      "days": [
+        7,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "block": 5,
+      "days": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14
+      ]
+    }
+  ],
+  "related": [
+    "chol_0_3m",
+    "chol_3_12m",
+    "ggt_isolated",
+    "unconj_bili",
+    "ref_genetics",
+    "ref_metabolic",
+    "ref_biopsy"
+  ],
+  "status": "reviewed",
+  "blocks": [
+    {
+      "t": "key",
+      "h": "Algorithm",
+      "key_id": "chol_low_ggt"
+    },
+    {
+      "t": "text",
+      "h": "Why",
+      "text": "GGT sits on the canalicular and duct membranes and is stripped off by bile acids. It rises in serum only when bile acids reach the ducts. So when conjugated bilirubin is high and GGT is low, bile acids are not leaving the hepatocyte — or are not being made.\n\nFasting serum bile acids and itch split the two. High bile acids with itch mean a secretion defect: the pumps BSEP (ABCB11) and FIC1 (ATP8B1), or the newer genes that work around them — TJP2, NR1H4 (FXR), MYO5B, USP53 — and ARC. Low or normal bile acids with little itch mean a bile acid synthesis defect: rare, easy to miss, and treated with oral cholic acid. Delay costs: deficits from vitamin deficiency before treatment can stay.\n\nThe gene names the disease; the pump that remains decides the treatment. IBAT inhibitors and surgical diversion lower the returning bile acid pool, so they help only where some bile salt is still exported. With two truncating ABCB11 variants neither is expected to work, and liver cancer can start in early childhood — that child needs surveillance and an early transplant plan (EASL 2024; van Wessel 2020).\n\nBeyond infancy the same pattern is usually episodic: BRIC, triggered by infection, the combined pill or a drug, and able to progress. And a raised direct bilirubin with normal bile acids and no itch may not be cholestasis at all — Dubin–Johnson or Rotor syndrome."
+    },
+    {
+      "t": "guideline_compare",
+      "h": "Guidelines",
+      "rows": [
+        {
+          "topic": "Genetic testing in low-GGT cholestasis",
+          "positions": {
+            "naspghan_espghan_2017_nc": "Part of the workup once atresia is excluded",
+            "easl_2024_genetic_cholestasis": "Gene panel or exome; reanalyze at least every 3 years"
+          },
+          "verdict": "aligned",
+          "note": "Send the parents' samples with the child's: two variants are a diagnosis only when they sit on different copies."
+        },
+        {
+          "topic": "IBAT inhibitor before the gene result",
+          "positions": {
+            "mckiernan_2024_pfic": "May start while genetics is pending",
+            "easl_2024_genetic_cholestasis": "Not addressed",
+            "naspghan_espghan_2017_nc": "Not addressed (predates approval)"
+          },
+          "verdict": "differs",
+          "note": "An expert opinion paper with industry-funded meetings. The app does not start it empirically; vitamins, nutrition and itch care do not wait for genes."
+        },
+        {
+          "topic": "Drug or surgery first in BSEP deficiency",
+          "positions": {
+            "easl_2024_genetic_cholestasis": "IBAT inhibitor for itch in missense variants (strong); cannot yet prefer medical over surgical diversion for native-liver survival (weak)",
+            "mckiernan_2024_pfic": "IBAT inhibitor first line"
+          },
+          "verdict": "material",
+          "note": "The app: IBAT inhibitor where licensed, then discuss diversion if itch or bile acids stay uncontrolled — a sequence of expert practice, not a trial."
+        },
+        {
+          "topic": "Two truncating ABCB11 variants",
+          "positions": {
+            "easl_2024_genetic_cholestasis": "No surgical diversion; early transplant; ultrasound and AFP every 3 months",
+            "naspghan_espghan_2017_nc": "Not addressed"
+          },
+          "verdict": "material",
+          "note": "Hepatocellular carcinoma in 34% by age 15 (van Wessel 2020). One common plus one truncating variant behaves the same (Felzen 2023)."
+        },
+        {
+          "topic": "Surgical diversion in FIC1 deficiency",
+          "positions": {
+            "easl_2024_genetic_cholestasis": "Not routine to prolong native-liver survival",
+            "van_wessel_2021_napped_fic1": "Lower bile acids; native-liver benefit only a trend"
+          },
+          "verdict": "aligned",
+          "note": "Offer it for itch; do not promise a longer native liver."
+        },
+        {
+          "topic": "Liver biopsy in suspected ARC",
+          "positions": {
+            "espghan_2015_biopsy": "Platelet dysfunction in ARC — a biopsy risk",
+            "naspghan_espghan_2017_nc": "Not addressed",
+            "easl_2024_genetic_cholestasis": "Not addressed"
+          },
+          "verdict": "gap",
+          "note": "Only the biopsy position paper names the risk; the platelet count can be normal. The app: genes first, no percutaneous biopsy."
+        }
+      ]
+    },
+    {
+      "t": "case",
+      "h": "Test yourself",
+      "case_ids": [
+        "chol_low_ggt_c1",
+        "chol_low_ggt_c2",
+        "chol_low_ggt_c3"
+      ]
+    }
+  ]
+}

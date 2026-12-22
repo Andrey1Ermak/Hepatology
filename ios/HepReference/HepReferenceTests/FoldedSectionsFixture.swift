@@ -20,7 +20,7 @@ enum FoldedSectionsFixture {
     /// or Pearls blocks, so there is nothing to freeze — but the anatomy
     /// gate still demands that their key carry orders, dontmiss notes and
     /// pearl or pitfall notes.
-    static let bornInKey: Set<String> = ["chol_3_12m"]
+    static let bornInKey: Set<String> = ["chol_3_12m", "chol_low_ggt"]
 
     /// Cards whose key may stand in for First contact, Don't miss and
     /// Pearls in the anatomy gate.

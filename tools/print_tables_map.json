@@ -266,5 +266,20 @@
   {"kind": "case", "starts": "chol_3_12m_c1", "step": "late", "answer": "Compensated — no ascites, INR corrects w"},
   {"kind": "case", "starts": "chol_3_12m_c2", "step": "high", "answer": "Murmur, butterfly vertebra, posterior em"},
   {"kind": "case", "starts": "chol_3_12m_c3", "step": "ggt", "answer": "GGT normal or low, serum bile acids low o"}
+ ],
+ "chol_low_ggt": [
+  {"kind": "why", "starts": "GGT sits on the canalicular and duct membr", "step": "infant_sort"},
+  {"kind": "why", "starts": "Fasting serum bile acids and itch split the", "step": "infant_sort"},
+  {"kind": "why", "starts": "The gene names the disease; the pump that r", "step": "care"},
+  {"kind": "why", "starts": "Beyond infancy the same pattern is usually ", "step": "older_pattern"},
+  {"kind": "guidelines", "starts": "Genetic testing in low-GGT cholestasis", "step": "infant_sort", "answer": "Serum bile acids high — often with itch"},
+  {"kind": "guidelines", "starts": "IBAT inhibitor before the gene result", "step": "care", "answer": "Itch disturbing sleep"},
+  {"kind": "guidelines", "starts": "Drug or surgery first in BSEP deficiency", "step": "care", "answer": "BSEP deficiency, itch or bile acids not c"},
+  {"kind": "guidelines", "starts": "Two truncating ABCB11 variants", "step": "care", "answer": "Two truncating ABCB11 variants, or one p."},
+  {"kind": "guidelines", "starts": "Surgical diversion in FIC1 deficiency", "step": "care", "answer": "BSEP deficiency, itch or bile acids not c"},
+  {"kind": "guidelines", "starts": "Liver biopsy in suspected ARC", "step": "infant_sick", "answer": "Contractures, renal tubular signs, ichth"},
+  {"kind": "case", "starts": "chol_low_ggt_c1", "step": "infant_sort", "answer": "Serum bile acids low or normal, little or"},
+  {"kind": "case", "starts": "chol_low_ggt_c2", "step": "care", "answer": "Two truncating ABCB11 variants, or one p."},
+  {"kind": "case", "starts": "chol_low_ggt_c3", "step": "older_pattern", "answer": "Episodes of itch and jaundice with sympt"}
  ]
 }

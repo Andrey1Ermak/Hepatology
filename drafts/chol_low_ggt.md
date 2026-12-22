@@ -1,6 +1,15 @@
 # chol_low_ggt — Low-GGT Cholestasis (draft)
 
-Card not built yet (trigger: lesson 05-14). Inbox is filled by daily lesson sync (§3.4).
+Card 5 · `cat: jaundice` · `acu: urg` · ages: all · `entry: lab` · built 2026-12-22 (day 39) in the final anatomy (key only, D-2026-12-21-1). Inbox below is the research record.
+
+## Build (2026-12-22)
+- Key `Keys/chol_low_ggt.json`, 7 steps: age → infant_sick / older_sick → infant_stool (pale stools → chol_0_3m / chol_3_12m whatever the GGT) → infant_sort (bile acids + itch: secretion / synthesis / Zellweger) · older_pattern (drug, BRIC, late PFIC, Dubin–Johnson/Rotor) → care (vitamins, BSEP surveillance, BSEP3 → transplant, nodule/AFP, itch, diversion, growth).
+- Reused verified published lines (chol_3_12m, ref_genetics, chol_0_3m) for PALF, vitamin K, hypopituitarism, BSEP surveillance, Felzen 2023, anti-BSEP.
+- Newly verified today: Cholbam label 10–15 mg/kg/day once daily or divided (FDA label 2026); Bylvay label 3/2025 — PFIC itch ≥ 3 months, limitation for ABCB11 variants with no functional BSEP; van Ooteghem 2002 abstract (BRIC → PFIC, 4 patients); McKiernan 2024 citation.
+- Not published (no verified source or off label): IBAT doses; maralixibat PFIC age (US label not read); rifampin dose; Luketic–Shiffman criteria; nasobiliary drainage numbers; Wang 2016 GGT cut-offs; NAPPED full-text extras; DGVS S3 2026 positions (AWMF PDF blocked to automated download; DGIM key-facts summary only — D-2026-12-22-2).
+- Back-links: chol_0_3m (key `other` note + frozen pathways), chol_3_12m (ggt step note, related).
+
+DGVS S3 2026 key facts (DGIM summary, Die Innere Medizin 2025, read 2026-12-22): GGT normal in FIC1/BSEP, GGT and ALP low in synthesis defects (children: GGT only — bone ALP); serum bile acids low in synthesis defects, high in obstruction and secretion defects; WES/WGS for molecular diagnosis; HCC/CCA risk in BSEP and ABCB4 even without cirrhosis; BRIC onset puberty–age 50; IBAT inhibitors licensed for PFIC/ALGS itch. Full recommendations — read the AWMF PDF at the next guideline check.
 
 ## Inbox
 

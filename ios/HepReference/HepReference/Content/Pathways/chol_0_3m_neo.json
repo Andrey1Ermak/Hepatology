@@ -285,7 +285,9 @@
             },
             {
               "t": "row",
-              "text": "Low GGT: PFIC, bile acid synthesis defect (treatable) — urine bile acids before UDCA."
+              "text": "Low GGT: PFIC, bile acid synthesis defect (treatable) — urine bile acids before UDCA.",
+              "link_card_id": "chol_low_ggt",
+              "link_label": "Low-GGT Cholestasis"
             },
             {
               "t": "row",

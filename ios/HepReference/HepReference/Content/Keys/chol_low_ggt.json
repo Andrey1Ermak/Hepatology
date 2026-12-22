@@ -1,0 +1,646 @@
+{
+  "id": "chol_low_ggt",
+  "start": "age",
+  "steps": [
+    {
+      "id": "age",
+      "h": "Age",
+      "q": "How old is the child?",
+      "options": [
+        {
+          "label": "0–28 days",
+          "age": "neo",
+          "next": "infant_sick"
+        },
+        {
+          "label": "1–12 months",
+          "age": "infant",
+          "next": "infant_sick"
+        },
+        {
+          "label": "1–10 years",
+          "age": "child",
+          "next": "older_sick"
+        },
+        {
+          "label": "11–18 years",
+          "age": "teen",
+          "next": "older_sick"
+        }
+      ]
+    },
+    {
+      "id": "infant_sick",
+      "h": "Is the infant sick?",
+      "notes": [
+        {
+          "k": "warn",
+          "text": "Conjugated (direct) bilirubin is raised but gamma-glutamyl transferase (GGT) is normal or low. That is not reassurance — it is the pattern of the secretion and synthesis defects. Treat liver failure, bleeding and low glucose first."
+        }
+      ],
+      "q": "Any of these now?",
+      "hint": "Several fit? Take the top one, and act on every line that fits.",
+      "options": [
+        {
+          "label": "Under 3 months and unwell — liver failure, bleeding, poor feeding, fever, vomiting on milk feeds",
+          "out": {
+            "kind": "picu",
+            "text": "Emergency department or admit now and use the sick-infant step of Cholestasis 0–3 Months: IV acyclovir before the HSV PCR if ALT is raised or INR prolonged; stop breast milk and lactose formula until galactosemia is excluded (GalNet 2017); parenteral vitamin K, glucose, cultures and IV antibiotics",
+            "link_card_id": "chol_0_3m",
+            "link_label": "Cholestasis 0–3 Months"
+          },
+          "next": "infant_stool"
+        },
+        {
+          "label": "Liver failure or decompensation — drowsy or irritable, low glucose, ascites, or INR (international normalized ratio) not correcting with parenteral vitamin K",
+          "out": {
+            "kind": "picu",
+            "text": "Emergency department / PICU now: glucose and INR now, parenteral vitamin K, blood culture — call a pediatric transplant center now",
+            "link_card_id": "inr_prolonged",
+            "link_label": "Prolonged INR",
+            "notes": [
+              {
+                "k": "crit",
+                "text": "Pediatric acute liver failure (PALF) coagulopathy criterion: INR still ≥ 2.0, or ≥ 1.5 with encephalopathy, after parenteral vitamin K (PALF Study Group; NASPGHAN 2022). In a chronically cholestatic infant the same picture is decompensation — call either way; do not wait for the recheck."
+              },
+              {
+                "text": "Decompensated chronic liver disease (ascites, variceal bleed, encephalopathy) → transplant evaluation (AASLD/AST/NASPGHAN 2026, statement 31)."
+              },
+              {
+                "k": "dontmiss",
+                "text": "Farnesoid X receptor (FXR) deficiency (NR1H4): low-GGT neonatal cholestasis with coagulopathy that vitamin K does not correct, very high alpha-fetoprotein (AFP) and no BSEP on the liver despite a normal ABCB11 gene (Gomez-Ospina 2016). Treat as liver failure; include NR1H4 in the exome."
+              },
+              {
+                "k": "pitfall",
+                "text": "Remove lactose and fructose while the tests run (lesson 02-06). On an IBAT inhibitor: stop it — contraindicated after hepatic decompensation (FDA labels, 2025)."
+              }
+            ],
+            "orders": [
+              {
+                "label": "Now — blood",
+                "items": [
+                  "Glucose (bedside, then lab)",
+                  "INR, fibrinogen, CBC with platelets",
+                  "Total and direct bilirubin, ALT, AST, GGT, albumin",
+                  "Ammonia",
+                  "Blood culture",
+                  "Electrolytes, creatinine"
+                ]
+              }
+            ]
+          },
+          "next": "infant_stool"
+        },
+        {
+          "label": "Active bleeding — bruising, blood in stool or vomit, bulging fontanelle, seizures, lethargy",
+          "out": {
+            "kind": "picu",
+            "text": "Emergency department / PICU now — vitamin K deficiency bleeding until proved otherwise: IV vitamin K at once, slowly (≤ 1 mg/min); urgent head imaging; prothrombin complex concentrate (PCC) or plasma for life-threatening bleeding. Recheck INR in 2–4 hours: not shortening → liver failure or another coagulation disorder — call a transplant center",
+            "link_card_id": "inr_prolonged",
+            "link_label": "Prolonged INR",
+            "notes": [
+              {
+                "text": "IV is justified in active bleeding; otherwise give vitamin K subcutaneously — IV and IM carry a boxed warning for anaphylaxis. Benzyl alcohol-free product in infants (phytonadione label)."
+              }
+            ]
+          },
+          "next": "infant_stool"
+        },
+        {
+          "label": "Vomiting blood or black stools",
+          "out": {
+            "kind": "picu",
+            "text": "Emergency department / PICU now: possible variceal bleed — IV access, CBC, INR, crossmatch; call pediatric hepatology and the transplant center"
+          },
+          "next": "infant_stool"
+        },
+        {
+          "label": "Low glucose, micropenis, midline defects or roving eyes (hypopituitarism possible)",
+          "out": {
+            "kind": "floor",
+            "text": "Hypopituitarism: draw the critical sample (cortisol, growth hormone, insulin, beta-hydroxybutyrate, free T4, TSH) if it takes seconds, then treat the glucose — never delay glucose; endocrinology today; hydrocortisone before levothyroxine. Do not fast this infant for the ultrasound",
+            "notes": [
+              {
+                "k": "pitfall",
+                "text": "Hypopituitarism — GGT is often normal and can mimic PFIC (Braslavsky 2011). A normal TSH does not exclude central hypothyroidism: measure free T4."
+              }
+            ]
+          },
+          "next": "infant_stool"
+        },
+        {
+          "label": "Fever, poor feeding, vomiting or lethargy",
+          "out": {
+            "kind": "floor",
+            "text": "Admit: blood culture, catheter urine culture, IV antibiotics; glucose and INR"
+          },
+          "next": "infant_stool"
+        },
+        {
+          "label": "INR prolonged, no bleeding",
+          "out": {
+            "kind": "step",
+            "text": "Vitamin K subcutaneously now, by age and weight (from 1 mg in infants; confirm with pharmacy); IV only if subcutaneous is not feasible, slowly (≤ 1 mg/min). Recheck INR 2–4 hours after the dose and the next day",
+            "link_card_id": "inr_prolonged",
+            "link_label": "Prolonged INR"
+          },
+          "next": "infant_stool"
+        },
+        {
+          "label": "Contractures, renal tubular signs, ichthyosis (arthrogryposis–renal dysfunction–cholestasis, ARC, possible)",
+          "out": {
+            "kind": "step",
+            "text": "Platelet dysfunction — bleeding risk (ESPGHAN 2015): no percutaneous liver biopsy (expert opinion); diagnose by genes (VPS33B, VIPAS39)",
+            "link_card_id": "ref_genetics",
+            "link_label": "Genetic Testing"
+          },
+          "next": "infant_stool"
+        },
+        {
+          "label": "Biliary stoma (after diversion) with vomiting or diarrhea",
+          "out": {
+            "kind": "floor",
+            "text": "Assess hydration and electrolytes today — stoma losses continue while intake stops; admit if vomiting (expert opinion; lesson 05-09)"
+          },
+          "next": "infant_stool"
+        },
+        {
+          "label": "Well, feeding and gaining weight",
+          "next": "infant_stool"
+        }
+      ]
+    },
+    {
+      "id": "infant_stool",
+      "h": "Stools first — atresia is still possible",
+      "notes": [
+        {
+          "k": "pitfall",
+          "text": "A low GGT points away from biliary atresia but does not exclude it: pale stools still go to the atresia pathway the same day (lesson 03-03)."
+        },
+        {
+          "k": "pitfall",
+          "text": "GGT is physiologically higher in the first weeks: read \"low\" against the range for age and the degree of cholestasis (lesson 05-01).",
+          "link_calc_id": "c_uln",
+          "link_label": "GGT × ULN"
+        },
+        {
+          "k": "pitfall",
+          "text": "Send urine bile acids before ursodeoxycholic acid (UDCA): it blurs the profile of a synthesis defect (NASPGHAN/ESPGHAN 2017).",
+          "link_card_id": "ref_metabolic",
+          "link_label": "Metabolic Workup in One Draw"
+        }
+      ],
+      "orders": [
+        {
+          "label": "Blood — today",
+          "items": [
+            "Total and direct (or conjugated) bilirubin",
+            "ALT, AST, GGT, ALP, albumin",
+            "INR, CBC with platelets, glucose",
+            "Serum bile acids (before a feed)",
+            "Alpha-fetoprotein (AFP) — read against infant norms",
+            "TSH, free T4; cortisol if low glucose or a pituitary clue",
+            "Vitamins A, D (25-OH D) and E"
+          ]
+        },
+        {
+          "label": "Urine",
+          "items": [
+            "Bile acids by mass spectrometry — before UDCA",
+            "Urinalysis: glucose and protein (renal tubular signs of ARC)"
+          ]
+        },
+        {
+          "label": "Imaging",
+          "items": [
+            "Abdominal ultrasound with Doppler (not fasting if low glucose)"
+          ]
+        }
+      ],
+      "q": "Stools?",
+      "hint": "Take the top one that fits.",
+      "options": [
+        {
+          "label": "Pale, clay-colored or white stools — under 3 months",
+          "out": {
+            "kind": "step",
+            "text": "Atresia workup today, whatever the GGT: call pediatric hepatology and surgery",
+            "link_card_id": "chol_0_3m",
+            "link_label": "Cholestasis 0–3 Months"
+          }
+        },
+        {
+          "label": "Pale, clay-colored or white stools — 3–12 months",
+          "out": {
+            "kind": "step",
+            "text": "Late biliary atresia until proved otherwise, whatever the GGT: call pediatric hepatology and surgery today",
+            "link_card_id": "chol_3_12m",
+            "link_label": "Cholestasis 3–12 Months"
+          }
+        },
+        {
+          "label": "Pigmented stools",
+          "next": "infant_sort"
+        }
+      ]
+    },
+    {
+      "id": "infant_sort",
+      "h": "Sort by bile acids and itch",
+      "notes": [
+        {
+          "text": "Fasting serum bile acids and itch, read together with GGT, sort the low-GGT infant (EASL 2024; lesson 05-07)."
+        },
+        {
+          "k": "pitfall",
+          "text": "No itch does not exclude PFIC in a young infant — scratching appears later (lesson 04-07)."
+        },
+        {
+          "k": "pitfall",
+          "text": "On UDCA, routine serum bile acid assays can read high: send urine bile acids whatever the serum level (expert opinion)."
+        }
+      ],
+      "q": "Serum bile acids and itch?",
+      "hint": "Take the top one that fits.",
+      "options": [
+        {
+          "label": "Serum bile acids high — often with itch",
+          "out": {
+            "kind": "step",
+            "text": "Secretion defect (PFIC type: ATP8B1, ABCB11, TJP2, NR1H4, MYO5B, USP53) or ARC: genetic panel with copy-number analysis, parents' samples in the same order; pediatric hepatology. Two confirmed variants, phased with the parents, explain the cholestasis: no Kasai (lesson 02-12)",
+            "link_card_id": "ref_genetics",
+            "link_label": "Genetic Testing",
+            "notes": [
+              {
+                "k": "dontmiss",
+                "text": "Bile salt export pump (BSEP) deficiency (ABCB11) — liver cancer can start in infancy: alpha-fetoprotein (AFP) and liver ultrasound at diagnosis, then every 3–6 months — every 3 months if both variants are truncating (EASL 2024)"
+              },
+              {
+                "k": "pearl",
+                "text": "Watery diarrhea, short stature or pancreatitis with low-GGT cholestasis point to FIC1 deficiency (ATP8B1) — FIC1 is not only a liver disease (lesson 05-02)."
+              },
+              {
+                "k": "pitfall",
+                "text": "\"Two variants in ABCB11\" without the parents' samples is not yet a diagnosis: both may sit on one copy (lesson 02-12)."
+              },
+              {
+                "k": "pitfall",
+                "text": "A normal ABCB11 gene does not prove BSEP is present: in NR1H4 (FXR) deficiency liver BSEP was undetectable (Gomez-Ospina 2016)."
+              }
+            ]
+          },
+          "next": "care"
+        },
+        {
+          "label": "Serum bile acids low or normal, little or no itch",
+          "out": {
+            "kind": "step",
+            "text": "Bile acid synthesis defect until proved otherwise: urine bile acids by mass spectrometry — before UDCA; gene panel; pediatric hepatology. Treatable with oral cholic acid — 10–15 mg/kg/day, once daily or in two doses (Cholbam label)",
+            "link_card_id": "ref_metabolic",
+            "link_label": "Metabolic Workup in One Draw",
+            "notes": [
+              {
+                "k": "dontmiss",
+                "text": "Bile acid synthesis defects — the treatable low-GGT cholestasis: low serum bile acids, little itch (FISPGHAN 2025; EASL 2024)"
+              },
+              {
+                "k": "pitfall",
+                "text": "Already on UDCA: stop it for 7–10 days, then send urine bile acids (lesson 02-07). A partial response to UDCA is not a reason to wait."
+              },
+              {
+                "k": "pitfall",
+                "text": "A low serum bile acid level in a cholestatic infant is a clue, not comfort: routine enzymatic assays may not detect the atypical bile acids these defects make (lesson 05-11)."
+              }
+            ]
+          },
+          "next": "care"
+        },
+        {
+          "label": "Bile acids not back yet",
+          "out": {
+            "kind": "step",
+            "text": "Do not wait: urine bile acids by mass spectrometry and one gene panel that covers both secretion and synthesis genes (including HSD3B7, AKR1D1, CYP7B1, BAAT, SLC27A5) now; pediatric hepatology",
+            "link_card_id": "ref_genetics",
+            "link_label": "Genetic Testing"
+          },
+          "next": "care"
+        },
+        {
+          "label": "Hypotonia, seizures, large fontanelle or renal cysts",
+          "out": {
+            "kind": "step",
+            "text": "Zellweger spectrum (peroxisomal) possible — GGT may be raised: very-long-chain fatty acids (VLCFA), phytanic and pristanic acid, plasmalogens, PEX gene panel, cortisol (adrenal insufficiency); metabolic team",
+            "link_card_id": "ref_metabolic",
+            "link_label": "Metabolic Workup in One Draw"
+          },
+          "next": "care"
+        }
+      ]
+    },
+    {
+      "id": "older_sick",
+      "h": "Is the child sick?",
+      "notes": [
+        {
+          "k": "warn",
+          "text": "Beyond infancy, low-GGT cholestasis is usually episodic (BRIC), a late or mild PFIC, a drug, or not cholestasis at all (Dubin–Johnson, Rotor). Rule out liver failure and bleeding first."
+        }
+      ],
+      "q": "Any of these now?",
+      "hint": "Several fit? Take the top one, and act on every line that fits.",
+      "options": [
+        {
+          "label": "Liver failure — confusion or drowsiness, low glucose, ascites, or INR not correcting with parenteral vitamin K",
+          "out": {
+            "kind": "picu",
+            "text": "Emergency department / PICU now: glucose and INR now, parenteral vitamin K — call a pediatric transplant center now",
+            "link_card_id": "inr_prolonged",
+            "link_label": "Prolonged INR",
+            "notes": [
+              {
+                "k": "crit",
+                "text": "Pediatric acute liver failure (PALF) coagulopathy criterion: INR still ≥ 2.0, or ≥ 1.5 with encephalopathy, after parenteral vitamin K (PALF Study Group; NASPGHAN 2022)."
+              }
+            ]
+          },
+          "next": "older_pattern"
+        },
+        {
+          "label": "Vomiting blood or black stools",
+          "out": {
+            "kind": "picu",
+            "text": "Emergency department / PICU now: possible variceal bleed — IV access, CBC, INR, crossmatch; call pediatric hepatology and the transplant center"
+          },
+          "next": "older_pattern"
+        },
+        {
+          "label": "On an IBAT inhibitor (odevixibat, maralixibat) with new ascites, variceal bleed or encephalopathy",
+          "out": {
+            "kind": "picu",
+            "text": "Stop the IBAT inhibitor now — contraindicated after hepatic decompensation (FDA labels, 2025). Refer to a transplant center now (AASLD/AST/NASPGHAN 2026, statement 31)"
+          },
+          "next": "older_pattern"
+        },
+        {
+          "label": "Bleeding, bruising, or INR prolonged",
+          "out": {
+            "kind": "step",
+            "text": "Vitamin K deficiency from fat malabsorption until proved otherwise: vitamin K subcutaneously now, dose by weight; recheck INR 2–4 hours after the dose and the next day. Active bleeding → emergency department",
+            "link_card_id": "inr_prolonged",
+            "link_label": "Prolonged INR"
+          },
+          "next": "older_pattern"
+        },
+        {
+          "label": "Biliary stoma (after diversion) with vomiting or diarrhea",
+          "out": {
+            "kind": "floor",
+            "text": "Assess hydration and electrolytes today — stoma losses continue while intake stops; admit if vomiting (expert opinion; lesson 05-09)"
+          },
+          "next": "older_pattern"
+        },
+        {
+          "label": "Well",
+          "next": "older_pattern"
+        }
+      ]
+    },
+    {
+      "id": "older_pattern",
+      "h": "What is the pattern?",
+      "notes": [
+        {
+          "k": "dontmiss",
+          "text": "Cerebrotendinous xanthomatosis (CTX): a teen with cataracts, chronic diarrhea or tendon xanthomas and a history of neonatal jaundice — plasma cholestanol and CYP27A1 (lesson 05-11). Treatable."
+        }
+      ],
+      "orders": [
+        {
+          "label": "Blood — today",
+          "items": [
+            "Total and direct bilirubin",
+            "ALT, AST, GGT, ALP, albumin",
+            "INR",
+            "Serum bile acids (fasting)",
+            "Vitamins A, D (25-OH D) and E",
+            "Creatinine"
+          ]
+        },
+        {
+          "label": "Imaging",
+          "items": [
+            "Abdominal ultrasound: ducts and gallbladder (stones)"
+          ]
+        }
+      ],
+      "q": "Which fits best?",
+      "hint": "Take the top one that fits.",
+      "options": [
+        {
+          "label": "Anabolic steroids, \"muscle\" supplements or a new drug before the jaundice",
+          "out": {
+            "kind": "step",
+            "text": "Bland drug cholestasis: stop the product; ask about anabolic steroids alone, away from parents; recheck the tests; not settling → genetic panel (lesson 05-13)"
+          },
+          "next": "care"
+        },
+        {
+          "label": "Episodes of itch and jaundice with symptom-free intervals",
+          "out": {
+            "kind": "step",
+            "text": "Benign recurrent intrahepatic cholestasis (BRIC) pattern: ultrasound once to exclude obstruction; parenteral vitamin K if INR is raised; remove the trigger (infection, combined pill, drug); sequence ATP8B1, ABCB11 and a broad cholestasis panel; pediatric hepatology for itch — rifampin is the usual first drug (lesson 05-06; no trial)",
+            "link_card_id": "ref_genetics",
+            "link_label": "Genetic Testing",
+            "notes": [
+              {
+                "k": "pitfall",
+                "text": "\"Benign\" is a hindsight label: BRIC can turn into progressive cholestasis (van Ooteghem 2002). Re-stage after any attack that does not fully resolve."
+              },
+              {
+                "k": "pearl",
+                "text": "Gallstones point to ABCB11; pancreatitis, diarrhea or hearing loss point to ATP8B1 (lesson 05-06)."
+              },
+              {
+                "k": "pitfall",
+                "text": "Rifampin speeds up the breakdown of the combined pill and many other drugs: plan non-estrogen contraception (lesson 05-06)."
+              }
+            ]
+          },
+          "next": "care"
+        },
+        {
+          "label": "Persistent cholestasis with itch and high bile acids",
+          "out": {
+            "kind": "step",
+            "text": "Late or mild PFIC type: genetic panel with copy-number analysis, including TJP2, MYO5B, USP53, VPS33B and VIPAS39; parents' samples; audiogram; pediatric hepatology",
+            "link_card_id": "ref_genetics",
+            "link_label": "Genetic Testing",
+            "notes": [
+              {
+                "k": "pearl",
+                "text": "Hearing loss with low-GGT cholestasis points to USP53 or ATP8B1 (lesson 05-05)."
+              },
+              {
+                "k": "pitfall",
+                "text": "A negative ATP8B1/ABCB11/ABCB4 panel is not the end: newer genes need a current panel or exome; reanalyze an unsolved result at least every 3 years (EASL 2024)."
+              }
+            ]
+          },
+          "next": "care"
+        },
+        {
+          "label": "Direct bilirubin raised, normal bile acids and ALT, no itch",
+          "out": {
+            "kind": "dc",
+            "text": "Bilirubin transport disorder (Dubin–Johnson or Rotor), not cholestasis: confirm by genes (ABCC2; SLCO1B1 and SLCO1B3) — no ERCP or biopsy; reassure; estrogen and pregnancy can raise the bilirubin (lesson 05-13)",
+            "notes": [
+              {
+                "k": "pitfall",
+                "text": "Only beyond infancy and with normal ALT: the same tests fit a treatable bile acid synthesis defect — low vitamins or abnormal ALT → urine bile acids (lesson 05-13)."
+              }
+            ]
+          }
+        },
+        {
+          "label": "Hepatitis picture — ALT high, or none of these",
+          "out": {
+            "kind": "step",
+            "text": "Work up as raised transaminases with jaundice: viral hepatitis, autoimmune hepatitis, Wilson disease, drugs — same-day tests",
+            "link_card_id": "alt_elevated",
+            "link_label": "Elevated Transaminases",
+            "notes": [
+              {
+                "k": "dontmiss",
+                "text": "Wilson disease — usually from age 3, rarely younger; treatable. Low ALP or Coombs-negative hemolysis in a sick child: think acute Wilson (AASLD 2022)"
+              }
+            ],
+            "orders": [
+              {
+                "label": "Blood — today",
+                "items": [
+                  "Ceruloplasmin; 24-h urine copper",
+                  "CBC, reticulocytes, direct antiglobulin (Coombs) test",
+                  "Hepatitis A IgM, hepatitis B surface antigen, hepatitis C antibody, EBV serology",
+                  "ANA, smooth-muscle and anti-LKM1 antibodies, IgG"
+                ]
+              },
+              {
+                "label": "Exam",
+                "items": [
+                  "Slit-lamp exam for Kayser–Fleischer rings"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "care",
+      "h": "Every child with low-GGT cholestasis",
+      "notes": [
+        {
+          "text": "Fat-soluble vitamins A, D, E and K: levels and INR every 3–6 months, monthly if severely cholestatic (Mouzaki 2019).",
+          "link_calc_id": "c_vitamins",
+          "link_label": "Fat-soluble vitamin dosing"
+        },
+        {
+          "k": "pearl",
+          "text": "Itch follows bile acids, not bilirubin — never judge itch or its treatment by the bilirubin (lesson 04-07)."
+        },
+        {
+          "k": "pearl",
+          "text": "In BSEP deficiency the bile acid level judges a diversion: below 102 µmol/L or a fall of at least 75% after surgery predicted at least 15 years with the native liver (van Wessel 2020)."
+        }
+      ],
+      "orders": [
+        {
+          "label": "Follow-up",
+          "items": [
+            "Total and direct bilirubin, ALT, GGT, albumin, INR",
+            "Fasting serum bile acids (same lab each time)",
+            "Vitamins A, D (25-OH D) and E",
+            "Length, weight, mid-upper arm circumference",
+            "BSEP deficiency: AFP and liver ultrasound (interval by genotype)",
+            "FIC1 or USP53: audiogram"
+          ]
+        }
+      ],
+      "q": "On follow-up?",
+      "hint": "Several fit? Take the top one, and act on every line that fits.",
+      "options": [
+        {
+          "label": "Bleeding, ascites, variceal bleed, or INR not correcting with vitamin K",
+          "out": {
+            "kind": "picu",
+            "text": "Decompensation: refer to a transplant center now (AASLD/AST/NASPGHAN 2026, statements 31–32). Stop an IBAT inhibitor — contraindicated after decompensation (FDA labels, 2025)"
+          }
+        },
+        {
+          "label": "Two truncating ABCB11 variants, or one p.E297G/p.D482G plus one truncating",
+          "out": {
+            "kind": "picu",
+            "text": "Transplant-center referral now; AFP and liver ultrasound every 3 months; no surgical biliary diversion (EASL 2024). One common plus one truncating variant behaves like two truncating (Felzen 2023)",
+            "notes": [
+              {
+                "k": "pitfall",
+                "text": "After transplant, a child with no native BSEP can make antibodies against the donor pump: new itch and low-GGT cholestasis → anti-BSEP antibodies (EASL 2024; Jara 2009)."
+              }
+            ]
+          }
+        },
+        {
+          "label": "New nodule on ultrasound or rising AFP",
+          "out": {
+            "kind": "picu",
+            "text": "Liver tumor until proved otherwise: liver imaging and transplant-center referral now (lesson 05-10)"
+          }
+        },
+        {
+          "label": "Itch disturbing sleep",
+          "out": {
+            "kind": "step",
+            "text": "Pediatric hepatology: two-week itch and sleep diary and fasting bile acids first; record stool frequency. Ileal bile acid transporter (IBAT) inhibitor where licensed — it needs a working pump and is not expected to help with two truncating ABCB11 variants (EASL 2024) or in FXR deficiency, where BSEP is absent (Gomez-Ospina 2016). Cholestyramine binds vitamins and UDCA — give them hours apart",
+            "notes": [
+              {
+                "text": "Odevixibat is licensed in the US for PFIC itch from 3 months of age; it may not work in PFIC type 2 with ABCB11 variants that leave no functional BSEP (Bylvay label, 3/2025)."
+              },
+              {
+                "k": "pearl",
+                "text": "FIC1 deficiency: judge an IBAT inhibitor on itch, sleep and growth — itch can improve while bile acids stay high (lesson 05-08)."
+              },
+              {
+                "k": "pitfall",
+                "text": "Diarrhea on an IBAT inhibitor worsens fat malabsorption: recheck vitamins and INR after starting (lesson 02-13)."
+              }
+            ]
+          }
+        },
+        {
+          "label": "BSEP deficiency, itch or bile acids not controlled on medical treatment, no cirrhosis",
+          "out": {
+            "kind": "step",
+            "text": "Discuss surgical biliary diversion in a transplant-capable center: helps BSEP deficiency with residual pump function (EASL 2024; van Wessel 2020). FIC1 deficiency: diversion for itch only — it did not clearly lengthen native-liver survival (van Wessel 2021). Not with two truncating variants, or one common plus one truncating (EASL 2024; Felzen 2023)"
+          }
+        },
+        {
+          "label": "Growth faltering — energy goals unmet over 2 weeks, or weight, arm or length falling for 2–4 weeks",
+          "out": {
+            "kind": "step",
+            "text": "Nasogastric feeds (overnight pump) with a formula rich in medium-chain triglycerides (MCT); dietitian. No percutaneous gastrostomy with portal hypertension (Mouzaki 2019). Growth failure despite maximal therapy → transplant-center referral (AASLD/AST/NASPGHAN 2026, statement 32)",
+            "link_calc_id": "c_vitamins",
+            "link_label": "Fat-soluble vitamin dosing"
+          }
+        },
+        {
+          "label": "Growing, comfortable, no complication",
+          "out": {
+            "kind": "dc",
+            "text": "Pediatric hepatology follow-up with vitamins, growth, bile acids and the surveillance the gene needs; any bleeding, new itch or jaundice → same-day review"
+          }
+        }
+      ]
+    }
+  ]
+}

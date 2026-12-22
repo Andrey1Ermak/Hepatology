@@ -302,5 +302,29 @@
     "question": "What test comes before any ursodeoxycholic acid?",
     "answer": "Urine bile acids by mass spectrometry: a bile acid synthesis defect until proved otherwise. It is treatable with oral cholic acid.",
     "teaching": "Low GGT with low serum bile acids and little itch is the pattern of a synthesis defect (FISPGHAN 2025; EASL 2024). UDCA can blur the urine profile — test first (lesson 05-11)."
+  },
+  {
+    "id": "chol_low_ggt_c1",
+    "card": "chol_low_ggt",
+    "stem": "A 6-week-old boy has pigmented stools and direct bilirubin 4.6 mg/dL. GGT 28 U/L, fasting serum bile acids 6 µmol/L, no scratching, INR 1.7. He was started on ursodeoxycholic acid (UDCA) last week.",
+    "question": "What do you do today?",
+    "answer": "Vitamin K subcutaneously now and recheck the INR; free T4 and cortisol (hypopituitarism mimics this pattern). Stop UDCA and send urine bile acids by mass spectrometry after 7–10 days off it, with a gene panel that covers the synthesis defects. If confirmed, oral cholic acid.",
+    "teaching": "Low GGT, low serum bile acids and no itch: a bile acid synthesis defect until proved otherwise. UDCA blurs the urine profile; cholic acid treats the disease (NASPGHAN/ESPGHAN 2017; Cholbam label)."
+  },
+  {
+    "id": "chol_low_ggt_c2",
+    "card": "chol_low_ggt",
+    "stem": "An 18-month-old girl with low-GGT cholestasis and severe itch has two nonsense variants in ABCB11, one from each parent. AFP is mildly raised for age.",
+    "question": "Will an IBAT inhibitor or biliary diversion save her liver?",
+    "answer": "Neither is expected to work with two truncating variants. Image the liver now for the raised AFP and refer to a transplant center now; then AFP and liver ultrasound every 3 months, and screening for anti-BSEP antibodies after transplant.",
+    "teaching": "BSEP3: median native-liver survival 3.5 years and HCC in 34% by age 15 (van Wessel 2020). EASL 2024: no surgical diversion, early transplant."
+  },
+  {
+    "id": "chol_low_ggt_c3",
+    "card": "chol_low_ggt",
+    "stem": "A 16-year-old girl has her third attack of itch and jaundice: GGT 22 U/L, serum bile acids high, ducts normal on ultrasound. She started a combined pill 6 weeks ago and had a cold last week. Between attacks her tests were normal.",
+    "question": "What is the likely diagnosis and plan?",
+    "answer": "BRIC pattern. Exclude obstruction once, give vitamin K if the INR is raised, stop the combined pill and switch to non-estrogen contraception, treat itch (rifampin is the usual first drug), and sequence ATP8B1, ABCB11 and a broad cholestasis panel.",
+    "teaching": "BRIC is episodic FIC1 or BSEP deficiency; infection, estrogen and drugs trigger attacks. \"Benign\" is a hindsight label — it can progress (van Ooteghem 2002)."
   }
 ]

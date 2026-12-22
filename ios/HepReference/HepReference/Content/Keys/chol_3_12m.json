@@ -323,6 +323,11 @@
           "text": "A normal GGT with raised direct bilirubin is not reassuring — it is the pattern of progressive familial intrahepatic cholestasis (PFIC) types 1 and 2, bile acid synthesis defects and ARC (FISPGHAN 2025)."
         },
         {
+          "text": "Low or normal GGT: the full sort, older children and follow-up by gene are on the Low-GGT Cholestasis card.",
+          "link_card_id": "chol_low_ggt",
+          "link_label": "Low-GGT Cholestasis"
+        },
+        {
           "k": "pitfall",
           "text": "Pigmented stools do not exclude atresia for good: stools turning pale or direct bilirubin rising → back to the atresia step today."
         }

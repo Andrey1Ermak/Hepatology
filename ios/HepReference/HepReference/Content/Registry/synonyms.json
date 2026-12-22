@@ -239,5 +239,27 @@
     "arteriohepatic dysplasia",
     "JAG1",
     "NOTCH2"
+  ],
+  "low GGT cholestasis": [
+    "normal GGT cholestasis",
+    "PFIC",
+    "progressive familial intrahepatic cholestasis",
+    "BRIC",
+    "benign recurrent intrahepatic cholestasis",
+    "BSEP deficiency",
+    "FIC1 deficiency",
+    "Byler disease",
+    "холестаз с низкой ГГТ",
+    "ПСВХ"
+  ],
+  "bile acid synthesis defect": [
+    "BASD",
+    "inborn error of bile acid synthesis",
+    "3beta-HSD deficiency",
+    "HSD3B7",
+    "AKR1D1",
+    "cholic acid",
+    "Cholbam",
+    "дефект синтеза желчных кислот"
   ]
 }
