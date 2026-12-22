@@ -4,6 +4,15 @@ Reference card C (task: day 22). Inbox is filled by daily lesson sync (§3.4).
 
 ## Inbox
 
+### 07-04 · Wilson disease IV: the Leipzig score and liver biopsy (synced 2026-12-22)
+TODO(verify) against AASLD 2022 full text (Schilsky, doi 10.1002/hep.32801) and Yang 2015 before publishing.
+- **Copper core size (→ "Is the core big enough?") → publish:** AASLD 2022 per lesson: ≥ 3 mg dry weight or a 1–2 cm core; accuracy falls ~15% below 3 mg; coefficient of variation 76% at 1.0–1.5 mg vs 39% at ≥ 3.1 mg (Yang 2015, Table 4). Ask the lab to report dry weight and method (atomic absorption). Pediatric data suggest a single core is reliable (less cirrhosis).
+- **Grey zone 50–250 µg/g is not a negative (→ pitfall) → publish:** LR ~1.4 (author's calculation from Ferenci 2005); next step ATP7B, REC, dry weight, repeat on an adequate core. Current published text ("> 250 diagnostic in most", 83%/97% at 75) is correct; add the grey-zone line at the next ref_biopsy pass.
+- **No fresh core:** copper can be measured from the dewaxed paraffin block in many reference labs — ask before re-biopsy (published row already prefers the unfixed core; keep).
+- **Wilson histology (→ pathologist workup):** early steatosis/glycogenated nuclei, active interface hepatitis with plasma cells — never accept "steatosis" or "AIH" in a child without excluding Wilson; EM in glutaraldehyde shows characteristic mitochondria. Copper did not correlate with stainable copper (Ferenci 2005).
+- **Cholestasis (→ already published "Cholestasis also raises hepatic copper"):** 48% of biliary/sclerosing cholangitis ≥ 250 µg/g (Yang 2015). Read copper after GGT and cholangiogram.
+
+
 ### 07-01 · Wilson disease I: copper physiology (synced 2026-12-19)
 - **Ask for quantitative liver copper** (dry weight, dedicated core in a metal-free container) when Wilson is possible: > 250 µg/g points to Wilson (AASLD 2022; Leipzig 50–250 = 1 point); normal < 50. TODO(verify) handling instructions against AASLD 2022 full text. → pathologist workup → publish
 - **Negative rhodanine does not exclude Wilson in a young child** — early copper is cytoplasmic (metallothionein) and does not stain. → pitfall → publish

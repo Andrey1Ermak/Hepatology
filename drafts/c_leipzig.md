@@ -1,0 +1,20 @@
+# c_leipzig — Leipzig score (Wilson) (draft)
+
+score_calc, task: day 42 (trigger 07-14). Inbox is filled by daily lesson sync (§3.4). Build only from Ferenci 2003 (Liver Int 2003;23:139–42) as reproduced in AASLD 2022 / EASL–ERN 2025 — TODO(verify) every item and band against the primary table.
+
+## Inbox
+
+### 07-04 · Wilson disease IV: the Leipzig score and liver biopsy (synced 2026-12-22)
+- **Items and points (lesson slide 5):**
+  - Kayser–Fleischer rings: absent 0, present 2.
+  - Neurological symptoms or typical brain MRI: absent 0, mild 1, severe 2.
+  - Serum ceruloplasmin: normal (> 20 mg/dL) 0, 10–20 mg/dL 1, < 10 mg/dL 2.
+  - Coombs-negative hemolytic anemia: absent 0, present 1.
+  - 24-h urine copper (without acute hepatitis): normal 0, 1–2 × ULN 1, > 2 × ULN 2; normal but > 5 × ULN after penicillamine 2.
+  - Liver copper (ULN 50 µg/g dry weight): normal −1, up to 5 × ULN 1, > 5 × ULN (> 250 µg/g) 2.
+  - Rhodanine-positive granules: present 1 — only if liver copper was not quantified (dimension conditional on "copper not measured").
+  - ATP7B: none 0, one variant 1, two disease-causing variants 4.
+- **Bands:** ≥ 4 — diagnosis highly likely; 2–3 — probable, more tests; 0–1 — unlikely. EASL calls 2 "unlikely" → show both readings or note. Bands differ across sources (EASL 2012: ≥ 4 established, 3 possible, ≤ 2 very unlikely — per reviewer, from memory) → take bands from Ferenci 2003 Table 1, not the lesson.
+- **Urine ULN:** the original score uses the laboratory's ULN (not a fixed number); 100 µg/24 h is the classic diagnostic threshold, not the ULN. Nicastro 2010 scored children with ULN 40 µg/24 h (modified Leipzig, 93% / 91.6%; 90% sensitivity with ULN 100). → the calculator must state which ULN it uses; offer the pediatric 40. (Clinical reviewer 2026-12-22.)
+- **Must show (UX):** "Not tested" option for every laboratory item (scores 0 — say so in the verdict: "a low total may mean 'not tested'"); a total of 4 built without a hard item (two variants or liver Cu > 250) gets a caveat line; cholestasis/CDG can reach 4.
+- **Reference examples for tests (lesson slide 10, illustrative):** two family variants = 4; ceruloplasmin < 10 + urine > 2 × ULN = 4; ceruloplasmin 10–20 + urine 1–2 × ULN + liver Cu 320 = 4; ceruloplasmin 12 + urine 60 (ULN 40) = 2; sibling with one variant + ceruloplasmin 16 + urine 45 = 3. TODO(verify) against a published worked example.
