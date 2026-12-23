@@ -4,6 +4,13 @@
 
 ## Inbox
 
+### 07-05 · Wilson disease V: the genetics of ATP7B (synced 2026-12-23)
+- **Phase (→ "Two variants" row):** two heterozygous variants are a diagnosis only if in trans — genotype both parents (EASL–ERN 2025); a de novo variant or UPD can mislead. Generic rule for every recessive liver gene (ABCB11, ABCB4, ATP8B1, SERPINA1 rare alleles). → publish at build/refresh, TODO(verify) EASL–ERN 2025 wording.
+- **One variant + florid phenotype (→ pitfall):** missing allele usually hidden (exon deletions → MLPA/CNV, promoter, deep intronic → RNA); treat on biochemistry, keep searching.
+- **VUS (→ existing VUS row):** EASL–ERN 2025 Wilson: VUS not for clinical decisions; upgrade by segregation, functional data, absence from gnomAD, same residue as known pathogenic.
+- **Hotspot panels:** founder variants (H1069Q, R778L, M645R, L708P, Sardinian promoter deletion) — a negative hotspot test is not reassuring; mixed or under-sampled ancestry → full gene.
+- **Genetic vs clinical prevalence:** ATP7B genotypes 1 in 2,400–7,000 vs clinical ~1 in 30,000 — penetrance; a genotype is a risk, not a disease.
+
 ### 07-03 · Wilson disease III: laboratory diagnosis (synced 2026-12-21)
 - **Wilson sibling:** test the index patient's two ATP7B variants first; two = affected, one = carrier even with ceruloplasmin 15–16 mg/dL (17.9% of heterozygotes have low ceruloplasmin, Djebrani-Oussedik 2025). In a well sibling, REC ~12% does not outvote two pathogenic variants. Do not start zinc on ceruloplasmin alone. TODO(verify).
 

@@ -4,6 +4,10 @@ score_calc, task: day 42 (trigger 07-14). Inbox is filled by daily lesson sync (
 
 ## Inbox
 
+### 07-05 · Wilson disease V: the genetics of ATP7B (synced 2026-12-23)
+- **ATP7B item (→ calculator help text):** "two variants" scores 4 only if both are pathogenic (ACMG class 4–5) and in trans (parents genotyped, EASL–ERN 2025); a VUS should not score. One variant = 1 whether hidden second allele or chance carrier — the score cannot tell them apart.
+- **Carrier trap (→ warning under the result):** variant 1 + ceruloplasmin 10–20 (1) + urine 1–2 × ULN (1) = 3 without disease.
+
 ### 07-04 · Wilson disease IV: the Leipzig score and liver biopsy (synced 2026-12-22)
 - **Items and points (lesson slide 5):**
   - Kayser–Fleischer rings: absent 0, present 2.
