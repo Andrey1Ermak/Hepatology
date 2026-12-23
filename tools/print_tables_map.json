@@ -281,5 +281,20 @@
   {"kind": "case", "starts": "chol_low_ggt_c1", "step": "infant_sort", "answer": "Serum bile acids low or normal, little or"},
   {"kind": "case", "starts": "chol_low_ggt_c2", "step": "care", "answer": "Two truncating ABCB11 variants, or one p."},
   {"kind": "case", "starts": "chol_low_ggt_c3", "step": "older_pattern", "answer": "Episodes of itch and jaundice with sympt"}
+ ],
+ "aatd": [
+  {"kind": "why", "starts": "One protein, two addresses. Alpha-1 antit", "step": "infant_result"},
+  {"kind": "why", "starts": "That split explains the rules. Augmentati", "step": "discordant"},
+  {"kind": "why", "starts": "Pi*ZZ causes about 95% of severe deficien", "step": "z_follow"},
+  {"kind": "guidelines", "starts": "First-line test", "step": "infant_result"},
+  {"kind": "guidelines", "starts": "What counts as AATD liver disease", "step": "older_result", "answer": "Pi*MZ with raised liver tests"},
+  {"kind": "guidelines", "starts": "Monitoring the well Pi*ZZ child", "step": "z_follow", "answer": "Well — normal spleen and stable platelets"},
+  {"kind": "guidelines", "starts": "UDCA", "step": "infant_result", "answer": "Pi*ZZ (or SZ), cholestatic, pigmented s"},
+  {"kind": "guidelines", "starts": "Pi*MZ living donor", "step": "z_follow", "answer": "Ascites, variceal bleed, encephalopathy"},
+  {"kind": "guidelines", "starts": "Liver-directed drugs", "step": "z_follow"},
+  {"kind": "case", "starts": "aatd_c1", "step": "infant_result", "answer": "Pale stools, or atresia not yet exclude"},
+  {"kind": "case", "starts": "aatd_c2", "step": "z_follow", "answer": "Spleen palpable or growing, platelets f"},
+  {"kind": "case", "starts": "aatd_c3", "step": "older_result", "answer": "Pi*MZ with raised liver tests"},
+  {"kind": "case", "starts": "aatd_c4", "step": "z_follow", "answer": "Well — normal spleen and stable platelets"}
  ]
 }

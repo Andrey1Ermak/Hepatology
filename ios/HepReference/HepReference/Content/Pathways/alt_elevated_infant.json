@@ -249,7 +249,9 @@
         },
         {
           "t": "row",
-          "text": "Also: cystic fibrosis if suggestive · alpha-1 antitrypsin (A1AT) deficiency · muscle (CK) · thyroid · heart failure."
+          "text": "Also: cystic fibrosis if suggestive · alpha-1 antitrypsin (A1AT) deficiency · muscle (CK) · thyroid · heart failure.",
+          "link_card_id": "aatd",
+          "link_label": "Alpha-1 Antitrypsin Deficiency"
         },
         {
           "t": "row",

@@ -491,7 +491,9 @@
           "text": "Metabolic: galactosemia · hereditary fructose intolerance after fructose or sucrose · tyrosinemia · glycogen storage disease · mitochondrial disease."
         },
         {
-          "text": "Also: cystic fibrosis if suggestive · alpha-1 antitrypsin (A1AT) deficiency · muscle (CK) · thyroid · heart failure."
+          "text": "Also: cystic fibrosis if suggestive · alpha-1 antitrypsin (A1AT) deficiency · muscle (CK) · thyroid · heart failure.",
+          "link_card_id": "aatd",
+          "link_label": "Alpha-1 Antitrypsin Deficiency"
         },
         {
           "text": "Anti-HCV reflects maternal antibody until about 18 months: send HCV RNA if the mother is HCV-positive (CDC 2023)."
@@ -897,7 +899,9 @@
       "h": "Child · what to weigh",
       "notes": [
         {
-          "text": "Causes: viral (EBV, CMV, HAV, adenovirus) · celiac disease · autoimmune hepatitis (AIH; anti-LKM1: type 2 is typical of young children) · Wilson disease, usually from age 3 · alpha-1 antitrypsin (A1AT) deficiency · drugs · muscle (Duchenne in boys)."
+          "text": "Causes: viral (EBV, CMV, HAV, adenovirus) · celiac disease · autoimmune hepatitis (AIH; anti-LKM1: type 2 is typical of young children) · Wilson disease, usually from age 3 · alpha-1 antitrypsin (A1AT) deficiency · drugs · muscle (Duchenne in boys).",
+          "link_card_id": "aatd",
+          "link_label": "Alpha-1 Antitrypsin Deficiency"
         }
       ],
       "q": "Does MASLD (metabolic dysfunction-associated steatotic liver disease) explain it?",

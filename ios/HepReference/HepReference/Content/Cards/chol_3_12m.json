@@ -104,7 +104,8 @@
     "ref_imaging",
     "ref_biopsy",
     "ref_genetics",
-    "ref_metabolic"
+    "ref_metabolic",
+    "aatd"
   ],
   "status": "reviewed",
   "blocks": [

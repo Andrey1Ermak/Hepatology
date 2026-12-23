@@ -459,7 +459,7 @@
           "next": "care"
         },
         {
-          "label": "Alpha-1 antitrypsin level low, or Pi*ZZ (or SZ)",
+          "label": "Pi*ZZ (or SZ) on genotype or phenotype",
           "out": {
             "kind": "step",
             "text": "Alpha-1 antitrypsin deficiency explains the cholestasis once atresia is excluded; Pi*SZ only after a negative full workup. Pediatric hepatology follow-up",
@@ -468,7 +468,19 @@
                 "k": "warn",
                 "text": "Still jaundiced after 6 months, a growing spleen or falling platelets, INR not correcting with parenteral vitamin K, or faltering growth → transplant-center referral (expert opinion; no validated cut-off)."
               }
-            ]
+            ],
+            "link_card_id": "aatd",
+            "link_label": "Alpha-1 Antitrypsin Deficiency"
+          },
+          "next": "care"
+        },
+        {
+          "label": "Alpha-1 antitrypsin level low, genotype not back",
+          "out": {
+            "kind": "step",
+            "text": "A low level triages; it does not diagnose. Send the genotype (or phenotype) and keep working through the other causes — the level cannot separate mild deficiency from normal (EASL 2024); Pi*MZ or a null allele can also give a low level (expert opinion)",
+            "link_card_id": "aatd",
+            "link_label": "Alpha-1 Antitrypsin Deficiency"
           },
           "next": "care"
         },

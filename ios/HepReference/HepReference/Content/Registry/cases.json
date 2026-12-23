@@ -326,5 +326,37 @@
     "question": "What is the likely diagnosis and plan?",
     "answer": "BRIC pattern. Exclude obstruction once, give vitamin K if the INR is raised, stop the combined pill and switch to non-estrogen contraception, treat itch (rifampin is the usual first drug), and sequence ATP8B1, ABCB11 and a broad cholestasis panel.",
     "teaching": "BRIC is episodic FIC1 or BSEP deficiency; infection, estrogen and drugs trigger attacks. \"Benign\" is a hindsight label — it can progress (van Ooteghem 2002)."
+  },
+  {
+    "id": "aatd_c1",
+    "card": "aatd",
+    "stem": "A 5-week-old girl has direct bilirubin 5.2 mg/dL, GGT 410 U/L, pale stools and a small gallbladder on ultrasound. The AAT genotype returns Pi*ZZ. INR is 2.1; she has had no vitamin K since birth.",
+    "question": "Does the genotype settle the diagnosis? What now?",
+    "answer": "No. Give parenteral vitamin K now and recheck the INR in 2–4 hours. Finish the biliary atresia workup, including the cholangiogram — a Z result does not exclude atresia.",
+    "teaching": "AATD can mimic atresia on GGT and histology. The genotype never delays the cholangiogram (NASPGHAN/ESPGHAN 2017)."
+  },
+  {
+    "id": "aatd_c2",
+    "card": "aatd",
+    "stem": "A 6-year-old Pi*ZZ boy was discharged from clinic at 3 because his enzymes were normal. Now his spleen is 3 cm below the costal margin and platelets have fallen from 260,000 to 118,000. His father smokes in the car.",
+    "question": "What is the next step?",
+    "answer": "Probable portal hypertension: back to pediatric hepatology, transplant-center relationship, endoscopy decision with that center, written bleeding plan, smoke-free home and car.",
+    "teaching": "Portal hypertension is often silent and chemistries alone do not find it (Teckman 2015). Never discharge a Z child for normal enzymes."
+  },
+  {
+    "id": "aatd_c3",
+    "card": "aatd",
+    "stem": "A 15-year-old with BMI 36 has ALT 110 U/L, HbA1c 6.2% and steatosis on ultrasound. AAT genotype: Pi*MZ.",
+    "question": "Is this AATD liver disease?",
+    "answer": "No — Pi*MZ is a modifier. Treat the steatotic liver disease and glucose, exclude Wilson, autoimmune hepatitis and celiac disease, counsel on weight and alcohol, and offer the parents a genotype.",
+    "teaching": "Pi*MZ raises cirrhosis risk about 1.7-fold, mainly with obesity or alcohol (EASL 2024); the 2026 consensus keeps MZ outside the AATD liver disease label."
+  },
+  {
+    "id": "aatd_c4",
+    "card": "aatd",
+    "stem": "The parents of a well 9-year-old Pi*ZZ girl ask for augmentation infusions or the new gene-silencing injection to protect her liver.",
+    "question": "What do you advise?",
+    "answer": "Neither. Augmentation treats the lungs of adults with emphysema; no liver-directed drug is licensed and trials enroll adults. Keep staging the liver, keep the home smoke-free, maintain a healthy weight, vaccinate against hepatitis A and B.",
+    "teaching": "Silencing lowers the Z protein in the liver; augmentation raises plasma AAT and cannot help the liver (Loomba 2026; EASL 2024)."
   }
 ]

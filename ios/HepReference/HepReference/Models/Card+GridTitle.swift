@@ -17,5 +17,6 @@ extension Card {
         "ref_elasto": "Elastography & Scores",
         "chol_preterm_pn": "Preterm & PN Cholestasis",
         "ref_metabolic": "Metabolic Workup",
+        "aatd": "Alpha-1 Antitrypsin",
     ]
 }

@@ -1,0 +1,617 @@
+{
+  "id": "aatd",
+  "start": "age",
+  "steps": [
+    {
+      "id": "age",
+      "h": "Age",
+      "q": "How old is the child?",
+      "options": [
+        {
+          "label": "0–28 days",
+          "age": "neo",
+          "next": "infant_sick"
+        },
+        {
+          "label": "1–12 months",
+          "age": "infant",
+          "next": "infant_sick"
+        },
+        {
+          "label": "1–10 years",
+          "age": "child",
+          "next": "older_sick"
+        },
+        {
+          "label": "11–18 years",
+          "age": "teen",
+          "next": "older_sick"
+        }
+      ]
+    },
+    {
+      "id": "infant_sick",
+      "h": "Is the infant sick?",
+      "notes": [
+        {
+          "k": "warn",
+          "text": "Alpha-1 antitrypsin deficiency (AATD) in an infant usually means cholestasis. Treat bleeding, liver failure and sepsis first — the genotype can wait an hour, vitamin K cannot."
+        }
+      ],
+      "q": "Any of these now?",
+      "hint": "Several fit? Take the top one, and act on every line that fits.",
+      "options": [
+        {
+          "label": "Active bleeding — bruising, blood in stool or vomit, bulging fontanelle, seizures, lethargy",
+          "out": {
+            "kind": "picu",
+            "text": "Emergency department / PICU now — vitamin K deficiency bleeding until proved otherwise: IV vitamin K at once, slowly (≤ 1 mg/min); urgent head imaging; prothrombin complex concentrate (PCC) or plasma for life-threatening bleeding. Recheck the international normalized ratio (INR) in 2–4 hours: not shortening → liver failure or another coagulation disorder — call a transplant center",
+            "link_card_id": "inr_prolonged",
+            "link_label": "Prolonged INR",
+            "notes": [
+              {
+                "text": "IV is justified in active bleeding; otherwise give vitamin K subcutaneously — IV and IM carry a boxed warning for anaphylaxis. Benzyl alcohol-free product in infants (phytonadione label).",
+                "k": "info"
+              }
+            ]
+          },
+          "next": "infant_result"
+        },
+        {
+          "label": "Vomiting blood or black stools",
+          "out": {
+            "kind": "picu",
+            "text": "Emergency department / PICU now: possible variceal bleed — IV access, CBC, INR, crossmatch; call pediatric hepatology and the transplant center"
+          },
+          "next": "infant_result"
+        },
+        {
+          "label": "Liver failure or decompensation — drowsy or irritable, low glucose, ascites, or INR not correcting with parenteral vitamin K",
+          "out": {
+            "kind": "picu",
+            "text": "Emergency department / PICU now: glucose and INR now, parenteral vitamin K, blood culture — call a pediatric transplant center now",
+            "link_card_id": "inr_prolonged",
+            "link_label": "Prolonged INR",
+            "notes": [
+              {
+                "k": "crit",
+                "text": "Pediatric acute liver failure (PALF) coagulopathy criterion: INR still ≥ 2.0, or ≥ 1.5 with encephalopathy, after parenteral vitamin K (PALF Study Group; NASPGHAN 2022). In a child with known AATD the same picture is decompensation — call either way; do not wait for the recheck."
+              },
+              {
+                "text": "Impaired synthetic function (prolonged INR, falling albumin, jaundice coming back) or decompensation (ascites, variceal bleed, encephalopathy) marks severe AATD liver disease (EASL 2024, strong) and should trigger transplant consideration (EASL 2024; AASLD/AST/NASPGHAN 2026, statement 31).",
+                "k": "info"
+              },
+              {
+                "k": "pitfall",
+                "text": "Pi*ZZ does not explain acute liver failure on its own: still exclude infection (herpes simplex virus), galactosemia and metabolic disease the same way (lesson 06-13).",
+                "link_card_id": "chol_0_3m",
+                "link_label": "Cholestasis 0–3 Months"
+              }
+            ],
+            "orders": [
+              {
+                "label": "Now — blood",
+                "items": [
+                  "Glucose (bedside, then lab)",
+                  "INR, fibrinogen, CBC with platelets",
+                  "Total and direct bilirubin, ALT, AST, GGT, albumin",
+                  "Ammonia",
+                  "Blood culture",
+                  "Electrolytes, creatinine"
+                ]
+              }
+            ]
+          },
+          "next": "infant_result"
+        },
+        {
+          "label": "Under 3 months with fever, poor feeding or vomiting on milk feeds",
+          "out": {
+            "kind": "picu",
+            "text": "Admit now and use the sick-infant step of Cholestasis 0–3 Months: cultures and IV antibiotics, glucose and INR; IV acyclovir before the herpes simplex virus (HSV) PCR if ALT is raised or INR prolonged; stop breast milk and lactose formula until galactosemia is excluded",
+            "link_card_id": "chol_0_3m",
+            "link_label": "Cholestasis 0–3 Months"
+          },
+          "next": "infant_result"
+        },
+        {
+          "label": "INR prolonged, no bleeding",
+          "out": {
+            "kind": "step",
+            "text": "Vitamin K subcutaneously now, by age and weight (from 1 mg in infants; confirm with pharmacy); IV only if subcutaneous is not feasible, slowly (≤ 1 mg/min). Recheck INR 2–4 hours after the dose and the next day",
+            "link_card_id": "inr_prolonged",
+            "link_label": "Prolonged INR"
+          },
+          "next": "infant_result"
+        },
+        {
+          "label": "Well, feeding and gaining weight",
+          "next": "infant_result"
+        }
+      ]
+    },
+    {
+      "id": "older_sick",
+      "h": "Is the child sick?",
+      "notes": [
+        {
+          "k": "warn",
+          "text": "Most children with AATD look well. Portal hypertension is often silent: few symptoms, normal growth and liver tests that overlap with mild disease (Childhood Liver Disease Research Network, ChiLDReN; Teckman 2015)."
+        }
+      ],
+      "q": "Any of these now?",
+      "hint": "Several fit? Take the top one, and act on every line that fits.",
+      "options": [
+        {
+          "label": "Vomiting blood or black stools",
+          "out": {
+            "kind": "picu",
+            "text": "Emergency department / PICU now: possible variceal bleed — IV access, CBC, INR, crossmatch; call pediatric hepatology and the transplant center"
+          },
+          "next": "older_result"
+        },
+        {
+          "label": "Drowsy or confused, ascites, jaundice coming back, or INR prolonged despite vitamin K",
+          "out": {
+            "kind": "picu",
+            "text": "Emergency department / admit now: glucose, INR, ammonia, blood culture; parenteral vitamin K — call a pediatric transplant center today",
+            "link_card_id": "inr_prolonged",
+            "link_label": "Prolonged INR",
+            "notes": [
+              {
+                "k": "crit",
+                "text": "Pediatric acute liver failure (PALF) coagulopathy criterion: INR still ≥ 2.0, or ≥ 1.5 with encephalopathy, after parenteral vitamin K (PALF Study Group; NASPGHAN 2022). In a child with known AATD the same picture is decompensation — call either way; do not wait for the recheck."
+              },
+              {
+                "text": "Impaired synthetic function (prolonged INR, falling albumin, jaundice coming back) or decompensation (ascites, variceal bleed, encephalopathy) marks severe AATD liver disease (EASL 2024, strong) and should trigger transplant consideration (EASL 2024; AASLD/AST/NASPGHAN 2026, statement 31).",
+                "k": "info"
+              }
+            ],
+            "orders": [
+              {
+                "label": "Now — blood",
+                "items": [
+                  "Glucose (bedside, then lab)",
+                  "INR, fibrinogen, CBC with platelets",
+                  "Total and direct bilirubin, ALT, AST, GGT, albumin",
+                  "Ammonia",
+                  "Blood culture",
+                  "Electrolytes, creatinine"
+                ]
+              }
+            ]
+          },
+          "next": "older_result"
+        },
+        {
+          "label": "Low oxygen saturation, cyanosis, clubbing or breathless on exertion — with a big spleen",
+          "out": {
+            "kind": "step",
+            "text": "Hepatopulmonary syndrome until proved otherwise — not \"alpha-1 lungs\": pulse oximetry upright and supine, call pediatric hepatology today for a contrast (bubble) echocardiogram and transplant-center review (AASLD/AST/NASPGHAN 2026)"
+          },
+          "next": "older_result"
+        },
+        {
+          "label": "Well",
+          "next": "older_result"
+        }
+      ]
+    },
+    {
+      "id": "infant_result",
+      "h": "What has the AAT workup shown?",
+      "notes": [
+        {
+          "k": "pitfall",
+          "text": "A Z allele does not exclude biliary atresia. Pale stools or a non-draining bile duct go to the atresia pathway today, whatever the AAT result — it never delays the cholangiogram (NASPGHAN/ESPGHAN 2017).",
+          "link_card_id": "chol_0_3m",
+          "link_label": "Cholestasis 0–3 Months"
+        },
+        {
+          "k": "pitfall",
+          "text": "AAT is an acute-phase protein: illness, fever or surgery can lift a low level into the normal range. Measure it without inflammation, with a C-reactive protein (CRP) on the same draw (EASL 2024)."
+        },
+        {
+          "k": "pitfall",
+          "text": "Liver biopsy before about 12 weeks: PAS-diastase globules may be absent or scanty (Talbot 1975). \"No storage\" excludes nothing — the genotype decides.",
+          "link_card_id": "ref_biopsy",
+          "link_label": "Liver Biopsy"
+        },
+        {
+          "k": "pearl",
+          "text": "Genotype for the diagnosis; phenotype (isoelectric focusing) when a quick answer is needed (EASL 2024). Below 50 mg/dL raises suspicion of severe deficiency — a triage level, not a diagnosis."
+        }
+      ],
+      "orders": [
+        {
+          "label": "Blood — same draw",
+          "items": [
+            "Serum alpha-1 antitrypsin level",
+            "C-reactive protein (CRP)",
+            "SERPINA1 genotype (at least S and Z) — or phenotype if a quick answer is needed"
+          ]
+        }
+      ],
+      "q": "Which fits?",
+      "hint": "Take the top one that fits.",
+      "options": [
+        {
+          "label": "Pale stools, or atresia not yet excluded — any AAT result",
+          "out": {
+            "kind": "step",
+            "text": "Atresia workup today, whatever the genotype: call pediatric hepatology and surgery",
+            "link_card_id": "chol_0_3m",
+            "link_label": "Cholestasis 0–3 Months"
+          }
+        },
+        {
+          "label": "Pi*ZZ (or SZ), cholestatic, pigmented stools, atresia excluded",
+          "out": {
+            "kind": "step",
+            "text": "AATD explains the cholestasis. Start cholestasis care now and follow in pediatric hepatology. Pi*SZ: accept it only after a negative full workup",
+            "notes": [
+              {
+                "k": "pearl",
+                "text": "Most Z infants recover. In 200,000 screened Swedish newborns, 14 of 120 Pi*ZZ infants had prolonged obstructive jaundice and none of 48 Pi*SZ infants had clinical liver disease (Sveger 1976). Quote screened-population figures, not referral-center rates."
+              },
+              {
+                "k": "info",
+                "text": "Ursodeoxycholic acid (UDCA): insufficient data to advise for or against (EASL 2024). It never replaces follow-up."
+              }
+            ],
+            "orders": [
+              {
+                "label": "Cholestasis care",
+                "items": [
+                  "Vitamin K: parenteral at diagnosis if INR prolonged, then oral while cholestatic",
+                  "Vitamins A, D (25-OH D) and E — levels, then supplements",
+                  "Keep breastfeeding; medium-chain triglyceride (MCT) formula if growth falters",
+                  "Weight and length at every visit"
+                ]
+              }
+            ],
+            "link_calc_id": "c_vitamins",
+            "link_label": "Fat-soluble vitamins"
+          },
+          "next": "z_follow"
+        },
+        {
+          "label": "Pi*ZZ or SZ, no cholestasis — found by family testing",
+          "out": {
+            "kind": "dc",
+            "text": "No liver disease to explain yet: baseline liver tests, spleen and platelets, confirm vitamin K was given at birth, and lifelong follow-up in pediatric hepatology (expert opinion)"
+          },
+          "next": "z_follow"
+        },
+        {
+          "label": "Pi*MZ",
+          "out": {
+            "kind": "step",
+            "text": "Pi*MZ does not explain cholestasis: finish the full workup",
+            "link_card_id": "chol_0_3m",
+            "link_label": "Cholestasis 0–3 Months",
+            "notes": [
+              {
+                "k": "pitfall",
+                "text": "About 1 in 30 people carry Pi*MZ (EASL 2024). A Z carrier is a finding to explain, not an explanation."
+              },
+              {
+                "k": "dontmiss",
+                "text": "Level far below the usual carrier range — close to Pi*ZZ — suggests a hidden second allele (null or rare): sequence SERPINA1 (expert opinion).",
+                "link_card_id": "ref_genetics",
+                "link_label": "Genetic Testing"
+              },
+              {
+                "k": "info",
+                "text": "Infant 3–12 months: use the later-infancy workup instead.",
+                "link_card_id": "chol_3_12m",
+                "link_label": "Cholestasis 3–12 Months"
+              }
+            ]
+          }
+        },
+        {
+          "label": "Level and genotype or phenotype disagree",
+          "next": "discordant"
+        },
+        {
+          "label": "Level normal, genotype not sent",
+          "out": {
+            "kind": "step",
+            "text": "Send the genotype anyway in a cholestatic infant — a normal level during inflammation does not exclude AATD; further testing is warranted with high suspicion even above 110 mg/dL (EASL 2024). Continue the cholestasis workup",
+            "link_card_id": "chol_0_3m",
+            "link_label": "Cholestasis 0–3 Months",
+            "notes": [
+              {
+                "k": "info",
+                "text": "Infant 3–12 months: use the later-infancy workup instead.",
+                "link_card_id": "chol_3_12m",
+                "link_label": "Cholestasis 3–12 Months"
+              }
+            ]
+          }
+        },
+        {
+          "label": "Normal genotype (Pi*MM) and normal level",
+          "out": {
+            "kind": "step",
+            "text": "AATD excluded — continue the cholestasis workup",
+            "link_card_id": "chol_0_3m",
+            "link_label": "Cholestasis 0–3 Months",
+            "notes": [
+              {
+                "k": "info",
+                "text": "Infant 3–12 months: use the later-infancy workup instead.",
+                "link_card_id": "chol_3_12m",
+                "link_label": "Cholestasis 3–12 Months"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "older_result",
+      "h": "Why is AATD on the table?",
+      "notes": [
+        {
+          "k": "pitfall",
+          "text": "A normal ALT does not exclude fibrosis in AATD: raised enzymes are found in only 10–15% of Pi*ZZ adults (EASL 2024), and in children chemistries alone could not identify portal hypertension (Teckman 2015)."
+        }
+      ],
+      "q": "Which fits?",
+      "hint": "Take the top one that fits.",
+      "options": [
+        {
+          "label": "Known Pi*ZZ or SZ — follow-up visit",
+          "next": "z_follow"
+        },
+        {
+          "label": "Raised liver tests, low AAT level, genotype not back",
+          "out": {
+            "kind": "step",
+            "text": "Send the genotype (or phenotype); repeat the level with a CRP if the child was unwell. Keep working up the raised ALT meanwhile — AATD is one cause, not the answer yet",
+            "link_card_id": "alt_elevated",
+            "link_label": "Elevated Transaminases",
+            "orders": [
+              {
+                "label": "Blood",
+                "items": [
+                  "SERPINA1 genotype (at least S and Z)",
+                  "Serum alpha-1 antitrypsin level with CRP"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "label": "Pi*MZ with raised liver tests",
+          "out": {
+            "kind": "step",
+            "text": "Pi*MZ is a modifier, not the diagnosis: name and treat the second disease — steatotic liver disease, cystic fibrosis, alcohol, Wilson, autoimmune hepatitis, celiac",
+            "link_card_id": "alt_elevated",
+            "link_label": "Elevated Transaminases",
+            "notes": [
+              {
+                "k": "pearl",
+                "text": "Pi*MZ raises cirrhosis risk about 1.7-fold, mainly with added risk factors — obesity and alcohol drive advanced fibrosis in Pi*MZ (EASL 2024). Counsel on weight and alcohol."
+              },
+              {
+                "k": "info",
+                "text": "The 2026 multi-society consensus (adults) keeps Pi*MZ outside the AATD liver disease label and treats it as a risk modifier (Loomba 2026)."
+              }
+            ]
+          }
+        },
+        {
+          "label": "Level and genotype or phenotype disagree",
+          "next": "discordant"
+        },
+        {
+          "label": "Normal genotype (Pi*MM) and normal level",
+          "out": {
+            "kind": "step",
+            "text": "AATD excluded — keep working up the raised liver tests",
+            "link_card_id": "alt_elevated",
+            "link_label": "Elevated Transaminases"
+          }
+        },
+        {
+          "label": "Sibling or parent of a child with AATD",
+          "next": "family"
+        }
+      ]
+    },
+    {
+      "id": "discordant",
+      "h": "Level and type disagree",
+      "notes": [
+        {
+          "k": "pearl",
+          "text": "Three windows: the level reflects gene dose and inflammation; the phenotype shows whatever protein circulates; the genotype reads only DNA (lesson 06-02)."
+        }
+      ],
+      "q": "What explains it?",
+      "hint": "Take the top one that fits.",
+      "options": [
+        {
+          "label": "Unwell, fever or CRP raised when the level was drawn",
+          "out": {
+            "kind": "step",
+            "text": "Repeat the level with a CRP when the child is well (EASL 2024); send the genotype now"
+          }
+        },
+        {
+          "label": "Recent plasma, transfusion, augmentation therapy or liver transplant",
+          "out": {
+            "kind": "step",
+            "text": "The level and phenotype show donor protein. Use the DNA genotype; record \"Pi*ZZ, transplanted\" with the donor genotype",
+            "link_card_id": "ref_genetics",
+            "link_label": "Genetic Testing"
+          }
+        },
+        {
+          "label": "Still discordant on a quiet repeat",
+          "out": {
+            "kind": "step",
+            "text": "Sequence the whole SERPINA1 gene — it gives a definitive result in inconclusive cases (EASL 2024). Targeted S/Z tests miss null and rare alleles (Mmalton, Siiyama)",
+            "link_card_id": "ref_genetics",
+            "link_label": "Genetic Testing"
+          }
+        }
+      ]
+    },
+    {
+      "id": "z_follow",
+      "h": "Pi*ZZ or SZ — is the liver failing or the spleen growing?",
+      "notes": [
+        {
+          "k": "dontmiss",
+          "text": "Portal hypertension came in 29% of ChiLDReN children with Pi*ZZ or SZ and a native liver, with few symptoms and normal growth (Teckman 2015). Chart spleen size and platelets at every visit — a falling trend matters more than one value."
+        },
+        {
+          "k": "pitfall",
+          "text": "Normal INR and albumin do not exclude varices — synthetic function changes last (expert opinion)."
+        },
+        {
+          "k": "pitfall",
+          "text": "No pediatric elastography cut-off exists for AATD. Adult tiers (< 8, 8–15, ≥ 15 kPa; Loomba 2026) are for adults; in a child trend the same device against the child's own series (expert opinion).",
+          "link_card_id": "ref_elasto",
+          "link_label": "Elastography & Fibrosis Scores"
+        },
+        {
+          "k": "pitfall",
+          "text": "Augmentation therapy (IV AAT) treats the lung of adults with emphysema; it does nothing for the liver. No liver-directed drug is licensed at any age; trials enroll adults only (Loomba 2026)."
+        }
+      ],
+      "orders": [
+        {
+          "label": "Follow-up visit",
+          "items": [
+            "Weight, length or height, BMI",
+            "Spleen size (cm below the costal margin)",
+            "CBC with platelets — plot the trend",
+            "ALT, AST, GGT, total and direct bilirubin, albumin, INR",
+            "Abdominal ultrasound with Doppler (spleen size, collaterals, flow direction, nodules)",
+            "Pulse oximetry when the spleen is enlarged",
+            "Liver stiffness from about 2 years where available (expert opinion)"
+          ]
+        }
+      ],
+      "q": "Which fits?",
+      "hint": "Take the top one that fits.",
+      "options": [
+        {
+          "label": "Ascites, variceal bleed, encephalopathy, INR prolonged despite vitamin K, falling albumin, or jaundice coming back",
+          "out": {
+            "kind": "floor",
+            "text": "Refer to a pediatric transplant center now — severe AATD liver disease (EASL 2024, strong; transplant consideration per EASL 2024 and AASLD/AST/NASPGHAN 2026, statement 31)",
+            "notes": [
+              {
+                "k": "pitfall",
+                "text": "Do not defer listing for a trial or a pipeline drug: no liver-directed drug is licensed, and no liver trial has been open to anyone under 18 (Loomba 2026)."
+              },
+              {
+                "k": "info",
+                "text": "Living donor: livers from Pi*ZZ donors should not be used (EASL 2024, strong); a Pi*MZ relative only when no other suitable organ exists and the donor liver shows no injury (LoE 5, weak), with restrictive use for pediatric recipients. Genotype willing relatives early, by DNA."
+              }
+            ]
+          }
+        },
+        {
+          "label": "Spleen palpable or growing, platelets falling across visits, collaterals or reversed flow, or stiffness rising",
+          "out": {
+            "kind": "step",
+            "text": "Probable portal hypertension: pediatric hepatology review this month, transplant-center relationship now, endoscopy decision with the transplant center, written bleeding plan (vomiting blood or black stools → nearest emergency department). Shorten the visit interval (expert opinion)",
+            "notes": [
+              {
+                "k": "info",
+                "text": "Signs of portal hypertension mark severe disease (EASL 2024). Growth failure or uncorrectable coagulopathy → refer (AASLD/AST/NASPGHAN 2026, statement 32). Jaundice persisting beyond infancy or compensated cirrhosis → early referral (expert opinion)."
+              }
+            ]
+          }
+        },
+        {
+          "label": "Well — normal spleen and stable platelets",
+          "out": {
+            "kind": "dc",
+            "text": "Lifelong follow-up — never discharge for normal enzymes. Visits at least yearly once cholestasis has resolved, more often in the first years (expert opinion; the consensus calls yearly or regular follow-up with non-invasive tests reasonable, Loomba 2026). Hand over to adult hepatology at transition; baseline adult lung evaluation at 18 years for Pi*ZZ (Loomba 2026)",
+            "orders": [
+              {
+                "label": "Counseling — every visit",
+                "items": [
+                  "Smoke-free home and car; no smoking or vaping, ever",
+                  "Healthy weight; no alcohol in adolescence",
+                  "Hepatitis A and B vaccination",
+                  "Genotype siblings and parents (see next step)"
+                ]
+              }
+            ],
+            "notes": [
+              {
+                "k": "info",
+                "text": "Lifestyle counseling is recommended: smoking, obesity and alcohol harm people with AATD (EASL 2024, strong)."
+              },
+              {
+                "k": "pearl",
+                "text": "Record the genotype (Pi*ZZ, SZ or MZ) on the problem list, not just \"AATD\"."
+              }
+            ]
+          },
+          "next": "family"
+        }
+      ]
+    },
+    {
+      "id": "family",
+      "h": "Who else needs testing?",
+      "notes": [
+        {
+          "k": "pitfall",
+          "text": "Test relatives by DNA genotype, not by level alone: the level rises with inflammation, and family testing is warranted even above 110 mg/dL (EASL 2024). Pregnancy and estrogen also raise it (expert opinion)."
+        }
+      ],
+      "q": "Which relative?",
+      "hint": "Go through each that applies.",
+      "options": [
+        {
+          "label": "Full siblings",
+          "out": {
+            "kind": "dc",
+            "text": "Genotype every full sibling at any age, after counseling; agree beforehand how a carrier result will be shared. A Pi*ZZ sibling gets their own baseline and follow-up — staged on their own liver (expert opinion)",
+            "notes": [
+              {
+                "k": "pitfall",
+                "text": "Never forecast one sibling from another: severity often differs within a family (lesson 06-12)."
+              },
+              {
+                "k": "pearl",
+                "text": "Two Pi*MZ parents: each pregnancy carries a 1 in 4 chance of Pi*ZZ and 1 in 2 of Pi*MZ."
+              }
+            ]
+          }
+        },
+        {
+          "label": "Parents",
+          "out": {
+            "kind": "dc",
+            "text": "Offer both parents a genotype and refer to their own physician: a Pi*MZ parent with obesity, diabetes or alcohol use has a real liver risk; an unrecognized Pi*ZZ parent needs liver and lung care (expert opinion)",
+            "notes": [
+              {
+                "k": "pitfall",
+                "text": "A parent reported \"MM\" with a Pi*ZZ child: check the method (an S/Z-only test reports \"not S, not Z\"), then look for a null allele by sequencing before anything else (lesson 06-12)."
+              }
+            ]
+          }
+        },
+        {
+          "label": "No one else to test",
+          "out": {
+            "kind": "dc",
+            "text": "Continue lifelong follow-up of the child; review the family tree at the next visit"
+          }
+        }
+      ]
+    }
+  ]
+}

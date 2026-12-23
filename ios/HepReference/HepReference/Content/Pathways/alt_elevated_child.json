@@ -235,7 +235,9 @@
         },
         {
           "t": "row",
-          "text": "Causes: viral (EBV, CMV, HAV, adenovirus) · celiac disease · autoimmune hepatitis (AIH; anti-LKM1: type 2 is typical of young children) · Wilson disease, usually from age 3 · alpha-1 antitrypsin (A1AT) deficiency · drugs · muscle (Duchenne in boys)."
+          "text": "Causes: viral (EBV, CMV, HAV, adenovirus) · celiac disease · autoimmune hepatitis (AIH; anti-LKM1: type 2 is typical of young children) · Wilson disease, usually from age 3 · alpha-1 antitrypsin (A1AT) deficiency · drugs · muscle (Duchenne in boys).",
+          "link_card_id": "aatd",
+          "link_label": "Alpha-1 Antitrypsin Deficiency"
         }
       ]
     },

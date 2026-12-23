@@ -1,0 +1,158 @@
+{
+  "id": "aatd",
+  "title": "Alpha-1 Antitrypsin Deficiency",
+  "code": "EASL 2024 · NASPGHAN/ESPGHAN 2017 · Multi-society 2026",
+  "cat": "disease",
+  "acu": "rt",
+  "tags": [
+    "alpha-1 antitrypsin",
+    "AATD",
+    "A1AT",
+    "AAT",
+    "SERPINA1",
+    "Pi*ZZ",
+    "PiZZ",
+    "Pi*SZ",
+    "Pi*MZ",
+    "Z allele",
+    "phenotype",
+    "genotype",
+    "isoelectric focusing",
+    "PAS-diastase globules",
+    "augmentation therapy",
+    "fazirsiran",
+    "portal hypertension",
+    "family testing"
+  ],
+  "ages": [
+    "neo",
+    "infant",
+    "child",
+    "teen"
+  ],
+  "entry": "disease",
+  "guidelines": [
+    "easl_2024_genetic_cholestasis",
+    "naspghan_espghan_2017_nc",
+    "loomba_2026_aatd_consensus",
+    "aasld_ast_naspghan_2026_lt_eval",
+    "sveger_1976_aatd",
+    "teckman_2015_aatd_childrens",
+    "talbot_1975_a1at",
+    "naspghan_2022_palf",
+    "squires_2006_palf",
+    "fda_phytonadione_label"
+  ],
+  "plan": [
+    {
+      "block": 6,
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    }
+  ],
+  "related": [
+    "chol_0_3m",
+    "chol_3_12m",
+    "alt_elevated",
+    "ref_genetics",
+    "ref_biopsy",
+    "ref_elasto"
+  ],
+  "status": "reviewed",
+  "blocks": [
+    {
+      "t": "key",
+      "h": "Algorithm",
+      "key_id": "aatd"
+    },
+    {
+      "t": "text",
+      "h": "Why",
+      "text": "One protein, two addresses. Alpha-1 antitrypsin is made in the liver and works in the lung, where it restrains neutrophil elastase. The Z variant misfolds: most of it is destroyed, some polymerizes and stays inside the hepatocyte, and only a little reaches the blood. The lung is injured by a protein that never arrives; the liver by a protein that never leaves.\n\nThat split explains the rules. Augmentation therapy raises plasma AAT, so it can protect an adult's lung but does nothing for the liver. Null alleles make no protein: severe lung risk, no liver disease. And the serum level, an acute-phase protein, measures dose and inflammation together — so it triages, and the DNA genotype diagnoses (EASL 2024).\n\nPi*ZZ causes about 95% of severe deficiency and more than 90% of severe pediatric AATD liver disease (EASL 2024). Its usual pediatric face is neonatal cholestasis that resolves — yet portal hypertension can follow quietly, with normal growth and near-normal tests (Teckman 2015). So the child is followed for structure (spleen, platelets, stiffness), not enzymes, for life. Pi*MZ is common (about 1 in 30) and is a modifier that needs a second disease, never an explanation on its own."
+    },
+    {
+      "t": "guideline_compare",
+      "h": "Guidelines",
+      "rows": [
+        {
+          "topic": "First-line test",
+          "positions": {
+            "easl_2024_genetic_cholestasis": "Serum level as triage, without inflammation (strong); genotype for definitive diagnosis, phenotype when quick (weak)",
+            "naspghan_espghan_2017_nc": "A1AT level and phenotype in the tier-2 workup",
+            "loomba_2026_aatd_consensus": "Level first, then genotype preferred (adults)"
+          },
+          "verdict": "differs",
+          "note": "The app sends level, CRP and genotype on one draw; sequencing settles discordant results."
+        },
+        {
+          "topic": "What counts as AATD liver disease",
+          "positions": {
+            "easl_2024_genetic_cholestasis": "Pi*ZZ mainly; Pi*MZ needs added risk factors",
+            "loomba_2026_aatd_consensus": "Pi*ZZ adults only; Pi*MZ and SZ are risk modifiers"
+          },
+          "verdict": "material",
+          "note": "A Pi*MZ child with raised ALT still needs a second diagnosis."
+        },
+        {
+          "topic": "Monitoring the well Pi*ZZ child",
+          "positions": {
+            "easl_2024_genetic_cholestasis": "Severe disease = impaired synthesis or decompensation (strong); limited pediatric stiffness data",
+            "loomba_2026_aatd_consensus": "Yearly or regular follow-up with non-invasive tests is reasonable; no pediatric cut-offs"
+          },
+          "verdict": "gap",
+          "note": "No validated pediatric interval or elastography threshold. The app's schedule is expert opinion."
+        },
+        {
+          "topic": "UDCA",
+          "positions": {
+            "easl_2024_genetic_cholestasis": "Insufficient data to advise for or against"
+          },
+          "verdict": "gap",
+          "note": "No outcome evidence; it never delays referral."
+        },
+        {
+          "topic": "Pi*MZ living donor",
+          "positions": {
+            "easl_2024_genetic_cholestasis": "Only when no other suitable organ and no liver injury (LoE 5, weak); restrictive in children",
+            "aasld_ast_naspghan_2026_lt_eval": "Not addressed"
+          },
+          "verdict": "differs",
+          "note": "Genotype willing relatives early; Pi*ZZ livers should not be used (EASL 2024, strong)."
+        },
+        {
+          "topic": "Liver-directed drugs",
+          "positions": {
+            "easl_2024_genetic_cholestasis": "Discuss trial inclusion for eligible adults (fazirsiran)",
+            "loomba_2026_aatd_consensus": "No trial open under 18; pediatric trials wanted once adult safety is known"
+          },
+          "verdict": "aligned",
+          "note": "Nothing licensed for children; augmentation is a lung therapy only."
+        }
+      ]
+    },
+    {
+      "t": "case",
+      "h": "Test yourself",
+      "case_ids": [
+        "aatd_c1",
+        "aatd_c2",
+        "aatd_c3",
+        "aatd_c4"
+      ]
+    }
+  ]
+}

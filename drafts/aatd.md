@@ -1,6 +1,7 @@
 # aatd — Alpha-1 Antitrypsin Deficiency (draft)
 
-Card not built yet (trigger: lesson 06-14). Inbox is filled by daily lesson sync (§3.4).
+## Build (2026-12-23)
+Card built as a decision key (D-2026-12-23-1). Published with numbers only from EASL 2024 (full text read 2026-12-23), Loomba 2026 (library note), Sveger 1976 and Teckman 2015 (abstracts). Still TODO(verify) and NOT published — keep for the next pass: portal hypertension definition (spleen > 2 cm + platelets < 150,000; Shneider 2012), phase-based visit intervals (Joshi 2024), Swedish outcomes at 45–50 y (Mostafavi 2019, Schramm 2026), King's 2000, PROBE 2023, UK Biobank ORs (Fromme 2022), Hinds 2006 sibling concordance, Kemmer 2008 / Åberg 2026 transplant numbers, kidney work-up before LT (AASLD 2026 statements), Alpha-1 Foundation 2016 (genotype in family testing), ATS/ERS 2003 and ERS 2017 rows. Planned: links to splenomegaly_ph (card 15) and post_lt, masld, hps_poph when those cards exist.
 
 ## Inbox
 
