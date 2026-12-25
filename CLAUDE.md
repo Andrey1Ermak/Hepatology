@@ -58,7 +58,7 @@ Hepatology/                         ← корень git-репозитория
     │   │   ├── manifest.json       ← порядок и категория каждой карточки
     │   │   ├── Cards/              ← <card_id>.json
     │   │   ├── Keys/               ← <key_id>.json — алгоритм-определитель (блок `key`, §5.3)
-    │   │   ├── Pathways/           ← <path_id>.json — старые алгоритмы (заморожены, D-2026-12-12-1)
+    │   │   ├── (Pathways/)         ← удалена: старые алгоритмы, формат спит (§5.3a, D-2026-12-25-1)
     │   │   ├── Calculators/        ← chip_screen: <calc_id>.json
     │   │   ├── ScoreCalcs/         ← score_calc: <calc_id>.json
     │   │   └── Registry/           ← реестры (появляются в день 3): guidelines, labs, plan, cases, synonyms
@@ -123,7 +123,7 @@ tools/screenshot.sh reports/shots/YYYY-MM-DD-<что>.png    # запускае�
 | 9 | **Test yourself** | `case` | Learn |
 | 10 | **Links** | формируется автоматически (next / refs / calcs / study / linked from) | — |
 
-Строки 1–3 объединены в один блок по Feedback F-2026-12-04-5/-7 и F-2026-12-06-1 (D-2026-12-12-1): отдельных Red flags и Age больше нет. Номера в столбце # — позиции §3.3 в коде (`ContentGate.Section`, `CardAnatomy`); на экране разделы нумеруются подряд по показанным (I, II, III…). Старые `note` Red flags → `age_switch` → `pathway` остались в JSON 10 первых карточек как замороженный откат: при `FeatureFlags.showsDecisionKeys = true` ключ скрывает их на экране, при `false` они возвращаются вместе. Новые карточки — **только с ключом**, без Red flags, `age_switch` и `pathway`. Удаление отката — на аудите v0.2 (день 41).
+Строки 1–3 объединены в один блок по Feedback F-2026-12-04-5/-7 и F-2026-12-06-1 (D-2026-12-12-1): отдельных Red flags и Age больше нет. Номера в столбце # — позиции §3.3 в коде (`ContentGate.Section`, `CardAnatomy`); на экране разделы нумеруются подряд по показанным (I, II, III…). Замороженный откат (`note` Red flags → `age_switch` → `pathway` у 10 первых карточек, флаг `showsDecisionKeys`) удалён на аудите v0.2 (D-2026-12-25-1); связи старых путей закреплены тестом `testDecisionKeyKeepsEveryRemovedPathwayLink`. Все карточки — **только с ключом**; шлюз запрещает Red flags, `age_switch` и `pathway` рядом с ключом.
 
 Справочные карточки (A–G) свободнее по структуре, но всегда с источниками и датой проверки. Блоки слоя *Learn* скрываются в режиме *Duty* (появится в день 46).
 
@@ -354,8 +354,8 @@ ID неизменны: на них держатся все ссылки. Наз�
 - **Назначения и заметки в ключе** (F-2026-12-12-1…3, D-2026-12-13-2): у шага и у `out` — необязательное `orders` (`[{label, items}]`, схема групп `workup`; в приложении — свёрнутое «Orders · N» с Copy и сводка «Orders so far» по пройденному пути). `notes[].k`: `crit`/`warn`/`info` — плашки; `dontmiss` — «не пропустить» (цвет `urg`); `pitfall` — ловушка, видна всегда; `pearl` — жемчужина, свёрнута под «Pearls · N». Карточка, у которой First contact, Don't miss и Pearls перенесены в ключ, хранит их старый текст в `HepReferenceTests/FoldedSectionsFixture.swift` (тест сохранности `FoldedSectionsTests`); только такие карточки могут быть без этих блоков. Перенесены: ast_isolated, alt_elevated, alp_isolated, ggt_isolated, inr_prolonged, unconj_bili, neo_jaundice; остальные 3 (chol_0_3m, chol_preterm_pn, kasai_fever) — задача бэклога.
 - Ключ на карточке: блок `{"t": "key", "h": "Algorithm", "key_id": "<id>"}`. Проверки — `DecisionKey.faults` и `ContentIntegrityTests` (достижимость, нет тупиков, ссылки, «sick»-шаг первым).
 
-### 5.3a. Старый алгоритм (`Content/Pathways/<id>.json`) — заморожен
-Только откат у 10 карточек, где его заменил ключ (D-2026-12-12-1); новые не создаются.
+### 5.3a. Старый алгоритм (`Content/Pathways/<id>.json`) — формат спит
+Ни одна карточка его не использует: откат удалён на аудите v0.2 (D-2026-12-25-1), папки `Pathways/` нет. Движок (модели, виды, декодирование) оставлен; новые пути не создаются.
 `{"id": "...", "children": [PathwayNode]}`. Узлы (`"t"`):
 - `section` (`h`, `children`) — именованный раздел;
 - `box` (`style`: plain/info/warn/crit) — цветная рамка;
