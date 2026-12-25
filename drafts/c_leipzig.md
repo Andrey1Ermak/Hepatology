@@ -4,6 +4,9 @@ score_calc, task: day 42 (trigger 07-14). Inbox is filled by daily lesson sync (
 
 ## Inbox
 
+### 07-06 · Wilson disease VI: fulminant Wilson disease (synced 2026-12-25)
+- **Not for ALF (→ help text):** Leipzig is a diagnostic score; in acute liver failure copper tests are distorted (ceruloplasmin falls, urine copper rises in all ALF, biopsy unsafe) — the prognostic tool is the New Wilson Index (Dhawan 2005), a separate score. Note under the calculator: "Acute liver failure: use the bedside ratios and call the transplant center; do not wait for a score."
+
 ### 07-05 · Wilson disease V: the genetics of ATP7B (synced 2026-12-23)
 - **ATP7B item (→ calculator help text):** "two variants" scores 4 only if both are pathogenic (ACMG class 4–5) and in trans (parents genotyped, EASL–ERN 2025); a VUS should not score. One variant = 1 whether hidden second allele or chance carrier — the score cannot tell them apart.
 - **Carrier trap (→ warning under the result):** variant 1 + ceruloplasmin 10–20 (1) + urine 1–2 × ULN (1) = 3 without disease.

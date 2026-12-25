@@ -151,6 +151,9 @@ Positions for ACG/BSG/AASLD/ESPGHAN from lesson 01-01 slides 6, 16–18; SEGHNP 
 
 ## Inbox
 
+### 07-06 · Wilson disease VI: fulminant Wilson disease (synced 2026-12-25)
+- **Units clause for the published pearl (Korman ratios):** ALP in U/L, bilirubin in mg/dL — with µmol/L divide by 17.1 first, or every ratio looks "Wilson". Pediatric cut-offs (Feng 2022, 12 Wilson vs 46 ALF): AST:ALT ≥ 2.0 (sens 91.7%), ALP:bilirubin ≤ 1.82 (spec 100%); high bone ALP in children makes a ratio > 4 non-reassuring. TODO(verify) Feng 2022. → publish (next alt_elevated edit)
+
 ### 07-04 · Wilson disease IV: the Leipzig score and liver biopsy (synced 2026-12-22)
 - **Biopsy row "Consider liver biopsy — earlier if AIH or Wilson disease is suspected" (→ orders) → publish:** add "send a dedicated dry core for quantitative copper; report dry weight" (AASLD 2022 per lesson; TODO(verify)). Not a safety change — the published Tier 2 line already orders urine copper and slit lamp first.
 - **Never accept "steatosis" or "AIH" on biopsy without excluding Wilson** (lesson slide 17) — matches the published teen cause list; add as a pitfall at the next alt_elevated pass.

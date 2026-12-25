@@ -4,6 +4,16 @@ Card not built yet. Inbox is filled by daily lesson sync (§3.4).
 
 ## Inbox
 
+### 07-07 · Wilson disease VII: the chelators (synced 2026-12-25)
+- **Never a chelation gap (→ dontmiss in the etiology step):** stopping chelation (intolerance, non-adherence) can precipitate fulminant Wilson — ask "known Wilson, stopped treatment?" in a teen with ALF. In ALF the path is transplant, not titration.
+
+### 07-06 · Wilson disease VI: fulminant Wilson disease (synced 2026-12-25)
+Trigger for the card: lesson 12-14. TODO(verify) against Korman 2008, Dhawan 2005, Feng 2022, Proost 2020, AASLD 2022, EASL–ERN 2025.
+- **Recognize in an hour (→ etiology step child/teen):** ALP (U/L):bilirubin (mg/dL) < 4, AST:ALT > 2.2, Hb < 10 with DAT-negative hemolysis, low uric acid; children — AST:ALT ≥ 2.0 more sensitive (Feng 2022). Send ceruloplasmin, serum/urine copper, ATP7B, slit lamp — do not wait for them.
+- **Hemolysis + ALF differential:** Wilson; AIH with DAT-positive AIHA (giant-cell hepatitis in infants); G6PD + HAV; HLH; malaria/sepsis/DIC. → dontmiss
+- **Prognosis:** New Wilson Index ≥ 11 → list for urgent transplant even without coma; EASL–ERN 2025 — encephalopathy alone is an indication (guideline_compare MATERIAL). Re-score at admission, 24 h and with any change; 8–10 can still need a graft. → calculator decision (NWI not in §4.4 — decide at the build; DECISIONS)
+- **Bridge:** high-volume plasma exchange, albumin dialysis, CRRT; trientine low dose from diagnosis. Bridge, not alternative — list in parallel. → orders on the "call transplant center now" outcome
+
 ### 07-03 · Wilson disease III: laboratory diagnosis (synced 2026-12-21)
 - **Wilson ALF labs (→ sick/etiology step):** ceruloplasmin < 20 had 100% sensitivity but 72.7% specificity in ALF (Spirea 2025, 33 ALF, 24 < 18 y); 66% of 125 liver-failure patients had ceruloplasmin < 20 — a low value in ALF is not diagnostic. REC > 14.4% separated 11 Wilson from 22 others perfectly but took 3–7 days. Save serum for REC before plasma; decide on the transplant call from ALP:bilirubin, AST:ALT, hemolysis and INR — never wait for REC. TODO(verify) Spirea 2025.
 
