@@ -60,38 +60,6 @@
   "status": "reviewed",
   "blocks": [
     {
-      "t": "note",
-      "k": "crit",
-      "h": "Red flags",
-      "text": "**Call PICU / transplant center now:** encephalopathy, hypoglycemia, renal failure, shock, or INR not corrected by IV vitamin K: ≥ 1.5 with encephalopathy or ≥ 2.0 without.\n**Newborn, ill, with hepatitis:** think herpes simplex virus (HSV) — start IV acyclovir now.\n**Possible acetaminophen ingestion with a raised ALT:** start IV N-acetylcysteine (NAC) now and send a level. ALT > 15 × upper limit of normal (ULN) with no clear cause: send a level.\n**INR > 1.5:** give IV vitamin K, recheck INR, call hepatology today.\n**Same-day hepatology:** jaundice, pale stools or dark urine; bleeding; ALT > 10 × ULN; liver mass; large liver or spleen, or low platelets."
-    },
-    {
-      "t": "age_switch",
-      "h": "Age",
-      "options": [
-        {
-          "age": "neo",
-          "label": "0–28 d",
-          "path_id": "alt_elevated_neo"
-        },
-        {
-          "age": "infant",
-          "label": "1–12 mo",
-          "path_id": "alt_elevated_infant"
-        },
-        {
-          "age": "child",
-          "label": "1–10 y",
-          "path_id": "alt_elevated_child"
-        },
-        {
-          "age": "teen",
-          "label": "11–18 y",
-          "path_id": "alt_elevated_teen"
-        }
-      ]
-    },
-    {
       "t": "key",
       "h": "Algorithm",
       "key_id": "alt_elevated"

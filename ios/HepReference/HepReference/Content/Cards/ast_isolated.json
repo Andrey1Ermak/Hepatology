@@ -45,17 +45,6 @@
   "status": "reviewed",
   "blocks": [
     {
-      "t": "note",
-      "k": "crit",
-      "h": "Red flags",
-      "text": "**Dark or cola urine, muscle pain, swelling or weakness:** think rhabdomyolysis — emergency department now (CK, creatinine, potassium, urinalysis).\n**Heart failure, fainting, or chest pain with breathlessness:** think myocarditis — emergency department now (ECG, troponin). New murmur or chest pain in a well child: ECG, troponin, cardiology today.\n**Pallor, jaundice or dark urine with anemia:** hemolysis workup today. Coombs-negative hemolysis with jaundice in a sick child: think acute Wilson disease — INR now, call hepatology / transplant center now.\n**ALT also raised, jaundice without hemolysis, low platelets or a large spleen:** not isolated — use the Elevated Transaminases card."
-    },
-    {
-      "t": "pathway",
-      "h": "Algorithm",
-      "path_id": "ast_isolated"
-    },
-    {
       "t": "key",
       "h": "Algorithm",
       "key_id": "ast_isolated"

@@ -99,9 +99,8 @@ final class ContentIntegrityTests: XCTestCase {
                     found.insert(title)
                 }
             }
-            // A key alone carries the red flags (D-2026-12-12-1); beside old
-            // pathways the red-flags block stays as part of the fallback.
-            let keyCarriesRedFlags = !card.keyIds.isEmpty && card.pathIds.isEmpty
+            // A key carries the red flags (D-2026-12-12-1, D-2026-12-25-1).
+            let keyCarriesRedFlags = !card.keyIds.isEmpty
             // Folded into the key (F-2026-12-12-1…3): its orders stand for
             // First contact, its dontmiss notes for Don't miss, its pearl and
             // pitfall notes for Pearls; FoldedSectionsTests holds what they
@@ -474,7 +473,7 @@ final class ContentIntegrityTests: XCTestCase {
     }
 
     /// F-2026-12-06-1 / D-2026-12-12-1: every algorithm card is built on a
-    /// dichotomous key; old pathways are only a frozen fallback beside one.
+    /// dichotomous key (the old pathway rollback was removed, D-2026-12-25-1).
     func testEveryAlgorithmCardHasAKey() throws {
         for card in try allCards() where card.cat != .ref {
             XCTAssertFalse(card.keyIds.isEmpty, "\(card.id): algorithm card without a key (§3.3, §5.3)")
@@ -494,12 +493,10 @@ final class ContentIntegrityTests: XCTestCase {
             return h.hasPrefix("Is the ") && (h.hasSuffix(" sick?") || h.contains(" sick or "))
         }
         for card in try allCards() where !card.keyIds.isEmpty {
-            if FeatureFlags.showsDecisionKeys {
-                guard case .key = card.shownBlocks.first else {
-                    XCTFail("\(card.id): the key is not the first block shown"); continue
-                }
-                XCTAssertFalse(card.shownBlocks.contains(where: \.isRedFlags), "\(card.id): red flags shown beside the key")
+            guard case .key = card.shownBlocks.first else {
+                XCTFail("\(card.id): the key is not the first block shown"); continue
             }
+            XCTAssertFalse(card.blocks.contains(where: \.isRedFlags), "\(card.id): red flags beside the key")
             for keyId in card.keyIds {
                 let key = try XCTUnwrap(DecisionKey.load(keyId: keyId, bundle: bundle), keyId)
                 let steps = Dictionary(key.steps.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
@@ -515,15 +512,36 @@ final class ContentIntegrityTests: XCTestCase {
         }
     }
 
-    /// F-2026-12-04-7 "nothing is lost": while a card keeps its old
-    /// pathways beside the key that replaces them on screen, the key hands
-    /// off to exactly the same cards and calculators.
-    func testDecisionKeyKeepsEveryPathwayLink() throws {
-        for card in try allCards() where !card.keyIds.isEmpty && !card.pathIds.isEmpty {
-            let pathways = card.pathIds.compactMap { Pathway.load(pathId: $0, bundle: bundle) }
+    /// F-2026-12-04-7 "nothing is lost": the cards and calculators each old
+    /// pathway handed off to, recorded on 2026-12-25 just before the frozen
+    /// pathways were deleted (D-2026-12-25-1; they matched the keys exactly).
+    /// Each key must still reach every one of them; a key may grow new links.
+    static let removedPathwayLinks: [String: (cards: [String], calcs: [String])] = [
+        "alp_isolated": (cards: ["alt_elevated", "chol_0_3m", "ggt_isolated"], calcs: ["c_uln", "c_vitamins"]),
+        "alt_elevated": (cards: ["aatd", "alp_isolated", "ast_isolated", "ggt_isolated", "inr_prolonged", "ref_norms"], calcs: ["c_conj_bili", "c_rratio", "c_uln", "nac"]),
+        "ast_isolated": (cards: ["alt_elevated"], calcs: ["c_uln"]),
+        "chol_0_3m": (cards: ["chol_low_ggt", "chol_preterm_pn", "inr_prolonged", "kasai_fever", "neo_jaundice", "ref_biopsy", "ref_genetics", "ref_imaging", "ref_metabolic"], calcs: ["c_conj_bili", "c_kasai_clock", "c_vitamins"]),
+        "chol_preterm_pn": (cards: ["chol_0_3m", "inr_prolonged", "ref_imaging"], calcs: ["c_conj_bili", "c_vitamins"]),
+        "ggt_isolated": (cards: ["alt_elevated"], calcs: ["c_uln"]),
+        "inr_prolonged": (cards: ["chol_0_3m"], calcs: ["c_vitk_inr"]),
+        "kasai_fever": (cards: ["chol_0_3m", "inr_prolonged", "ref_imaging"], calcs: []),
+        "neo_jaundice": (cards: ["chol_0_3m", "chol_preterm_pn", "inr_prolonged", "unconj_bili"], calcs: ["c_conj_bili"]),
+        "unconj_bili": (cards: ["alt_elevated", "chol_0_3m", "chol_3_12m", "neo_jaundice", "ref_norms"], calcs: ["c_conj_bili"]),
+    ]
+
+    func testDecisionKeyKeepsEveryRemovedPathwayLink() throws {
+        let cards = Dictionary(uniqueKeysWithValues: try allCards().map { ($0.id, $0) })
+        for (id, old) in Self.removedPathwayLinks {
+            let card = try XCTUnwrap(cards[id], id)
             let keys = card.keyIds.compactMap { DecisionKey.load(keyId: $0, bundle: bundle) }
-            XCTAssertEqual(Set(keys.flatMap(\.cardLinks)), Set(pathways.flatMap(\.cardLinks)), "\(card.id): key and pathways link different cards")
-            XCTAssertEqual(Set(keys.flatMap(\.calcLinks)), Set(pathways.flatMap(\.calcLinks)), "\(card.id): key and pathways link different calculators")
+            XCTAssertFalse(keys.isEmpty, "\(id): no key")
+            let cardLinks = Set(keys.flatMap(\.cardLinks)), calcLinks = Set(keys.flatMap(\.calcLinks))
+            for target in old.cards {
+                XCTAssertTrue(cardLinks.contains(target), "\(id): key lost the link to card '\(target)' the old pathway had")
+            }
+            for calc in old.calcs {
+                XCTAssertTrue(calcLinks.contains(calc), "\(id): key lost the link to calculator '\(calc)' the old pathway had")
+            }
         }
     }
 

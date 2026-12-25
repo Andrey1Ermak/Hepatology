@@ -7,7 +7,8 @@ import XCTest
 /// where they stand.
 ///
 /// A `.card` step follows what the card shows as tappable going forward —
-/// pathway `link_card_id`s and `related` (both in `LinkIndex.next`/`refs`);
+/// key (or, on a dormant-format fixture, pathway) `link_card_id`s and
+/// `related` (all in `LinkIndex.next`/`refs`);
 /// "Linked from" is not a forward step, use `.back`. A `.calc` keeps the
 /// fellow on the card, so a calculator on an earlier card needs a `.back`
 /// first (scenario 3: ref F → `.back` → `nac`). After an `.age` step the
@@ -15,17 +16,18 @@ import XCTest
 /// `.outcome` must come from that branch's pathway (`.card` may also open
 /// a reference card from the Links footer, `.calc` a calculator block on
 /// the card itself). While the Links footer is hidden
-/// (`FeatureFlags.showsCardLinks`, D-2026-12-05-1) only pathway links count.
+/// (`FeatureFlags.showsCardLinks`, D-2026-12-05-1) only key (or pathway)
+/// links count.
 ///
-/// When the card has a decision key and keys are on
-/// (`FeatureFlags.showsDecisionKeys`), the key replaces its pathways and age
-/// switch on screen, so the walker reads the key instead: `.card`/`.calc`
+/// When the card has a decision key (every algorithm card since the v0.2
+/// audit, D-2026-12-25-1), the key is what is on screen and the walker
+/// reads it — never a pathway beside it: `.card`/`.calc`
 /// follow key links, `.outcome` searches answers and outcomes (`arm` names
 /// the key step heading), and `.age` picks the start step's age answer —
 /// after it only the steps that answer leads to are in view.
 struct Scenario {
     enum Step: Equatable {
-        /// Open a card linked from the current one (pathway `link_card_id`,
+        /// Open a card linked from the current one (key or pathway `link_card_id`,
         /// `related`, or a reference card).
         case card(String)
         /// Open a calculator from the current card (pathway link,
@@ -114,8 +116,7 @@ struct Scenario {
         cardsByID: [String: Card], homeCardIDs: Set<String>, links: LinkIndex,
         pathway: (String) -> Pathway? = { _ in nil },
         key: (String) -> DecisionKey? = { _ in nil },
-        showsLinksFooter: Bool = FeatureFlags.showsCardLinks,
-        showsKeys: Bool = FeatureFlags.showsDecisionKeys
+        showsLinksFooter: Bool = FeatureFlags.showsCardLinks
     ) -> [String] {
         guard homeCardIDs.contains(start), cardsByID[start] != nil else {
             return ["\(name): start '\(start)' is not on the home screen"]
@@ -128,9 +129,10 @@ struct Scenario {
             let here = links.links(for: current)
             let branch = frame.pathId.flatMap(pathway)
             let inView = branch.map { [$0] } ?? (card?.pathIds.compactMap(pathway) ?? [])
-            // A key on screen replaces the pathways and age switch.
-            // One key per card is assumed (every keyed card has exactly one).
-            let keyId = showsKeys ? card?.keyIds.first : nil
+            // A key on screen is the algorithm; a pathway beside it is
+            // never walked. One key per card is assumed (every keyed card
+            // has exactly one).
+            let keyId = card?.keyIds.first
             let decisionKey = keyId.flatMap(key)
             if let keyId, decisionKey == nil {
                 return ["\(name), step \(i + 1) on '\(current)': key '\(keyId)' does not load"]
@@ -371,8 +373,7 @@ final class ScenarioTests: XCTestCase {
         XCTAssertEqual(walk([.card("b"), .workup]), ["s, step 2 on 'b': no First contact block"])
     }
 
-    /// A keyed card is walked over its key, not the pathways it replaces;
-    /// with keys off the pathways count again.
+    /// A keyed card is walked over its key, never over a pathway beside it.
     func testKeyedCardIsWalkedOverItsKey() throws {
         let pathway = try JSONDecoder().decode(Pathway.self, from: Data(#"""
         {"id":"p_old","children":[{"t":"out","cond":"Old","subtext":"Old outcome","link_card_id":"b"}]}
@@ -399,12 +400,12 @@ final class ScenarioTests: XCTestCase {
         ]
         let links = LinkIndex(cards: cards, pathway: { $0 == "p_old" ? pathway : nil })
         let byID = Dictionary(uniqueKeysWithValues: cards.map { ($0.id, $0) })
-        func walk(_ steps: [Scenario.Step], keys: Bool = true) -> [String] {
+        func walk(_ steps: [Scenario.Step]) -> [String] {
             Scenario(name: "s", start: "a", steps: steps)
                 .violations(cardsByID: byID, homeCardIDs: ["a"], links: links,
                             pathway: { $0 == "p_old" ? pathway : nil },
                             key: { $0 == "k_a" ? key : nil },
-                            showsLinksFooter: false, showsKeys: keys)
+                            showsLinksFooter: false)
         }
         XCTAssertEqual(walk([.outcome("Vitamin K", arm: "Sick?"), .card("b"), .back, .card("ref_x")]), [])
         XCTAssertEqual(walk([.outcome("Old outcome")]), ["s, step 1 on 'a': no outcome 'Old outcome'"])
@@ -415,14 +416,12 @@ final class ScenarioTests: XCTestCase {
         XCTAssertEqual(walk([.age(.teen)]), ["s, step 1 on 'a': no age answer 'teen' in the key"])
         // The age answer's own outcome belongs to the start step.
         XCTAssertEqual(walk([.age(.infant), .outcome("Infant outcome", arm: "Age")]), [])
-        // Keys off: the pathway is back.
-        XCTAssertEqual(walk([.outcome("Old outcome"), .card("b")], keys: false), [])
         // A key that does not load is a failure, not a silent fallback to the hidden pathway.
         XCTAssertEqual(
             Scenario(name: "s", start: "a", steps: [.outcome("Old outcome")])
                 .violations(cardsByID: byID, homeCardIDs: ["a"], links: links,
                             pathway: { $0 == "p_old" ? pathway : nil }, key: { _ in nil },
-                            showsLinksFooter: false, showsKeys: true),
+                            showsLinksFooter: false),
             ["s, step 1 on 'a': key 'k_a' does not load"]
         )
     }

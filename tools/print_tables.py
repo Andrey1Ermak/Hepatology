@@ -48,7 +48,7 @@ TAGS = {  # label: (text color, fill)
     "CASE": (MUTED, "ECECEC"),
 }
 ORDER = ["orders", "norms", "dontmiss", "pitfall", "pearl", "why", "guidelines", "case"]
-FROZEN = {"pathway", "age_switch", "key"}   # drawn as the key, or the hidden rollback of it
+FROZEN = {"key"}   # drawn as the key itself (the pathway rollback was removed, D-2026-12-25-1)
 
 
 # ---------- paragraphs ----------
@@ -206,8 +206,8 @@ def outside_items(card, ctx):
     out = []
     for b in card["blocks"]:
         t, h = b["t"], b.get("h")
-        if t in FROZEN or (t == "note" and h == "Red flags"):
-            continue   # Red flags return only with the old pathways; the key carries their content
+        if t in FROZEN:
+            continue
         if t == "workup":
             for g in b["groups"]:
                 out += [("orders", f"{g['label']} · {i}", (g["label"], i)) for i in g["items"]]
@@ -596,7 +596,7 @@ def sheet(card, ctx, rules):
                             before=160, keep=True).xml())
             xml += [p.xml() for p in flow(loose, ctx)]
         need += list(strings(key["steps"]))
-        shown = [b for b in card["blocks"] if b["t"] not in FROZEN and not (b["t"] == "note" and b.get("h") == "Red flags")]
+        shown = [b for b in card["blocks"] if b["t"] not in FROZEN]
         need += [x for b in shown for x in strings({a: v for a, v in b.items() if a != "h"})]
     else:
         rows = []

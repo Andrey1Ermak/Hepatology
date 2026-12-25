@@ -53,28 +53,6 @@
   "status": "reviewed",
   "blocks": [
     {
-      "t": "note",
-      "k": "crit",
-      "h": "Red flags",
-      "text": "**Under 28 days:** neonatal team — use the AAP 2022 phototherapy and escalation thresholds.\n**Jaundice with poor feeding, lethargy, high-pitched cry, arching or abnormal tone:** possible bilirubin encephalopathy — emergency department now; also evaluate for sepsis.\n**Infant with total bilirubin at or near the AAP 2022 phototherapy threshold (any cause), bilirubin:albumin molar ratio ≥ 1.0, or bilirubin rising day by day without hemolysis (think Crigler–Najjar type I):** admit for intensive phototherapy now, check bilirubin and albumin, call hepatology today.\n**Pallor, dark (tea-colored) urine, rapid heart rate:** acute hemolysis — emergency department now. Hemolysis with a negative direct antiglobulin (Coombs) test, jaundice and low ALP in a sick child: think acute Wilson disease — INR now, call hepatology / transplant center now.\n**Known Crigler–Najjar with fever, vomiting or fasting:** same-day bilirubin and albumin; call hepatology.\n**Pale stools at any age:** same-day hepatology. **Direct or conjugated bilirubin ≥ 1.0 mg/dL, or direct or conjugated above your laboratory's upper limit (expert opinion), in an infant:** not unconjugated — call hepatology today; biliary atresia until proved otherwise."
-    },
-    {
-      "t": "age_switch",
-      "h": "Age",
-      "options": [
-        {
-          "age": "infant",
-          "label": "1–12 mo",
-          "path_id": "unconj_bili_infant"
-        },
-        {
-          "age": "child",
-          "label": "1–18 y",
-          "path_id": "unconj_bili_child"
-        }
-      ]
-    },
-    {
       "t": "key",
       "h": "Algorithm",
       "key_id": "unconj_bili"

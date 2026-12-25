@@ -69,17 +69,6 @@
   "status": "reviewed",
   "blocks": [
     {
-      "t": "note",
-      "k": "crit",
-      "h": "Red flags",
-      "text": "**Jaundice, pale stools, dark urine or itch:** not isolated — fractionated bilirubin and hepatology today.\n**Vomiting blood, black stools or active bleeding:** emergency department now.\n**Fever with jaundice or right upper quadrant pain:** think cholangitis or a stone — emergency department now (blood cultures, ultrasound).\n**Fever or rash after a new antiepileptic drug:** think DRESS or drug-induced liver injury — same day.\n**Bloody diarrhea, weight loss or poor growth:** think IBD — fecal calprotectin, pediatric GI this week.\n**Large spleen or low platelets:** not isolated — possible advanced liver disease; hepatology within days."
-    },
-    {
-      "t": "pathway",
-      "h": "Algorithm",
-      "path_id": "ggt_isolated"
-    },
-    {
       "t": "key",
       "h": "Algorithm",
       "key_id": "ggt_isolated"

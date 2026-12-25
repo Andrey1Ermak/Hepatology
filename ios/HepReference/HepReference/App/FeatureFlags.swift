@@ -18,11 +18,6 @@ enum FeatureFlags {
     static let showsCases = false
     /// The automatic "Links" section at the end of a card (§3.3 row 10).
     static let showsCardLinks = false
-    /// The algorithm as one dichotomous key (`key` block, F-2026-12-04-7,
-    /// D-2026-12-06-1). On a card that has a key, the key replaces the
-    /// `age_switch` and `pathway` blocks on screen; their JSON stays and is
-    /// still checked. `false` shows the old pathways again.
-    static let showsDecisionKeys = true
     /// The "Why" section of an algorithm card (§3.3 row 6, F-2026-12-12-4).
     /// Its `text` block stays in the JSON and keeps being filled from the
     /// lessons; reference cards' own text blocks are not affected.

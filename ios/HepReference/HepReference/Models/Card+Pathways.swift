@@ -24,21 +24,14 @@ extension Card {
     }
 
     /// Whether `block` is drawn on this card: its type is not hidden
-    /// (`Block.isShown`), and — when the card has a dichotomous key and
-    /// `FeatureFlags.showsDecisionKeys` is on — it is not one of the blocks
-    /// the key replaces: the `age_switch`/`pathway` blocks and the
-    /// "Red flags" note, whose every line the key now carries — most in its
-    /// first step, "Is the child sick?" (F-2026-12-04-5, D-2026-12-12-1). With the flag off the key itself is
-    /// hidden instead, and the red flags come back with the old pathways.
-    /// An algorithm card's "Why" text follows `FeatureFlags.showsWhy`
-    /// (F-2026-12-12-4).
+    /// (`Block.isShown`). An algorithm card's "Why" text follows
+    /// `FeatureFlags.showsWhy` (F-2026-12-12-4). The old rollback beside the
+    /// key — "Red flags" note, `age_switch`, `pathway` — was removed from the
+    /// content at the v0.2 audit (D-2026-12-25-1); the integrity gate keeps
+    /// it from coming back on a keyed card.
     func shows(_ block: Block) -> Bool {
         guard block.isShown else { return false }
-        let keyReplaces = !keyIds.isEmpty && FeatureFlags.showsDecisionKeys
         switch block {
-        case .key: return FeatureFlags.showsDecisionKeys
-        case .pathway, .ageSwitch: return !keyReplaces
-        case .note where block.isRedFlags: return !keyReplaces
         case .text where cat != .ref && CardAnatomy.section(named: block.displayHeading?.replacingOccurrences(of: "\u{2019}", with: "'")) == "Why":
             return FeatureFlags.showsWhy
         default: return true
@@ -50,7 +43,8 @@ extension Card {
 }
 
 extension Block {
-    /// The §3.3 "Red flags" section as a note: a crit note titled exactly
+    /// The old §3.3 "Red flags" section as a note (kept for cards without a
+    /// key and for the integrity tests): a crit note titled exactly
     /// "Red flags" (the integrity gate holds every algorithm card to that
     /// title). Other crit notes are warnings inside a section and stay.
     var isRedFlags: Bool {

@@ -102,8 +102,8 @@ enum ContentGate {
     }
 
     /// An algorithm card (every card outside `cat: ref`; it must declare
-    /// an `entry` other than `reference`) opens with red flags (unless a key
-    /// alone is its algorithm), has an
+    /// an `entry` other than `reference`) opens with red flags unless a key
+    /// is its algorithm (then nothing of the old rollback sits beside it), has an
     /// algorithm, first-contact orders and a don't-miss list, cites at
     /// least one guideline and one plan block, and keeps the anatomy
     /// sections in §3.3 order. Reference cards (`cat: ref`) are free-form,
@@ -128,19 +128,28 @@ enum ContentGate {
 
         var found: [String] = []
         let sections = card.blocks.enumerated().map { section(of: $1, at: $0) }
-        // A card built on a dichotomous key alone carries its red flags in
-        // the key (first step "Is the child sick?", F-2026-12-04-5,
-        // D-2026-12-12-1; `testKeyedCardOpensOnTheKeyAndItsSickStep`), so it
-        // needs no separate red-flags block. While old pathways stay beside
-        // the key as a fallback, the block stays too: with the key switched
-        // off they come back together.
-        let keyAlone = !card.keyIds.isEmpty && card.pathIds.isEmpty
-        if sections.first != .redFlags, !keyAlone {
-            found.append("\(card.id): first block must be red flags (note k: crit or chip_screen) or the card needs a key")
+        // A card built on a dichotomous key carries its red flags in the
+        // key (first step "Is the child sick?", F-2026-12-04-5,
+        // D-2026-12-12-1; `testKeyedCardOpensOnTheKeyAndItsSickStep`). The
+        // old rollback beside the key — a "Red flags" note, `age_switch`,
+        // `pathway` — was removed at the v0.2 audit (D-2026-12-25-1) and
+        // must not come back next to a key.
+        if card.keyIds.isEmpty {
+            if sections.first != .redFlags {
+                found.append("\(card.id): first block must be red flags (note k: crit or chip_screen) or the card needs a key")
+            }
+        } else {
+            // Any note titled "Red flags", whatever its colour.
+            if card.blocks.contains(where: { if case .note(let b) = $0 { b.h == "Red flags" } else { false } }) {
+                found.append("\(card.id): a \"Red flags\" note beside the key — the key's sick step carries them")
+            }
+            if !card.pathIds.isEmpty {
+                found.append("\(card.id): pathway or age_switch beside the key — the key is the algorithm")
+            }
         }
         let present = Set(sections.compactMap { $0 })
         if !present.contains(.algorithm), !present.contains(.age) {
-            found.append("\(card.id): no algorithm (pathway or age_switch)")
+            found.append("\(card.id): no algorithm (key)")
         }
         let keyOrders = keys.contains { !$0.allOrders.isEmpty }
         let keyDontMiss = keys.contains { key in key.allNotes.contains { $0.k == .dontmiss } }

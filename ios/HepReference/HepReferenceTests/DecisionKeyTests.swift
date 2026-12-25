@@ -73,45 +73,40 @@ final class DecisionKeyTests: XCTestCase {
         XCTAssertTrue(k.faults.contains("k/b: age answers off the start step"), "\(k.faults)")
     }
 
-    /// With keys on, a card that has one hides the red flags, pathway and
-    /// age switch it replaces; a card without one is untouched.
-    func testKeyReplacesRedFlagsPathwayAndAgeSwitchOnScreen() throws {
-        let json = #"""
-        {"id":"x","title":"X","code":"","cat":"labs","acu":"rt","tags":[],"blocks":[
-          {"t":"note","k":"crit","h":"Red flags","text":"a"},
-          {"t":"age_switch","h":"Age","options":[{"age":"neo","label":"0","path_id":"p1"},{"age":"teen","label":"1","path_id":"p2"}]},
-          {"t":"key","h":"Algorithm","key_id":"x"},
-          {"t":"pathway","h":"Algorithm","path_id":"p3"}]}
-        """#
-        let card = try JSONDecoder().decode(Card.self, from: Data(json.utf8))
-        XCTAssertEqual(card.keyIds, ["x"])
-        let shown = card.shownBlocks.map { block -> String in
-            switch block {
-            case .note: "note"
-            case .ageSwitch: "age_switch"
-            case .key: "key"
-            case .pathway: "pathway"
-            default: "other"
-            }
+    /// Since the v0.2 audit (D-2026-12-25-1) nothing of the old rollback
+    /// may sit beside a key: the gate flags a "Red flags" note, an age switch
+    /// and a pathway on a keyed card, but not another crit warning; a card
+    /// without a key still has to open on its red flags.
+    func testGateRejectsTheOldRollbackBesideAKey() throws {
+        func violations(_ blocks: String) throws -> [String] {
+            let json = #"{"id":"x","title":"X","code":"","cat":"labs","acu":"rt","tags":[],"entry":"lab","blocks":["# + blocks + "]}"
+            return ContentGate.anatomyViolations(of: try JSONDecoder().decode(Card.self, from: Data(json.utf8)))
         }
-        XCTAssertEqual(shown, FeatureFlags.showsDecisionKeys ? ["key"] : ["note", "age_switch", "pathway"])
+        let key = #"{"t":"key","h":"Algorithm","key_id":"x"}"#
+        let redFlags = #"{"t":"note","k":"crit","h":"Red flags","text":"a"}"#
+        let warning = #"{"t":"note","k":"crit","h":"Before any biopsy","text":"b"}"#
+        let ageSwitch = #"{"t":"age_switch","h":"Age","options":[{"age":"neo","label":"0","path_id":"p1"},{"age":"teen","label":"1","path_id":"p2"}]}"#
+        let pathway = #"{"t":"pathway","h":"Algorithm","path_id":"p3"}"#
+        let beside = "x: a \"Red flags\" note beside the key — the key's sick step carries them"
+        let pathBeside = "x: pathway or age_switch beside the key — the key is the algorithm"
+        XCTAssertTrue(try violations(key + "," + redFlags).contains(beside))
+        XCTAssertTrue(try violations(key + "," + ageSwitch).contains(pathBeside))
+        XCTAssertTrue(try violations(pathway + "," + key).contains(pathBeside))
+        let clean = try violations(key + "," + warning)
+        XCTAssertFalse(clean.contains(beside) || clean.contains(pathBeside), "\(clean)")
+        XCTAssertFalse(clean.contains { $0.contains("first block must be red flags") }, "\(clean)")
+        XCTAssertTrue(try violations(pathway).contains { $0.contains("first block must be red flags") })
     }
 
-    /// Only the "Red flags" note goes with the key: a crit warning with
-    /// another title stays, and a card without a key keeps its red flags.
-    func testKeyHidesOnlyTheRedFlagsNote() throws {
-        func shownNotes(_ blocks: String) throws -> [String] {
-            let json = #"{"id":"x","title":"X","code":"","cat":"labs","acu":"rt","tags":[],"blocks":["# + blocks + "]}"
-            let card = try JSONDecoder().decode(Card.self, from: Data(json.utf8))
-            return card.shownBlocks.compactMap { if case .note(let b) = $0 { b.h } else { nil } }
-        }
-        let notes = #"""
-        {"t":"note","k":"crit","h":"Red flags","text":"a"},
-        {"t":"note","k":"crit","h":"Before any biopsy","text":"b"},
-        {"t":"note","k":"warn","h":"Red flags","text":"c"}
+    /// Every block a keyed card holds is drawn (bar the hidden sections):
+    /// the key no longer hides anything beside it.
+    func testKeyHidesNothingBesideIt() throws {
+        let json = #"""
+        {"id":"x","title":"X","code":"","cat":"labs","acu":"rt","tags":[],"blocks":[
+          {"t":"key","h":"Algorithm","key_id":"x"},
+          {"t":"note","k":"crit","h":"Before any biopsy","text":"b"}]}
         """#
-        XCTAssertEqual(try shownNotes(notes + #",{"t":"key","h":"Algorithm","key_id":"x"}"#),
-                       FeatureFlags.showsDecisionKeys ? ["Before any biopsy", "Red flags"] : ["Red flags", "Before any biopsy", "Red flags"])
-        XCTAssertEqual(try shownNotes(notes), ["Red flags", "Before any biopsy", "Red flags"])
+        let card = try JSONDecoder().decode(Card.self, from: Data(json.utf8))
+        XCTAssertEqual(card.shownBlocks.count, 2)
     }
 }

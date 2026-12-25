@@ -122,4 +122,30 @@ final class LinkIndexTests: XCTestCase {
             }
         }
     }
+
+    /// Keys feed the graph too (D-2026-12-25-1): their card links come
+    /// first, before `related`, reference cards go to `refs`, calculators
+    /// once each, and the target lists the keyed card in "Linked from".
+    func testKeyLinksFeedNextRefsCalcsAndLinkedFrom() throws {
+        let key = try JSONDecoder().decode(DecisionKey.self, from: Data(#"""
+        {"id":"k_a","start":"s","steps":[
+          {"id":"s","h":"S","q":"?","notes":[{"k":"info","text":"Norms","link_card_id":"ref_norms"}],"options":[
+            {"label":"INR high","out":{"kind":"picu","text":"See","link_card_id":"inr_prolonged","link_calc_id":"c_vitk_inr"}},
+            {"label":"Well","out":{"text":"Follow","link_calc_id":"c_vitk_inr"}}]}]}
+        """#.utf8))
+        let cards = [
+            try card("a", related: ["chol_3_12m", "inr_prolonged"], blocks: #"[{"t":"key","key_id":"k_a"}]"#),
+            try card("inr_prolonged", cat: .labs),
+            try card("ref_norms", cat: .ref),
+            try card("chol_3_12m"),
+        ]
+        let index = LinkIndex(cards: cards, key: { $0 == "k_a" ? key : nil })
+        let links = index.links(for: "a")
+        XCTAssertEqual(links.next, ["inr_prolonged", "chol_3_12m"])
+        XCTAssertEqual(links.refs, ["ref_norms"])
+        XCTAssertEqual(links.calcs.map(\.id), ["c_vitk_inr"])
+        XCTAssertEqual(index.links(for: "inr_prolonged").linkedFrom, ["a"])
+        // Without the key loader only `related` remains.
+        XCTAssertEqual(LinkIndex(cards: cards).links(for: "a").next, ["chol_3_12m", "inr_prolonged"])
+    }
 }

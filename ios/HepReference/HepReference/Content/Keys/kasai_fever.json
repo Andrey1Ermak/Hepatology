@@ -29,9 +29,19 @@
           "next": "bard"
         },
         {
-          "label": "Bleeding",
+          "label": "Vomiting blood or black stools",
           "out": {
-            "text": "Check INR and give vitamin K; GI bleeding may be variceal — call hepatology and GI now",
+            "text": "Emergency department / PICU now: possible variceal bleed — IV access, CBC, INR, crossmatch; give vitamin K if INR is prolonged; call hepatology, surgery and GI now",
+            "kind": "picu",
+            "link_card_id": "inr_prolonged",
+            "link_label": "Prolonged INR"
+          },
+          "next": "bard"
+        },
+        {
+          "label": "Other bleeding — bruising, oozing, nosebleeds",
+          "out": {
+            "text": "Check INR and give vitamin K; call hepatology now",
             "kind": "floor",
             "link_card_id": "inr_prolonged",
             "link_label": "Prolonged INR"

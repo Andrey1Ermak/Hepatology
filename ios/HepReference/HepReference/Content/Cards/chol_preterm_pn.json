@@ -68,17 +68,6 @@
   "status": "reviewed",
   "blocks": [
     {
-      "t": "note",
-      "k": "crit",
-      "h": "Red flags",
-      "text": "**Pale, clay-colored or white stools:** biliary atresia until proved otherwise — ultrasound now and call pediatric hepatology and surgery today. Never accept PN as the cause of pale stools.\n**Sudden rise in direct bilirubin in a stable infant, or new lethargy, apnea, feed intolerance or temperature instability:** sepsis until proved otherwise — blood culture (line and peripheral), urine culture, antibiotics now.\n**INR prolonged or any bleeding:** parenteral vitamin K now; recheck INR. Not correcting → liver failure: call a transplant center.\n**Direct bilirubin still rising on full feeds or after PN stops:** obstruction until proved otherwise — not PN cholestasis.\n**Long PN with falling platelets, a growing spleen or GI bleeding:** IFALD with portal hypertension — refer to an intestinal-failure center now."
-    },
-    {
-      "t": "pathway",
-      "h": "Algorithm",
-      "path_id": "chol_preterm_pn"
-    },
-    {
       "t": "key",
       "h": "Algorithm",
       "key_id": "chol_preterm_pn"

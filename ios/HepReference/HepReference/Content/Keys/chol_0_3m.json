@@ -372,7 +372,7 @@
           "label": "Ascites, INR not correcting, or established cirrhosis",
           "out": {
             "kind": "picu",
-            "text": "Transplant-center assessment before any Kasai (expert opinion)"
+            "text": "Transplant-center assessment before any Kasai: primary transplant evaluation for decompensated disease at presentation (AASLD/AST/NASPGHAN 2026, statement 54)"
           }
         },
         {

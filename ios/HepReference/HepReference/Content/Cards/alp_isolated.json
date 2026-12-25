@@ -56,17 +56,6 @@
   "status": "reviewed",
   "blocks": [
     {
-      "t": "note",
-      "k": "crit",
-      "h": "Red flags",
-      "text": "**Jaundice, pale stools or dark urine:** not isolated — fractionated bilirubin and hepatology today.\n**Fever with bone pain, or refuses to bear weight:** emergency department now — infection or leukemia.\n**Night bone pain, limp, bone swelling or a mass, weight loss:** today — X-ray, CBC with smear; oncology if a lesion or abnormal smear. A normal X-ray does not exclude leukemia.\n**Seizure, tetany or stridor in a child with possible rickets:** emergency department now — calcium.\n**Sick, jaundiced child with a LOW ALP and Coombs-negative hemolysis:** think acute Wilson disease — INR now, call hepatology / transplant center now."
-    },
-    {
-      "t": "pathway",
-      "h": "Algorithm",
-      "path_id": "alp_isolated"
-    },
-    {
       "t": "key",
       "h": "Algorithm",
       "key_id": "alp_isolated"

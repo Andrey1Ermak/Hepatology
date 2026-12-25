@@ -181,9 +181,8 @@ struct PathwayBlock: Decodable {
 }
 
 /// The algorithm as a dichotomous key (`Content/Keys/<key_id>.json`,
-/// `DecisionKey`). While `FeatureFlags.showsDecisionKeys` is on, a card
-/// that has one shows it in place of its `pathway` and `age_switch`
-/// blocks (`Card.shows(_:)`).
+/// `DecisionKey`) — the only algorithm format for content (§5.3); the
+/// `pathway`/`age_switch` blocks are a dormant format (§5.3a).
 struct KeyBlock: Decodable {
     let h: String?
     let keyId: String

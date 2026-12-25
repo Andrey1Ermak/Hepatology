@@ -36,7 +36,7 @@ final class ContentGateTests: XCTestCase {
 
     /// The anatomy since F-2026-12-04-5: a key carries the red flags, so
     /// a key-only card passes; the same card without its key does not, nor
-    /// a keyed card that still keeps old pathways as its fallback.
+    /// a keyed card that still keeps old pathways beside it.
     func testKeyCardNeedsNoRedFlagsBlock() throws {
         let keyOnly = #"""
         [{"t":"key","h":"Algorithm","key_id":"x"},
@@ -57,7 +57,9 @@ final class ContentGateTests: XCTestCase {
          {"t":"workup","h":"First contact","groups":[{"label":"Blood","items":["INR"]}]},
          {"t":"list","h":"Don't miss","items":["Sepsis"]}]
         """#
-        XCTAssertEqual(ContentGate.anatomyViolations(of: try card(blocks: keyAndFallback)), message)
+        // The old rollback beside a key is gone for good (D-2026-12-25-1).
+        XCTAssertEqual(ContentGate.anatomyViolations(of: try card(blocks: keyAndFallback)),
+                       ["x: pathway or age_switch beside the key — the key is the algorithm"])
     }
 
     func testReferenceCardsAreFreeForm() throws {
@@ -140,7 +142,7 @@ final class ContentGateTests: XCTestCase {
         ))
         XCTAssertEqual(violations, [
             "x: first block must be red flags (note k: crit or chip_screen) or the card needs a key",
-            "x: no algorithm (pathway or age_switch)",
+            "x: no algorithm (key)",
             "x: no First contact block and no orders in the key",
             "x: no Don't miss block and no dontmiss notes in the key",
             "x: cites no guideline",

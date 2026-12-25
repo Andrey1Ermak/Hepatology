@@ -59,17 +59,6 @@
   "status": "reviewed",
   "blocks": [
     {
-      "t": "note",
-      "k": "crit",
-      "h": "Red flags",
-      "text": "**After a Kasai, any of: fever, paler stools, new or deeper jaundice, or a rising bilirubin or GGT:** think cholangitis — assess now, blood culture, low threshold for IV antibiotics and admission. Fever is not required.\n**Shock, lethargy, poor perfusion or apnea:** sepsis — resuscitate, culture, broad IV antibiotics now; check INR and glucose. Ill young infant: consider a lumbar puncture.\n**Bleeding:** INR and vitamin K; GI bleeding may be variceal.\n**On oral prophylaxis:** prophylaxis does not exclude cholangitis — treat it, with a different class.\n**Recurrent episodes, multiple bile lakes, or bilirubin that does not come back down:** call the transplant center."
-    },
-    {
-      "t": "pathway",
-      "h": "Algorithm",
-      "path_id": "kasai_fever"
-    },
-    {
       "t": "key",
       "h": "Algorithm",
       "key_id": "kasai_fever"

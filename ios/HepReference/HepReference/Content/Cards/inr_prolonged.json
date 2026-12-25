@@ -68,17 +68,6 @@
   "status": "reviewed",
   "blocks": [
     {
-      "t": "note",
-      "k": "crit",
-      "h": "Red flags",
-      "text": "**Active or intracranial bleeding — in an infant also vomiting, bulging fontanelle, seizures or lethargy:** think vitamin K deficiency bleeding — emergency department / PICU now. IV vitamin K at once; in an infant, urgent head imaging; PCC or plasma for life-threatening bleeding.\n**Ill newborn with a prolonged INR:** think HSV and sepsis — start IV acyclovir and antibiotics now, PICU, call hepatology.\n**Encephalopathy, hypoglycemia, or jaundice with ALT in the thousands:** treat as acute liver failure — give parenteral vitamin K and call hepatology / transplant center now. Do not wait for the recheck.\n**INR not corrected by vitamin K — ≥ 1.5 with encephalopathy or ≥ 2.0 without:** PALF coagulopathy criterion — call hepatology / transplant center now.\n**Sepsis or shock with low platelets or falling fibrinogen:** think DIC — PICU.\n**Young infant, INR out of proportion to the bilirubin:** think tyrosinemia, galactosemia, GALD — admit, hepatology today.\n**Prolonged INR with jaundice or pale stools in an infant:** cholestasis until proven otherwise — parenteral vitamin K and fractionated bilirubin today; call hepatology.\n**INR > 1.5 in a well child:** redraw today with factors V, VII, VIII and fibrinogen, then give parenteral vitamin K; call hepatology today."
-    },
-    {
-      "t": "pathway",
-      "h": "Algorithm",
-      "path_id": "inr_prolonged"
-    },
-    {
       "t": "key",
       "h": "Algorithm",
       "key_id": "inr_prolonged"

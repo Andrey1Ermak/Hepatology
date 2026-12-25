@@ -154,7 +154,7 @@
           "label": "Drowsy or confused, ascites, jaundice coming back, or INR prolonged despite vitamin K",
           "out": {
             "kind": "picu",
-            "text": "Emergency department / admit now: glucose, INR, ammonia, blood culture; parenteral vitamin K — call a pediatric transplant center today",
+            "text": "Emergency department / admit now: glucose, INR, ammonia, blood culture; parenteral vitamin K — call a pediatric transplant center now",
             "link_card_id": "inr_prolonged",
             "link_label": "Prolonged INR",
             "notes": [
