@@ -7,6 +7,9 @@ name: Daily autonomous run
 # lands in reading-final (~01:15 New York), while GitHub is quietest.
 # 10:23, 13:17 and 17:53 UTC are backups: the gate job skips them once today's
 # report exists.
+# When GitHub has no free Mac it cancels the "run" job after ~15 minutes without
+# running a step; the retry job then starts a new attempt, until one gets a Mac,
+# today's report exists or it is 22:00 in New York.
 on:
   schedule:
     - cron: "41 7 * * *"
@@ -161,3 +164,53 @@ jobs:
             /tmp/hep-test.log
           if-no-files-found: ignore
           retention-days: 30
+
+  # Only for "GitHub never gave us a Mac". Real failures and manual cancels are
+  # not retried. Runs on Linux, where machines are available at once.
+  retry:
+    needs: [gate, run]
+    if: always() && needs.gate.outputs.should_run == 'true' && needs.run.result != 'success' && inputs.mode != 'dry-run'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: write
+      checks: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      RUN_ID: ${{ github.run_id }}
+      REF: ${{ github.ref_name }}
+    steps:
+      - name: Start a new attempt if no Mac was assigned
+        shell: bash
+        run: |
+          set -uo pipefail
+          NO_MAC=false
+          # The annotation can appear a little after the job ends.
+          for _ in 1 2 3 4 5 6; do
+            JOB="$(gh api "repos/$REPO/actions/runs/$RUN_ID/jobs" --jq '.jobs[] | select(.name == "run") | "\(.id) \(.steps | length)"')" || JOB=""
+            read -r JOB_ID STEPS <<<"$JOB" || true
+            if [ -n "${JOB_ID:-}" ]; then
+              if [ "$STEPS" != "0" ]; then break; fi
+              if gh api "repos/$REPO/check-runs/$JOB_ID/annotations" --jq '.[].message' | grep -q "not acquired by Runner"; then
+                NO_MAC=true
+                break
+              fi
+            fi
+            sleep 10
+          done
+          if [ "$NO_MAC" != "true" ]; then
+            echo "::notice title=No retry::The run did not fail for lack of a Mac"
+            exit 0
+          fi
+          # auto: the gate of the new run stops the chain once today's report
+          # exists or it is too late. It waits for this run to finish first.
+          for _ in 1 2 3 4 5; do
+            if gh api -X POST "repos/$REPO/actions/workflows/daily.yml/dispatches" -f ref="$REF" -f "inputs[mode]=auto"; then
+              echo "::notice title=Retry started::GitHub had no free Mac; a new attempt is queued"
+              exit 0
+            fi
+            sleep 20
+          done
+          echo "::error title=Retry failed::Could not start a new attempt"
+          exit 1
