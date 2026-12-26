@@ -1,0 +1,1175 @@
+{
+ "links": {
+  "HEPLALT": [
+   "alt_elevated"
+  ],
+  "HEPLAST": [
+   "ast_isolated"
+  ],
+  "HEPLGGT": [
+   "ggt_isolated"
+  ],
+  "HEPLALP": [
+   "alp_isolated"
+  ],
+  "HEPLBIL": [
+   "unconj_bili"
+  ],
+  "HEPDGIL": [
+   "unconj_bili"
+  ],
+  "HEPLINF": [
+   "neo_jaundice",
+   "chol_0_3m"
+  ],
+  "HEPLINR": [
+   "inr_prolonged"
+  ],
+  "HEPFFAT": [
+   "masld"
+  ],
+  "HEPSMAS": [
+   "masld"
+  ],
+  "HEPDMAS": [
+   "masld"
+  ],
+  "HEPRGLP": [
+   "masld"
+  ],
+  "HEPFMAS": [
+   "liver_mass"
+  ],
+  "HEPFSPL": [
+   "splenomegaly_ph"
+  ],
+  "HEPFGAL": [
+   "gallbladder"
+  ],
+  "HEPFCYS": [
+   "duct_dilation"
+  ],
+  "HEPSWIL": [
+   "wilson"
+  ],
+  "HEPDWIL": [
+   "wilson"
+  ],
+  "HEPRTRI": [
+   "wilson"
+  ],
+  "HEPRPEN": [
+   "wilson"
+  ],
+  "HEPRZIN": [
+   "wilson"
+  ],
+  "HEPSAIH": [
+   "aih"
+  ],
+  "HEPDAIH": [
+   "aih"
+  ],
+  "HEPRPRE": [
+   "aih"
+  ],
+  "HEPRBUD": [
+   "aih"
+  ],
+  "HEPRAZA": [
+   "aih"
+  ],
+  "HEPRMMF": [
+   "aih"
+  ],
+  "HEPSPSC": [
+   "chol_older",
+   "ggt_isolated"
+  ],
+  "HEPDPSC": [
+   "chol_older",
+   "ggt_isolated"
+  ],
+  "HEPSA1A": [
+   "aatd"
+  ],
+  "HEPDA1A": [
+   "aatd"
+  ],
+  "HEPSGEN": [
+   "chol_3_12m",
+   "chol_low_ggt"
+  ],
+  "HEPSBA": [
+   "chol_0_3m"
+  ],
+  "HEPSDIL": [
+   "dili"
+  ],
+  "HEPDDIL": [
+   "dili"
+  ],
+  "HEPSVIR": [
+   "acute_hepatitis",
+   "hbv_hcv"
+  ],
+  "HEPSMET": [
+   "hepatomegaly",
+   "ref_metabolic"
+  ],
+  "HEPDALG": [
+   "chol_3_12m"
+  ],
+  "HEPDPFI": [
+   "chol_low_ggt"
+  ],
+  "HEPRCCA": [
+   "chol_low_ggt"
+  ],
+  "HEPDBA": [
+   "kasai_fever",
+   "chol_0_3m"
+  ],
+  "HEPDHBV": [
+   "hbv_hcv"
+  ],
+  "HEPDHCV": [
+   "hbv_hcv"
+  ],
+  "HEPRETV": [
+   "hbv_hcv"
+  ],
+  "HEPRTEN": [
+   "hbv_hcv"
+  ],
+  "HEPRSOF": [
+   "hbv_hcv"
+  ],
+  "HEPRGLE": [
+   "hbv_hcv"
+  ],
+  "HEPDCIR": [
+   "splenomegaly_ph",
+   "varix_bleed",
+   "ascites"
+  ],
+  "HEPDIFA": [
+   "chol_preterm_pn"
+  ],
+  "HEPTXOK": [
+   "post_lt"
+  ],
+  "HEPTXHI": [
+   "post_lt"
+  ],
+  "HEPRTAC": [
+   "post_lt"
+  ],
+  "HEPRSIR": [
+   "post_lt"
+  ],
+  "HEPRVGC": [
+   "post_lt"
+  ],
+  "HEPRURS": [
+   "chol_low_ggt",
+   "chol_older"
+  ],
+  "HEPRVIT": [
+   "c_vitamins"
+  ],
+  "HEPRODE": [
+   "chol_low_ggt",
+   "chol_3_12m"
+  ],
+  "HEPRMAR": [
+   "chol_low_ggt",
+   "chol_3_12m"
+  ],
+  "HEPRCHO": [
+   "chol_low_ggt",
+   "chol_3_12m"
+  ],
+  "HEPRRIF": [
+   "chol_low_ggt",
+   "chol_3_12m"
+  ],
+  "HEPRNAL": [
+   "chol_low_ggt",
+   "chol_3_12m"
+  ],
+  "HEPRPRO": [
+   "splenomegaly_ph",
+   "varix_bleed"
+  ],
+  "HEPRLAC": [
+   "enceph_nh3"
+  ],
+  "HEPRRFX": [
+   "enceph_nh3"
+  ],
+  "HEPRSPI": [
+   "ascites"
+  ],
+  "HEPRTMP": [
+   "kasai_fever",
+   "post_lt"
+  ],
+  "HEPVISIT": [],
+  "HEPMEDS": []
+ },
+ "first": [
+  "HEPRTAC",
+  "HEPRAZA",
+  "HEPRPRE",
+  "HEPRMMF",
+  "HEPRSIR",
+  "HEPRBUD",
+  "HEPRPRO",
+  "HEPTXOK",
+  "HEPTXHI",
+  "HEPDBA",
+  "HEPLINF",
+  "HEPSBA"
+ ],
+ "items": {
+  "HEPVISIT": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "51db914796"
+  },
+  "HEPMEDS": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "4a865931b7"
+  },
+  "HEPLALT": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "566a4423e3"
+  },
+  "HEPLAST": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "d08bd21927"
+  },
+  "HEPLGGT": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "c94c0d7f0b"
+  },
+  "HEPLALP": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "ab189257f5"
+  },
+  "HEPLBIL": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "8041b05407"
+  },
+  "HEPLINF": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "512dc5d35b"
+  },
+  "HEPLINR": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "8568f91cee"
+  },
+  "HEPFFAT": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "97457a0b9c"
+  },
+  "HEPFMAS": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "a901741b5b"
+  },
+  "HEPFSPL": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "d47ef538ae"
+  },
+  "HEPFGAL": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "950b7eec3d"
+  },
+  "HEPFCYS": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "f5dace0cd2"
+  },
+  "HEPSWIL": {
+   "rev": 2,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    },
+    {
+     "rev": 2,
+     "date": "2026-12-26",
+     "note": "Суточную мочу собрать до первой дозы лекарства, контейнер взять в лаборатории (уроки блока 7)"
+    }
+   ],
+   "sha": "9ffe8551bf",
+   "seen": {
+    "drafts/wilson.md": "082ad41a74"
+   },
+   "seen_on": "2026-12-26"
+  },
+  "HEPSAIH": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "269599d533"
+  },
+  "HEPSPSC": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "72c35d758b"
+  },
+  "HEPSMAS": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "9507e566dc"
+  },
+  "HEPSA1A": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "a10a63ec6e"
+  },
+  "HEPSGEN": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "847dc3c9d7"
+  },
+  "HEPSBA": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "bef93c1188"
+  },
+  "HEPSDIL": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "677976b446"
+  },
+  "HEPSVIR": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "471b82b5d2"
+  },
+  "HEPSMET": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "d7b3e8bdb7"
+  },
+  "HEPDAIH": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "099ac6acf8"
+  },
+  "HEPDPSC": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "d007ed7dc4"
+  },
+  "HEPDWIL": {
+   "rev": 2,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    },
+    {
+     "rev": 2,
+     "date": "2026-12-26",
+     "note": "Диета не заменяет лекарство, список запретов короче; сиблингов проверять в любом возрасте (блок 7)"
+    }
+   ],
+   "sha": "b3dd454ca0",
+   "seen": {
+    "drafts/wilson.md": "082ad41a74"
+   },
+   "seen_on": "2026-12-26"
+  },
+  "HEPDMAS": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "f219a1bf12"
+  },
+  "HEPDA1A": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "3dac7a4530"
+  },
+  "HEPDALG": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "c260d1f983"
+  },
+  "HEPDPFI": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "61ab2a4330"
+  },
+  "HEPDBA": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "7787b863e0"
+  },
+  "HEPDHBV": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "eb473d6498"
+  },
+  "HEPDHCV": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "768d76ced9"
+  },
+  "HEPDGIL": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "9369f9b1de"
+  },
+  "HEPDCIR": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "f0b699a4a6"
+  },
+  "HEPDDIL": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "24041c6a2e"
+  },
+  "HEPDIFA": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "216174b8fa"
+  },
+  "HEPTXOK": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "167ca23ac5"
+  },
+  "HEPTXHI": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "a86ea55f95"
+  },
+  "HEPRURS": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "040710ee39"
+  },
+  "HEPRPRE": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "0c7c0ddb5f"
+  },
+  "HEPRBUD": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "1932a3e8cf"
+  },
+  "HEPRAZA": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "7ac561d464"
+  },
+  "HEPRMMF": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "00d6f25fc9"
+  },
+  "HEPRTAC": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "7ffa4b5ada"
+  },
+  "HEPRSIR": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "347c9850ad"
+  },
+  "HEPRTRI": {
+   "rev": 2,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    },
+    {
+     "rev": 2,
+     "date": "2026-12-26",
+     "note": "При новых симптомах не прекращать самим, а звонить (урок 07-07)",
+     "safety": true
+    }
+   ],
+   "sha": "523ebcbe2b",
+   "seen": {
+    "drafts/wilson.md": "082ad41a74"
+   },
+   "seen_on": "2026-12-26"
+  },
+  "HEPRPEN": {
+   "rev": 2,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    },
+    {
+     "rev": 2,
+     "date": "2026-12-26",
+     "note": "При новых симптомах не прекращать самим: замена препарата без перерыва (урок 07-07)",
+     "safety": true
+    }
+   ],
+   "sha": "33ed405320",
+   "seen": {
+    "drafts/wilson.md": "082ad41a74"
+   },
+   "seen_on": "2026-12-26"
+  },
+  "HEPRZIN": {
+   "rev": 2,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    },
+    {
+     "rev": 2,
+     "date": "2026-12-26",
+     "note": "Цинк с завтраком работает плохо; цинк в моче подтверждает приём; доза растёт с ребёнком (урок 07-08)"
+    }
+   ],
+   "sha": "d009f1cb7a",
+   "seen": {
+    "drafts/wilson.md": "082ad41a74"
+   },
+   "seen_on": "2026-12-26"
+  },
+  "HEPRVIT": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "27b0b5cff1"
+  },
+  "HEPRODE": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "eae2c7b68b"
+  },
+  "HEPRMAR": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "37b6e5c9b1"
+  },
+  "HEPRCHO": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "7d3f6bd0dc"
+  },
+  "HEPRRIF": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "f9418ee149"
+  },
+  "HEPRNAL": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "cb79f7246c"
+  },
+  "HEPRPRO": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "ccca7b5f22"
+  },
+  "HEPRLAC": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "84ca82fa8f"
+  },
+  "HEPRRFX": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "444995e346"
+  },
+  "HEPRSPI": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "b67b3bb9c4"
+  },
+  "HEPRETV": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "6c8edf626e"
+  },
+  "HEPRTEN": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "57db61fa4b"
+  },
+  "HEPRSOF": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "97d229d4e9"
+  },
+  "HEPRGLE": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "174973eaa8"
+  },
+  "HEPRTMP": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "dea869b3b2"
+  },
+  "HEPRVGC": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "3100ba115a"
+  },
+  "HEPRCCA": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "35219464a2"
+  },
+  "HEPRGLP": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "94e1203232"
+  },
+  "HEP REASON": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "d4f1de7dbd"
+  },
+  "HEP LABS": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "ffdd1f1b2b"
+  },
+  "HEP FINDING": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "cfc5da1a46"
+  },
+  "HEP SUSPECTED": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "09c0324e3c"
+  },
+  "HEP DIAGNOSED": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "7d1233534c"
+  },
+  "HEP TRANSPLANT": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "ecd2ba0a4c"
+  },
+  "HEP RESULTS": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "6ab65fd201"
+  },
+  "HEP TESTS": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "850c08d2c5"
+  },
+  "HEP PLAN": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "00ca707ed6"
+  },
+  "HEP MEDSTATUS": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "371080331a"
+  },
+  "HEP MEDICINES": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "d7bde31e69"
+  },
+  "HEP NEXT VISIT": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "c7401ded2d"
+  },
+  "HEP NEXT LABS": {
+   "rev": 1,
+   "log": [
+    {
+     "rev": 1,
+     "date": "2026-12-26",
+     "note": "First version"
+    }
+   ],
+   "sha": "3250d8ca5b"
+  }
+ }
+}

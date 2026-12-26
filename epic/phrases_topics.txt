@@ -96,7 +96,7 @@ What this is: Wilson disease is an inherited condition in which the liver cannot
 What it means for your child: Some results fit Wilson disease, but it is not confirmed yet.
 What we do next:
 - Blood tests for copper, a 24-hour urine collection, an eye exam and a genetic test. Some children need a liver biopsy.
-- For the urine test, collect every drop for 24 hours in the special container we give you. A missed sample changes the result.
+- For the urine test, collect every drop for 24 hours in the special container from the lab. A missed sample changes the result. Finish the collection before the first dose of any Wilson medicine.
 - Do not start zinc or copper supplements on your own.
 Go to the emergency room for: yellow eyes with pale skin or dark urine, confusion, or unusual sleepiness. Call us the same day for: new shaking, slurred speech, or a sudden change in behavior or handwriting.
 === HEPSAIH | SUSPECTED | Possible autoimmune hepatitis
@@ -198,9 +198,9 @@ What this is: An inherited condition in which copper builds up in the liver and 
 Our goal: Remove extra copper and keep it from coming back, for life.
 What to know:
 - Never stop the medicine, even when your child feels well. Stopping can cause sudden liver failure.
-- Avoid foods very high in copper, mainly shellfish and liver. Limit nuts, chocolate and mushrooms until we tell you the copper is under control.
+- Food changes alone cannot treat Wilson disease. The medicine does the work. Avoid shellfish and liver until we tell you the copper is under control. Ask us before you cut out other foods.
 - Do not use copper pots or vitamins that contain copper. If you have well water or copper pipes, ask us about testing the water.
-- Every brother and sister needs a test, even if healthy. Each one has a 1 in 4 chance of having it.
+- Every brother and sister needs a test, at any age, even if healthy. Each one has a 1 in 4 chance of having it.
 What we check: liver tests, blood count, and copper in a 24-hour urine collection.
 Go to the emergency room for: yellow eyes with pale skin or dark urine, confusion, or bleeding. Call us the same day for: missed medicine, a refill problem, shaking, slurred speech, mood changes, rash or fever.
 === HEPDMAS | DIAGNOSED | Fatty liver disease (MASLD)

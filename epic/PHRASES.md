@@ -5,7 +5,7 @@
 ## SmartPhrases
 
 ### HEPVISIT
-The one phrase you type  
+The one phrase you type · версия 1 · с первоисточником не сверено  
 _Перед сохранением замените [CLINIC PHONE] на телефон клиники. Коды анализов в @RESUFAST(...)@ у каждой больницы свои: проверьте на тестовом пациенте._
 
 ```text
@@ -59,7 +59,7 @@ If you would like an interpreter, or if anything here is not clear, please tell 
 ```
 
 ### HEPMEDS
-Medicine block (opens from the medicine status list)  
+Medicine block (opens from the medicine status list) · версия 1 · с первоисточником не сверено  
 _@CMED@ берёт список на момент вставки. Сначала подпишите назначения, потом вставляйте фразу._
 
 ```text
@@ -80,7 +80,7 @@ ABOUT YOUR CHILD'S LIVER MEDICINES
 ```
 
 ### HEPLALT
-High ALT and AST
+High ALT and AST · версия 1 · с первоисточником не сверено
 
 ```text
 
@@ -94,7 +94,7 @@ Call us the same day for: yellow eyes or skin, dark urine, pale stools, or vomit
 ```
 
 ### HEPLAST
-High AST only
+High AST only · версия 1 · с первоисточником не сверено
 
 ```text
 
@@ -107,7 +107,7 @@ Go to the emergency room for: cola-colored urine with muscle pain or weakness, f
 ```
 
 ### HEPLGGT
-High GGT
+High GGT · версия 1 · с первоисточником не сверено
 
 ```text
 
@@ -121,7 +121,7 @@ Call us the same day for: yellow eyes, dark urine, pale stools, or new itching. 
 ```
 
 ### HEPLALP
-High alkaline phosphatase (ALP)
+High alkaline phosphatase (ALP) · версия 1 · с первоисточником не сверено
 
 ```text
 
@@ -135,7 +135,7 @@ Call us the same day for: bone pain at night, a limp, bone swelling, fever with 
 ```
 
 ### HEPLBIL
-High bilirubin, indirect type
+High bilirubin, indirect type · версия 1 · с первоисточником не сверено
 
 ```text
 
@@ -149,7 +149,7 @@ Call us the same day for: dark urine, pale stools, looking very pale, being unus
 ```
 
 ### HEPLINF
-Jaundice in a baby with high direct bilirubin
+Jaundice in a baby with high direct bilirubin · версия 1 · с первоисточником не сверено
 
 ```text
 
@@ -164,7 +164,7 @@ Call us right away, day or night, for: pale stools. Go to the emergency room for
 ```
 
 ### HEPLINR
-Slow blood clotting (high INR)
+Slow blood clotting (high INR) · версия 1 · с первоисточником не сверено
 
 ```text
 
@@ -177,7 +177,7 @@ Go to the emergency room for: bleeding that does not stop, black or bloody stool
 ```
 
 ### HEPFFAT
-Fatty liver seen on ultrasound
+Fatty liver seen on ultrasound · версия 1 · с первоисточником не сверено
 
 ```text
 
@@ -190,7 +190,7 @@ Call us the same day for: yellow eyes, dark urine, or strong belly pain.
 ```
 
 ### HEPFMAS
-Spot or lump in the liver
+Spot or lump in the liver · версия 1 · с первоисточником не сверено
 
 ```text
 
@@ -204,7 +204,7 @@ Go to the emergency room for: sudden strong belly pain, a belly injury, fainting
 ```
 
 ### HEPFSPL
-Large spleen or low platelets
+Large spleen or low platelets · версия 1 · с первоисточником не сверено
 
 ```text
 
@@ -218,7 +218,7 @@ Go to the emergency room for: vomiting blood, black or bloody stools, a hit to t
 ```
 
 ### HEPFGAL
-Gallstones or sludge
+Gallstones or sludge · версия 1 · с первоисточником не сверено
 
 ```text
 
@@ -232,7 +232,7 @@ Go to the emergency room for: strong pain on the right side or in the middle of 
 ```
 
 ### HEPFCYS
-Wide bile ducts or a bile duct cyst
+Wide bile ducts or a bile duct cyst · версия 1 · с первоисточником не сверено
 
 ```text
 
@@ -245,7 +245,7 @@ Go to the emergency room for: fever with belly pain, yellow eyes, pale stools, o
 ```
 
 ### HEPSWIL
-Possible Wilson disease
+Possible Wilson disease · версия 2 · с первоисточником не сверено
 
 ```text
 
@@ -253,13 +253,13 @@ What this is: Wilson disease is an inherited condition in which the liver cannot
 What it means for your child: Some results fit Wilson disease, but it is not confirmed yet.
 What we do next:
 - Blood tests for copper, a 24-hour urine collection, an eye exam and a genetic test. Some children need a liver biopsy.
-- For the urine test, collect every drop for 24 hours in the special container we give you. A missed sample changes the result.
+- For the urine test, collect every drop for 24 hours in the special container from the lab. A missed sample changes the result. Finish the collection before the first dose of any Wilson medicine.
 - Do not start zinc or copper supplements on your own.
 Go to the emergency room for: yellow eyes with pale skin or dark urine, confusion, or unusual sleepiness. Call us the same day for: new shaking, slurred speech, or a sudden change in behavior or handwriting.
 ```
 
 ### HEPSAIH
-Possible autoimmune hepatitis
+Possible autoimmune hepatitis · версия 1 · с первоисточником не сверено
 
 ```text
 
@@ -274,7 +274,7 @@ Call us the same day for: yellow eyes, dark urine or a swollen belly. Go to the 
 ```
 
 ### HEPSPSC
-Possible sclerosing cholangitis
+Possible sclerosing cholangitis · версия 1 · с первоисточником не сверено
 
 ```text
 
@@ -288,7 +288,7 @@ Call us the same day for: new itching, yellow eyes or bloody diarrhea. Go to the
 ```
 
 ### HEPSMAS
-Possible fatty liver disease (MASLD)
+Possible fatty liver disease (MASLD) · версия 1 · с первоисточником не сверено
 
 ```text
 
@@ -302,7 +302,7 @@ Call us the same day for: yellow eyes, dark urine, or strong belly pain.
 ```
 
 ### HEPSA1A
-Possible alpha-1 antitrypsin deficiency
+Possible alpha-1 antitrypsin deficiency · версия 1 · с первоисточником не сверено
 
 ```text
 
@@ -316,7 +316,7 @@ Call us the same day for: yellow eyes, pale stools, easy bruising, or a swollen 
 ```
 
 ### HEPSGEN
-Possible inherited bile flow problem
+Possible inherited bile flow problem · версия 1 · с первоисточником не сверено
 
 ```text
 
@@ -330,7 +330,7 @@ Call us the same day for: pale stools, deeper jaundice, itching that stops sleep
 ```
 
 ### HEPSBA
-Possible biliary atresia
+Possible biliary atresia · версия 1 · с первоисточником не сверено
 
 ```text
 
@@ -345,7 +345,7 @@ Go to the emergency room for: bleeding or bruising, fever of 100.4 F (38 C) or h
 ```
 
 ### HEPSDIL
-Possible liver injury from a medicine or supplement
+Possible liver injury from a medicine or supplement · версия 1 · с первоисточником не сверено
 
 ```text
 
@@ -359,7 +359,7 @@ Go to the emergency room for: confusion, bleeding, fever with a spreading rash, 
 ```
 
 ### HEPSVIR
-Possible viral hepatitis
+Possible viral hepatitis · версия 1 · с первоисточником не сверено
 
 ```text
 
@@ -374,7 +374,7 @@ Go to the emergency room for: confusion, unusual sleepiness, bleeding, or vomiti
 ```
 
 ### HEPSMET
-Possible metabolic or storage condition
+Possible metabolic or storage condition · версия 1 · с первоисточником не сверено
 
 ```text
 
@@ -388,7 +388,7 @@ Go to the emergency room for: a very sleepy or confused child, a seizure, vomiti
 ```
 
 ### HEPDAIH
-Autoimmune hepatitis
+Autoimmune hepatitis · версия 1 · с первоисточником не сверено
 
 ```text
 
@@ -404,7 +404,7 @@ Call us the same day for: fever of 100.4 F (38 C) or higher, yellow eyes, dark u
 ```
 
 ### HEPDPSC
-Primary sclerosing cholangitis (PSC)
+Primary sclerosing cholangitis (PSC) · версия 1 · с первоисточником не сверено
 
 ```text
 
@@ -419,7 +419,7 @@ Call us the same day for: new itching, yellow eyes, dark urine or bloody diarrhe
 ```
 
 ### HEPDWIL
-Wilson disease
+Wilson disease · версия 2 · с первоисточником не сверено
 
 ```text
 
@@ -427,15 +427,15 @@ What this is: An inherited condition in which copper builds up in the liver and 
 Our goal: Remove extra copper and keep it from coming back, for life.
 What to know:
 - Never stop the medicine, even when your child feels well. Stopping can cause sudden liver failure.
-- Avoid foods very high in copper, mainly shellfish and liver. Limit nuts, chocolate and mushrooms until we tell you the copper is under control.
+- Food changes alone cannot treat Wilson disease. The medicine does the work. Avoid shellfish and liver until we tell you the copper is under control. Ask us before you cut out other foods.
 - Do not use copper pots or vitamins that contain copper. If you have well water or copper pipes, ask us about testing the water.
-- Every brother and sister needs a test, even if healthy. Each one has a 1 in 4 chance of having it.
+- Every brother and sister needs a test, at any age, even if healthy. Each one has a 1 in 4 chance of having it.
 What we check: liver tests, blood count, and copper in a 24-hour urine collection.
 Go to the emergency room for: yellow eyes with pale skin or dark urine, confusion, or bleeding. Call us the same day for: missed medicine, a refill problem, shaking, slurred speech, mood changes, rash or fever.
 ```
 
 ### HEPDMAS
-Fatty liver disease (MASLD)
+Fatty liver disease (MASLD) · версия 1 · с первоисточником не сверено
 
 ```text
 
@@ -452,7 +452,7 @@ Call us the same day for: yellow eyes, dark urine, or strong belly pain. Being v
 ```
 
 ### HEPDA1A
-Alpha-1 antitrypsin deficiency
+Alpha-1 antitrypsin deficiency · версия 1 · с первоисточником не сверено
 
 ```text
 
@@ -469,7 +469,7 @@ Call us the same day for: yellow eyes, a swollen belly or easy bruising. Go to t
 ```
 
 ### HEPDALG
-Alagille syndrome
+Alagille syndrome · версия 1 · с первоисточником не сверено
 
 ```text
 
@@ -485,7 +485,7 @@ Go to the emergency room for: any significant head injury, sudden severe headach
 ```
 
 ### HEPDPFI
-PFIC (inherited bile flow disease)
+PFIC (inherited bile flow disease) · версия 1 · с первоисточником не сверено
 
 ```text
 
@@ -500,7 +500,7 @@ Call us the same day for: worse itching, deeper jaundice, long-lasting diarrhea,
 ```
 
 ### HEPDBA
-Biliary atresia after the Kasai procedure
+Biliary atresia after the Kasai procedure · версия 1 · с первоисточником не сверено
 
 ```text
 
@@ -516,7 +516,7 @@ Call us right away, day or night, and come in the same day for: fever of 100.4 F
 ```
 
 ### HEPDHBV
-Hepatitis B
+Hepatitis B · версия 1 · с первоисточником не сверено
 
 ```text
 
@@ -533,7 +533,7 @@ Call us the same day for: yellow eyes, dark urine, or missed doses of hepatitis 
 ```
 
 ### HEPDHCV
-Hepatitis C
+Hepatitis C · версия 1 · с первоисточником не сверено
 
 ```text
 
@@ -550,7 +550,7 @@ Call us the same day for: yellow eyes, dark urine, missed doses, or before any n
 ```
 
 ### HEPDGIL
-Gilbert syndrome
+Gilbert syndrome · версия 1 · с первоисточником не сверено
 
 ```text
 
@@ -565,7 +565,7 @@ Call your doctor for: dark urine, pale stools, itching, looking very pale, or ja
 ```
 
 ### HEPDCIR
-Portal hypertension or cirrhosis
+Portal hypertension or cirrhosis · версия 1 · с первоисточником не сверено
 
 ```text
 
@@ -582,7 +582,7 @@ Go to the emergency room or call 911 for: vomiting blood, black or bloody stools
 ```
 
 ### HEPDDIL
-Liver injury from a medicine, recovering  
+Liver injury from a medicine, recovering · версия 1 · с первоисточником не сверено  
 _Впишите название препарата вместо *** и внесите его в аллергии._
 
 ```text
@@ -598,7 +598,7 @@ Go to the emergency room for: confusion, bleeding, or fever with a rash. Call us
 ```
 
 ### HEPDIFA
-Liver disease linked to IV nutrition (IFALD)
+Liver disease linked to IV nutrition (IFALD) · версия 1 · с первоисточником не сверено
 
 ```text
 
@@ -613,7 +613,7 @@ Go to the emergency room right away for: fever of 100.4 F (38 C) or higher, chil
 ```
 
 ### HEPTXOK
-Routine visit after liver transplant
+Routine visit after liver transplant · версия 1 · с первоисточником не сверено
 
 ```text
 
@@ -630,7 +630,7 @@ Call us right away, day or night, for: fever of 100.4 F (38 C) or higher, vomiti
 ```
 
 ### HEPTXHI
-High liver tests after liver transplant
+High liver tests after liver transplant · версия 1 · с первоисточником не сверено
 
 ```text
 
@@ -644,7 +644,7 @@ Call us right away, day or night, for: fever of 100.4 F (38 C) or higher, yellow
 ```
 
 ### HEPRURS
-Ursodiol (Actigall, Urso)
+Ursodiol (Actigall, Urso) · версия 1 · с первоисточником не сверено
 
 ```text
 
@@ -657,7 +657,7 @@ Call us for: Diarrhea that lasts, vomiting, or worse itching.
 ```
 
 ### HEPRPRE
-Prednisone or prednisolone (steroid)
+Prednisone or prednisolone (steroid) · версия 1 · с первоисточником не сверено
 
 ```text
 
@@ -670,7 +670,7 @@ Call us the same day for: Fever, vomiting or a missed dose, great thirst with a 
 ```
 
 ### HEPRBUD
-Budesonide capsules (steroid that acts mostly in the liver and bowel)  
+Budesonide capsules (steroid that acts mostly in the liver and bowel) · версия 1 · с первоисточником не сверено  
 _Не выбирать при циррозе или портосистемных шунтах._
 
 ```text
@@ -685,7 +685,7 @@ Call us the same day for: Fever, vomiting doses, or contact with chickenpox or m
 ```
 
 ### HEPRAZA
-Azathioprine (Imuran)
+Azathioprine (Imuran) · версия 1 · с первоисточником не сверено
 
 ```text
 
@@ -699,7 +699,7 @@ Call us the same day for: Fever, strong belly pain with vomiting, easy bruising,
 ```
 
 ### HEPRMMF
-Mycophenolate (CellCept, Myfortic)  
+Mycophenolate (CellCept, Myfortic) · версия 1 · с первоисточником не сверено  
 _Для пациенток детородного потенциала: Mycophenolate REMS, тест на беременность, контрацепция._
 
 ```text
@@ -714,7 +714,7 @@ Call us the same day for: Fever, diarrhea that lasts, bloody or black stools, br
 ```
 
 ### HEPRTAC
-Tacrolimus (Prograf and others)
+Tacrolimus (Prograf and others) · версия 1 · с первоисточником не сверено
 
 ```text
 
@@ -730,7 +730,7 @@ Call us the same day for: Fever, vomiting or diarrhea, strong shaking, severe he
 ```
 
 ### HEPRSIR
-Sirolimus (Rapamune)
+Sirolimus (Rapamune) · версия 1 · с первоисточником не сверено
 
 ```text
 
@@ -744,21 +744,21 @@ Call us the same day for: Fever, a new cough or trouble breathing, wounds that d
 ```
 
 ### HEPRTRI
-Trientine (Syprine, Cuvrior)
+Trientine (Syprine, Cuvrior) · версия 2 · с первоисточником не сверено
 
 ```text
 
 What it does: Removes extra copper from the body through the urine.
 How to give it: On an empty stomach, 1 hour before or 2 hours after meals, with water only. Swallow whole. Do not open or chew capsules. Ask the pharmacist how to store your brand. Some need the refrigerator.
 Keep apart from: Any other medicine, food or milk by at least 1 hour. Iron by 2 hours. Zinc and other minerals only at the times we planned with you.
-Do not: Never stop on your own. Do not switch brands without us. The doses are not equal.
+Do not: Never stop on your own, even if new symptoms appear. Call us and we will change the plan safely. Do not switch brands without us. The doses are not equal.
 Watch for: Stomach upset. If powder from a capsule touches skin, wash it off, because it can cause a rash.
 Tests: 24-hour urine copper, blood count, liver tests, iron.
 Call us the same day for: Rash, fever, looking pale, or new shaking, trouble speaking or trouble walking after starting. Call before you run out. Even a short break is risky.
 ```
 
 ### HEPRPEN
-Penicillamine (Cuprimine, Depen)  
+Penicillamine (Cuprimine, Depen) · версия 2 · с первоисточником не сверено  
 _Проверьте аллергию на пенициллин и назначен ли пиридоксин._
 
 ```text
@@ -766,28 +766,28 @@ _Проверьте аллергию на пенициллин и назначе
 What it does: Removes extra copper from the body through the urine.
 How to give it: On an empty stomach, 1 hour before or 2 hours after meals. Give vitamin B6 (pyridoxine) every day as we prescribed.
 Keep apart from: Any other medicine, food, milk, antacids or zinc by at least 1 hour, and iron by at least 2 hours.
-Do not: Never stop on your own. Restarting after a break can cause a strong reaction. Tell us if your child is allergic to penicillin.
+Do not: Never stop on your own, even if new symptoms appear. Call us right away, and we will change the medicine without a gap. Restarting after a break can cause a strong reaction. Tell us if your child is allergic to penicillin.
 Watch for: Nausea, loss of taste, rash.
 Tests: Blood count and urine often at first, then regularly. 24-hour urine copper.
 Call us the same day for: Fever, rash, mouth sores, sore throat, bruising, swollen glands, foamy or bloody urine, swelling of legs or face. Also for new shaking, trouble speaking or trouble walking after starting.
 ```
 
 ### HEPRZIN
-Zinc (Galzin and other prescribed zinc)
+Zinc (Galzin and other prescribed zinc) · версия 2 · с первоисточником не сверено
 
 ```text
 
 What it does: Blocks copper from food, so less copper enters the body.
-How to give it: On an empty stomach, at least 1 hour before or 2 to 3 hours after meals. Swallow whole. If it upsets the stomach, call us before changing the time.
+How to give it: On an empty stomach, at least 1 hour before or 2 to 3 hours after meals. Swallow whole. Zinc taken with breakfast or a snack does not work well, so plan the times with us. If it upsets the stomach, call us before you change the time.
 Keep apart from: Trientine or penicillamine by at least 1 hour, as we planned with you.
 Do not: Never stop on your own. Do not replace it with store-bought zinc. The dose and type are different.
 Watch for: Nausea, most often after the first morning dose.
-Tests: 24-hour urine copper and zinc, blood count, liver tests.
+Tests: 24-hour urine copper and zinc, blood count, liver tests. Zinc in the urine shows that the medicine is getting in. The dose may go up as your child grows.
 Call us the same day for: Vomiting, strong stomach pain, black stools, or several missed doses.
 ```
 
 ### HEPRVIT
-Vitamins A, D, E and K
+Vitamins A, D, E and K · версия 1 · с первоисточником не сверено
 
 ```text
 
@@ -801,7 +801,7 @@ Call us the same day for: Easy bruising, nosebleeds that do not stop, bone pain,
 ```
 
 ### HEPRODE
-Odevixibat (Bylvay)  
+Odevixibat (Bylvay) · версия 1 · с первоисточником не сверено  
 _Проверьте актуальную инструкцию: противопоказание при декомпенсации печени._
 
 ```text
@@ -815,7 +815,7 @@ Call us the same day for: Diarrhea with signs of dehydration, yellow eyes that g
 ```
 
 ### HEPRMAR
-Maralixibat (Livmarli)  
+Maralixibat (Livmarli) · версия 1 · с первоисточником не сверено  
 _Проверьте актуальную инструкцию: противопоказание при декомпенсации печени._
 
 ```text
@@ -830,7 +830,7 @@ Call us the same day for: Diarrhea with signs of dehydration, yellow eyes that g
 ```
 
 ### HEPRCHO
-Cholestyramine (Questran)
+Cholestyramine (Questran) · версия 1 · с первоисточником не сверено
 
 ```text
 
@@ -843,7 +843,7 @@ Call us for: Severe constipation, a hard swollen belly, vomiting, or bleeding.
 ```
 
 ### HEPRRIF
-Rifampin
+Rifampin · версия 1 · с первоисточником не сверено
 
 ```text
 
@@ -857,7 +857,7 @@ Call us the same day for: Yellow eyes that get worse, vomiting, loss of appetite
 ```
 
 ### HEPRNAL
-Naltrexone
+Naltrexone · версия 1 · с первоисточником не сверено
 
 ```text
 
@@ -871,7 +871,7 @@ Call us the same day for: Yellow eyes that get worse, severe belly pain, or low 
 ```
 
 ### HEPRPRO
-Propranolol or nadolol (beta blocker)  
+Propranolol or nadolol (beta blocker) · версия 1 · с первоисточником не сверено  
 _Неселективные бета-блокаторы при портальной гипертензии у детей: данных мало, решение индивидуальное._
 
 ```text
@@ -886,7 +886,7 @@ Go to the emergency room for: Signs of low blood sugar (sweating, shaking, pale,
 ```
 
 ### HEPRLAC
-Lactulose
+Lactulose · версия 1 · с первоисточником не сверено
 
 ```text
 
@@ -898,7 +898,7 @@ Call us the same day for: Watery diarrhea, no stool for a day, or vomiting. Go t
 ```
 
 ### HEPRRFX
-Rifaximin (Xifaxan)
+Rifaximin (Xifaxan) · версия 1 · с первоисточником не сверено
 
 ```text
 
@@ -911,7 +911,7 @@ Call us the same day for: Severe or bloody diarrhea, or fever. Go to the emergen
 ```
 
 ### HEPRSPI
-Spironolactone (water pill)
+Spironolactone (water pill) · версия 1 · с первоисточником не сверено
 
 ```text
 
@@ -924,7 +924,7 @@ Call us the same day for: Vomiting or diarrhea (ask before the next dose), less 
 ```
 
 ### HEPRETV
-Entecavir (Baraclude)
+Entecavir (Baraclude) · версия 1 · с первоисточником не сверено
 
 ```text
 
@@ -937,7 +937,7 @@ Call us the same day for: Missed doses, yellow eyes, dark urine, or refill probl
 ```
 
 ### HEPRTEN
-Tenofovir (Vemlidy, Viread)
+Tenofovir (Vemlidy, Viread) · версия 1 · с первоисточником не сверено
 
 ```text
 
@@ -950,7 +950,7 @@ Call us the same day for: Missed doses, yellow eyes, dark urine, bone pain, less
 ```
 
 ### HEPRSOF
-Sofosbuvir and velpatasvir (Epclusa)
+Sofosbuvir and velpatasvir (Epclusa) · версия 1 · с первоисточником не сверено
 
 ```text
 
@@ -964,7 +964,7 @@ Call us the same day for: Missed doses, vomiting the dose, or yellow eyes. Go to
 ```
 
 ### HEPRGLE
-Glecaprevir and pibrentasvir (Mavyret)
+Glecaprevir and pibrentasvir (Mavyret) · версия 1 · с первоисточником не сверено
 
 ```text
 
@@ -977,7 +977,7 @@ Call us the same day for: Missed doses, vomiting the dose, yellow eyes, dark uri
 ```
 
 ### HEPRTMP
-Trimethoprim-sulfamethoxazole (Bactrim, Septra)  
+Trimethoprim-sulfamethoxazole (Bactrim, Septra) · версия 1 · с первоисточником не сверено  
 _Проверьте аллергию на сульфаниламиды, G6PD, возраст старше 2 месяцев, калий при приёме такролимуса или спиронолактона._
 
 ```text
@@ -991,7 +991,7 @@ Stop it and call us the same day for: Any rash, fever, mouth sores, or bruising.
 ```
 
 ### HEPRVGC
-Valganciclovir (Valcyte)
+Valganciclovir (Valcyte) · версия 1 · с первоисточником не сверено
 
 ```text
 
@@ -1004,7 +1004,7 @@ Call us the same day for: Fever, bruising, bleeding, looking pale, or mouth sore
 ```
 
 ### HEPRCCA
-Cholic acid (Cholbam)  
+Cholic acid (Cholbam) · версия 1 · с первоисточником не сверено  
 _Показан при дефектах синтеза желчных кислот, не при холестазе вообще._
 
 ```text
@@ -1019,7 +1019,7 @@ Call us the same day for: Yellow eyes that get worse, itching, pale stools, or m
 ```
 
 ### HEPRGLP
-Semaglutide (Wegovy) weekly injection  
+Semaglutide (Wegovy) weekly injection · версия 1 · с первоисточником не сверено  
 _Текст только для еженедельного семаглутида. Проверьте возраст и показание по действующей инструкции, а также признаки расстройства пищевого поведения._
 
 ```text
@@ -1233,3 +1233,4 @@ every month.
 every 3 months.
 on this date: ***.
 ```
+

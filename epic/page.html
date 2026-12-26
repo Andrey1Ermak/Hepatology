@@ -58,6 +58,7 @@ summary input{width:22px;height:22px;flex:none;margin:0}summary code{flex:none;c
 <section id="install" hidden><h2>Установка своими силами</h2>
 <p>Нужен обычный доступ к личным SmartPhrase и User SmartList на рабочем компьютере. Названия кнопок зависят от версии Epic.</p>
 <div class="prog"><span id="pt"></span><div><b id="pb"></b></div></div>
+<div id="upd"></div>
 <ol class="st">
 <li><h3>Шаг 1. Проверка на маленьком примере</h3><p>Проверяет, разрешён ли в вашем Epic каскад. Делайте её до всего остального.</p><ul class="t">
 <li>SmartPhrase Manager: создайте <code>HEPLALT</code> и <code>HEPLGGT</code>, вставьте тексты ниже.</li>
@@ -71,7 +72,7 @@ summary input{width:22px;height:22px;flex:none;margin:0}summary code{flex:none;c
 <li><h3>Шаг 4. Главная фраза</h3><ul class="t"><li>Создайте <code>HEPVISIT</code>. Каждое место в фигурных скобках замените настоящим списком через Insert SmartList.</li><li>Замените <code>[CLINIC PHONE]</code> на телефон клиники.</li><li>Проверьте автоподстановки <code>@NAME@</code>, <code>@TD@</code>, <code>@CMED@</code> и <code>@RESUFAST(...)@</code>. Если анализ не появился, найдите его код у себя в Epic и замените.</li></ul><div id="im"></div></li>
 <li><h3>Шаг 5. На приёме</h3><ul class="t"><li>Сначала подпишите назначения, чтобы список лекарств был свежим.</li><li>В поле Patient Instructions наберите <code>.HEPVISIT</code>.</li><li>Клавиша F2 переносит к следующему списку или к <code>***</code>.</li><li>Перечитайте текст перед печатью: ни одного <code>***</code> и ни одного цветного поля остаться не должно.</li></ul></li>
 <li><h3>Поделиться с коллегами</h3><p>Добавьте коллегу в раздел Sharing и у фраз, и у списков. Если открыть только главную фразу, вложенные тексты у него могут не раскрыться.</p></li></ol></section>
-<section id="texts" hidden><h2>Все тексты</h2><p>Черновик для вашей проверки. Доз здесь нет намеренно: доза приходит только из списка лекарств Epic.</p>
+<section id="texts" hidden><h2>Все тексты</h2><p>Черновик для вашей проверки. Отметка «сверено» означает, что текст сравнили с инструкцией или руководством. Доз здесь нет намеренно: доза приходит только из списка лекарств Epic.</p>
 <input id="q" type="search" placeholder="Поиск: tacrolimus, Wilson, fever" aria-label="Поиск по текстам" style="font:inherit;width:min(480px,100%);min-height:44px;padding:8px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--paper);color:inherit"><div id="tx"></div></section>
 </main>
 <dialog id="dlg"><form method="dialog"><div class="top"><h3 id="dt" lang="en"></h3><span class="mut" id="ds"></span></div><div id="opts" lang="en"></div><div class="foot"><button value="x">Закрыть</button><button type="button" class="main" id="okm">Готово</button></div></form></dialog>
@@ -109,16 +110,18 @@ document.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>ex(+b.dataset.ex
 async function copy(t,b){const o=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Скопировано'}catch{b.textContent='Выделите текст вручную'}setTimeout(()=>b.textContent=o,1500)}
 $('copyAll').onclick=e=>copy(txt(P.HEPVISIT.x,'',0),e.target);
 let done={};try{done=JSON.parse(localStorage.hepvisit||'{}')}catch{}
+const rev=n=>(P[n]||L[n]).r,isOld=n=>done[n]&&+done[n]<rev(n);
 const src=n=>(P[n].g=='MASTER'?'':'\n')+P[n].x;
-const ph=(n,cb)=>`<details data-p="${n}"><summary>${cb?`<input type="checkbox" data-d="${n}" aria-label="${n} готово" ${done[n]?'checked':''}>`:''}<code>${n}</code><span>${esc(P[n].t)}</span></summary><div class="body">${P[n].n?`<div class="warn">${esc(P[n].n)}</div>`:''}<button data-c="${n}">Имя</button> <button class="main" data-x="${n}">Скопировать текст</button><pre lang="en">${esc(P[n].x)}</pre></div></details>`;
+const ph=(n,cb)=>`<details data-p="${n}"><summary>${cb?`<input type="checkbox" data-d="${n}" aria-label="${n} готово" ${done[n]?'checked':''}>`:''}<code>${n}</code><span>${esc(P[n].t)}</span></summary><div class="body"><p class="mut">Версия ${P[n].r}. ${P[n].v?`Сверено ${P[n].v.date}: ${esc(P[n].v.source)}`:'С первоисточником ещё не сверено'}</p>${P[n].n?`<div class="warn">${esc(P[n].n)}</div>`:''}<button data-c="${n}">Имя</button> <button class="main" data-x="${n}">Скопировать текст</button><pre lang="en">${esc(P[n].x)}</pre></div></details>`;
 const G={LABS:'Изменения анализов',FINDING:'Находки',SUSPECTED:'Подозреваемая болезнь',DIAGNOSED:'Установленный диагноз',TRANSPLANT:'После трансплантации',SHARED:'Общий блок лекарств',MEDS:'Лекарства'};
 const names=Object.keys(P),grp=(cb,f=()=>1)=>Object.entries(G).map(([g,t])=>{const a=names.filter(n=>P[n].g==g&&f(n));return a.length?`<h3 style="margin-top:22px">${t}</h3>`+a.map(n=>ph(n,cb)).join(''):''}).join('');
 $('ip').innerHTML=grp(1,n=>n!='HEPMEDS');$('im').innerHTML=ph('HEPVISIT',1);
 const order=[...Object.keys(L).filter(n=>!['HEP REASON','HEP MEDSTATUS'].includes(n)),'HEP MEDSTATUS','HEP REASON'];
 $('il').innerHTML=order.map(n=>(n=='HEP MEDSTATUS'?ph('HEPMEDS',1):'')+`<details><summary><input type="checkbox" data-d="${n}" aria-label="${n} готово" ${done[n]?'checked':''}><code style="background:var(--${L[n].multi?'many':'one'});color:var(--ink);padding:2px 6px;border-radius:3px">${n}</code><span>${esc(L[n].ru)}, пунктов: ${L[n].c.length}</span></summary><div class="body"><button data-c="${n}">Имя</button>${L[n].c.map((c,i)=>`<div class="ch"><button data-l="${n}" data-i="${i}">Копировать</button><div lang="en">${esc(choice(c))}</div></div>`).join('')}</div></details>`).join('');
-const total=names.length+order.length,prog=()=>{const k=[...names,...order].filter(n=>done[n]).length;$('pt').textContent=`Готово ${k} из ${total}`;$('pb').style.width=100*k/total+'%'};prog();
-document.addEventListener('click',e=>{const d=e.target.dataset||{};if(d.c)copy(d.c,e.target);if(d.x)copy(src(d.x),e.target);if(d.l){const c=L[d.l].c[d.i];copy(c.s?c.l:choice(c),e.target)}});
-document.addEventListener('change',e=>{const n=e.target.dataset?.d;if(n){done[n]=e.target.checked;try{localStorage.hepvisit=JSON.stringify(done)}catch{}prog()}});
+const total=names.length+order.length,prog=()=>{const k=[...names,...order].filter(n=>done[n]).length;$('pt').textContent=`Готово ${k} из ${total}`;$('pb').style.width=100*k/total+'%';
+ const o=[...names,...order].filter(isOld);$('upd').innerHTML=o.length?`<div class="warn"><b>Перевставьте в Epic: ${o.length}</b><p>Эти тексты изменились после того, как вы их установили.</p>${o.map(n=>`<div class="ch"><button data-ok="${n}">Обновлено</button>${P[n]?`<button class="main" data-x="${n}">Скопировать текст</button>`:''}<div><code>${n}</code> ${esc(P[n]?.u||'список изменился')}</div></div>`).join('')}</div>`:''};prog();
+document.addEventListener('click',e=>{const d=e.target.dataset||{};if(d.c)copy(d.c,e.target);if(d.x)copy(src(d.x),e.target);if(d.ok){done[d.ok]=rev(d.ok);try{localStorage.hepvisit=JSON.stringify(done)}catch{}prog()}if(d.l){const c=L[d.l].c[d.i];copy(c.s?c.l:choice(c),e.target)}});
+document.addEventListener('change',e=>{const n=e.target.dataset?.d;if(n){done[n]=e.target.checked?rev(n):0;try{localStorage.hepvisit=JSON.stringify(done)}catch{}prog()}});
 const find=()=>{const q=$('q').value.toLowerCase();$('tx').innerHTML=grp(0,n=>(n+P[n].t+P[n].x).toLowerCase().includes(q))||'<p>Ничего не найдено.</p>'};$('q').oninput=find;find();
 const view=v=>{['try','install','texts'].forEach(x=>{$(x).hidden=x!=v});document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v==v))};
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{view(b.dataset.v);history.replaceState(null,'','#'+b.dataset.v)});

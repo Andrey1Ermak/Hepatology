@@ -31,6 +31,14 @@ else
   python3 ../../tools/print_tables.py || exit 1
 fi
 
+# Epic SmartPhrases for parents (epic/), D-2026-12-26-2: same rule. A changed text
+# needs a note: python3 epic/build.py --note "what changed" [--safety].
+if [ "${GITHUB_WORKFLOW:-}" = "CI" ]; then
+  python3 ../../epic/build.py --check || exit 1
+else
+  python3 ../../epic/build.py || exit 1
+fi
+
 xcodegen generate --quiet
 
 SIM="${HEP_SIM:-$(xcrun simctl list devices available | grep -oE 'iPhone [0-9]+( Pro)?( Max)? \(' | head -1 | sed 's/ ($//')}"

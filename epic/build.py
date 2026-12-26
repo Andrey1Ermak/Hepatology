@@ -1,7 +1,14 @@
 #!/usr/bin/env python3
-"""Build epic/HepVisit.html and epic/PHRASES.md from the phrase sources, after checks.
-Usage: python3 epic/build.py"""
-import json, re, sys
+"""Build and track the Epic SmartPhrase set. Standard library only.
+
+  python3 epic/build.py                       build; fails if a text changed and no --note is given
+  python3 epic/build.py --note "why" [--safety]   build and log every changed phrase or list
+  python3 epic/build.py --check               CI: fail if generated files are stale
+  python3 epic/build.py status                review queue: what changed in the project, what is unverified
+  python3 epic/build.py reviewed NAME...      compared with the linked cards, drafts and notes
+  python3 epic/build.py verified NAME... --source "label or guideline, year"
+"""
+import argparse, datetime, hashlib, json, re, sys
 from pathlib import Path
 D = Path(__file__).resolve().parent
 
@@ -131,15 +138,94 @@ def grade(t):
 gs = sorted((round(grade(p["x"]), 1), n) for n, p in phrases.items())
 print(f"{len(phrases)} phrases, {len(lists)} lists; reading grade median {gs[len(gs)//2][0]}, highest {gs[-3:]}")
 
+
+# ---- tracking ----
+A = argparse.ArgumentParser()
+A.add_argument("cmd", nargs="*"); A.add_argument("--note"); A.add_argument("--source")
+A.add_argument("--safety", action="store_true"); A.add_argument("--check", action="store_true")
+a = A.parse_args(); cmd, names = (a.cmd or ["build"])[0], a.cmd[1:]
+if cmd not in ("build", "status", "reviewed", "verified"): sys.exit(f"unknown command {cmd}")
+ROOT, REG = D.parent, D / "registry.json"
+reg = json.loads(REG.read_text()); items, today = reg["items"], datetime.date.today().isoformat()
+sha = lambda b: hashlib.sha1(b).hexdigest()[:10]
+C = "ios/HepReference/HepReference/Content/"
+
+def linked(n):
+    """Project files a phrase depends on -> hash of their current content."""
+    fs = [ROOT / x for c in reg["links"][n] for x in (f"drafts/{c}.md", f"{C}Cards/{c}.json", f"{C}Keys/{c}.json")]
+    return {str(f.relative_to(ROOT)): sha(f.read_bytes()) for f in fs if f.exists()}
+
+if set(reg["links"]) != set(phrases): sys.exit(f"registry.json links: {set(reg['links']) ^ set(phrases)}")
+now = {**{n: sha(p["x"].encode()) for n, p in phrases.items()},
+       **{n: sha(json.dumps(l, sort_keys=True).encode()) for n, l in lists.items()}}
+changed = [n for n in now if items.get(n, {}).get("sha") != now[n]]
+if changed and a.check: sys.exit(f"epic: untracked text changes {changed}; run python3 epic/build.py --note")
+if changed and cmd != "build": sys.exit(f"build first: {changed}")
+if [n for n in changed if n in items] and not a.note: sys.exit(f"changed {changed}: add --note")
+for n in changed:
+    it = items.setdefault(n, {"rev": 0, "log": []})
+    it["rev"] += 1; it["sha"] = now[n]; it.pop("verified", None)  # a new text needs a new source check
+    it["log"].append({"rev": it["rev"], "date": today, "note": a.note or "First version", **({"safety": True} if a.safety else {})})
+for n in names:
+    if n not in phrases: sys.exit(f"unknown phrase {n}")
+    items[n]["seen"], items[n]["seen_on"] = linked(n), today
+    if cmd == "verified":
+        if not a.source: sys.exit("verified needs --source")
+        items[n]["verified"] = {"date": today, "source": a.source}
+if not a.check: REG.write_text(json.dumps(reg, ensure_ascii=False, indent=1) + "\n")
+
+if cmd == "status":
+    new, never, wait = [], [], []
+    for n in phrases:
+        cur, seen = linked(n), items[n].get("seen")
+        if not reg["links"][n]: continue
+        if not cur: wait.append(n)
+        elif seen is None: never.append(n)
+        elif cur != seen: new.append(f"{n}: " + ", ".join(sorted(f for f in cur.keys() | seen.keys() if cur.get(f) != seen.get(f))))
+    un = [n for n in phrases if reg["links"][n] and "verified" not in items[n]]
+    un.sort(key=lambda n: (reg["first"].index(n) if n in reg["first"] else 99, not n.startswith("HEPR")))
+    old = [n for n in phrases if items[n].get("verified", {}).get("date", "9") < (datetime.date.today() - datetime.timedelta(182)).isoformat()]
+    print(f"PROJECT CHANGED SINCE LAST REVIEW ({len(new)}):", *new, sep="\n  ")
+    print(f"NEVER COMPARED WITH THE PROJECT ({len(never)}):", " ".join(never))
+    print(f"NOT VERIFIED AGAINST A SOURCE, in order ({len(un)}):", " ".join(un))
+    print(f"VERIFIED OVER 6 MONTHS AGO ({len(old)}):", " ".join(old))
+    print(f"NO PROJECT MATERIAL YET ({len(wait)}):", " ".join(wait))
+    sys.exit()
+
+for n in phrases:
+    phrases[n]["r"] = items[n]["rev"]
+    if items[n]["rev"] > 1: phrases[n]["u"] = items[n]["log"][-1]["note"]
+    if "verified" in items[n]: phrases[n]["v"] = items[n]["verified"]
+for n in lists: lists[n]["r"] = items[n]["rev"]
+
+stale = []
+def out(name, text):
+    f = D / name
+    if a.check:
+        if not f.exists() or f.read_text() != text: stale.append(name)
+    else: f.write_text(text)
+
 data = json.dumps({"P": phrases, "L": lists}, ensure_ascii=False).replace("</", "<\\/")
-(D / "HepVisit.html").write_text((D / "page.html").read_text().replace("/*DATA*/null", data))
+out("HepVisit.html", (D / "page.html").read_text().replace("/*DATA*/null", data))
 
 def choice(c): return c["l"] + (f" .{c['p']}" if "p" in c else f" {{{c['s']}}}" if "s" in c else "")
 md = ["# HEPVISIT: тексты для копирования в Epic", "",
       "Файл собирается командой `python3 epic/build.py`, руками не править. Порядок установки: [README.md](README.md).", "", "## SmartPhrases", ""]
 for n, p in phrases.items():
-    md += [f"### {n}", p["t"] + (f"  \n_{p['n']}_" if "n" in p else ""), "", "```text", ("" if p["g"] == "MASTER" else "\n") + p["x"], "```", ""]
+    md += [f"### {n}", p["t"] + f" · версия {p['r']} · " + (f"сверено {p['v']['date']}: {p['v']['source']}" if "v" in p else "с первоисточником не сверено") + (f"  \n_{p['n']}_" if "n" in p else ""), "", "```text", ("" if p["g"] == "MASTER" else "\n") + p["x"], "```", ""]
 md += ["## SmartLists", ""]
 for n, l in lists.items():
     md += [f"### {n}", f"{l['ru']}. {'Multiple Select: включить, Connection Logic: Paragraph' if l['multi'] else 'Один ответ'}", "", "```text", *[choice(c) for c in l["c"]], "```", ""]
-(D / "PHRASES.md").write_text("\n".join(md))
+out("PHRASES.md", "\n".join(md) + "\n")
+
+log = sorted(((e["date"], n, e) for n, it in items.items() for e in it["log"] if e["rev"] > 1), key=lambda x: (x[0], x[1]), reverse=True)
+ch = ["# Что перевставить в Epic", "", "Epic сам не обновляется: откройте фразу или список с этим именем и замените текст на новый из [PHRASES.md](PHRASES.md).",
+      "Файл собирается командой `python3 epic/build.py`, руками не править.", ""]
+day = None
+for d, n, e in log:
+    if d != day: ch += ["", f"## {d}", ""]; day = d
+    ch.append(f"- {'**СРАЗУ** · ' if e.get('safety') else ''}`{n}` (версия {e['rev']}): {e['note']}")
+if not log: ch.append("Изменений пока нет.")
+out("CHANGES.md", "\n".join(ch) + "\n")
+if stale: sys.exit(f"epic: stale {stale}; run python3 epic/build.py")
+
