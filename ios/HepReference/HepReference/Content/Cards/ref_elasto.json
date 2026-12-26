@@ -115,7 +115,7 @@
     {
      "t": "Before the scan",
      "sub": [
-      "Fast if possible; an infant: scan just before the next feed (expert opinion: stiffness rises after a meal).",
+      "Fast if possible; an infant: scan just before the next feed. Stiffness is raised for at least 1 hour after a meal and back to baseline by 3 hours (transient elastography, adults, Mederacke 2009).",
       "No sedation if avoidable: sedation raises stiffness (Li 2020)."
      ]
     },
@@ -130,7 +130,8 @@
     {
      "t": "Follow-up",
      "sub": [
-      "Same machine, same probe, same conditions every time."
+      "Same machine, same probe, same conditions every time.",
+      "Two operators, same child: 95% of 2D-SWE readings differed by less than about 32% (Yoon 2017). A smaller change between operators may be measurement error alone."
      ]
     }
    ]

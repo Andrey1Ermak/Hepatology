@@ -229,7 +229,7 @@
   {"kind": "dontmiss", "starts": "Bile lakes or a liver abscess — repeat the ul", "step": "response", "answer": "No better at 72 h"},
   {"kind": "dontmiss", "starts": "Line sepsis and UTI — the other common source", "step": "bard", "answer": "Fever with a clear other source (otitis,"},
   {"kind": "dontmiss", "starts": "Meningitis — in an ill-appearing young infant", "step": "sick", "answer": "Shock, poor perfusion, lethargy or apnea"},
-  {"kind": "dontmiss", "starts": "Vitamin K deficiency — check INR before lines", "step": "sick", "answer": "Bleeding"},
+  {"kind": "dontmiss", "starts": "Vitamin K deficiency — check INR before lines", "step": "sick", "answer": "Other bleeding — bruising, oozing"},
   {"kind": "dontmiss", "starts": "Hypoglycemia when feeds stop — small glycogen", "step": "first_hour"},
   {"kind": "why", "starts": "After a Kasai, bile drains through a Roux loo", "step": "sick"},
   {"kind": "why", "starts": "Cholangitis is the most common complication a", "step": "sick"},

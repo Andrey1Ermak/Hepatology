@@ -30,10 +30,10 @@ Infant: (1) conjugated? never divide; (2) sick? (3) hemolysis? (4) newborn scree
 Child/teen: (1) conjugated? (2) sick? (3) hemolysis? (4) drugs (atazanavir); fasting/illness; (5) repeat when well and fed: ≤ ~5 mg/dL, normal CBC/retics/enzymes → Gilbert, no genetics; persistently > 5 → hepatology, UGT1A1 sequencing (CN-II/intermediate) — threshold = expert opinion from Maruo distributions (D-2026-11-04-1).
 
 ## 4. First contact
-Total + direct/conjugated (know the method); ALT, AST, ALP, GGT, albumin; CBC, retics, smear, LDH, haptoglobin; DAT; G6PD (not during acute crisis — TODO(verify) → not published); infant: newborn screen, TSH/fT4.
+Total + direct/conjugated (know the method); ALT, AST, ALP, GGT, albumin; CBC, retics, smear, LDH, haptoglobin; DAT; G6PD (falsely normal during/after hemolysis, after transfusion, in heterozygous girls — published 2026-12-26 as a pitfall, BSH 2020 via ARUP/Merck; repeat interval not published until BSH full text, library bsh_2020_g6pd); infant: newborn screen, TSH/fT4.
 
 ## 5. Don't miss
-Hemolysis (G6PD, spherocytosis, immune); Crigler–Najjar I/II; hypothyroidism in infant; acute Wilson; conjugated disease hidden by a large total; pigment gallstones with chronic hemolysis.
+Hemolysis (G6PD, spherocytosis, immune); Crigler–Najjar I/II; hypothyroidism in infant; pyloric stenosis (icteropyloric syndrome — jaundice in 14.3% of HPS, Hua 2005; Gilbert promoter, Trioche 1999 — published 2026-12-26 in step infant_screen); acute Wilson; conjugated disease hidden by a large total; pigment gallstones with chronic hemolysis.
 
 ## 6. Why
 Five steps (lesson slide 2); newborn load (slide 3); delta absent in unconjugated; Gilbert ~30% activity; continuum.

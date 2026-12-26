@@ -326,5 +326,20 @@
     "noted": "2026-12-17",
     "applied": "2026-12-23",
     "oa": "Europe PMC 2026-12-14: закрыт"
+  },
+  {
+    "id": "bsh_2020_g6pd",
+    "citation": "Roper D et al. Laboratory diagnosis of G6PD deficiency. A British Society for Haematology Guideline. Br J Haematol 2020;189:24-38",
+    "doi": "10.1111/bjh.16366",
+    "url": null,
+    "priority": 3,
+    "status": "wanted",
+    "need": "Через сколько после гемолиза и после трансфузии повторять активность G6PD (во вторичных источниках «2–3 месяца» / «несколько недель»); какой метод рекомендуют для гетерозиготных девочек (количественный, цитохимия, ДНК); есть ли отдельные указания для новорождённых",
+    "for": [
+      "unconj_bili",
+      "D-2026-12-26-1"
+    ],
+    "added": "2026-12-26",
+    "oa": "Europe PMC 2026-12-26: закрыт; сайт Wiley — 403"
   }
 ]
