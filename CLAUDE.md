@@ -29,6 +29,7 @@ Hepatology/                         ← корень git-репозитория
 ├── design/reference/               ← эталон стиля: слайды уроков автора, сравнение шрифтов
 ├── design/animations/              ← обучающие GIF для карточек: <id>/ (исходник HTML + светлая и тёмная GIF), render.js, правила — README
 ├── print/                          ← статические виды ключей (не в бандле): keys/*.pdf (tools/print_keys.py), trees/*.docx — Word-деревья (tools/print_trees.py), tables/*.docx — таблицы для ревью: весь текст каждой карточки в ячейках дерева (tools/print_tables.py + print_tables_map.json)
+├── epic/                           ← SmartPhrases для Epic (памятки для родителей, не в бандле): исходники phrases_*.txt, build.py, правила — epic/README.md
 ├── reports/                        ← отчёты: YYYY-MM-DD.md, weekly/, latest.txt, shots/
 ├── logs/                           ← логи прогонов (локально, не коммитятся)
 ├── .claude/settings.json           ← права для автономного прогона

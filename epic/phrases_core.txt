@@ -1,0 +1,62 @@
+=== HEPVISIT | MASTER | The one phrase you type
+YOUR LIVER CLINIC VISIT
+Patient: @NAME@
+Date: @TD@
+
+Thank you for coming to the liver clinic today. This page sums up what we talked about. Keep it, and share it with your child's other doctors.
+
+1. WHY YOU CAME TODAY
+{HEP REASON}
+
+2. YOUR LATEST TEST RESULTS
+@RESUFAST(ALT,AST,GGT,ALKPHOS,BILITOT,BILIDIR,ALBUMIN,INR,PLT)@
+
+What the results show: {HEP RESULTS}
+
+What these tests mean:
+{HEP TESTS}
+
+3. OUR PLAN
+{HEP PLAN}
+
+4. MEDICINES
+{HEP MEDSTATUS}
+
+5. EVERY DAY AT HOME
+- Fever or pain: acetaminophen (Tylenol) is usually the safest choice at the dose on the label for your child's weight. Never give more than the label says. Check that cold medicines do not contain it too. A baby under 3 months with a fever needs the emergency room first. If section 1 or 4 tells you to call us for fever, call before you give it.
+- Ask us before you give ibuprofen (Advil, Motrin), naproxen or aspirin. Do not give them if your child has cirrhosis, a large spleen, low platelets or a liver transplant.
+- Do not give herbal products, "liver cleanses" or workout supplements without asking us. Some of them harm the liver.
+- Keep vaccines up to date, unless we told you to wait.
+
+6. WHEN TO GET HELP
+Call 911 or go to the emergency room now for:
+- Vomiting blood, or black or bloody stools
+- Confusion, or a child who is very sleepy and hard to wake
+- Bleeding that does not stop
+- Trouble breathing, fainting or a seizure
+Call us the same day for:
+- New or deeper yellow color of the eyes or skin
+- Dark urine or pale stools
+- Vomiting that keeps food or medicines from staying down
+- Anything on the call list for your child's condition above
+Liver clinic, day and night: [CLINIC PHONE]. For questions that can wait, use the patient portal.
+
+7. YOUR NEXT VISIT
+{HEP NEXT VISIT}
+Blood tests: {HEP NEXT LABS}
+
+If you would like an interpreter, or if anything here is not clear, please tell us. We are glad to go over it again.
+=== HEPMEDS | SHARED | Medicine block (opens from the medicine status list)
+Your child's medicine list today:
+@CMED@
+The dose on this list and on the pharmacy label is the right one. If they do not match, call us before the next dose.
+
+For every medicine:
+- Give it at the same time each day. A phone alarm helps.
+- Missed dose: give it when you remember. If it is almost time for the next dose, skip the missed one. Never give a double dose. If the medicine below has its own rule, follow that rule.
+- Vomited dose: call us before you repeat it.
+- Refill when 7 days are left. Do not run out.
+- Tell every doctor, dentist and pharmacist what your child takes. Ask us before anything new.
+
+ABOUT YOUR CHILD'S LIVER MEDICINES
+{HEP MEDICINES}

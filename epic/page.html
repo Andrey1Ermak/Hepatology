@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HEPVISIT для Epic</title>
+<meta name="claude:search" content="Interactive simulator and installer for a cascading Epic SmartPhrase used in pediatric liver clinic. A clinician clicks through SmartLists to build a parent-facing visit summary, then copies each SmartPhrase and SmartList choice into Epic. Interface in Russian, family text in English.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121417);--ink:light-dark(#1a1a1a,#eceef1);--navy:light-dark(#1b355e,#9db7de);--head:light-dark(#1b355e,#16243c);--maroon:light-dark(#8c1c1c,#d88a8a);--mut:light-dark(#555,#a3a8ae);--soft:light-dark(#f2f2f2,#1e2227);--rule:light-dark(#d4d7db,#3a4048);--one:light-dark(#ffe98a,#5c4d10);--many:light-dark(#bfe0f7,#1d4460);--paper:light-dark(#fff,#1a1e23);--ok:light-dark(#1e7a33,#5cb874)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Avenir Next",Avenir,"Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{color:var(--navy);line-height:1.15;margin:0}h2{font-size:26px}h3{font-size:18px}
+p{margin:.5em 0;max-width:68ch}.wrap{max-width:1160px;margin:auto;padding:0 16px}
+button{font:inherit;color:inherit;min-height:44px;border:1px solid var(--rule);background:var(--paper);border-radius:8px;padding:6px 14px;cursor:pointer}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--maroon);outline-offset:2px}
+button.main{background:var(--head);color:#fff;border-color:var(--head);font-weight:600}
+code{font:600 .93em ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.mut{color:var(--mut)}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--head);color:#fff;padding:22px 0 0}header h1{color:#fff;font-size:clamp(28px,5vw,40px);font-weight:800}
+header p{color:#dce6f1}nav{display:flex;gap:4px;margin-top:14px;overflow-x:auto}
+nav button{flex:none;background:none;border:0;color:#fff;border-radius:8px 8px 0 0;font-weight:600}
+nav button[aria-selected=true]{background:var(--bg);color:var(--navy)}
+main{padding:24px 0 64px}
+</style>
+<header><div class="wrap"><h1>HEPVISIT</h1><p>Одна фраза в Epic, дальше выбор из списков. На выходе памятка для родителей в едином формате.</p>
+<nav role="tablist"><button role="tab" data-v="try">Попробовать</button><button role="tab" data-v="install">Установить</button><button role="tab" data-v="texts">Тексты</button></nav></div></header>
+<main class="wrap">
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
+.note{background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:clamp(16px,4vw,40px);max-width:820px;margin:auto;box-shadow:0 6px 24px #0002;white-space:pre-wrap;overflow-wrap:anywhere}
+.tok{display:inline;min-height:0;padding:3px 6px;border:0;border-radius:3px;background:var(--one);font-weight:600;text-align:start;line-height:1.9}.tok.m{background:var(--many)}
+.done{background:none;border-bottom:2px solid var(--one);border-radius:0;padding:0;font-weight:700;line-height:1.5}.done.m{border-color:var(--many)}
+.lnk{background:var(--soft);display:inline-block;padding:0 4px}.wild{color:var(--maroon);font-weight:700}
+.keys{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px}.keys i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+dialog{border:0;border-radius:12px;background:var(--paper);color:var(--ink);padding:0;width:min(560px,calc(100vw - 24px));max-height:84vh;box-shadow:0 12px 60px #0008}dialog::backdrop{background:#0007}
+dialog form{display:flex;flex-direction:column;max-height:84vh}dialog .top{padding:16px 18px 10px;border-bottom:1px solid var(--rule)}
+#opts{overflow:auto;padding:8px}#opts label,#opts button{display:flex;gap:10px;width:100%;text-align:start;padding:10px;border:0;border-radius:6px;min-height:44px;cursor:pointer;background:none}
+#opts label:hover,#opts button:hover{background:var(--soft)}#opts input{width:20px;height:20px;flex:none;margin:2px 0}
+.foot{display:flex;gap:8px;justify-content:flex-end;padding:12px 18px;border-top:1px solid var(--rule)}
+</style>
+<section id="try"><h2>Нажимайте на цветные поля</h2>
+<p>Так фраза должна работать в Epic: выбор раскрывает следующий список или готовый текст. Имя, дата, анализы и список лекарств здесь вымышленные.</p>
+<div class="keys"><span><i style="background:var(--one)"></i>один ответ</span><span><i style="background:var(--many)"></i>несколько ответов</span><span><i style="background:var(--soft);border:1px solid var(--rule)"></i>Epic подставляет сам</span></div>
+<div class="bar"><button data-ex="0">С нуля</button><button data-ex="1">Вильсон на терапии</button><button data-ex="2">Впервые высокая АЛТ</button><button data-ex="3">После трансплантации</button><button class="main" id="copyAll">Скопировать итог</button></div>
+<div class="note" id="note" lang="en"></div></section>
+<style>
+ol.st{padding:0;margin:20px 0;list-style:none;counter-reset:s}ol.st>li{border-top:3px solid var(--navy);padding:16px 0 22px}
+ul.t{padding-left:20px;margin:.5em 0;max-width:72ch}ul.t li{margin:.35em 0}
+.prog{position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:2;border-bottom:1px solid var(--rule)}.prog div{height:8px;background:var(--soft);border-radius:4px;margin-top:4px}.prog b{display:block;height:8px;background:var(--ok);border-radius:4px;width:0}
+details{border-bottom:1px solid var(--rule)}summary{cursor:pointer;padding:11px 0;display:flex;gap:10px;align-items:center;min-height:48px}summary::-webkit-details-marker{display:none}
+summary input{width:22px;height:22px;flex:none;margin:0}summary code{flex:none;color:var(--navy)}summary span{color:var(--mut)}
+.body{padding:0 0 16px 32px}.body pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.5 inherit;font-family:inherit;background:var(--soft);padding:12px;border-radius:6px;margin:10px 0}
+.warn{border-radius:6px;background:var(--one);padding:8px 12px;margin:8px 0;max-width:72ch}
+.ch{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-top:1px dashed var(--rule)}.ch button{flex:none}.ch div{padding-top:8px}
+@media(max-width:600px){summary{flex-wrap:wrap}.body{padding-left:0}}
+</style>
+<section id="install" hidden><h2>Установка своими силами</h2>
+<p>Нужен обычный доступ к личным SmartPhrase и User SmartList на рабочем компьютере. Названия кнопок зависят от версии Epic.</p>
+<div class="prog"><span id="pt"></span><div><b id="pb"></b></div></div>
+<ol class="st">
+<li><h3>Шаг 1. Проверка на маленьком примере</h3><p>Проверяет, разрешён ли в вашем Epic каскад. Делайте её до всего остального.</p><ul class="t">
+<li>SmartPhrase Manager: создайте <code>HEPLALT</code> и <code>HEPLGGT</code>, вставьте тексты ниже.</li>
+<li>SmartList Editor (найдите SmartList в поиске Epic): создайте список <code>HEP LABS</code>, тип User, один ответ, два пункта: <code>High ALT and AST .HEPLALT</code> и <code>High GGT .HEPLGGT</code>. Если точка с именем не срабатывает, нажмите значок рядом с пунктом и выберите фразу через List Phrases.</li>
+<li>Создайте список <code>HEP REASON</code> с одним пунктом <code>Abnormal liver blood tests:</code> и тем же значком вставьте в него список <code>HEP LABS</code>.</li>
+<li>Создайте фразу <code>HEPTEST</code> и вставьте в неё <code>HEP REASON</code> через поле Insert SmartList.</li>
+<li>В тестовом пациенте (playground) наберите <code>.HEPTEST</code>. Должны открыться первый список, второй список и готовый текст.</li></ul>
+<div class="warn"><b>Если каскад не раскрылся:</b> всё равно работает запасной вариант. Главная фраза и простые списки остаются, а блок темы или лекарства вы вставляете сами, например <code>.HEPDWIL</code> или <code>.HEPRZIN</code>.</div></li>
+<li><h3>Шаг 2. Фразы</h3><p>Начните с тем и лекарств, которые нужны на ближайшей неделе. Остальные можно добавить позже: для этого надо только дописать пункт в список.</p><div id="ip"></div></li>
+<li><h3>Шаг 3. Списки</h3><p>Идите сверху вниз: вложенные списки должны существовать раньше родительских. Для синих списков включите Multiple Select и Connection Logic: Paragraph, чтобы каждый пункт шёл с новой строки. Фигурные скобки <code>{...}</code> не печатайте: на этом месте вставьте список через значок. Фраза <code>HEPMEDS</code> стоит среди списков намеренно: в неё вставляется готовый список <code>HEP MEDICINES</code>.</p><div id="il"></div></li>
+<li><h3>Шаг 4. Главная фраза</h3><ul class="t"><li>Создайте <code>HEPVISIT</code>. Каждое место в фигурных скобках замените настоящим списком через Insert SmartList.</li><li>Замените <code>[CLINIC PHONE]</code> на телефон клиники.</li><li>Проверьте автоподстановки <code>@NAME@</code>, <code>@TD@</code>, <code>@CMED@</code> и <code>@RESUFAST(...)@</code>. Если анализ не появился, найдите его код у себя в Epic и замените.</li></ul><div id="im"></div></li>
+<li><h3>Шаг 5. На приёме</h3><ul class="t"><li>Сначала подпишите назначения, чтобы список лекарств был свежим.</li><li>В поле Patient Instructions наберите <code>.HEPVISIT</code>.</li><li>Клавиша F2 переносит к следующему списку или к <code>***</code>.</li><li>Перечитайте текст перед печатью: ни одного <code>***</code> и ни одного цветного поля остаться не должно.</li></ul></li>
+<li><h3>Поделиться с коллегами</h3><p>Добавьте коллегу в раздел Sharing и у фраз, и у списков. Если открыть только главную фразу, вложенные тексты у него могут не раскрыться.</p></li></ol></section>
+<section id="texts" hidden><h2>Все тексты</h2><p>Черновик для вашей проверки. Доз здесь нет намеренно: доза приходит только из списка лекарств Epic.</p>
+<input id="q" type="search" placeholder="Поиск: tacrolimus, Wilson, fever" aria-label="Поиск по текстам" style="font:inherit;width:min(480px,100%);min-height:44px;padding:8px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--paper);color:inherit"><div id="tx"></div></section>
+</main>
+<dialog id="dlg"><form method="dialog"><div class="top"><h3 id="dt" lang="en"></h3><span class="mut" id="ds"></span></div><div id="opts" lang="en"></div><div class="foot"><button value="x">Закрыть</button><button type="button" class="main" id="okm">Готово</button></div></form></dialog>
+<script>{
+const {P,L}=/*DATA*/null,$=i=>document.getElementById(i),esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const today=new Date().toLocaleDateString('en-US');
+const link=t=>t.startsWith('@NAME')?'Alex Sample':t.startsWith('@TD')?today:t.startsWith('@CMED')?'(medicine list from the chart, with doses)':'ALT 68 (H)   AST 54 (H)   GGT 31   ALP 240\nBilirubin total 0.6, direct 0.1   Albumin 4.3   INR 1.0   Platelets 265';
+// state: path -> array of chosen indexes. Path = list name plus parents
+let S={};
+const choice=c=>c.l+(c.p?' .'+c.p:c.s?' {'+c.s+'}':'');
+function txt(t,path,h){return t.split(/(\{.*?\}|@[A-Z]+(?:\(.*?\))?@|\*\*\*)/).map(x=>{
+ if(x[0]=='{')return list(x.slice(1,-1),path,h);
+ if(x[0]=='@'&&x.length>2)return h?`<span class="lnk">${esc(link(x))}</span>`:link(x);
+ if(x=='***')return h?'<span class="wild">***</span>':x;
+ return h?esc(x):x}).join('')}
+function list(n,path,h){const k=path+'/'+n,v=S[k],l=L[n],m=l.multi?' m':'';
+ if(!v||!v.length)return h?`<button class="tok${m}" data-k="${esc(k)}" data-n="${n}">{${n}}</button>`:`{${n}}`;
+ return v.map(i=>{const c=l.c[i],lab=h?`<button class="tok done${m}" data-k="${esc(k)}" data-n="${n}">${esc(c.l)}</button>`:c.l;
+  return lab+(c.s?' '+list(c.s,k+i,h):c.p?'\n'+txt(P[c.p].x,k+i,h):'')}).join(l.c.some(c=>c.p)?'\n\n':'\n')}
+const draw=()=>{$('note').innerHTML=txt(P.HEPVISIT.x,'',1)};
+let cur;
+$('note').onclick=e=>{const b=e.target.closest('.tok');if(!b)return;cur={k:b.dataset.k,n:b.dataset.n};const l=L[cur.n],v=S[cur.k]||[];
+ $('dt').textContent=cur.n;$('ds').textContent=l.ru;$('okm').hidden=!l.multi;
+ $('opts').innerHTML=l.c.map((c,i)=>l.multi?`<label><input type="checkbox" id="o${i}" ${v.includes(i)?'checked':''}><span>${esc(c.l)}</span></label>`:`<button type="button" data-i="${i}">${esc(c.l)}</button>`).join('');$('dlg').showModal();$('opts').scrollTop=0};
+const close=()=>{$('dlg').close();draw()};
+$('opts').onclick=e=>{const b=e.target.closest('button');if(b){S[cur.k]=[+b.dataset.i];close()}};
+$('okm').onclick=()=>{S[cur.k]=[...$('opts').querySelectorAll('input')].flatMap((x,i)=>x.checked?[i]:[]);close()};
+const ix=(n,t)=>L[n].c.findIndex(c=>c.p==t||c.s==t);
+function ex(i){S={};const r=(s,p)=>{const a=ix('HEP REASON',s);S['/HEP REASON']=[a];S['/HEP REASON'+a+'/'+s]=[ix(s,p)]},med=(st,...a)=>{S['/HEP MEDSTATUS']=[st];S['/HEP MEDSTATUS'+st+'/HEP MEDICINES']=a.map(x=>ix('HEP MEDICINES',x))};
+ const set=(re,te,pl,nv,nl)=>{S['/HEP RESULTS']=[re];S['/HEP TESTS']=te;S['/HEP PLAN']=pl;S['/HEP NEXT VISIT']=[nv];S['/HEP NEXT LABS']=[nl]};
+ if(i==1){r('HEP DIAGNOSED','HEPDWIL');med(1,'HEPRZIN');set(1,[0,4,9],[1],2,1)}
+ if(i==2){r('HEP LABS','HEPLALT');S['/HEP MEDSTATUS']=[0];set(3,[0,1],[1,3],1,2)}
+ if(i==3){r('HEP TRANSPLANT','HEPTXOK');med(1,'HEPRTAC');set(0,[0,1,8],[1],2,3)}draw()}
+document.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>ex(+b.dataset.ex));
+async function copy(t,b){const o=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Скопировано'}catch{b.textContent='Выделите текст вручную'}setTimeout(()=>b.textContent=o,1500)}
+$('copyAll').onclick=e=>copy(txt(P.HEPVISIT.x,'',0),e.target);
+let done={};try{done=JSON.parse(localStorage.hepvisit||'{}')}catch{}
+const src=n=>(P[n].g=='MASTER'?'':'\n')+P[n].x;
+const ph=(n,cb)=>`<details data-p="${n}"><summary>${cb?`<input type="checkbox" data-d="${n}" aria-label="${n} готово" ${done[n]?'checked':''}>`:''}<code>${n}</code><span>${esc(P[n].t)}</span></summary><div class="body">${P[n].n?`<div class="warn">${esc(P[n].n)}</div>`:''}<button data-c="${n}">Имя</button> <button class="main" data-x="${n}">Скопировать текст</button><pre lang="en">${esc(P[n].x)}</pre></div></details>`;
+const G={LABS:'Изменения анализов',FINDING:'Находки',SUSPECTED:'Подозреваемая болезнь',DIAGNOSED:'Установленный диагноз',TRANSPLANT:'После трансплантации',SHARED:'Общий блок лекарств',MEDS:'Лекарства'};
+const names=Object.keys(P),grp=(cb,f=()=>1)=>Object.entries(G).map(([g,t])=>{const a=names.filter(n=>P[n].g==g&&f(n));return a.length?`<h3 style="margin-top:22px">${t}</h3>`+a.map(n=>ph(n,cb)).join(''):''}).join('');
+$('ip').innerHTML=grp(1,n=>n!='HEPMEDS');$('im').innerHTML=ph('HEPVISIT',1);
+const order=[...Object.keys(L).filter(n=>!['HEP REASON','HEP MEDSTATUS'].includes(n)),'HEP MEDSTATUS','HEP REASON'];
+$('il').innerHTML=order.map(n=>(n=='HEP MEDSTATUS'?ph('HEPMEDS',1):'')+`<details><summary><input type="checkbox" data-d="${n}" aria-label="${n} готово" ${done[n]?'checked':''}><code style="background:var(--${L[n].multi?'many':'one'});color:var(--ink);padding:2px 6px;border-radius:3px">${n}</code><span>${esc(L[n].ru)}, пунктов: ${L[n].c.length}</span></summary><div class="body"><button data-c="${n}">Имя</button>${L[n].c.map((c,i)=>`<div class="ch"><button data-l="${n}" data-i="${i}">Копировать</button><div lang="en">${esc(choice(c))}</div></div>`).join('')}</div></details>`).join('');
+const total=names.length+order.length,prog=()=>{const k=[...names,...order].filter(n=>done[n]).length;$('pt').textContent=`Готово ${k} из ${total}`;$('pb').style.width=100*k/total+'%'};prog();
+document.addEventListener('click',e=>{const d=e.target.dataset||{};if(d.c)copy(d.c,e.target);if(d.x)copy(src(d.x),e.target);if(d.l){const c=L[d.l].c[d.i];copy(c.s?c.l:choice(c),e.target)}});
+document.addEventListener('change',e=>{const n=e.target.dataset?.d;if(n){done[n]=e.target.checked;try{localStorage.hepvisit=JSON.stringify(done)}catch{}prog()}});
+const find=()=>{const q=$('q').value.toLowerCase();$('tx').innerHTML=grp(0,n=>(n+P[n].t+P[n].x).toLowerCase().includes(q))||'<p>Ничего не найдено.</p>'};$('q').oninput=find;find();
+const view=v=>{['try','install','texts'].forEach(x=>{$(x).hidden=x!=v});document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v==v))};
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{view(b.dataset.v);history.replaceState(null,'','#'+b.dataset.v)});
+const go=()=>{const h=location.hash.slice(1);view(['install','texts'].includes(h)?h:'try')};addEventListener('hashchange',go);go();ex(1);
+}</script></body></html>
