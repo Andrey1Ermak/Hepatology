@@ -190,7 +190,7 @@ ID неизменны: на них держатся все ссылки. Наз�
 | 22 | `acute_hepatitis` | Acute Hepatitis, Unknown Cause | urg | все | HAV/HBV/HCV/HEV/EBV/CMV/аденовирус, АИГ, Вильсон, DILI, целиакия — панель за один забор |
 | 23 | `wilson` | Suspected Wilson Disease | urg | child, teen | Кого проверять; церулоплазмин, суточная медь мочи, кольца К–Ф, шкала Лейпцига, ATP7B; острая форма (Кумбс-отрицательный гемолиз, низкая ЩФ) |
 | 24 | `aih` | Suspected Autoimmune Hepatitis | urg | child, teen | ANA, SMA, anti-LKM1, anti-SLA, IgG; критерии ESPGHAN против упрощённых IAIHG; ASC/перекрёст с ПСХ |
-| 25 | `masld` | Suspected MASLD | rt | child, teen | Скрининг АЛТ с 9–11 лет при ожирении/факторах риска; что исключить до диагноза; УЗИ и эластография; номенклатура 2023 |
+| 25 | `masld` | Suspected MASLD | rt | child, teen | Скрининг АЛТ с 10 лет при ожирении/факторах риска (AASLD 2025; до 10 лет — по рискам, D-2026-12-27-2); что исключить до диагноза; УЗИ и эластография; номенклатура 2023 |
 | 26 | `dili` | Suspected Drug-Induced Liver Injury | urg | все | R-ratio, RUCAM/RECAM, LiverTox, добавки и спортивное питание у подростков |
 | 27 | `hbv_hcv` | Positive HBV or HCV Test | rt | все | Перинатальный HCV (РНК в 2–6 мес, CDC 2023), фазы HBV у детей, кого лечить |
 | 28 | `aatd` | Alpha-1 Antitrypsin Deficiency | rt | все | Уровень + фенотип/генотип (PiZZ); почему один уровень ненадёжен |
