@@ -419,7 +419,7 @@ Call us the same day for: new itching, yellow eyes, dark urine or bloody diarrhe
 ```
 
 ### HEPDWIL
-Wilson disease · версия 2 · с первоисточником не сверено
+Wilson disease · версия 3 · с первоисточником не сверено
 
 ```text
 
@@ -430,7 +430,7 @@ What to know:
 - Food changes alone cannot treat Wilson disease. The medicine does the work. Avoid shellfish and liver until we tell you the copper is under control. Ask us before you cut out other foods.
 - Do not use copper pots or vitamins that contain copper. If you have well water or copper pipes, ask us about testing the water.
 - Every brother and sister needs a test, at any age, even if healthy. Each one has a 1 in 4 chance of having it.
-What we check: liver tests, blood count, and copper in a 24-hour urine collection.
+What we check: liver tests, blood count, and copper in a 24-hour urine collection. Use only the container from the lab. Collect it on a day when every dose was taken that day and the day before. If a dose was missed, still collect and tell us. Do not give extra doses to make up for it. Stop the medicine before a test only if we tell you to, and only for the days we name. Tell us about any missed doses. Most families miss some, and knowing helps us read the test.
 Go to the emergency room for: yellow eyes with pale skin or dark urine, confusion, or bleeding. Call us the same day for: missed medicine, a refill problem, shaking, slurred speech, mood changes, rash or fever.
 ```
 
@@ -685,17 +685,17 @@ Call us the same day for: Fever, vomiting doses, or contact with chickenpox or m
 ```
 
 ### HEPRAZA
-Azathioprine (Imuran) · версия 1 · с первоисточником не сверено
+Azathioprine (Imuran) · версия 2 · сверено 2026-12-27: Imuran (azathioprine) USPI, rev. 09/2026 (DailyMed); live vaccines — IDSA 2013 (Rubin, CID 2014)
 
 ```text
 
 What it does: Keeps the immune system calm for the long term, so your child needs less steroid. It takes weeks to months to work fully.
 How to give it: Once a day with food, at the same time. Do not crush tablets. Wash your hands after handling.
-Do not: No live vaccines unless we clear it. Do not take allopurinol or febuxostat with it unless our team has planned the dose. This mix can be dangerous.
+Do not: No live vaccines unless we clear it. Never take febuxostat with it. Do not start allopurinol unless our team has first lowered the azathioprine dose. These mixes can be dangerous.
 Watch for: Nausea in the first weeks. Use sunscreen every day.
-Tests: A blood test (TPMT and NUDT15) shows how the body handles this medicine. Blood counts and liver tests are frequent at first, then every few months. Please do not skip them.
-Good to know: Long use slightly raises the risk of some cancers, including lymphoma and skin cancer. We use it because uncontrolled liver disease is the greater risk.
-Call us the same day for: Fever, strong belly pain with vomiting, easy bruising, mouth sores, rash, yellow eyes, or swollen glands. Hold the next dose until you speak with us.
+Tests: A blood test (TPMT and NUDT15) shows how the body handles this medicine. Blood counts and liver tests are done often at first, then on a regular schedule we set. Please do not skip them.
+Good to know: Long use slightly raises the risk of some cancers, including lymphoma and skin cancer. It also makes infections more likely. We use it because uncontrolled liver disease is the greater risk.
+Call us the same day for: Fever, strong belly pain with vomiting, bad vomiting or diarrhea with fever or aches in the first weeks, easy bruising, mouth sores, rash, yellow eyes, or swollen glands. Hold the next dose until you speak with us.
 ```
 
 ### HEPRMMF
@@ -714,17 +714,18 @@ Call us the same day for: Fever, diarrhea that lasts, bloody or black stools, br
 ```
 
 ### HEPRTAC
-Tacrolimus (Prograf and others) · версия 1 · с первоисточником не сверено
+Tacrolimus (Prograf and others) · версия 2 · сверено 2026-12-27: Prograf (tacrolimus) USPI and Patient Information, Astellas, rev. 08/2023 (DailyMed); missed-dose line — expert practice, label silent
 
 ```text
 
 What it does: Prevents rejection or controls immune liver disease.
-How to give it: Every 12 hours at the same times. Always the same way, either always with food or always without. Shake the liquid well.
+How to give it: Every 12 hours at the same times. Always the same way, either always with food or always without. Do not open or crush capsules. If a liquid is made by the pharmacy, shake it well. If you mix granules, mix a fresh dose each time and give it right away. If medicine gets on the skin, wash it off with soap and water.
 On lab days: Do not give the morning dose until the blood is drawn. Bring it with you and give it right after.
 Do not: No grapefruit or grapefruit juice. No St. John's wort. Do not let the pharmacy change the brand or form without calling us. No live vaccines unless we clear it. Avoid ibuprofen and naproxen.
 Keep apart from: Many medicines change the level, such as some antibiotics (erythromycin, clarithromycin), antifungals and seizure medicines. Call us before starting or stopping any medicine.
 Missed dose: Give it when you remember, unless it is almost time for the next one. Never double. Call us the same day.
-Watch for: Shaky hands, headache, high blood pressure, high blood sugar. It can affect the kidneys. Long use raises the risk of infections, lymphoma and skin cancer.
+Watch for: Shaky hands, headache, high blood pressure, high blood sugar. It can affect the kidneys. Long use raises the risk of infections, lymphoma and skin cancer. Use sunscreen every day.
+Good to know: This medicine can harm an unborn baby. Teens who could get pregnant need reliable birth control. Tell us right away if your teen may be pregnant.
 Tests: Tacrolimus level, kidneys, potassium, magnesium, blood sugar.
 Call us the same day for: Fever, vomiting or diarrhea, strong shaking, severe headache, less urine. Diarrhea can push the level too high. Go to the emergency room for: A seizure or confusion.
 ```

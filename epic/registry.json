@@ -403,9 +403,9 @@
    ],
    "sha": "9ffe8551bf",
    "seen": {
-    "drafts/wilson.md": "082ad41a74"
+    "drafts/wilson.md": "aeafc05e2c"
    },
-   "seen_on": "2026-12-26"
+   "seen_on": "2026-12-27"
   },
   "HEPSAIH": {
    "rev": 1,
@@ -529,7 +529,7 @@
    "sha": "d007ed7dc4"
   },
   "HEPDWIL": {
-   "rev": 2,
+   "rev": 3,
    "log": [
     {
      "rev": 1,
@@ -540,13 +540,18 @@
      "rev": 2,
      "date": "2026-12-26",
      "note": "Диета не заменяет лекарство, список запретов короче; сиблингов проверять в любом возрасте (блок 7)"
+    },
+    {
+     "rev": 3,
+     "date": "2026-12-27",
+     "note": "HEPDWIL: суточная моча — только в контейнере лаборатории, в день, когда приняты все дозы в этот и предыдущий день; при пропуске всё равно собрать и сказать; не «догонять» дозы; отменять лекарство перед тестом только по нашему указанию и на названные дни (урок 07-09, ревью)."
     }
    ],
-   "sha": "b3dd454ca0",
+   "sha": "11fc15909c",
    "seen": {
-    "drafts/wilson.md": "082ad41a74"
+    "drafts/wilson.md": "aeafc05e2c"
    },
-   "seen_on": "2026-12-26"
+   "seen_on": "2026-12-27"
   },
   "HEPDMAS": {
    "rev": 1,
@@ -725,15 +730,29 @@
    "sha": "1932a3e8cf"
   },
   "HEPRAZA": {
-   "rev": 1,
+   "rev": 2,
    "log": [
     {
      "rev": 1,
      "date": "2026-12-26",
      "note": "First version"
+    },
+    {
+     "rev": 2,
+     "date": "2026-12-27",
+     "note": "HEPRAZA (сверка с инструкцией Imuran 2026): фебуксостат — никогда вместе; аллопуринол — только после того, как команда снизила дозу азатиоприна; график анализов — «по нашему расписанию», а не «раз в несколько месяцев»; ранняя реакция гиперчувствительности (рвота/понос с температурой в первые недели); риск инфекций.",
+     "safety": true
     }
    ],
-   "sha": "7ac561d464"
+   "sha": "9b4364028b",
+   "seen": {
+    "drafts/aih.md": "d8300693e1"
+   },
+   "seen_on": "2026-12-27",
+   "verified": {
+    "date": "2026-12-27",
+    "source": "Imuran (azathioprine) USPI, rev. 09/2026 (DailyMed); live vaccines — IDSA 2013 (Rubin, CID 2014)"
+   }
   },
   "HEPRMMF": {
    "rev": 1,
@@ -747,15 +766,28 @@
    "sha": "00d6f25fc9"
   },
   "HEPRTAC": {
-   "rev": 1,
+   "rev": 2,
    "log": [
     {
      "rev": 1,
      "date": "2026-12-26",
      "note": "First version"
+    },
+    {
+     "rev": 2,
+     "date": "2026-12-27",
+     "note": "HEPRTAC (сверка с инструкцией Prograf 2023): готовой жидкой формы нет — «встряхнуть» только для аптечной суспензии, гранулы разводить перед каждой дозой; капсулы не вскрывать, смывать с кожи; солнцезащитный крем; вред плоду, контрацепция, сразу сообщить о возможной беременности."
     }
    ],
-   "sha": "7ffa4b5ada"
+   "sha": "d69330a0f8",
+   "seen": {
+    "drafts/post_lt.md": "1a2f9164b0"
+   },
+   "seen_on": "2026-12-27",
+   "verified": {
+    "date": "2026-12-27",
+    "source": "Prograf (tacrolimus) USPI and Patient Information, Astellas, rev. 08/2023 (DailyMed); missed-dose line — expert practice, label silent"
+   }
   },
   "HEPRSIR": {
    "rev": 1,
@@ -785,9 +817,9 @@
    ],
    "sha": "523ebcbe2b",
    "seen": {
-    "drafts/wilson.md": "082ad41a74"
+    "drafts/wilson.md": "aeafc05e2c"
    },
-   "seen_on": "2026-12-26"
+   "seen_on": "2026-12-27"
   },
   "HEPRPEN": {
    "rev": 2,
@@ -806,9 +838,9 @@
    ],
    "sha": "33ed405320",
    "seen": {
-    "drafts/wilson.md": "082ad41a74"
+    "drafts/wilson.md": "aeafc05e2c"
    },
-   "seen_on": "2026-12-26"
+   "seen_on": "2026-12-27"
   },
   "HEPRZIN": {
    "rev": 2,
@@ -826,9 +858,9 @@
    ],
    "sha": "d009f1cb7a",
    "seen": {
-    "drafts/wilson.md": "082ad41a74"
+    "drafts/wilson.md": "aeafc05e2c"
    },
-   "seen_on": "2026-12-26"
+   "seen_on": "2026-12-27"
   },
   "HEPRVIT": {
    "rev": 1,

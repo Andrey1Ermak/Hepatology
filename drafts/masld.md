@@ -4,6 +4,18 @@ Card not built yet (trigger: lesson 16-14). Inbox is filled by daily lesson sync
 
 ## Inbox
 
+### library · aasld_2025_masld_peds — AASLD 2025 practice statement, full-text note (applied 2026-12-27)
+Source level: full text (library/notes/aasld_2025_masld_peds.md, PDF pages). CLAUDE.md §4.2 updated to "from age 10" (D-2026-12-27-2). → publish at build
+- **Screening (statements 3–6):** ALT from age **10** with obesity, or overweight plus cardiometabolic risk or family history; under 10 *may be considered* with the same risks. ALT, not imaging (ultrasound, CAP, MRI unsuitable for screening). No data on interval — suggest **annual ALT** while at risk.
+- **Thresholds (statement 4):** > 22 U/L girls, > 26 U/L boys from age 10 (validated). Under 10: not validated; > 30 U/L is a population-study convention, not an AASLD cut-off — do not publish it as one.
+- **Single raised ALT (statements 7–8):** well child → repeat within 3 months; refer if persistent or any sign of severe disease; suspected acute hepatitis → repeat in 24–48 h and refer urgently.
+- **Presumptive diagnosis (statement 9):** full work-up for other causes (viral, AIH, Wilson, A1AT, drugs; substance/alcohol screen from 12). Inborn errors if early onset (particularly < 3 y), rapid or acute course, no excess weight, or neurologic/other-organ involvement (already in alt_elevated, child_weigh, 2026-12-27).
+- **Imaging (statement 10):** MRI-PDFF when quantification matters; ultrasound when MRI-PDFF unavailable or anatomy matters; **CAP not for diagnosis in children** (no pediatric validation).
+- **Cardiometabolic work-up (statement 11):** BMI percentile/z-score, fasting glucose or HbA1c, lipids, blood pressure.
+- **Biopsy (statement 12):** diagnostic uncertainty; ALT persistently ≥ 2 × ULN (≥ 52 boys, ≥ 44 girls); concern for MASH/fibrosis; positive autoantibodies or high IgG (AIH can coexist).
+- **Definition (statement 1):** steatosis (imaging or biopsy) + ≥ 1 cardiometabolic risk factor; monogenic inborn errors excluded; can overlap with AIH, Wilson, alcohol.
+- **ALT accuracy (p. 17, → Why):** 22/26 sensitivity 85–92%, specificity ~80%; ~2 × ULN specificity 92–96% but sensitivity 32–48%; up to 25% of children with NAFLD had ALT < 54.
+
 ### 07-04 · Wilson disease IV: the Leipzig score and liver biopsy (synced 2026-12-22)
 - **Early Wilson histology looks like fatty liver:** mild steatosis, glycogenated nuclei, swollen hepatocytes; steatosis can be as severe as in steatohepatitis (AASLD 2022 per lesson; TODO(verify)). Never accept "steatosis" in a child without excluding Wilson disease (ceruloplasmin, 24-h urine copper). → key dontmiss at build
 - **NAFLD controls in Ferenci 2005:** 44 included; liver copper 50–250 µg/g occurs in non-Wilson disease (9.1% of controls) — grey-zone copper in a fatty liver is not a diagnosis.

@@ -902,6 +902,12 @@
           "text": "Causes: viral (EBV, CMV, HAV, adenovirus) · celiac disease · autoimmune hepatitis (AIH; anti-LKM1: type 2 is typical of young children) · Wilson disease, usually from age 3 · alpha-1 antitrypsin (A1AT) deficiency · drugs · muscle (Duchenne in boys).",
           "link_card_id": "aatd",
           "link_label": "Alpha-1 Antitrypsin Deficiency"
+        },
+        {
+          "k": "dontmiss",
+          "text": "MASLD is presumptive until other causes are excluded. Think of an inborn error of metabolism if it starts early (especially before age 3), runs a rapid or acute course, the child is not overweight, or another organ (especially the brain) is involved (AASLD 2025).",
+          "link_card_id": "ref_metabolic",
+          "link_label": "Metabolic Workup in One Draw"
         }
       ],
       "q": "Does MASLD (metabolic dysfunction-associated steatotic liver disease) explain it?",
@@ -909,7 +915,7 @@
         {
           "label": "MASLD suspected, but the child is under 8 y or not overweight",
           "out": {
-            "text": "Full tier 1 and pediatric hepatology referral — look for other causes first",
+            "text": "Full tier 1 and pediatric hepatology referral — look for other causes first (ESPGHAN SIG 2026)",
             "kind": "dc"
           },
           "next": "child_tiers"

@@ -23,11 +23,11 @@ Call us the same day for: Fever, vomiting doses, or contact with chickenpox or m
 === HEPRAZA | MEDS | Azathioprine (Imuran)
 What it does: Keeps the immune system calm for the long term, so your child needs less steroid. It takes weeks to months to work fully.
 How to give it: Once a day with food, at the same time. Do not crush tablets. Wash your hands after handling.
-Do not: No live vaccines unless we clear it. Do not take allopurinol or febuxostat with it unless our team has planned the dose. This mix can be dangerous.
+Do not: No live vaccines unless we clear it. Never take febuxostat with it. Do not start allopurinol unless our team has first lowered the azathioprine dose. These mixes can be dangerous.
 Watch for: Nausea in the first weeks. Use sunscreen every day.
-Tests: A blood test (TPMT and NUDT15) shows how the body handles this medicine. Blood counts and liver tests are frequent at first, then every few months. Please do not skip them.
-Good to know: Long use slightly raises the risk of some cancers, including lymphoma and skin cancer. We use it because uncontrolled liver disease is the greater risk.
-Call us the same day for: Fever, strong belly pain with vomiting, easy bruising, mouth sores, rash, yellow eyes, or swollen glands. Hold the next dose until you speak with us.
+Tests: A blood test (TPMT and NUDT15) shows how the body handles this medicine. Blood counts and liver tests are done often at first, then on a regular schedule we set. Please do not skip them.
+Good to know: Long use slightly raises the risk of some cancers, including lymphoma and skin cancer. It also makes infections more likely. We use it because uncontrolled liver disease is the greater risk.
+Call us the same day for: Fever, strong belly pain with vomiting, bad vomiting or diarrhea with fever or aches in the first weeks, easy bruising, mouth sores, rash, yellow eyes, or swollen glands. Hold the next dose until you speak with us.
 === HEPRMMF | MEDS | Mycophenolate (CellCept, Myfortic)
 What it does: Calms the immune system to protect the liver.
 How to give it: Two times a day, about 12 hours apart, best on an empty stomach. If it upsets the stomach, ask us about giving it with food. Do not crush tablets or open capsules. CellCept and Myfortic are not the same. Do not switch between them.
@@ -38,12 +38,13 @@ Tests: Blood counts often at first, then regularly.
 Call us the same day for: Fever, diarrhea that lasts, bloody or black stools, bruising, or possible pregnancy.
 === HEPRTAC | MEDS | Tacrolimus (Prograf and others)
 What it does: Prevents rejection or controls immune liver disease.
-How to give it: Every 12 hours at the same times. Always the same way, either always with food or always without. Shake the liquid well.
+How to give it: Every 12 hours at the same times. Always the same way, either always with food or always without. Do not open or crush capsules. If a liquid is made by the pharmacy, shake it well. If you mix granules, mix a fresh dose each time and give it right away. If medicine gets on the skin, wash it off with soap and water.
 On lab days: Do not give the morning dose until the blood is drawn. Bring it with you and give it right after.
 Do not: No grapefruit or grapefruit juice. No St. John's wort. Do not let the pharmacy change the brand or form without calling us. No live vaccines unless we clear it. Avoid ibuprofen and naproxen.
 Keep apart from: Many medicines change the level, such as some antibiotics (erythromycin, clarithromycin), antifungals and seizure medicines. Call us before starting or stopping any medicine.
 Missed dose: Give it when you remember, unless it is almost time for the next one. Never double. Call us the same day.
-Watch for: Shaky hands, headache, high blood pressure, high blood sugar. It can affect the kidneys. Long use raises the risk of infections, lymphoma and skin cancer.
+Watch for: Shaky hands, headache, high blood pressure, high blood sugar. It can affect the kidneys. Long use raises the risk of infections, lymphoma and skin cancer. Use sunscreen every day.
+Good to know: This medicine can harm an unborn baby. Teens who could get pregnant need reliable birth control. Tell us right away if your teen may be pregnant.
 Tests: Tacrolimus level, kidneys, potassium, magnesium, blood sugar.
 Call us the same day for: Fever, vomiting or diarrhea, strong shaking, severe headache, less urine. Diarrhea can push the level too high. Go to the emergency room for: A seizure or confusion.
 === HEPRSIR | MEDS | Sirolimus (Rapamune)

@@ -11,7 +11,7 @@ Everything else: "Limited data — use your laboratory's age- and sex-specific r
 | Analyte | Bands | Source | Status |
 |---|---|---|---|
 | ALT | 11–18 y: F ≤ 22, M ≤ 26 U/L (health-based ULN; AASLD applies it from age 10) | AASLD 2025 (Xanthakos, Hepatology 2025;82:1352–94); SAFETY 2010 | Verified (day 8) |
-| ALT < 10 y | not published | AASLD > 30 U/L under 10 y only via the first author's interview; primary text closed | Limited data — TODO(verify) full text |
+| ALT < 10 y | not published | Closed by the AASLD 2025 full text (library note, p. 17–19): no validated cut-off under 10 y; > 30 U/L is only the convention of population studies, not an AASLD threshold (applied 2026-12-27) | Keep "no validated cut-off — read against the lab range" |
 | Direct bilirubin | not in labs.json — a disease threshold, not a ULN: info note "> 1.0 mg/dL (17 µmol/L) abnormal at any total" | NASPGHAN/ESPGHAN 2017 (Fawaz, JPGN 2017;64:154–68) | Verified (abstract + lesson 01-02 slide 7, 01-14) — clinical review B1 |
 | AFP (term infants) | Blohm 1998 Table 1, 95.5% interval, ng/mL: day 0 9,120–190,546; days 1–6 one row each (7,943–165,959 … 4,037–84,334); day 7 3,524–73,621; 8–14 d 1,480–58,887; 15–21 d 575–22,910; 22–28 d 316–6,310; 29–45 d 30–5,754; 46–60 d 16–1,995; 61–90 d 6–1,045; 91–120 d 3–417; 121–150 d 2–216; 151–180 d 1.25–129; 181–720 d 0.8–87 (shown as two rows, 6–12 mo and 1–2 y, same interval) | Blohm MEG et al. Pediatr Hematol Oncol 1998;15:135–42 | Verified (full text table) |
 | Ammonia | > 28 d: ≤ 50 µmol/L | Häberle 2019 ("assuming an upper normal limit of 50 μmol/L") | Verified (full text) |
