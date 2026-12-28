@@ -1350,6 +1350,10 @@
         },
         {
           "text": "ALT ≥ 2 × ULN or rising → full tier 1 (includes anti-LKM1)."
+        },
+        {
+          "k": "dontmiss",
+          "text": "Raised ALT plus a neurological or psychiatric change (tremor, slurred speech, drooling, dystonia, new mood disorder, marked side effects on an antipsychotic) → exclude Wilson disease even if MASLD fits: ceruloplasmin, 24-h urine copper, slit-lamp exam for Kayser–Fleischer rings, neurology; brain MRI if the neuro exam is abnormal. A normal ceruloplasmin does not exclude Wilson (AASLD 2022)."
         }
       ],
       "q": "Does metabolic dysfunction-associated steatotic liver disease (MASLD) fit?",

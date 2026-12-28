@@ -4,6 +4,9 @@ Card not built yet (trigger: lesson 16-14). Inbox is filled by daily lesson sync
 
 ## Inbox
 
+### 07-10 · Wilson disease X: neuropsychiatric Wilson (synced 2026-12-28)
+- **Pitfall (→ MASLD key, "what to exclude"):** "ALT 62 = fatty liver" in a teen with school decline, mood change, tremor, drooling or antipsychotic intolerance — Wilson must be excluded (AASLD 2022 st. 2): ceruloplasmin, 24-h urine copper, slit lamp; a normal ceruloplasmin does not exclude (st. 7). Already published in alt_elevated `teen_weigh` (2026-12-28). → publish at build
+
 ### library · aasld_2025_masld_peds — AASLD 2025 practice statement, full-text note (applied 2026-12-27)
 Source level: full text (library/notes/aasld_2025_masld_peds.md, PDF pages). CLAUDE.md §4.2 updated to "from age 10" (D-2026-12-27-2). → publish at build
 - **Screening (statements 3–6):** ALT from age **10** with obesity, or overweight plus cardiometabolic risk or family history; under 10 *may be considered* with the same risks. ALT, not imaging (ultrasound, CAP, MRI unsuitable for screening). No data on interval — suggest **annual ALT** while at risk.
