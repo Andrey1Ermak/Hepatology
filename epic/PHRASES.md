@@ -657,16 +657,17 @@ Call us for: Diarrhea that lasts, vomiting, or worse itching.
 ```
 
 ### HEPRPRE
-Prednisone or prednisolone (steroid) · версия 1 · с первоисточником не сверено
+Prednisone or prednisolone (steroid) · версия 2 · сверено 2026-12-28: DailyMed prednisolone sodium phosphate oral solution label (BioComp Pharma), rev. 12/2026; morning dosing with food — common practice
 
 ```text
 
 What it does: Calms the immune system quickly.
 How to give it: In the morning with food. The dose goes down step by step. Follow the schedule exactly.
-Do not: Never stop suddenly. The body needs time to make its own steroid again, and stopping can be dangerous. No live vaccines while on a high dose. Avoid ibuprofen and naproxen.
+Do not: Never stop suddenly. The body needs time to make its own steroid again, and stopping can be dangerous. No live vaccines while on a high dose. Ask us before giving ibuprofen, naproxen or aspirin.
 Watch for: Hunger, mood changes, poor sleep, a rounder face, acne. High blood sugar, high blood pressure and slower growth are possible.
 Tests: Blood sugar, blood pressure, growth. Eyes and bones with long use.
-Call us the same day for: Fever, vomiting or a missed dose, great thirst with a lot of urine, severe mood change, blurry vision, black stools. If your child cannot keep the medicine down and is weak or very sleepy, go to the emergency room and say your child takes steroids. Tell the staff before any surgery.
+Call us right away for: Fever.
+Call us the same day for: Vomiting or a missed dose, contact with chickenpox or measles, great thirst with a lot of urine, severe mood change, blurry vision, black stools. If your child cannot keep the medicine down and is weak or very sleepy, go to the emergency room and say your child takes steroids. Tell the staff before any surgery.
 ```
 
 ### HEPRBUD
@@ -699,15 +700,15 @@ Call us the same day for: Fever, strong belly pain with vomiting, bad vomiting o
 ```
 
 ### HEPRMMF
-Mycophenolate (CellCept, Myfortic) · версия 1 · с первоисточником не сверено  
+Mycophenolate (CellCept, Myfortic) · версия 2 · сверено 2026-12-28: DailyMed CellCept (Genentech) label, rev. 07/2026: sections 2, 5.1, 5.9, 7.1–7.2, 8.3  
 _Для пациенток детородного потенциала: Mycophenolate REMS, тест на беременность, контрацепция._
 
 ```text
 
 What it does: Calms the immune system to protect the liver.
 How to give it: Two times a day, about 12 hours apart, best on an empty stomach. If it upsets the stomach, ask us about giving it with food. Do not crush tablets or open capsules. CellCept and Myfortic are not the same. Do not switch between them.
-Keep apart from: Antacids with magnesium or aluminum (2 hours). Cholestyramine blocks this medicine, so tell us if your child takes it.
-Do not: No live vaccines unless we clear it. This medicine can cause miscarriage and serious birth defects. Teens who could become pregnant need pregnancy tests and reliable birth control. It can make birth control pills work less well. Teen boys who have sex should also ask us about birth control.
+Keep apart from: Antacids with magnesium or aluminum: give them at least 2 hours after this medicine. Stomach acid medicines (like omeprazole) and cholestyramine can make it work less well, so tell us if your child takes them.
+Do not: No live vaccines. This medicine can cause miscarriage and serious birth defects. Teens who could become pregnant need pregnancy tests and reliable birth control, during treatment and for 6 weeks after stopping. It can make birth control pills work less well. Teen boys who have sex need birth control too, during treatment and for 3 months after stopping.
 Watch for: Diarrhea, stomach pain, nausea. Use sunscreen. Long use raises the risk of infections, lymphoma and skin cancer.
 Tests: Blood counts often at first, then regularly.
 Call us the same day for: Fever, diarrhea that lasts, bloody or black stools, bruising, or possible pregnancy.

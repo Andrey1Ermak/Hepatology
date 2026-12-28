@@ -708,15 +708,29 @@
    "sha": "040710ee39"
   },
   "HEPRPRE": {
-   "rev": 1,
+   "rev": 2,
    "log": [
     {
      "rev": 1,
      "date": "2026-12-26",
      "note": "First version"
+    },
+    {
+     "rev": 2,
+     "date": "2026-12-28",
+     "note": "HEPRPRE (сверка с инструкцией преднизолона, DailyMed 12/2026): лихорадка — «звоните сразу» (инструкция: при лихорадке — к врачу немедленно); добавлен контакт с ветрянкой или корью (может понадобиться иммуноглобулин); ибупрофен, напроксен и аспирин — «спросите нас» вместо «избегать» (инструкция: осторожно, риск для желудка).",
+     "safety": true
     }
    ],
-   "sha": "0c7c0ddb5f"
+   "sha": "745a01d43d",
+   "seen": {
+    "drafts/aih.md": "d8300693e1"
+   },
+   "seen_on": "2026-12-28",
+   "verified": {
+    "date": "2026-12-28",
+    "source": "DailyMed prednisolone sodium phosphate oral solution label (BioComp Pharma), rev. 12/2026; morning dosing with food — common practice"
+   }
   },
   "HEPRBUD": {
    "rev": 1,
@@ -755,15 +769,29 @@
    }
   },
   "HEPRMMF": {
-   "rev": 1,
+   "rev": 2,
    "log": [
     {
      "rev": 1,
      "date": "2026-12-26",
      "note": "First version"
+    },
+    {
+     "rev": 2,
+     "date": "2026-12-28",
+     "note": "HEPRMMF (сверка с инструкцией CellCept, DailyMed 07/2026): живые вакцины — без оговорки «если разрешим» (инструкция: избегать); антациды — не раньше чем через 2 ч после препарата; добавлены средства от кислотности (омепразол); контрацепция для девочек — и 6 недель после отмены, для мальчиков — и 3 месяца после отмены.",
+     "safety": true
     }
    ],
-   "sha": "00d6f25fc9"
+   "sha": "8b069f51f6",
+   "seen": {
+    "drafts/aih.md": "d8300693e1"
+   },
+   "seen_on": "2026-12-28",
+   "verified": {
+    "date": "2026-12-28",
+    "source": "DailyMed CellCept (Genentech) label, rev. 07/2026: sections 2, 5.1, 5.9, 7.1–7.2, 8.3"
+   }
   },
   "HEPRTAC": {
    "rev": 2,

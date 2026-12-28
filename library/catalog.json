@@ -64,7 +64,7 @@
     "doi": "10.1097/MPG.0000000000003268",
     "url": null,
     "priority": 2,
-    "status": "noted",
+    "status": "applied",
     "need": "Витамин K при ОПН: путь (IV/п/к) и доза по возрасту; позиция по плазме/ФЗП перед процедурами; определение PALF и пороги МНО; таблицы обследования",
     "for": [
       "inr_prolonged",
@@ -74,7 +74,7 @@
     "added": "2026-11-09",
     "received": "2026-11-24",
     "noted": "2026-11-24",
-    "applied": null,
+    "applied": "2026-12-28",
     "oa": "Europe PMC 2026-11-23: закрыт"
   },
   {
@@ -343,6 +343,6 @@
     "received": null,
     "noted": null,
     "applied": null,
-    "oa": "Europe PMC 2026-12-26: закрыт; сайт Wiley — 403"
+    "oa": "Europe PMC 2026-12-28: закрыт"
   }
 ]
