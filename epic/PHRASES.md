@@ -419,7 +419,7 @@ Call us the same day for: new itching, yellow eyes, dark urine or bloody diarrhe
 ```
 
 ### HEPDWIL
-Wilson disease · версия 3 · с первоисточником не сверено
+Wilson disease · версия 4 · с первоисточником не сверено
 
 ```text
 
@@ -430,6 +430,8 @@ What to know:
 - Food changes alone cannot treat Wilson disease. The medicine does the work. Avoid shellfish and liver until we tell you the copper is under control. Ask us before you cut out other foods.
 - Do not use copper pots or vitamins that contain copper. If you have well water or copper pipes, ask us about testing the water.
 - Every brother and sister needs a test, at any age, even if healthy. Each one has a 1 in 4 chance of having it.
+- If your teen becomes pregnant or plans to, keep giving the medicine and call us. Stopping is the bigger danger for mother and baby. The dose may change later in pregnancy.
+- Ask us before any new medicine, including medicine for nausea or for mood, and tell us before any surgery.
 What we check: liver tests, blood count, and copper in a 24-hour urine collection. Use only the container from the lab. Collect it on a day when every dose was taken that day and the day before. If a dose was missed, still collect and tell us. Do not give extra doses to make up for it. Stop the medicine before a test only if we tell you to, and only for the days we name. Tell us about any missed doses. Most families miss some, and knowing helps us read the test.
 Go to the emergency room for: yellow eyes with pale skin or dark urine, confusion, or bleeding. Call us the same day for: missed medicine, a refill problem, shaking, slurred speech, mood changes, rash or fever.
 ```
@@ -671,13 +673,13 @@ Call us the same day for: Vomiting or a missed dose, contact with chickenpox or 
 ```
 
 ### HEPRBUD
-Budesonide capsules (steroid that acts mostly in the liver and bowel) · версия 1 · с первоисточником не сверено  
+Budesonide capsules (steroid that acts mostly in the liver and bowel) · версия 2 · сверено 2026-12-29: Entocort EC prescribing information, FDA 2020; AIH schedule Manns 2010  
 _Не выбирать при циррозе или портосистемных шунтах._
 
 ```text
 
 What it does: Calms liver inflammation with fewer whole-body effects than prednisone.
-How to give it: In the morning. Swallow whole. Do not crush or chew. Ask us first if your child cannot swallow capsules.
+How to give it: At the times on the label, usually starting in the morning. Swallow whole. Do not crush or chew. Ask us first if your child cannot swallow capsules.
 Do not: No grapefruit or grapefruit juice. Do not stop suddenly.
 Keep apart from: Some antifungal medicines and antibiotics raise the level. Ask before starting any new medicine.
 Watch for: Headache, acne, mood changes, a rounder face.
@@ -715,14 +717,14 @@ Call us the same day for: Fever, diarrhea that lasts, bloody or black stools, br
 ```
 
 ### HEPRTAC
-Tacrolimus (Prograf and others) · версия 2 · сверено 2026-12-27: Prograf (tacrolimus) USPI and Patient Information, Astellas, rev. 08/2023 (DailyMed); missed-dose line — expert practice, label silent
+Tacrolimus (Prograf and others) · версия 3 · с первоисточником не сверено
 
 ```text
 
 What it does: Prevents rejection or controls immune liver disease.
 How to give it: Every 12 hours at the same times. Always the same way, either always with food or always without. Do not open or crush capsules. If a liquid is made by the pharmacy, shake it well. If you mix granules, mix a fresh dose each time and give it right away. If medicine gets on the skin, wash it off with soap and water.
 On lab days: Do not give the morning dose until the blood is drawn. Bring it with you and give it right after.
-Do not: No grapefruit or grapefruit juice. No St. John's wort. Do not let the pharmacy change the brand or form without calling us. No live vaccines unless we clear it. Avoid ibuprofen and naproxen.
+Do not: No grapefruit or grapefruit juice. No St. John's wort. Do not let the pharmacy change the brand or form without calling us. No live vaccines. Avoid ibuprofen and naproxen.
 Keep apart from: Many medicines change the level, such as some antibiotics (erythromycin, clarithromycin), antifungals and seizure medicines. Call us before starting or stopping any medicine.
 Missed dose: Give it when you remember, unless it is almost time for the next one. Never double. Call us the same day.
 Watch for: Shaky hands, headache, high blood pressure, high blood sugar. It can affect the kidneys. Long use raises the risk of infections, lymphoma and skin cancer. Use sunscreen every day.
@@ -732,35 +734,37 @@ Call us the same day for: Fever, vomiting or diarrhea, strong shaking, severe he
 ```
 
 ### HEPRSIR
-Sirolimus (Rapamune) · версия 1 · с первоисточником не сверено
+Sirolimus (Rapamune) · версия 2 · сверено 2026-12-29: Rapamune prescribing information, Pfizer 2024 (kidney line: literature, not label)
 
 ```text
 
 What it does: Prevents rejection and may be easier on the kidneys.
-How to give it: Once a day at the same time, always the same way, with food or without. Do not crush tablets.
+How to give it: Once a day at the same time, always the same way, with food or without. Do not crush tablets. If your child takes the liquid, mix it only in water or orange juice, never grapefruit juice, and give it right away.
 On lab days: Do not give the dose until the blood is drawn.
-Do not: No grapefruit. No live vaccines unless we clear it. Teens who could become pregnant need reliable birth control during treatment and for 12 weeks after.
+Do not: No grapefruit. No St. John's wort. No live vaccines. Teens who could become pregnant need reliable birth control during treatment and for 12 weeks after.
+Keep apart from: Many medicines change the level, such as some antibiotics (erythromycin, clarithromycin), antifungals and seizure medicines. Call us before starting or stopping any medicine.
 Watch for: Mouth sores, acne, high cholesterol, swelling, slow wound healing. Use sunscreen. Long use raises the risk of infections, lymphoma and skin cancer.
 Tests: Sirolimus level, blood count, cholesterol, urine protein.
-Call us the same day for: Fever, a new cough or trouble breathing, wounds that do not heal. Tell us as soon as any surgery or dental procedure is planned.
+Go to the emergency room for: Trouble breathing, or swelling of the lips, face or tongue.
+Call us the same day for: Fever, a new cough, wounds that do not heal. Tell us as soon as any surgery or dental procedure is planned.
 ```
 
 ### HEPRTRI
-Trientine (Syprine, Cuvrior) · версия 2 · с первоисточником не сверено
+Trientine (Syprine, Cuvrior) · версия 3 · с первоисточником не сверено
 
 ```text
 
 What it does: Removes extra copper from the body through the urine.
 How to give it: On an empty stomach, 1 hour before or 2 hours after meals, with water only. Swallow whole. Do not open or chew capsules. Ask the pharmacist how to store your brand. Some need the refrigerator.
 Keep apart from: Any other medicine, food or milk by at least 1 hour. Iron by 2 hours. Zinc and other minerals only at the times we planned with you.
-Do not: Never stop on your own, even if new symptoms appear. Call us and we will change the plan safely. Do not switch brands without us. The doses are not equal.
+Do not: Never stop on your own, even if new symptoms appear or your teen becomes pregnant. Call us and we will change the plan safely. Do not switch brands without us. The doses are not equal.
 Watch for: Stomach upset. If powder from a capsule touches skin, wash it off, because it can cause a rash.
 Tests: 24-hour urine copper, blood count, liver tests, iron.
 Call us the same day for: Rash, fever, looking pale, or new shaking, trouble speaking or trouble walking after starting. Call before you run out. Even a short break is risky.
 ```
 
 ### HEPRPEN
-Penicillamine (Cuprimine, Depen) · версия 2 · с первоисточником не сверено  
+Penicillamine (Cuprimine, Depen) · версия 3 · с первоисточником не сверено  
 _Проверьте аллергию на пенициллин и назначен ли пиридоксин._
 
 ```text
@@ -768,21 +772,21 @@ _Проверьте аллергию на пенициллин и назначе
 What it does: Removes extra copper from the body through the urine.
 How to give it: On an empty stomach, 1 hour before or 2 hours after meals. Give vitamin B6 (pyridoxine) every day as we prescribed.
 Keep apart from: Any other medicine, food, milk, antacids or zinc by at least 1 hour, and iron by at least 2 hours.
-Do not: Never stop on your own, even if new symptoms appear. Call us right away, and we will change the medicine without a gap. Restarting after a break can cause a strong reaction. Tell us if your child is allergic to penicillin.
+Do not: Never stop on your own, even if new symptoms appear or your teen becomes pregnant. Call us right away, and we will change the medicine without a gap. Restarting after a break can cause a strong reaction. Tell us if your child is allergic to penicillin.
 Watch for: Nausea, loss of taste, rash.
 Tests: Blood count and urine often at first, then regularly. 24-hour urine copper.
-Call us the same day for: Fever, rash, mouth sores, sore throat, bruising, swollen glands, foamy or bloody urine, swelling of legs or face. Also for new shaking, trouble speaking or trouble walking after starting.
+Call us the same day for: Fever, rash, mouth sores, sore throat, bruising, swollen glands, foamy or bloody urine, swelling of legs or face. Also for new shaking, trouble speaking or trouble walking after starting. Tell us as soon as any surgery is planned. The dose may change for a short time.
 ```
 
 ### HEPRZIN
-Zinc (Galzin and other prescribed zinc) · версия 2 · с первоисточником не сверено
+Zinc (Galzin and other prescribed zinc) · версия 3 · с первоисточником не сверено
 
 ```text
 
 What it does: Blocks copper from food, so less copper enters the body.
 How to give it: On an empty stomach, at least 1 hour before or 2 to 3 hours after meals. Swallow whole. Zinc taken with breakfast or a snack does not work well, so plan the times with us. If it upsets the stomach, call us before you change the time.
 Keep apart from: Trientine or penicillamine by at least 1 hour, as we planned with you.
-Do not: Never stop on your own. Do not replace it with store-bought zinc. The dose and type are different.
+Do not: Never stop on your own, even if your teen becomes pregnant. Do not replace it with store-bought zinc. The dose and type are different.
 Watch for: Nausea, most often after the first morning dose.
 Tests: 24-hour urine copper and zinc, blood count, liver tests. Zinc in the urine shows that the medicine is getting in. The dose may go up as your child grows.
 Call us the same day for: Vomiting, strong stomach pain, black stools, or several missed doses.

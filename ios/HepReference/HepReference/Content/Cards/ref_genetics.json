@@ -86,7 +86,8 @@
  ],
  "related": [
   "ref_biopsy",
-  "unconj_bili"
+  "unconj_bili",
+  "aatd"
  ],
  "status": "reviewed",
  "blocks": [
@@ -456,6 +457,15 @@
      },
      "verdict": "differs",
      "note": "Liver use of exome or genome first is extrapolated."
+    },
+    {
+     "topic": "Alpha-1 antitrypsin",
+     "positions": {
+      "easl_2024_genetic_cholestasis": "Serum level as triage, without inflammation (strong); genotype for definitive diagnosis, phenotype when quick (weak)",
+      "naspghan_espghan_2017_nc": "A1AT level and phenotype in the tier-2 workup"
+     },
+     "verdict": "differs",
+     "note": "A level alone neither makes nor excludes the diagnosis: send level, CRP and genotype (or phenotype) on one draw."
     },
     {
      "topic": "Rapid genome in the ICU",
