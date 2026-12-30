@@ -1,7 +1,7 @@
 {
   "id": "kasai_fever",
   "title": "Fever After Kasai",
-  "code": "BARD Delphi 2022 · expert opinion · no society treatment guideline",
+  "code": "BARD Delphi 2022 · Japan 2026 · expert opinion",
   "cat": "acute",
   "acu": "crit",
   "tags": [
@@ -27,6 +27,7 @@
   "guidelines": [
     "bard_delphi_2022",
     "madadi_sanjani_2024_bard",
+    "japan_2026_ba",
     "baek_2020_cholangitis",
     "wang_2023_cholangitis_rct",
     "kelley_quon_2022_kasai",
@@ -175,10 +176,11 @@
         {
           "topic": "Treatment duration",
           "positions": {
-            "bard_delphi_2022": "Suspected 10–14 days; confirmed 14–21 days"
+            "bard_delphi_2022": "Suspected 10–14 days; confirmed 14–21 days",
+            "japan_2026_ba": "Not addressed"
           },
           "verdict": "gap",
-          "note": "Expert consensus only; no trial compares durations for cholangitis. The lessons used these durations as standard."
+          "note": "Expert consensus only; no society guideline sets a duration (Japan 2026 does not address it) and no trial compares durations for cholangitis. The lessons used these durations as standard."
         },
         {
           "topic": "Empiric antibiotic",
@@ -193,13 +195,22 @@
         {
           "topic": "Oral prophylaxis",
           "positions": {
+            "japan_2026_ba": "IV antibiotics for about 2 weeks after the Kasai, then long-term oral prophylaxis; agent and duration not specified (weak recommendation, low-quality evidence)",
             "bard_delphi_2022": "Give for 6–12 months; agent not specified",
             "alatas_2023_prophylaxis_meta": "No clear reduction in cholangitis (meta-analysis)",
             "chen_2026_prophylaxis_meta": "Cholangitis 56.9% vs 56.6% with and without (OR 0.88, 95% CI 0.41–1.92); native-liver survival higher with prophylaxis in a subset of studies (54% vs 36%)",
             "aasld_ast_naspghan_2026_lt_eval": "Not addressed. Recurrent cholangitis despite maximal medical therapy is a reason for transplant evaluation"
           },
+          "verdict": "differs",
+          "note": "The Japanese society guideline (weak) and the Delphi favor prophylaxis; meta-analyses of weak studies show no clear drop in cholangitis, and the survival signal comes from few studies. The North American transplant-evaluation guideline (AASLD/AST/NASPGHAN 2026) does not address it. The app follows the weak recommendation: offer one agent with a written stop date, and never let prophylaxis replace cultures."
+        },
+        {
+          "topic": "Steroids for cholangitis",
+          "positions": {
+            "japan_2026_ba": "Late cholangitis: steroids or another choleretic by symptoms, on top of antibiotics (weak recommendation, very low-quality evidence). Fasting: weakly against"
+          },
           "verdict": "gap",
-          "note": "Consensus practice versus null meta-analyses of weak studies; the survival signal comes from few studies. The North American transplant-evaluation guideline (AASLD/AST/NASPGHAN 2026) does not address prophylaxis; it only makes recurrent cholangitis a reason for transplant evaluation. The app treats prophylaxis as optional: one agent, a written stop date, and never a reason to skip cultures."
+          "note": "One weak recommendation on very low-quality evidence; no other society guideline addresses steroids for cholangitis. Antibiotics, cultures and drainage come first; decide on steroids with the Kasai surgeon and hepatology."
         }
       ]
     },

@@ -48,7 +48,8 @@
     "superina_2011_ba_clearance",
     "espghan_2015_biopsy",
     "braslavsky_2011_pituitary",
-    "kaye_2010_alagille_kasai"
+    "kaye_2010_alagille_kasai",
+    "japan_2026_ba"
   ],
   "plan": [
     {
@@ -253,10 +254,11 @@
           "topic": "How fast to identify and refer",
           "positions": {
             "naspghan_espghan_2017_nc": "Fractionate at 2 weeks (formula-fed) or 3 weeks (well, breastfed) (Rec 1, 1A); expedite the atresia workup, especially after 6 weeks (text, ungraded)",
-            "aap_2025_ba_primary_care": "Identify infants with biliary atresia by 2–4 weeks of life"
+            "aap_2025_ba_primary_care": "Identify infants with biliary atresia by 2–4 weeks of life",
+            "japan_2026_ba": "Stool-color screening at about 1 month; Kasai within 30 days of birth (both strong recommendations, moderate-quality evidence)"
           },
           "verdict": "material",
-          "note": "Only the AAP sets an identification window, which changes how fast a well infant is worked up. The app calls hepatology today for pale stools and finishes the parallel workup within 1–2 days; 30/45/60 days are audit points, not deadlines."
+          "note": "The AAP sets an identification window and the Japanese guideline a Kasai target (within 30 days); NASPGHAN/ESPGHAN sets neither, which changes how fast a well infant is worked up. The app calls hepatology today for pale stools and finishes the parallel workup within 1–2 days; 30/45/60 days mark an outcome gradient — earlier is better, later is not futile."
         },
         {
           "topic": "HIDA",
@@ -291,10 +293,11 @@
           "topic": "Steroids after the Kasai",
           "positions": {
             "naspghan_espghan_2017_nc": "Not addressed",
-            "fighs_2025_infant_cholestasis": "Steroids, IVIG and rituximab largely unsuccessful"
+            "fighs_2025_infant_cholestasis": "Steroids, IVIG and rituximab largely unsuccessful",
+            "japan_2026_ba": "Recommended after the Kasai (strong recommendation, moderate-quality evidence); upgraded from no recommendation in the 2021 edition"
           },
-          "verdict": "gap",
-          "note": "The START trial found no significant gain in bile drainage at 6 months with steroids (Bezerra 2014). Adjuvant therapy is a surgical-center decision."
+          "verdict": "differs",
+          "note": "Japan strongly recommends steroids; the START trial found no significant gain in bile drainage at 6 months (Bezerra 2014), NASPGHAN/ESPGHAN does not address it, and FIGHS 2025 calls adjuvants largely unsuccessful. Adjuvant therapy is a surgical-center decision."
         }
       ]
     },

@@ -249,6 +249,7 @@
   {"kind": "guidelines", "starts": "Treatment duration", "step": "response"},
   {"kind": "guidelines", "starts": "Empiric antibiotic", "step": "first_hour"},
   {"kind": "guidelines", "starts": "Oral prophylaxis", "step": "after"},
+  {"kind": "guidelines", "starts": "Steroids for cholangitis", "step": "response"},
   {"kind": "case", "starts": "kasai_fever_c1", "step": "bard", "answer": "2 from A and 2 from B, or suspected with"},
   {"kind": "case", "starts": "kasai_fever_c2", "step": "bard", "answer": "1 from A and 1 from B"},
   {"kind": "case", "starts": "kasai_fever_c3", "step": "after", "answer": "Recurrent or hard-to-treat cholangitis, "}

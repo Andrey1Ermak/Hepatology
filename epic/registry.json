@@ -403,9 +403,9 @@
    ],
    "sha": "9ffe8551bf",
    "seen": {
-    "drafts/wilson.md": "ca4bf290e2"
+    "drafts/wilson.md": "3db1f78004"
    },
-   "seen_on": "2026-12-29"
+   "seen_on": "2026-12-30"
   },
   "HEPSAIH": {
    "rev": 1,
@@ -555,9 +555,9 @@
    ],
    "sha": "c3bb01e3eb",
    "seen": {
-    "drafts/wilson.md": "ca4bf290e2"
+    "drafts/wilson.md": "3db1f78004"
    },
-   "seen_on": "2026-12-29"
+   "seen_on": "2026-12-30"
   },
   "HEPDMAS": {
    "rev": 1,
@@ -604,15 +604,34 @@
    "sha": "61ab2a4330"
   },
   "HEPDBA": {
-   "rev": 1,
+   "rev": 2,
    "log": [
     {
      "rev": 1,
      "date": "2026-12-26",
      "note": "First version"
+    },
+    {
+     "rev": 2,
+     "date": "2026-12-30",
+     "note": "HEPDBA (после ревью): лихорадка требует звонка, даже если ребёнок получает антибиотик каждый день (профилактика не исключает холангит; карточка kasai_fever теперь предлагает профилактику, Japan 2026).",
+     "safety": true
     }
    ],
-   "sha": "7787b863e0"
+   "sha": "9e816480ab",
+   "seen": {
+    "drafts/kasai_fever.md": "71b4a8b2b9",
+    "ios/HepReference/HepReference/Content/Cards/kasai_fever.json": "f7e22d8f06",
+    "ios/HepReference/HepReference/Content/Keys/kasai_fever.json": "f4ec9dad09",
+    "drafts/chol_0_3m.md": "9cf8c092f8",
+    "ios/HepReference/HepReference/Content/Cards/chol_0_3m.json": "acbf2517c1",
+    "ios/HepReference/HepReference/Content/Keys/chol_0_3m.json": "e05aca8bf1"
+   },
+   "seen_on": "2026-12-30",
+   "verified": {
+    "date": "2026-12-30",
+    "source": "kasai_fever and chol_0_3m cards; BARD Delphi 2022; AASLD/AST/NASPGHAN 2026; Japan BA guideline 2026"
+   }
   },
   "HEPDHBV": {
    "rev": 1,
@@ -887,9 +906,9 @@
    ],
    "sha": "507952ab3c",
    "seen": {
-    "drafts/wilson.md": "ca4bf290e2"
+    "drafts/wilson.md": "3db1f78004"
    },
-   "seen_on": "2026-12-29"
+   "seen_on": "2026-12-30"
   },
   "HEPRPEN": {
    "rev": 3,
@@ -914,9 +933,9 @@
    ],
    "sha": "2e1b3eb5f9",
    "seen": {
-    "drafts/wilson.md": "ca4bf290e2"
+    "drafts/wilson.md": "3db1f78004"
    },
-   "seen_on": "2026-12-29"
+   "seen_on": "2026-12-30"
   },
   "HEPRZIN": {
    "rev": 3,
@@ -940,9 +959,9 @@
    ],
    "sha": "42a4f03607",
    "seen": {
-    "drafts/wilson.md": "ca4bf290e2"
+    "drafts/wilson.md": "3db1f78004"
    },
-   "seen_on": "2026-12-29"
+   "seen_on": "2026-12-30"
   },
   "HEPRVIT": {
    "rev": 1,
@@ -1011,15 +1030,30 @@
    "sha": "cb79f7246c"
   },
   "HEPRPRO": {
-   "rev": 1,
+   "rev": 2,
    "log": [
     {
      "rev": 1,
      "date": "2026-12-26",
      "note": "First version"
+    },
+    {
+     "rev": 2,
+     "date": "2026-12-30",
+     "note": "HEPRPRO (сверка с инструкциями Hemangeol 2021 и надолола, DailyMed 2026): «не прекращать самим — резкая отмена опасна, как отменять, скажем мы» вместо двусмысленного «for good»; препарат может скрыть признаки низкого сахара (учащённое сердцебиение). После ревью: HEPRPRO — «пропустить дозу, когда ребёнок не ест, безопасно» (чтобы не путали с запретом отмены); препарат может скрыть и дрожь, иногда единственный признак — пот или сонливость.",
+     "safety": true
     }
    ],
-   "sha": "ccca7b5f22"
+   "sha": "9cb1eda553",
+   "seen": {
+    "drafts/splenomegaly_ph.md": "db39f541e1",
+    "drafts/varix_bleed.md": "f13ca8fce4"
+   },
+   "seen_on": "2026-12-30",
+   "verified": {
+    "date": "2026-12-30",
+    "source": "Hemangeol label (DailyMed, rev. 6/2021); nadolol tablets label (DailyMed, 2026)"
+   }
   },
   "HEPRLAC": {
    "rev": 1,

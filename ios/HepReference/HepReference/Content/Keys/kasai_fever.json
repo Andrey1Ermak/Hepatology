@@ -217,7 +217,7 @@
         {
           "label": "Recurrent or hard-to-treat cholangitis, multiple bile lakes, or bilirubin that does not return to its pre-episode level",
           "out": {
-            "text": "Refer to a transplant center now — recurrent cholangitis despite treatment is a reason for transplant evaluation (AASLD/AST/NASPGHAN 2026); bile lakes or bilirubin not recovering: expert opinion (lessons 03-07, 03-08, 03-12)",
+            "text": "Refer to a transplant center now — recurrent cholangitis despite treatment is a reason for transplant evaluation (AASLD/AST/NASPGHAN 2026; Japan 2026: transplant for refractory cholangitis); bile lakes or bilirubin not recovering: expert opinion (lessons 03-07, 03-08, 03-12)",
             "kind": "picu",
             "link_card_id": "chol_0_3m",
             "link_label": "Cholestasis 0–3 Months"
@@ -233,7 +233,7 @@
         {
           "label": "Settled, bilirubin back to baseline",
           "out": {
-            "text": "Home with the family plan: pale stools or fever — same day. Review prophylaxis",
+            "text": "Home with the family plan: pale stools or fever — same day. Offer or review oral prophylaxis: one agent, a written stop date (Japan 2026, weak; BARD Delphi 6–12 months)",
             "kind": "dc"
           }
         }

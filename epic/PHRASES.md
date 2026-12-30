@@ -502,7 +502,7 @@ Call us the same day for: worse itching, deeper jaundice, long-lasting diarrhea,
 ```
 
 ### HEPDBA
-Biliary atresia after the Kasai procedure · версия 1 · с первоисточником не сверено
+Biliary atresia after the Kasai procedure · версия 2 · сверено 2026-12-30: kasai_fever and chol_0_3m cards; BARD Delphi 2022; AASLD/AST/NASPGHAN 2026; Japan BA guideline 2026
 
 ```text
 
@@ -514,7 +514,7 @@ What to know:
 - Give vitamins and antibiotics exactly as prescribed. Use the high-calorie formula we recommend.
 - Many children need a liver transplant at some point. We will talk about it early, so you have time to prepare.
 What we check: bilirubin, liver tests, INR, vitamin levels, growth, and spleen size.
-Call us right away, day or night, and come in the same day for: fever of 100.4 F (38 C) or higher, paler stools, deeper jaundice, or a very fussy child who will not feed. Do not wait for the next morning. Go to the emergency room for: vomiting blood, black stools, or a very sleepy child.
+Call us right away, day or night, and come in the same day for: fever of 100.4 F (38 C) or higher (even if your child takes a daily antibiotic), paler stools, deeper jaundice, or a very fussy child who will not feed. Do not wait for the next morning. Go to the emergency room for: vomiting blood, black stools, or a very sleepy child.
 ```
 
 ### HEPDHBV
@@ -877,16 +877,16 @@ Call us the same day for: Yellow eyes that get worse, severe belly pain, or low 
 ```
 
 ### HEPRPRO
-Propranolol or nadolol (beta blocker) · версия 1 · с первоисточником не сверено  
+Propranolol or nadolol (beta blocker) · версия 2 · сверено 2026-12-30: Hemangeol label (DailyMed, rev. 6/2021); nadolol tablets label (DailyMed, 2026)  
 _Неселективные бета-блокаторы при портальной гипертензии у детей: данных мало, решение индивидуальное._
 
 ```text
 
 What it does: Lowers pressure in the liver veins to help prevent bleeding.
 How to give it: With food or right after a feeding, at the same times each day.
-Do not give the dose, and call us the same day, if: Your child is not eating or is vomiting. The medicine can cause dangerously low blood sugar when a child does not eat.
-Do not: Do not stop it for good on your own. Tell us about asthma, wheezing or heart problems.
-Watch for: Tiredness, cold hands, slow heartbeat, dizziness.
+Do not give the dose, and call us the same day, if: Your child is not eating or is vomiting. The medicine can cause dangerously low blood sugar when a child does not eat. Skipping a dose for this reason is safe.
+Do not: Do not stop it on your own. Stopping all at once can be harmful. If it needs to stop, we will tell you how. Tell us about asthma, wheezing or heart problems.
+Watch for: Tiredness, cold hands, slow heartbeat, dizziness. This medicine can hide some signs of low blood sugar, such as a fast heartbeat or shaking. Sweating or being very sleepy may be the only sign.
 Tests: Heart rate and blood pressure.
 Go to the emergency room for: Signs of low blood sugar (sweating, shaking, pale, very sleepy, seizure), fainting, trouble breathing, vomiting blood, or black stools.
 ```

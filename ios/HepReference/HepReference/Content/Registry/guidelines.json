@@ -1,4 +1,12 @@
 [
+  {"id": "japan_2026_ba",
+   "title": "Clinical Practice Guidelines for Biliary Atresia in Japan, 2nd Edition",
+   "society": "Japanese Biliary Atresia Society",
+   "year": 2026,
+   "citation": "Okubo R, Kuroda T, Abukawa D, et al. J Hepatobiliary Pancreat Sci 2026;33:433-441",
+   "url": "https://doi.org/10.1002/jhbp.70101",
+   "checked": "2026-12",
+   "supersedes": null},
   {"id": "aasld_ast_naspghan_2026_lt_eval",
    "title": "AASLD/AST/NASPGHAN Practice Guideline on Pediatric Liver Transplantation: Candidate Evaluation",
    "society": "AASLD/AST/NASPGHAN",
