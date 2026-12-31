@@ -4,6 +4,11 @@ Card not built yet (trigger: lesson 14-14). Inbox is filled by daily lesson sync
 
 ## Inbox
 
+### Library · baveno_viii_2026 full-text note applied (2026-12-31)
+Source: library/notes/baveno_viii_2026.md.
+- **Annual surveillance for portopulmonary hypertension and other shunt complications** in every child with portal hypertension and/or a spontaneous or surgical portosystemic shunt (9.36, LoE 4, strong). No SpO2 threshold given — keep the screening threshold from another source.
+- HPS, PoPH or hepatic encephalopathy contraindicate a distal splenorenal shunt (9.35, strong).
+
 ### 02-13 · Supportive care in the cholestatic infant (synced 2026-10-21)
 - Screen chronic cholestasis by pulse oximetry upright and supine, routinely; SpO2 < 97% → investigate for HPS (lesson slide 17; Martinez 2026 transplant evaluation guideline — TODO(verify)).
 - HPS in 7% of 120 children with biliary atresia; 8 of 10 HPS cases had BA (Kim KY et al. Sci Rep 2021;11:4134 — TODO(verify) numbers: 10 HPS cases in 120 is 8.3%, not 7%; confirm the denominator). Silent until an oximeter finds it.

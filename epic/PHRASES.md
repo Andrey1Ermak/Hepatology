@@ -419,7 +419,7 @@ Call us the same day for: new itching, yellow eyes, dark urine or bloody diarrhe
 ```
 
 ### HEPDWIL
-Wilson disease · версия 4 · с первоисточником не сверено
+Wilson disease · версия 5 · с первоисточником не сверено
 
 ```text
 
@@ -429,7 +429,7 @@ What to know:
 - Never stop the medicine, even when your child feels well. Stopping can cause sudden liver failure.
 - Food changes alone cannot treat Wilson disease. The medicine does the work. Avoid shellfish and liver until we tell you the copper is under control. Ask us before you cut out other foods.
 - Do not use copper pots or vitamins that contain copper. If you have well water or copper pipes, ask us about testing the water.
-- Every brother and sister needs a test, at any age, even if healthy. Each one has a 1 in 4 chance of having it.
+- Every brother and sister needs a test, at any age, even if healthy. Each one has a 1 in 4 chance of having it. Parents need a check too. Later, your child's own children will need one.
 - If your teen becomes pregnant or plans to, keep giving the medicine and call us. Stopping is the bigger danger for mother and baby. The dose may change later in pregnancy.
 - Ask us before any new medicine, including medicine for nausea or for mood, and tell us before any surgery.
 What we check: liver tests, blood count, and copper in a 24-hour urine collection. Use only the container from the lab. Collect it on a day when every dose was taken that day and the day before. If a dose was missed, still collect and tell us. Do not give extra doses to make up for it. Stop the medicine before a test only if we tell you to, and only for the days we name. Tell us about any missed doses. Most families miss some, and knowing helps us read the test.
@@ -717,20 +717,20 @@ Call us the same day for: Fever, diarrhea that lasts, bloody or black stools, br
 ```
 
 ### HEPRTAC
-Tacrolimus (Prograf and others) · версия 3 · с первоисточником не сверено
+Tacrolimus (Prograf and others) · версия 4 · сверено 2026-12-31: Prograf (tacrolimus) prescribing information, Astellas, 2023; MedlinePlus Tacrolimus, 2024
 
 ```text
 
 What it does: Prevents rejection or controls immune liver disease.
 How to give it: Every 12 hours at the same times. Always the same way, either always with food or always without. Do not open or crush capsules. If a liquid is made by the pharmacy, shake it well. If you mix granules, mix a fresh dose each time and give it right away. If medicine gets on the skin, wash it off with soap and water.
 On lab days: Do not give the morning dose until the blood is drawn. Bring it with you and give it right after.
-Do not: No grapefruit or grapefruit juice. No St. John's wort. Do not let the pharmacy change the brand or form without calling us. No live vaccines. Avoid ibuprofen and naproxen.
+Do not: No grapefruit or grapefruit juice. No St. John's wort. Do not let the pharmacy change the brand or form without calling us. No live vaccines. Ask us before giving ibuprofen or naproxen.
 Keep apart from: Many medicines change the level, such as some antibiotics (erythromycin, clarithromycin), antifungals and seizure medicines. Call us before starting or stopping any medicine.
 Missed dose: Give it when you remember, unless it is almost time for the next one. Never double. Call us the same day.
 Watch for: Shaky hands, headache, high blood pressure, high blood sugar. It can affect the kidneys. Long use raises the risk of infections, lymphoma and skin cancer. Use sunscreen every day.
 Good to know: This medicine can harm an unborn baby. Teens who could get pregnant need reliable birth control. Tell us right away if your teen may be pregnant.
 Tests: Tacrolimus level, kidneys, potassium, magnesium, blood sugar.
-Call us the same day for: Fever, vomiting or diarrhea, strong shaking, severe headache, less urine. Diarrhea can push the level too high. Go to the emergency room for: A seizure or confusion.
+Call us the same day for: Fever, vomiting or diarrhea, strong shaking, severe headache, less urine. Go to the emergency room for: A seizure or confusion.
 ```
 
 ### HEPRSIR
@@ -750,7 +750,7 @@ Call us the same day for: Fever, a new cough, wounds that do not heal. Tell us a
 ```
 
 ### HEPRTRI
-Trientine (Syprine, Cuvrior) · версия 3 · с первоисточником не сверено
+Trientine (Syprine, Cuvrior) · версия 4 · сверено 2026-12-31: Syprine (trientine HCl) label, DailyMed 12/2026; Cuvrior (trientine tetrahydrochloride) label, FDA 2022; AASLD 2022 Wilson guidance
 
 ```text
 
@@ -760,7 +760,7 @@ Keep apart from: Any other medicine, food or milk by at least 1 hour. Iron by 2 
 Do not: Never stop on your own, even if new symptoms appear or your teen becomes pregnant. Call us and we will change the plan safely. Do not switch brands without us. The doses are not equal.
 Watch for: Stomach upset. If powder from a capsule touches skin, wash it off, because it can cause a rash.
 Tests: 24-hour urine copper, blood count, liver tests, iron.
-Call us the same day for: Rash, fever, looking pale, or new shaking, trouble speaking or trouble walking after starting. Call before you run out. Even a short break is risky.
+Call us the same day for: Rash, fever, looking pale, bloody diarrhea or strong belly pain, or new shaking, trouble speaking or trouble walking after starting. Call before you run out. Even a short break is risky.
 ```
 
 ### HEPRPEN

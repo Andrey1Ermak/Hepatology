@@ -4,6 +4,12 @@ Card not built yet (trigger: lesson 14-14). Inbox is filled by daily lesson sync
 
 ## Inbox
 
+### Library · baveno_viii_2026 full-text note applied (2026-12-31)
+Source: library/notes/baveno_viii_2026.md (full text, statements with LoE). Use these at the build instead of the lesson numbers.
+- **No pediatric statement on acute variceal bleeding** (vasoactive drugs, antibiotics, endoscopy timing) and none on primary prophylaxis in cirrhotic children (BA): label every acute step "adult-derived" and keep Baveno VI pediatric 2016 as the detailed pediatric source. → guideline_compare GAP row.
+- **EHPVO:** Meso-Rex preferred for secondary prophylaxis (9.34, LoE 3, strong); if not feasible — recanalization, endoscopic therapy ± NSBB, or distal splenorenal shunt; DSRS only without HPS, PoPH or encephalopathy (9.35). After a bleed in EHPVO → refer for Meso-Rex evaluation. → publish
+- Liver transplant for life-threatening, otherwise untreatable portal-hypertensive complications (9.37, strong).
+
 ### 03-09 · Biliary atresia: portal hypertension after the Kasai (synced 2026-10-31)
 Source of the paediatric numbers: APSPGHAN 2026 expert statement (lesson cites Pediatr Gastroenterol Hepatol Nutr 2026;29:1–21, PMID 41567251 — **TODO(verify) the citation and every number below against the full text before publishing**; register in guidelines.json). Adult comparators: Baveno VII (de Franchis R et al. J Hepatol 2022;76:959–74), AASLD 2024 (Kaplan DE et al. Hepatology 2024;79:1180–211 — adults only).
 - **First hour and first day, in order (slide 15):** resuscitate → vasoactive drug → antibiotics → endoscopy → secondary prophylaxis + transplant assessment.

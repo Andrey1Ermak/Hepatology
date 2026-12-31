@@ -3,7 +3,7 @@
 > Файл генерируется командой `python3 tools/library.py render` из `library/catalog.json` — руками не править.
 > Как отдать документ — `library/README.md`. Коротко: положи PDF в `library/inbox/` (имя любое) и скажи Claude Code в проекте `/library`.
 
-**Нужно:** 1 (P1: 0, P2: 0, P3: 1) · **Получено, ждёт конспекта:** 0 · **Конспект готов:** 3 · **Учтено в приложении:** 14
+**Нужно:** 1 (P1: 0, P2: 0, P3: 1) · **Получено, ждёт конспекта:** 0 · **Конспект готов:** 2 · **Учтено в приложении:** 15
 
 ## Желательно (P3) — уточнения и будущие карточки
 
@@ -13,7 +13,6 @@
 
 ## Конспект готов — ждёт внесения в приложение
 
-- `baveno_viii_2026` · Baveno VIII Faculty. Baveno VIII — Advancing consensus in portal hypertension. J Hepatol 2026;85:993-1018 — [конспект](notes/baveno_viii_2026.md) · 2026-11-21
 - `easl_2025_vascular` · EASL Clinical Practice Guidelines on vascular diseases of the liver. J Hepatol 2026;84:399-456 — [конспект](notes/easl_2025_vascular.md) · 2026-11-24
 - `squires_2014_lt_eval` · Squires RH, Ng V, Romero R, et al. Evaluation of the pediatric patient for liver transplantation: 2014 practice guideline by AASLD, AST and NASPGHAN. Hepatology 2014;60:362-398 — [конспект](notes/squires_2014_lt_eval.md) · 2026-11-24
 
@@ -24,6 +23,7 @@
 - `aasld_2025_masld_peds` · Xanthakos SA et al. AASLD Practice Statement on pediatric MASLD. Hepatology 2025;82:1352-1394 — [конспект](notes/aasld_2025_masld_peds.md) · 2026-12-27
 - `aasld_2026_expo_biopsy` · Verna EC et al. AASLD EXPO: Liver biopsy. Hepatology 2026 — [конспект](notes/aasld_2026_expo_biopsy.md) · 2026-11-28
 - `aasld_ast_naspghan_2026_lt_eval` · Martinez M et al. AASLD/AST/NASPGHAN Practice Guideline on pediatric liver transplantation: candidate evaluation. Hepatology 2026 — [конспект](notes/aasld_ast_naspghan_2026_lt_eval.md) · 2026-12-20
+- `baveno_viii_2026` · Baveno VIII Faculty. Baveno VIII — Advancing consensus in portal hypertension. J Hepatol 2026;85:993-1018 — [конспект](notes/baveno_viii_2026.md) · 2026-12-31
 - `colantonio_2012_caliper` · Colantonio DA et al. Closing the gaps in pediatric laboratory reference intervals: a CALIPER database of 40 biochemical markers. Clin Chem 2012;58:854-868 — [конспект](notes/colantonio_2012_caliper.md) · 2026-11-26
 - `emerick_1999_alagille` · Emerick KM et al. Features of Alagille syndrome in 92 patients: frequency and relation to prognosis. Hepatology 1999;29:822-829 — [конспект](notes/emerick_1999_alagille.md) · 2026-12-19
 - `fighs_2025_infant_cholestasis` · Chen HL, Taylor SA, Lee WS, et al. Diagnostic approaches for infants with cholestatic liver diseases: FIGHS position paper. J Pediatr Gastroenterol Nutr 2025;81:1360-1377 — [конспект](notes/fighs_2025_infant_cholestasis.md) · 2026-12-21

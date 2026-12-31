@@ -40,7 +40,8 @@
   "cff_2024_cfld",
   "baveno_vii_2022",
   "who_2024_hbv",
-  "baveno_vi_peds_2016"
+  "baveno_vi_peds_2016",
+  "baveno_viii_2026"
  ],
  "plan": [
   {
@@ -209,7 +210,7 @@
    "t": "note",
    "k": "warn",
    "h": "Adult cut-offs do not transfer",
-   "text": "Baveno VII \"rule of five\" (< 10 kPa rules out, > 15 kPa rules in compensated advanced chronic liver disease; < 20 kPa with platelets ≥ 150 × 10⁹/L skips screening endoscopy) is adult. WFUMB 2024: no pediatric cut-off can be recommended. Do not skip an endoscopy in a child on the adult rule."
+   "text": "Baveno VII \"rule of five\" (< 10 kPa rules out, > 15 kPa rules in compensated advanced chronic liver disease; < 20 kPa with platelets ≥ 150 × 10⁹/L skips screening endoscopy) is adult. WFUMB 2024: no pediatric cut-off can be recommended. Baveno VIII 2026 (first pediatric statements): liver and spleen stiffness cut-offs for varices are not validated in children, so portal hypertension care cannot rest on stiffness alone. Do not skip an endoscopy in a child on the adult rule."
   },
   {
    "t": "list",
@@ -402,10 +403,11 @@
      "topic": "Skipping screening endoscopy",
      "positions": {
       "baveno_vii_2022": "Adults: < 20 kPa and platelets ≥ 150 × 10⁹/L",
-      "baveno_vi_peds_2016": "Children: no noninvasive rule to skip endoscopy"
+      "baveno_vi_peds_2016": "Children: no noninvasive rule to skip endoscopy",
+      "baveno_viii_2026": "Children: liver or spleen stiffness alone is not enough (cut-offs not validated); combining tests, such as the clinical prediction rule (spleen-length Z-score, platelets, albumin), may help predict high-risk varices and time endoscopy"
      },
      "verdict": "gap",
-     "note": "No pediatric rule exists."
+     "note": "No validated pediatric rule exists. Use stiffness for trend and risk in advanced chronic liver disease, not to skip a scope."
     }
    ]
   }

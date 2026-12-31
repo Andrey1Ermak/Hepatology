@@ -4,6 +4,14 @@ Card not built yet (trigger: lesson 14-14). Inbox is filled by daily lesson sync
 
 ## Inbox
 
+### Library · baveno_viii_2026 full-text note applied (2026-12-31)
+Source: library/notes/baveno_viii_2026.md (full text, statements with LoE).
+- **Causes:** EHPVO and biliary-atresia ACLD are the two leading causes of portal hypertension in children (1.24, LoE 1).
+- **NITs:** LSM identifies children at risk from ACLD and tracks progression (1.25, strong); management cannot rest on LSM or spleen stiffness alone — variceal cut-offs not validated (1.26, strong); combinations such as the clinical prediction rule (spleen-length Z-score, platelets, albumin) may predict high-risk varices and set endoscopy intervals (1.27). Adult LSM ≤ 15 kPa + platelets ≥ 150 rule-out is not for children. Published in ref_elasto 2026-12-31.
+- **EHPVO work-up (9.30, strong):** standard evaluation for chronic liver disease; consider liver biopsy to exclude intrinsic disease; thrombophilia work-up. **Refer early for Meso-Rex evaluation** — consider for pre-primary and primary prophylaxis (9.31, strong; > 90% success needs a patent intrahepatic portal system and surgical expertise); other primary prophylaxis not established (9.32). → publish
+- **Neonatal PVT after umbilical catheter (9.38, weak):** may resolve; anticoagulation uncertain; monitor for extension; consider anticoagulation if extensive. Cirrhosis-associated PVT uncommon in children; adult rules not applicable (9.39).
+- **Annual surveillance** for shunt complications, especially PoPH, in any child with portal hypertension or a portosystemic shunt (9.36, strong). → link hps_poph
+
 ### 03-09 · Biliary atresia: portal hypertension after the Kasai (synced 2026-10-31)
 Biliary atresia is the model here; generalise to other cholestatic cirrhosis only where the source does. Every number — TODO(verify) against the cited paper at build.
 - **Definitions (slide 4):** definite PHT = past PHT complication, OR spleen > 2 cm below the costal margin + platelets < 150 ×10⁹/L; possible PHT = only one of the two (ChiLDReN, Shneider 2012 — research definition, insensitive in infants). High-risk varices (HRV) = grade 3 esophageal, or grade 2 with red signs, and/or gastric varices along the cardia (Duché M et al. J Hepatol 2017;66:320–7) — present in 96% of children who bled vs 11% of never-bleeders. HRV score 0–5, high-risk 3–5 (Ackermann 2026). Adult CSPH (HVPG ≥ 10 mmHg or LSM ≥ 25 kPa, Baveno VII/AASLD 2024) — not validated in children. Read a paper's "PHT" as sign vs endoscopic finding vs event.

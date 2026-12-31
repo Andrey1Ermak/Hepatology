@@ -403,9 +403,9 @@
    ],
    "sha": "9ffe8551bf",
    "seen": {
-    "drafts/wilson.md": "3db1f78004"
+    "drafts/wilson.md": "19e22fd1a1"
    },
-   "seen_on": "2026-12-30"
+   "seen_on": "2026-12-31"
   },
   "HEPSAIH": {
    "rev": 1,
@@ -529,7 +529,7 @@
    "sha": "d007ed7dc4"
   },
   "HEPDWIL": {
-   "rev": 4,
+   "rev": 5,
    "log": [
     {
      "rev": 1,
@@ -551,13 +551,18 @@
      "date": "2026-12-29",
      "note": "Урок 07-11: при беременности или её планировании — продолжать лекарство и звонить (AASLD 2022: лечение при беременности продолжать; отмена — выкидыш и печёночная недостаточность); спрашивать перед новым лекарством, в том числе от тошноты и для настроения (чувствительность к нейролептикам при неврологическом Вильсоне, AASLD 2022); сообщать об операции.",
      "safety": true
+    },
+    {
+     "rev": 5,
+     "date": "2026-12-31",
+     "note": "HEPRTAC: «Avoid ibuprofen and naproxen» → «Ask us before giving ibuprofen or naproxen»; убрано «Diarrhea can push the level too high» — ни инструкция Prograf 2023, ни MedlinePlus этого не подтверждают; звонить при рвоте и диарее — без изменений. HEPDWIL: по уроку 07-13 — родителей тоже проверить, позже и детей самого пациента (AASLD 2022, ESPGHAN 2018: все родственники первой степени)."
     }
    ],
-   "sha": "c3bb01e3eb",
+   "sha": "0eb70c0143",
    "seen": {
-    "drafts/wilson.md": "3db1f78004"
+    "drafts/wilson.md": "19e22fd1a1"
    },
-   "seen_on": "2026-12-30"
+   "seen_on": "2026-12-31"
   },
   "HEPDMAS": {
    "rev": 1,
@@ -833,7 +838,7 @@
    }
   },
   "HEPRTAC": {
-   "rev": 3,
+   "rev": 4,
    "log": [
     {
      "rev": 1,
@@ -850,13 +855,22 @@
      "date": "2026-12-29",
      "note": "Живые вакцины — «нет» без оговорки «если разрешим», как в инструкции Prograf и в HEPRSIR.",
      "safety": true
+    },
+    {
+     "rev": 4,
+     "date": "2026-12-31",
+     "note": "HEPRTAC: «Avoid ibuprofen and naproxen» → «Ask us before giving ibuprofen or naproxen»; убрано «Diarrhea can push the level too high» — ни инструкция Prograf 2023, ни MedlinePlus этого не подтверждают; звонить при рвоте и диарее — без изменений. HEPDWIL: по уроку 07-13 — родителей тоже проверить, позже и детей самого пациента (AASLD 2022, ESPGHAN 2018: все родственники первой степени)."
     }
    ],
-   "sha": "736176807b",
+   "sha": "fd1856b1e5",
    "seen": {
     "drafts/post_lt.md": "1a2f9164b0"
    },
-   "seen_on": "2026-12-27"
+   "seen_on": "2026-12-31",
+   "verified": {
+    "date": "2026-12-31",
+    "source": "Prograf (tacrolimus) prescribing information, Astellas, 2023; MedlinePlus Tacrolimus, 2024"
+   }
   },
   "HEPRSIR": {
    "rev": 2,
@@ -884,7 +898,7 @@
    }
   },
   "HEPRTRI": {
-   "rev": 3,
+   "rev": 4,
    "log": [
     {
      "rev": 1,
@@ -902,13 +916,22 @@
      "date": "2026-12-29",
      "note": "Урок 07-11: «не прекращать, даже при беременности» (AASLD 2022).",
      "safety": true
+    },
+    {
+     "rev": 4,
+     "date": "2026-12-31",
+     "note": "HEPRTRI (сверка с инструкциями Syprine 12/2026 и Cuvrior 2022): добавлено «кровавый понос или сильная боль в животе» — в инструкции Cuvrior колит среди пострегистрационных реакций; остальное подтверждено без изменений."
     }
    ],
-   "sha": "507952ab3c",
+   "sha": "ef0187487b",
    "seen": {
-    "drafts/wilson.md": "3db1f78004"
+    "drafts/wilson.md": "19e22fd1a1"
    },
-   "seen_on": "2026-12-30"
+   "seen_on": "2026-12-31",
+   "verified": {
+    "date": "2026-12-31",
+    "source": "Syprine (trientine HCl) label, DailyMed 12/2026; Cuvrior (trientine tetrahydrochloride) label, FDA 2022; AASLD 2022 Wilson guidance"
+   }
   },
   "HEPRPEN": {
    "rev": 3,
@@ -933,9 +956,9 @@
    ],
    "sha": "2e1b3eb5f9",
    "seen": {
-    "drafts/wilson.md": "3db1f78004"
+    "drafts/wilson.md": "19e22fd1a1"
    },
-   "seen_on": "2026-12-30"
+   "seen_on": "2026-12-31"
   },
   "HEPRZIN": {
    "rev": 3,
@@ -959,9 +982,9 @@
    ],
    "sha": "42a4f03607",
    "seen": {
-    "drafts/wilson.md": "3db1f78004"
+    "drafts/wilson.md": "19e22fd1a1"
    },
-   "seen_on": "2026-12-30"
+   "seen_on": "2026-12-31"
   },
   "HEPRVIT": {
    "rev": 1,
@@ -1046,10 +1069,10 @@
    ],
    "sha": "9cb1eda553",
    "seen": {
-    "drafts/splenomegaly_ph.md": "db39f541e1",
-    "drafts/varix_bleed.md": "f13ca8fce4"
+    "drafts/splenomegaly_ph.md": "24480a87c5",
+    "drafts/varix_bleed.md": "58d4d57ea8"
    },
-   "seen_on": "2026-12-30",
+   "seen_on": "2026-12-31",
    "verified": {
     "date": "2026-12-30",
     "source": "Hemangeol label (DailyMed, rev. 6/2021); nadolol tablets label (DailyMed, 2026)"
