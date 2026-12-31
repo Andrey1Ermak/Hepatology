@@ -11,6 +11,10 @@ Built 2026-12-21 (day 38) in the final anatomy: one decision key (Content/Keys/c
 
 ## Inbox
 
+### 07-13 · Wilson disease XIII: family screening and other copper diseases (synced 2026-12-31)
+- **Liver copper in a cholestatic infant (→ pitfall, already consistent with the published "no copper tests" note):** biopsy copper 290 µg/g at 3 months with cholestasis is expected — copper leaves in bile; work up the cholestasis (BA, Alagille, PFIC), not ATP7B. → publish at next chol_3_12m pass (lesson-sourced; Schroeder 2021, TODO(verify)).
+- **Rare copper mimics in the differential (→ Don't miss "doesn't fit", low priority):** MEDNIK (AP1S1/AP1B1) — cholestatic infant with congenital diarrhea, deafness, ichthyosis, low ceruloplasmin and high liver copper; CCDC115/TMEM199-CDG — very low ceruloplasmin, very high ALP, normal urine copper → transferrin glycoforms; Menkes — low ceruloplasmin with normal liver, hypotonia, seizures, pili torti → plasma catechols. TODO(verify) GeneReviews NBK609106, NBK1413; Vajro 2018.
+
 ### 07-03 · Wilson disease III: laboratory diagnosis (synced 2026-12-21)
 - **No copper tests in the cholestatic infant (→ pitfall):** ceruloplasmin is physiologically low under 6 months (Lu 2022: mean 25.5 ± 10.1 mg/dL < 6 mo; 23% of infants 1–5 mo < 20 mg/dL in a Chinese hospital series — Lu 2022 / Xu 2018, TODO(verify) which); cholestasis also raises urine copper. Do not send ceruloplasmin or urine copper as part of a 3–12-month cholestasis work-up; if a low value came back, it is not Wilson evidence — repeat after the first birthday. Sibling of a Wilson patient → ATP7B for the family variants, not biochemistry. → publish (pitfall in the key, lesson-sourced; AASLD 2022 «low in infancy» as the guideline anchor)
 

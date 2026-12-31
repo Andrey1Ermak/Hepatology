@@ -4,6 +4,10 @@
 
 ## Inbox
 
+### 07-13 · Wilson disease XIII: family screening and other copper diseases (synced 2026-12-31)
+- **Family screening row (→ publish at next ref_genetics pass, cross-link wilson):** the index child's genotype is the family's screening test — siblings get a targeted test for the two known variants at any age; parents and the patient's own children need full-gene analysis or biochemistry (the partner's variant may differ); an incomplete index genotype sends every relative back to biochemistry. Confirm phase in both parents first (07-05). AASLD 2022 / ESPGHAN 2018 / EASL. TODO(verify) EASL–ERN 2025 wording.
+- **Copper look-alikes for the panel (→ "Which panel"):** AP1S1/AP1B1 (MEDNIK), CCDC115/TMEM199 (CDG; transferrin glycoform first), ATP7A (Menkes, X-linked; ~80% by sequencing + ~20% deletion analysis, GeneReviews NBK1413). A Wilson-like panel with ATP7B negative → think of these before calling it "one variant missed". TODO(verify).
+
 ### 07-05 · Wilson disease V: the genetics of ATP7B (synced 2026-12-23)
 - **Phase (→ "Two variants" row):** two heterozygous variants are a diagnosis only if in trans — genotype both parents (EASL–ERN 2025); a de novo variant or UPD can mislead. Generic rule for every recessive liver gene (ABCB11, ABCB4, ATP8B1, SERPINA1 rare alleles). → publish at build/refresh, TODO(verify) EASL–ERN 2025 wording.
 - **One variant + florid phenotype (→ pitfall):** missing allele usually hidden (exon deletions → MLPA/CNV, promoter, deep intronic → RNA); treat on biochemistry, keep searching.

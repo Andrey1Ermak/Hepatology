@@ -4,6 +4,9 @@ Reference card C (task: day 22). Inbox is filled by daily lesson sync (§3.4).
 
 ## Inbox
 
+### 07-13 · Wilson disease XIII: family screening and other copper diseases (synced 2026-12-31)
+- **Specificity of 250 µg/g (→ existing Ferenci pearl):** lesson cites sens 83%, spec 99% at ≥ 250 (Ferenci 2005); the published pearl gives sensitivity only. Specificity holds only when bile is flowing: ~half of PBC/PSC livers exceed 250 (Schroeder 2021), TMEM199-CDG up to 318, Indian childhood cirrhosis 790–6654. → publish at next ref_biopsy pass with the 07-04 grey-zone line. TODO(verify) Ferenci 2005 specificity figure.
+
 ### 07-04 · Wilson disease IV: the Leipzig score and liver biopsy (synced 2026-12-22)
 TODO(verify) against AASLD 2022 full text (Schilsky, doi 10.1002/hep.32801) and Yang 2015 before publishing.
 - **Copper core size (→ "Is the core big enough?") → publish:** AASLD 2022 per lesson: ≥ 3 mg dry weight or a 1–2 cm core; accuracy falls ~15% below 3 mg; coefficient of variation 76% at 1.0–1.5 mg vs 39% at ≥ 3.1 mg (Yang 2015, Table 4). Ask the lab to report dry weight and method (atomic absorption). Pediatric data suggest a single core is reliable (less cirrhosis).
