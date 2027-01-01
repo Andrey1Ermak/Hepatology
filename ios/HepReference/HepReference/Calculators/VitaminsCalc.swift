@@ -7,7 +7,7 @@ import Foundation
 /// D and K are fixed ranges.
 enum VitaminsCalc {
     /// `guidelines.json` ids shown under the calculator.
-    static let sourceIds = ["mouzaki_2019_nutrition", "shneider_2012_fsv"]
+    static let sourceIds = ["mouzaki_2019_nutrition", "shneider_2012_fsv", "dailymed_cholestyramine_label", "fda_livmarli_label", "fda_bylvay_label"]
 
     /// Weights the calculator accepts (kg). Outside this range the inputs
     /// are almost certainly a typo (grams, pounds).

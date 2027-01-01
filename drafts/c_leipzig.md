@@ -4,6 +4,10 @@ score_calc, task: day 42 (trigger 07-14). Inbox is filled by daily lesson sync (
 
 ## Inbox
 
+### 07-14 · Block 7 synthesis (synced 2027-01-01)
+- Bands in the lesson: ≥ 4 highly likely, 2–3 probable; two variants score 4; only normal liver copper subtracts. Leipzig ≥ 4: 98% / 97% in 142 children at King's (Koppikar 2005, referral cohort). Case 2: ceruloplasmin 15 (1) + urine 52 µg (1) + one variant (1) = 3 → do not treat on a soft 3. Role: AASLD algorithm first, ESPGHAN frame, EASL–ERN "cornerstone" → DIFFERS.
+- **Built 2027-01-01 (day 42)** — `Content/ScoreCalcs/c_leipzig.json`; bands and wording: D-2027-01-01-1.
+
 ### 07-06 · Wilson disease VI: fulminant Wilson disease (synced 2026-12-25)
 - **Not for ALF (→ help text):** Leipzig is a diagnostic score; in acute liver failure copper tests are distorted (ceruloplasmin falls, urine copper rises in all ALF, biopsy unsafe) — the prognostic tool is the New Wilson Index (Dhawan 2005), a separate score. Note under the calculator: "Acute liver failure: use the bedside ratios and call the transplant center; do not wait for a score."
 

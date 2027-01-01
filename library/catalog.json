@@ -344,5 +344,61 @@
     "noted": null,
     "applied": null,
     "oa": "Europe PMC 2026-12-28: закрыт"
+  },
+  {
+    "id": "easl_ern_2025_wilson",
+    "citation": "Socha P et al. EASL-ERN Clinical Practice Guidelines on Wilson's disease. J Hepatol 2025;82:690-728",
+    "doi": "10.1016/j.jhep.2024.11.007",
+    "url": null,
+    "priority": 1,
+    "status": "wanted",
+    "need": "Для калькулятора c_leipzig и карточки wilson (сборка на этой неделе): (1) таблица шкалы Лейпцига в EASL–ERN 2025 — изменились ли пункты, баллы или границы (≥ 4 / 3 / ≤ 2 или ≥ 4 / 2–3 / 0–1), добавлена ли REC как пункт шкалы; (2) порог REC (> 15 %?) и для кого; (3) формулировки: фаза двух вариантов (генотип обоих родителей), VUS; (4) показания к трансплантации при ОПН (энцефалопатия сама по себе? модифицированные King's / New Wilson Index ≥ 11); (5) целевая медь мочи на цинке и хелаторах; (6) скрининг семьи — только генетика или плюс биохимия. Номера рекомендаций и страницы.",
+    "for": [
+      "c_leipzig",
+      "wilson",
+      "D-2027-01-01-1"
+    ],
+    "added": "2027-01-01",
+    "received": null,
+    "noted": null,
+    "applied": null,
+    "oa": "Europe PMC 2027-01-01: закрыт; сайт журнала — 403"
+  },
+  {
+    "id": "ferenci_2003_leipzig",
+    "citation": "Ferenci P et al. Diagnosis and phenotypic classification of Wilson disease. Liver Int 2003;23:139-142",
+    "doi": "10.1034/j.1600-0676.2003.00824.x",
+    "url": null,
+    "priority": 2,
+    "status": "wanted",
+    "need": "Исходная таблица шкалы Лейпцига: точные формулировки границ суммы (во вторичных источниках то «≥ 4 established / 3 possible / ≤ 2 very unlikely» (EASL 2012), то «≥ 4 highly likely / 2–3 probable / 0–1 unlikely»); какую ВГН меди мочи и печени имели в виду авторы; сноски к пунктам (холестаз, острый гепатит, роданин).",
+    "for": [
+      "c_leipzig",
+      "D-2027-01-01-1"
+    ],
+    "added": "2027-01-01",
+    "received": null,
+    "noted": null,
+    "applied": null,
+    "oa": "Europe PMC 2027-01-01: закрыт"
+  },
+  {
+    "id": "aasld_ast_naspghan_2026_post_lt",
+    "citation": "AASLD AST NASPGHAN Practice Guideline on pediatric liver transplantation: Posttransplant management. Liver Transpl 2026",
+    "doi": "10.1097/LVT.0000000000000939",
+    "url": null,
+    "priority": 2,
+    "status": "wanted",
+    "need": "Для фраз Epic HEPTXOK и HEPTXHI и будущей карточки post_lt: (1) живые вакцины после трансплантации (MMR, ветряная оспа) — запрет или допускаются у отобранных детей, сроки; вакцинация членов семьи (в т. ч. назальный грипп); (2) несоблюдение режима как причина позднего отторжения — формулировка и цифры; (3) защита от солнца, стоматолог, пищевая безопасность; (4) что контролировать при плановом визите (уровень такролимуса — утренняя доза после забора, почки, EBV/CMV, АД, рост); (5) при каких симптомах звонить или ехать в ED (лихорадка, контакт с ветрянкой/корью); (6) причины повышения печёночных проб и первые шаги (допплер, биопсия). Номера рекомендаций и страницы.",
+    "for": [
+      "post_lt",
+      "HEPTXOK",
+      "HEPTXHI"
+    ],
+    "added": "2027-01-01",
+    "received": null,
+    "noted": null,
+    "applied": null,
+    "oa": "Europe PMC 2027-01-01: закрыт (PMID 42329162)"
   }
 ]

@@ -47,6 +47,50 @@ final class ContentIntegrityTests: XCTestCase {
         }
     }
 
+    /// A link's calc_id opens `NumericCalcSheet`, which renders a numeric
+    /// calculator, a chip_screen or a score_calc — anything else shows
+    /// "Calculator not available yet", a dead end.
+    private func calculatorExists(_ id: String) -> Bool {
+        NumericCalcRegistry.ids.contains(id)
+            || ChipScreen.load(calcId: id, bundle: bundle) != nil
+            || ScoreCalcSchema.load(calcId: id, bundle: bundle) != nil
+    }
+
+    /// Every score_calc is internally consistent: option ids unique within a
+    /// dimension (selection is by id), bands ordered highest-min-first and
+    /// covering the lowest reachable total (Leipzig can go to −1), and
+    /// `max_score` equal to the real maximum.
+    func testEveryScoreCalcIsConsistent() throws {
+        for url in jsonFiles("ScoreCalcs") {
+            let schema = try decode(ScoreCalcSchema.self, url)
+            var lowest = 0, highest = 0
+            for dim in schema.dimensions {
+                let sets = dim.options.map { [$0] } ?? (dim.conditionalOptions ?? []).map(\.options)
+                XCTAssertFalse(sets.isEmpty, "\(schema.id).\(dim.key): no options")
+                for options in sets {
+                    XCTAssertFalse(options.isEmpty, "\(schema.id).\(dim.key): empty option set")
+                    XCTAssertEqual(Set(options.map(\.value)).count, options.count,
+                                   "\(schema.id).\(dim.key): duplicate option value — two chips would light up together")
+                }
+                guard dim.scored else { continue }
+                for option in sets.joined() {
+                    XCTAssertTrue(option.points != nil || Int(option.value) != nil,
+                                  "\(schema.id).\(dim.key).\(option.value): no points — would silently score 0")
+                }
+                // Exact while the gating dimension is unscored (ADS: age);
+                // a scored gate would need per-combination maxima.
+                let scores = sets.flatMap { $0.map(\.score) }
+                lowest += sets.map { $0.map(\.score).min() ?? 0 }.min() ?? 0
+                highest += scores.max() ?? 0
+            }
+            XCTAssertEqual(schema.maxScore, highest, "\(schema.id): max_score is not the real maximum")
+            let mins = schema.bands.map(\.min)
+            XCTAssertEqual(mins, mins.sorted(by: >), "\(schema.id): bands must be ordered highest-min-first")
+            XCTAssertEqual(Set(mins).count, mins.count, "\(schema.id): two bands share a min")
+            XCTAssertLessThanOrEqual(mins.last ?? .max, lowest, "\(schema.id): the lowest total (\(lowest)) gets no band")
+        }
+    }
+
     // MARK: Manifest
 
     func testManifestAndCardFilesMatchOneToOne() throws {
@@ -387,7 +431,7 @@ final class ContentIntegrityTests: XCTestCase {
             let pathway = try decode(Pathway.self, url)
             for id in pathway.calcLinks {
                 XCTAssertTrue(
-                    NumericCalcRegistry.ids.contains(id) || ChipScreen.load(calcId: id, bundle: bundle) != nil,
+                    calculatorExists(id),
                     "\(pathway.id): link_calc_id '\(id)' resolves to no calculator"
                 )
             }
@@ -462,7 +506,7 @@ final class ContentIntegrityTests: XCTestCase {
                     XCTAssertNotEqual(id, card.id, "\(keyId): link_card_id points back to its own card")
                 }
                 for id in key.calcLinks {
-                    XCTAssertTrue(NumericCalcRegistry.ids.contains(id) || ChipScreen.load(calcId: id, bundle: bundle) != nil,
+                    XCTAssertTrue(calculatorExists(id),
                                   "\(keyId): link_calc_id '\(id)' resolves to no calculator")
                 }
                 for age in key.steps.flatMap(\.options).compactMap(\.age) {

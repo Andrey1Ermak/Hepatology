@@ -1,0 +1,56 @@
+{
+  "id": "c_leipzig",
+  "title": "Leipzig",
+  "max_score": 15,
+  "dimensions": [
+    {"key": "kf", "label": "Kayser–Fleischer rings (slit lamp)", "options": [
+      {"value": "absent", "label": "Absent", "points": 0},
+      {"value": "present", "label": "Present", "points": 2},
+      {"value": "not_done", "label": "Not examined", "points": 0}]},
+    {"key": "neuro", "label": "Neurological symptoms or typical brain MRI", "options": [
+      {"value": "absent", "label": "Absent", "points": 0},
+      {"value": "mild", "label": "Mild", "points": 1},
+      {"value": "severe", "label": "Severe", "points": 2}]},
+    {"key": "cp", "label": "Serum ceruloplasmin", "options": [
+      {"value": "normal", "label": "> 20 mg/dL", "points": 0},
+      {"value": "low", "label": "10–20 mg/dL", "points": 1},
+      {"value": "very_low", "label": "< 10 mg/dL", "points": 2},
+      {"value": "not_done", "label": "Not done", "points": 0}]},
+    {"key": "hemolysis", "label": "Coombs-negative hemolytic anemia", "options": [
+      {"value": "absent", "label": "Absent", "points": 0},
+      {"value": "present", "label": "Present", "points": 1}]},
+    {"key": "urine", "label": "24-h urine copper (not during acute hepatitis)", "options": [
+      {"value": "normal", "label": "Normal", "points": 0},
+      {"value": "x1_2", "label": "1–2 × ULN", "points": 1},
+      {"value": "over_x2", "label": "> 2 × ULN", "points": 2},
+      {"value": "challenge", "label": "Normal, but > 5 × ULN after penicillamine", "points": 2},
+      {"value": "not_done", "label": "Not done", "points": 0}]},
+    {"key": "liver", "label": "Liver copper, µg/g dry weight (not in cholestasis)", "options": [
+      {"value": "normal", "label": "< 50 (normal)", "points": -1},
+      {"value": "x1_5", "label": "50–250", "points": 1},
+      {"value": "over_x5", "label": "> 250", "points": 2},
+      {"value": "rhodanine", "label": "Not quantified, rhodanine-positive", "points": 1},
+      {"value": "not_done", "label": "Not done", "points": 0}]},
+    {"key": "atp7b", "label": "ATP7B disease-causing variants (a VUS counts as none)", "options": [
+      {"value": "none", "label": "None found", "points": 0},
+      {"value": "one", "label": "One", "points": 1},
+      {"value": "two", "label": "Two, on different alleles", "points": 4},
+      {"value": "not_done", "label": "Not done", "points": 0}]}
+  ],
+  "bands": [
+    {"min": 4, "band": "hi", "label": "Leipzig {n}: Wilson disease highly likely", "tier": "4 or more: diagnosis established (EASL 2012). If the 4 rests only on ceruloplasmin, urine copper, one variant or rhodanine, confirm it: two variants on different alleles or liver copper > 250 µg/g."},
+    {"min": 2, "band": "mid", "label": "Leipzig {n}: not settled — more tests needed", "tier": "EASL 2012 calls 3 possible and 2 very unlikely; other reproductions of Ferenci 2003 call 2–3 probable. Treat both as unfinished: ATP7B with both parents, then biopsy with quantitative copper."},
+    {"min": -1, "band": "lo", "label": "Leipzig {n}: Wilson disease unlikely — if the tests were done", "tier": "EASL 2012 calls 2 or less very unlikely; here a 2 counts as unfinished. A low total with items marked “Not done” is unfinished, not negative."}
+  ],
+  "caution": "Diagnostic score, not for acute liver failure: there, call the transplant center now. Suspect Wilson disease with Coombs-negative hemolysis, ALP:bilirubin < 4 and AST:ALT > 2.2. A normal ceruloplasmin excludes nothing.",
+  "notes": [
+    "“Not done” scores 0. A low total may mean “not tested”, not “not Wilson”.",
+    "Urine copper in children: score with a ULN of 40 µg/24 h (Nicastro 2010; ESPGHAN 2018: > 40 may indicate Wilson disease), not the adult lab ULN.",
+    "Skip the penicillamine challenge in mild pediatric disease: 12% sensitive (Nicastro 2010).",
+    "Two variants score 4 only if both are disease-causing and on different alleles: genotype both parents.",
+    "False points: low ceruloplasmin before age 6 months, in carriers, with protein loss, malnutrition or copper deficiency; high liver and urine copper in chronic cholestasis; glycosylation disorders can score 4.",
+    "False reassurance: inflammation and estrogen (the pill, pregnancy) raise ceruloplasmin.",
+    "A 4 built only from soft items deserves the same scrutiny as a 3."
+  ],
+  "source": "Ferenci P et al. Liver Int 2003;23:139–42, as reproduced in EASL CPG, J Hepatol 2012;56:671–85 · Nicastro E et al. Hepatology 2010;52:1948–56 · ESPGHAN 2018 · EASL–ERN 2025"
+}

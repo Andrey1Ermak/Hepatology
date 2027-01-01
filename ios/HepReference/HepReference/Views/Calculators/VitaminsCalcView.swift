@@ -55,6 +55,7 @@ struct VitaminsCalcView: View {
                 Text(inputHint).font(.hepCaption).foregroundStyle(Color.hepMuted)
             }
             monitoring
+            interactions
             escalation
             footer
             CalculatorResetButton {
@@ -115,6 +116,19 @@ struct VitaminsCalcView: View {
                 CalcBullet(text: "E: vitamin E to total lipid ratio, not serum E alone (high lipids hide deficiency). Deficient below 0.6 mg/g at 1–12 years, below 0.8 mg/g if older. ChiLDReN infants: target above 0.6 mg/g.")
                 CalcBullet(text: "K: INR (ChiLDReN target 1.2 or less). A normal INR does not prove enough vitamin K for bone; PIVKA-II helps where available.")
                 CalcBullet(text: "Essential fatty acids every 3–6 months: red-cell fatty acid profile. A triene:tetraene ratio alone is not enough.")
+            }
+        }
+    }
+
+    /// Drugs that lower fat-soluble vitamin absorption (prescribing
+    /// information: cholestyramine, Livmarli, Bylvay).
+    private var interactions: some View {
+        SectionCard {
+            VStack(alignment: .leading, spacing: Spacing.s) {
+                Text("Drugs that lower absorption").font(.hepSectionHeading).foregroundStyle(Color.hepInk)
+                    .accessibilityAddTraits(.isHeader)
+                CalcBullet(text: "Cholestyramine can block absorption of vitamins A, D, E and K; long use can cause vitamin K deficiency with bleeding. Give other medicines at least 1 hour before or 4–6 hours after it.")
+                CalcBullet(text: "IBAT inhibitors (maralixibat, odevixibat) may lower fat-soluble vitamins: check levels before starting and during treatment, and supplement if low. Give them at least 4 hours before or after a bile acid resin.")
             }
         }
     }

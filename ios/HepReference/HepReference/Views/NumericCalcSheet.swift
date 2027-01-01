@@ -128,6 +128,9 @@ struct NumericCalcSheet: View {
             // CollapsibleSection, since this sheet already has a title.
             if let screen = ChipScreen.load(calcId: calcId) {
                 ChipBoardView(screen: screen, bare: true)
+            } else if let schema = ScoreCalcSchema.load(calcId: calcId) {
+                // A score_calc (e.g. c_leipzig) linked from a key's outcome.
+                ScoreCalcView(schema: schema, label: nil, bare: true)
             } else {
                 Text("Calculator not available yet")
                     .foregroundStyle(Color.hepMuted)

@@ -149,7 +149,7 @@ Call us the same day for: dark urine, pale stools, looking very pale, being unus
 ```
 
 ### HEPLINF
-Jaundice in a baby with high direct bilirubin · версия 1 · с первоисточником не сверено
+Jaundice in a baby with high direct bilirubin · версия 2 · сверено 2027-01-01: Fawaz 2017 NASPGHAN/ESPGHAN (Rec 3, 5; expedited BA work-up; galactosemia in tier 1), AAP 2025 BA primary care (stool colour, pictures), Mouzaki 2019 NASPGHAN (vitamin K), AAP 2021 febrile infant — v2 after review
 
 ```text
 
@@ -158,8 +158,8 @@ What it means for your baby: There are many causes. The most urgent one is bilia
 What we do next:
 - Blood tests, an ultrasound and other tests, done as close together as possible. Please keep every appointment, even if your baby looks well.
 - Look at the color of every stool. Take a photo of any stool that is white, clay, cream or pale yellow and send it to us.
-- Give vitamins, including vitamin K, exactly as prescribed. They protect your baby from bleeding.
-- Keep breastfeeding or using the formula we recommend.
+- Give vitamins exactly as prescribed. Vitamin K protects your baby from bleeding.
+- Keep feeding as usual unless we tell you to change milk or formula.
 Call us right away, day or night, for: pale stools. Go to the emergency room for: bleeding or easy bruising, vomiting that does not stop, poor feeding, a very sleepy baby, or fever of 100.4 F (38 C) or higher.
 ```
 
@@ -330,7 +330,7 @@ Call us the same day for: pale stools, deeper jaundice, itching that stops sleep
 ```
 
 ### HEPSBA
-Possible biliary atresia · версия 1 · с первоисточником не сверено
+Possible biliary atresia · версия 1 · сверено 2027-01-01: Fawaz 2017 NASPGHAN/ESPGHAN (Rec 9, 10: biopsy, intraoperative cholangiogram; expedite, esp. > 6 wk), Japan 2026 BA guideline (CQ 7: Kasai as early as possible), AAP 2025 BA primary care
 
 ```text
 

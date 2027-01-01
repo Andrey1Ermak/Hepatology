@@ -311,15 +311,34 @@
    "sha": "8041b05407"
   },
   "HEPLINF": {
-   "rev": 1,
+   "rev": 2,
    "log": [
     {
      "rev": 1,
      "date": "2026-12-26",
      "note": "First version"
+    },
+    {
+     "rev": 2,
+     "date": "2027-01-01",
+     "note": "HEPLINF: «Keep breastfeeding or using the formula we recommend» → «Keep feeding as usual unless we tell you to change milk or formula» — при подозрении на галактоземию молоко меняют сразу, прежняя фраза могла этому помешать; «от кровотечения защищает витамин K», а не все витамины (клиническое ревью 2027-01-01)",
+     "safety": true
     }
    ],
-   "sha": "512dc5d35b"
+   "sha": "ca61ee9624",
+   "seen": {
+    "drafts/neo_jaundice.md": "f5af8cd9c6",
+    "ios/HepReference/HepReference/Content/Cards/neo_jaundice.json": "d0244056b3",
+    "ios/HepReference/HepReference/Content/Keys/neo_jaundice.json": "ce88fab15d",
+    "drafts/chol_0_3m.md": "9cf8c092f8",
+    "ios/HepReference/HepReference/Content/Cards/chol_0_3m.json": "acbf2517c1",
+    "ios/HepReference/HepReference/Content/Keys/chol_0_3m.json": "e05aca8bf1"
+   },
+   "seen_on": "2027-01-01",
+   "verified": {
+    "date": "2027-01-01",
+    "source": "Fawaz 2017 NASPGHAN/ESPGHAN (Rec 3, 5; expedited BA work-up; galactosemia in tier 1), AAP 2025 BA primary care (stool colour, pictures), Mouzaki 2019 NASPGHAN (vitamin K), AAP 2021 febrile infant — v2 after review"
+   }
   },
   "HEPLINR": {
    "rev": 1,
@@ -403,9 +422,9 @@
    ],
    "sha": "9ffe8551bf",
    "seen": {
-    "drafts/wilson.md": "19e22fd1a1"
+    "drafts/wilson.md": "f8422c8d0b"
    },
-   "seen_on": "2026-12-31"
+   "seen_on": "2027-01-01"
   },
   "HEPSAIH": {
    "rev": 1,
@@ -471,7 +490,17 @@
      "note": "First version"
     }
    ],
-   "sha": "bef93c1188"
+   "sha": "bef93c1188",
+   "seen": {
+    "drafts/chol_0_3m.md": "9cf8c092f8",
+    "ios/HepReference/HepReference/Content/Cards/chol_0_3m.json": "acbf2517c1",
+    "ios/HepReference/HepReference/Content/Keys/chol_0_3m.json": "e05aca8bf1"
+   },
+   "seen_on": "2027-01-01",
+   "verified": {
+    "date": "2027-01-01",
+    "source": "Fawaz 2017 NASPGHAN/ESPGHAN (Rec 9, 10: biopsy, intraoperative cholangiogram; expedite, esp. > 6 wk), Japan 2026 BA guideline (CQ 7: Kasai as early as possible), AAP 2025 BA primary care"
+   }
   },
   "HEPSDIL": {
    "rev": 1,
@@ -560,9 +589,9 @@
    ],
    "sha": "0eb70c0143",
    "seen": {
-    "drafts/wilson.md": "19e22fd1a1"
+    "drafts/wilson.md": "f8422c8d0b"
    },
-   "seen_on": "2026-12-31"
+   "seen_on": "2027-01-01"
   },
   "HEPDMAS": {
    "rev": 1,
@@ -925,9 +954,9 @@
    ],
    "sha": "ef0187487b",
    "seen": {
-    "drafts/wilson.md": "19e22fd1a1"
+    "drafts/wilson.md": "f8422c8d0b"
    },
-   "seen_on": "2026-12-31",
+   "seen_on": "2027-01-01",
    "verified": {
     "date": "2026-12-31",
     "source": "Syprine (trientine HCl) label, DailyMed 12/2026; Cuvrior (trientine tetrahydrochloride) label, FDA 2022; AASLD 2022 Wilson guidance"
@@ -956,9 +985,9 @@
    ],
    "sha": "2e1b3eb5f9",
    "seen": {
-    "drafts/wilson.md": "19e22fd1a1"
+    "drafts/wilson.md": "f8422c8d0b"
    },
-   "seen_on": "2026-12-31"
+   "seen_on": "2027-01-01"
   },
   "HEPRZIN": {
    "rev": 3,
@@ -982,9 +1011,9 @@
    ],
    "sha": "42a4f03607",
    "seen": {
-    "drafts/wilson.md": "19e22fd1a1"
+    "drafts/wilson.md": "f8422c8d0b"
    },
-   "seen_on": "2026-12-31"
+   "seen_on": "2027-01-01"
   },
   "HEPRVIT": {
    "rev": 1,

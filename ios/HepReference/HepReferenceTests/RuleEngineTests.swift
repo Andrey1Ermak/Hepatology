@@ -52,6 +52,22 @@ final class RuleEngineTests: XCTestCase {
         XCTAssertEqual(s.verdictRule.verdict(selected: []).text, "none")
     }
 
+    func testScoreOptionPointsOverrideValueSoTwoOptionsCanScoreTheSame() throws {
+        let schema = try JSONDecoder().decode(ScoreCalcSchema.self, from: Data("""
+        {"id":"x","max_score":2,
+         "dimensions":[
+           {"key":"a","label":"A","options":[{"value":"absent","label":"Absent","points":0},{"value":"not_done","label":"Not done","points":0},{"value":"present","label":"Present","points":2}]},
+           {"key":"b","label":"B","options":[{"value":"normal","label":"Normal","points":-1},{"value":"1","label":"legacy"}]}],
+         "bands":[{"min":1,"band":"hi","label":"High","tier":""},{"min":-1,"band":"lo","label":"Low","tier":""}]}
+        """.utf8))
+        XCTAssertEqual(schema.total(selections: ["a": "present", "b": "normal"]), 1)
+        XCTAssertEqual(schema.total(selections: ["a": "not_done", "b": "1"]), 1, "no points → value parsed as Int, as in ADS")
+        XCTAssertEqual(schema.total(selections: ["a": "absent"]), 0, "an unselected dimension adds nothing")
+        XCTAssertEqual(schema.band(for: -1)?.label, "Low")
+        XCTAssertNil(schema.notes)
+        XCTAssertNil(schema.source)
+    }
+
     func testScoreCalcBandsAndConditionalOptions() throws {
         let schema = try JSONDecoder().decode(ScoreCalcSchema.self, from: Data("""
         {"id":"x","max_score":4,
@@ -63,6 +79,9 @@ final class RuleEngineTests: XCTestCase {
          "bands":[{"min":3,"band":"hi","label":"High","tier":"t"},{"min":0,"band":"lo","label":"Low","tier":"t"}]}
         """.utf8))
         XCTAssertEqual(schema.dimensions[1].resolvedOptions(selections: ["age": "old"]).last?.value, "4")
+        XCTAssertEqual(schema.total(selections: ["age": "old", "s": "4"]), 4)
+        XCTAssertEqual(schema.total(selections: ["age": "young", "s": "4"]), 0, "a stale pick from the other set scores nothing")
+        XCTAssertNil(schema.dimensions[1].selectedOption(selections: ["age": "young", "s": "4"]))
         XCTAssertEqual(schema.band(for: 4)?.label, "High")
         XCTAssertEqual(schema.band(for: 2)?.label, "Low")
     }

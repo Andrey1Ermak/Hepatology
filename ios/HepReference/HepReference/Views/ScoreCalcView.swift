@@ -6,11 +6,15 @@ import SwiftUI
 struct ScoreCalcView: View {
     let schema: ScoreCalcSchema
     var label: String?
+    /// `true` inside `NumericCalcSheet` (opened from a key's `link_calc_id`),
+    /// which already has its own title — skips the `CollapsibleSection`.
+    var bare: Bool = false
     @State private var selections: [String: String]
 
-    init(schema: ScoreCalcSchema, label: String?) {
+    init(schema: ScoreCalcSchema, label: String?, bare: Bool = false) {
         self.schema = schema
         self.label = label
+        self.bare = bare
         _selections = State(initialValue: Self.defaultSelections(schema))
     }
 
@@ -23,20 +27,47 @@ struct ScoreCalcView: View {
     }
 
     private var scoredDimensions: [ScoreDimension] { schema.dimensions.filter(\.scored) }
-    private var doneCount: Int { scoredDimensions.filter { selections[$0.key] != nil }.count }
-    private var total: Int { scoredDimensions.reduce(0) { $0 + (Int(selections[$1.key] ?? "") ?? 0) } }
+    private var doneCount: Int { scoredDimensions.filter { $0.selectedOption(selections: selections) != nil }.count }
+    private var total: Int { schema.total(selections: selections) }
     private var isComplete: Bool { doneCount == scoredDimensions.count }
 
     var body: some View {
-        CollapsibleSection(title: label ?? "") {
-            VStack(alignment: .leading, spacing: Spacing.m) {
-                ForEach(schema.dimensions, id: \.key) { dimension in
-                    ScoreDimensionRow(dimension: dimension, allDimensions: schema.dimensions, selections: $selections)
+        if bare {
+            content
+        } else {
+            CollapsibleSection(title: label ?? "") { content }
+        }
+    }
+
+    private var content: some View {
+        VStack(alignment: .leading, spacing: Spacing.m) {
+            if let caution = schema.caution {
+                CalcCaution(text: caution)
+            }
+            ForEach(schema.dimensions, id: \.key) { dimension in
+                ScoreDimensionRow(dimension: dimension, allDimensions: schema.dimensions, selections: $selections)
+            }
+            output
+            footer
+            CalculatorResetButton { selections = Self.defaultSelections(schema) }
+        }
+    }
+
+    /// Caveats and the citation — always visible, not only once complete.
+    @ViewBuilder
+    private var footer: some View {
+        if let notes = schema.notes, !notes.isEmpty {
+            VStack(alignment: .leading, spacing: Spacing.s) {
+                ForEach(Array(notes.enumerated()), id: \.offset) { _, note in
+                    HStack(alignment: .top, spacing: Spacing.s) {
+                        SquareBullet()
+                        Text(note).font(.hepBody).foregroundStyle(Color.hepInk)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
                 }
-                output
-                CalculatorResetButton { selections = Self.defaultSelections(schema) }
             }
         }
+        CitationFooter(citations: schema.source.map { [$0] } ?? [])
     }
 
     @ViewBuilder
@@ -45,7 +76,7 @@ struct ScoreCalcView: View {
             VStack(alignment: .leading, spacing: Spacing.xs) {
                 if schema.showScore {
                     HStack(alignment: .firstTextBaseline, spacing: Spacing.xs) {
-                        Text(schema.id.uppercased()).font(.hepCaption).foregroundStyle(Color.hepMuted)
+                        Text((schema.title ?? schema.id).uppercased()).font(.hepCaption).foregroundStyle(Color.hepMuted)
                         Text("\(total)").font(.hepMetric)
                         Text("/\(schema.maxScore)").font(.hepCaption).foregroundStyle(Color.hepMuted)
                     }
