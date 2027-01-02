@@ -112,7 +112,7 @@
     {"day": 14, "topic": "Synthesis and self-test", "cards": [], "lesson": "2027-01-01"}
   ]},
   {"block": 8, "title": "Autoimmune hepatitis", "start": "2027-01-04", "days": [
-    {"day": 1, "topic": "Epidemiology and types", "cards": []},
+    {"day": 1, "topic": "Epidemiology and types", "cards": [], "lesson": "2027-01-02"},
     {"day": 2, "topic": "Pathogenesis", "cards": []},
     {"day": 3, "topic": "Autoantibodies", "cards": []},
     {"day": 4, "topic": "Diagnostic criteria", "cards": []},
