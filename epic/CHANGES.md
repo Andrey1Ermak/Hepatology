@@ -4,6 +4,12 @@ Epic сам не обновляется: откройте фразу или сп
 Файл собирается командой `python3 epic/build.py`, руками не править.
 
 
+## 2027-01-02
+
+- **СРАЗУ** · `HEPRZIN` (версия 4): HEPRPEN: «chills», «bleeding» — звонить в тот же день; новая строка «Go to the emergency room for: heavy bleeding, trouble breathing, swelling of the face or lips» (инструкция Cuprimine 2026). HEPRZIN: «If your teen plans to breastfeed, keep giving zinc and tell us» — инструкция Galzin не советует кормить грудью на цинке, решает команда. HEPRURS: «Call us the same day for: strong belly pain or a swollen belly» (инструкция URSO: признаки непроходимости; камни). Перевставить в Epic все три.
+- **СРАЗУ** · `HEPRURS` (версия 2): HEPRPEN: «chills», «bleeding» — звонить в тот же день; новая строка «Go to the emergency room for: heavy bleeding, trouble breathing, swelling of the face or lips» (инструкция Cuprimine 2026). HEPRZIN: «If your teen plans to breastfeed, keep giving zinc and tell us» — инструкция Galzin не советует кормить грудью на цинке, решает команда. HEPRURS: «Call us the same day for: strong belly pain or a swollen belly» (инструкция URSO: признаки непроходимости; камни). Перевставить в Epic все три.
+- **СРАЗУ** · `HEPRPEN` (версия 4): HEPRPEN: «chills», «bleeding» — звонить в тот же день; новая строка «Go to the emergency room for: heavy bleeding, trouble breathing, swelling of the face or lips» (инструкция Cuprimine 2026). HEPRZIN: «If your teen plans to breastfeed, keep giving zinc and tell us» — инструкция Galzin не советует кормить грудью на цинке, решает команда. HEPRURS: «Call us the same day for: strong belly pain or a swollen belly» (инструкция URSO: признаки непроходимости; камни). Перевставить в Epic все три.
+
 ## 2027-01-01
 
 - **СРАЗУ** · `HEPLINF` (версия 2): HEPLINF: «Keep breastfeeding or using the formula we recommend» → «Keep feeding as usual unless we tell you to change milk or formula» — при подозрении на галактоземию молоко меняют сразу, прежняя фраза могла этому помешать; «от кровотечения защищает витамин K», а не все витамины (клиническое ревью 2027-01-01)

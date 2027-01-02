@@ -646,7 +646,7 @@ Call us right away, day or night, for: fever of 100.4 F (38 C) or higher, yellow
 ```
 
 ### HEPRURS
-Ursodiol (Actigall, Urso) · версия 1 · с первоисточником не сверено
+Ursodiol (Actigall, Urso) · версия 2 · сверено 2027-01-02: FDA labels: URSO 250/URSO Forte (Allergan 1/2023), ursodiol capsules (2023); cholestyramine label, 2023
 
 ```text
 
@@ -656,6 +656,7 @@ Keep apart from: Cholestyramine and antacids with aluminum. Give ursodiol at lea
 Watch for: Loose stools, mild stomach upset.
 Tests: Liver tests.
 Call us for: Diarrhea that lasts, vomiting, or worse itching.
+Call us the same day for: Strong belly pain or a swollen belly.
 ```
 
 ### HEPRPRE
@@ -764,7 +765,7 @@ Call us the same day for: Rash, fever, looking pale, bloody diarrhea or strong b
 ```
 
 ### HEPRPEN
-Penicillamine (Cuprimine, Depen) · версия 3 · с первоисточником не сверено  
+Penicillamine (Cuprimine, Depen) · версия 4 · сверено 2027-01-02: FDA label: Cuprimine (penicillamine), DailyMed 2026; AASLD Wilson guidance 2022  
 _Проверьте аллергию на пенициллин и назначен ли пиридоксин._
 
 ```text
@@ -775,18 +776,19 @@ Keep apart from: Any other medicine, food, milk, antacids or zinc by at least 1 
 Do not: Never stop on your own, even if new symptoms appear or your teen becomes pregnant. Call us right away, and we will change the medicine without a gap. Restarting after a break can cause a strong reaction. Tell us if your child is allergic to penicillin.
 Watch for: Nausea, loss of taste, rash.
 Tests: Blood count and urine often at first, then regularly. 24-hour urine copper.
-Call us the same day for: Fever, rash, mouth sores, sore throat, bruising, swollen glands, foamy or bloody urine, swelling of legs or face. Also for new shaking, trouble speaking or trouble walking after starting. Tell us as soon as any surgery is planned. The dose may change for a short time.
+Call us the same day for: Fever, chills, rash, mouth sores, sore throat, bruising or bleeding, swollen glands, foamy or bloody urine, swelling of legs or face. Also for new shaking, trouble speaking or trouble walking after starting. Tell us as soon as any surgery is planned. The dose may change for a short time.
+Go to the emergency room for: Heavy bleeding, trouble breathing, or swelling of the face or lips.
 ```
 
 ### HEPRZIN
-Zinc (Galzin and other prescribed zinc) · версия 3 · с первоисточником не сверено
+Zinc (Galzin and other prescribed zinc) · версия 4 · сверено 2027-01-02: FDA label: Galzin (zinc acetate), DailyMed 2026; AASLD Wilson guidance 2022
 
 ```text
 
 What it does: Blocks copper from food, so less copper enters the body.
 How to give it: On an empty stomach, at least 1 hour before or 2 to 3 hours after meals. Swallow whole. Zinc taken with breakfast or a snack does not work well, so plan the times with us. If it upsets the stomach, call us before you change the time.
 Keep apart from: Trientine or penicillamine by at least 1 hour, as we planned with you.
-Do not: Never stop on your own, even if your teen becomes pregnant. Do not replace it with store-bought zinc. The dose and type are different.
+Do not: Never stop on your own, even if your teen becomes pregnant. If your teen plans to breastfeed, keep giving zinc and tell us. Do not replace it with store-bought zinc. The dose and type are different.
 Watch for: Nausea, most often after the first morning dose.
 Tests: 24-hour urine copper and zinc, blood count, liver tests. Zinc in the urine shows that the medicine is getting in. The dose may go up as your child grows.
 Call us the same day for: Vomiting, strong stomach pain, black stools, or several missed doses.

@@ -329,12 +329,12 @@
    "seen": {
     "drafts/neo_jaundice.md": "f5af8cd9c6",
     "ios/HepReference/HepReference/Content/Cards/neo_jaundice.json": "d0244056b3",
-    "ios/HepReference/HepReference/Content/Keys/neo_jaundice.json": "ce88fab15d",
+    "ios/HepReference/HepReference/Content/Keys/neo_jaundice.json": "f339613d26",
     "drafts/chol_0_3m.md": "9cf8c092f8",
     "ios/HepReference/HepReference/Content/Cards/chol_0_3m.json": "acbf2517c1",
-    "ios/HepReference/HepReference/Content/Keys/chol_0_3m.json": "e05aca8bf1"
+    "ios/HepReference/HepReference/Content/Keys/chol_0_3m.json": "a8be36a81c"
    },
-   "seen_on": "2027-01-01",
+   "seen_on": "2027-01-02",
    "verified": {
     "date": "2027-01-01",
     "source": "Fawaz 2017 NASPGHAN/ESPGHAN (Rec 3, 5; expedited BA work-up; galactosemia in tier 1), AAP 2025 BA primary care (stool colour, pictures), Mouzaki 2019 NASPGHAN (vitamin K), AAP 2021 febrile infant — v2 after review"
@@ -494,9 +494,9 @@
    "seen": {
     "drafts/chol_0_3m.md": "9cf8c092f8",
     "ios/HepReference/HepReference/Content/Cards/chol_0_3m.json": "acbf2517c1",
-    "ios/HepReference/HepReference/Content/Keys/chol_0_3m.json": "e05aca8bf1"
+    "ios/HepReference/HepReference/Content/Keys/chol_0_3m.json": "a8be36a81c"
    },
-   "seen_on": "2027-01-01",
+   "seen_on": "2027-01-02",
    "verified": {
     "date": "2027-01-01",
     "source": "Fawaz 2017 NASPGHAN/ESPGHAN (Rec 9, 10: biopsy, intraoperative cholangiogram; expedite, esp. > 6 wk), Japan 2026 BA guideline (CQ 7: Kasai as early as possible), AAP 2025 BA primary care"
@@ -656,12 +656,12 @@
    "seen": {
     "drafts/kasai_fever.md": "71b4a8b2b9",
     "ios/HepReference/HepReference/Content/Cards/kasai_fever.json": "f7e22d8f06",
-    "ios/HepReference/HepReference/Content/Keys/kasai_fever.json": "f4ec9dad09",
+    "ios/HepReference/HepReference/Content/Keys/kasai_fever.json": "7d18fa4b1a",
     "drafts/chol_0_3m.md": "9cf8c092f8",
     "ios/HepReference/HepReference/Content/Cards/chol_0_3m.json": "acbf2517c1",
-    "ios/HepReference/HepReference/Content/Keys/chol_0_3m.json": "e05aca8bf1"
+    "ios/HepReference/HepReference/Content/Keys/chol_0_3m.json": "a8be36a81c"
    },
-   "seen_on": "2026-12-30",
+   "seen_on": "2027-01-02",
    "verified": {
     "date": "2026-12-30",
     "source": "kasai_fever and chol_0_3m cards; BARD Delphi 2022; AASLD/AST/NASPGHAN 2026; Japan BA guideline 2026"
@@ -756,15 +756,32 @@
    "sha": "a86ea55f95"
   },
   "HEPRURS": {
-   "rev": 1,
+   "rev": 2,
    "log": [
     {
      "rev": 1,
      "date": "2026-12-26",
      "note": "First version"
+    },
+    {
+     "rev": 2,
+     "date": "2027-01-02",
+     "note": "HEPRPEN: «chills», «bleeding» — звонить в тот же день; новая строка «Go to the emergency room for: heavy bleeding, trouble breathing, swelling of the face or lips» (инструкция Cuprimine 2026). HEPRZIN: «If your teen plans to breastfeed, keep giving zinc and tell us» — инструкция Galzin не советует кормить грудью на цинке, решает команда. HEPRURS: «Call us the same day for: strong belly pain or a swollen belly» (инструкция URSO: признаки непроходимости; камни). Перевставить в Epic все три.",
+     "safety": true
     }
    ],
-   "sha": "040710ee39"
+   "sha": "bb91ea49c4",
+   "seen": {
+    "drafts/chol_low_ggt.md": "3db93ca56b",
+    "ios/HepReference/HepReference/Content/Cards/chol_low_ggt.json": "29a7c45fa7",
+    "ios/HepReference/HepReference/Content/Keys/chol_low_ggt.json": "bf0dd7be67",
+    "drafts/chol_older.md": "b366e6e3a7"
+   },
+   "seen_on": "2027-01-02",
+   "verified": {
+    "date": "2027-01-02",
+    "source": "FDA labels: URSO 250/URSO Forte (Allergan 1/2023), ursodiol capsules (2023); cholestyramine label, 2023"
+   }
   },
   "HEPRPRE": {
    "rev": 2,
@@ -783,9 +800,9 @@
    ],
    "sha": "745a01d43d",
    "seen": {
-    "drafts/aih.md": "d8300693e1"
+    "drafts/aih.md": "fe3883d85a"
    },
-   "seen_on": "2026-12-28",
+   "seen_on": "2027-01-02",
    "verified": {
     "date": "2026-12-28",
     "source": "DailyMed prednisolone sodium phosphate oral solution label (BioComp Pharma), rev. 12/2026; morning dosing with food — common practice"
@@ -808,9 +825,9 @@
    ],
    "sha": "5a738231f4",
    "seen": {
-    "drafts/aih.md": "d8300693e1"
+    "drafts/aih.md": "fe3883d85a"
    },
-   "seen_on": "2026-12-29",
+   "seen_on": "2027-01-02",
    "verified": {
     "date": "2026-12-29",
     "source": "Entocort EC prescribing information, FDA 2020; AIH schedule Manns 2010"
@@ -833,9 +850,9 @@
    ],
    "sha": "9b4364028b",
    "seen": {
-    "drafts/aih.md": "d8300693e1"
+    "drafts/aih.md": "fe3883d85a"
    },
-   "seen_on": "2026-12-27",
+   "seen_on": "2027-01-02",
    "verified": {
     "date": "2026-12-27",
     "source": "Imuran (azathioprine) USPI, rev. 09/2026 (DailyMed); live vaccines — IDSA 2013 (Rubin, CID 2014)"
@@ -858,9 +875,9 @@
    ],
    "sha": "8b069f51f6",
    "seen": {
-    "drafts/aih.md": "d8300693e1"
+    "drafts/aih.md": "fe3883d85a"
    },
-   "seen_on": "2026-12-28",
+   "seen_on": "2027-01-02",
    "verified": {
     "date": "2026-12-28",
     "source": "DailyMed CellCept (Genentech) label, rev. 07/2026: sections 2, 5.1, 5.9, 7.1–7.2, 8.3"
@@ -963,7 +980,7 @@
    }
   },
   "HEPRPEN": {
-   "rev": 3,
+   "rev": 4,
    "log": [
     {
      "rev": 1,
@@ -981,16 +998,26 @@
      "date": "2026-12-29",
      "note": "Урок 07-11: «не прекращать, даже при беременности» (AASLD 2022); сообщить о планируемой операции — дозу могут снизить до заживления раны (инструкция пеницилламина).",
      "safety": true
+    },
+    {
+     "rev": 4,
+     "date": "2027-01-02",
+     "note": "HEPRPEN: «chills», «bleeding» — звонить в тот же день; новая строка «Go to the emergency room for: heavy bleeding, trouble breathing, swelling of the face or lips» (инструкция Cuprimine 2026). HEPRZIN: «If your teen plans to breastfeed, keep giving zinc and tell us» — инструкция Galzin не советует кормить грудью на цинке, решает команда. HEPRURS: «Call us the same day for: strong belly pain or a swollen belly» (инструкция URSO: признаки непроходимости; камни). Перевставить в Epic все три.",
+     "safety": true
     }
    ],
-   "sha": "2e1b3eb5f9",
+   "sha": "33939d5b99",
    "seen": {
     "drafts/wilson.md": "f8422c8d0b"
    },
-   "seen_on": "2027-01-01"
+   "seen_on": "2027-01-02",
+   "verified": {
+    "date": "2027-01-02",
+    "source": "FDA label: Cuprimine (penicillamine), DailyMed 2026; AASLD Wilson guidance 2022"
+   }
   },
   "HEPRZIN": {
-   "rev": 3,
+   "rev": 4,
    "log": [
     {
      "rev": 1,
@@ -1007,13 +1034,23 @@
      "date": "2026-12-29",
      "note": "Урок 07-11: «не прекращать, даже при беременности» (AASLD 2022).",
      "safety": true
+    },
+    {
+     "rev": 4,
+     "date": "2027-01-02",
+     "note": "HEPRPEN: «chills», «bleeding» — звонить в тот же день; новая строка «Go to the emergency room for: heavy bleeding, trouble breathing, swelling of the face or lips» (инструкция Cuprimine 2026). HEPRZIN: «If your teen plans to breastfeed, keep giving zinc and tell us» — инструкция Galzin не советует кормить грудью на цинке, решает команда. HEPRURS: «Call us the same day for: strong belly pain or a swollen belly» (инструкция URSO: признаки непроходимости; камни). Перевставить в Epic все три.",
+     "safety": true
     }
    ],
-   "sha": "42a4f03607",
+   "sha": "b844c711d8",
    "seen": {
     "drafts/wilson.md": "f8422c8d0b"
    },
-   "seen_on": "2027-01-01"
+   "seen_on": "2027-01-02",
+   "verified": {
+    "date": "2027-01-02",
+    "source": "FDA label: Galzin (zinc acetate), DailyMed 2026; AASLD Wilson guidance 2022"
+   }
   },
   "HEPRVIT": {
    "rev": 1,

@@ -34,6 +34,7 @@
  "guidelines": [
   "easl_2024_genetic_cholestasis",
   "naspghan_espghan_2017_nc",
+  "gilbert_2019_algs_variants",
   "acmg_2015_variants",
   "acmg_2019_reanalysis",
   "acmg_2021_exome",
@@ -198,7 +199,7 @@
     {
      "t": "Syndromic features (heart, vertebrae, eyes, face)",
      "sub": [
-      "JAG1 and NOTCH2 with deletion analysis. Negative sequencing does not exclude Alagille syndrome."
+      "JAG1 and NOTCH2 with deletion analysis. Negative testing does not exclude Alagille syndrome: in clinically diagnosed patients, JAG1 sequencing finds a variant in about 85%, JAG1 deletion/duplication analysis (MLPA or microarray) in about 9% more, NOTCH2 in 2–3%; about 3% have no variant found (Gilbert 2019, single center, 401 patients)."
      ]
     },
     {
