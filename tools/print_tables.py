@@ -332,8 +332,9 @@ class KeyTables:
         return notes, orders + self.placed(sid, None, "step")
 
     def ask(self, sid):
-        s = self.steps[sid]
-        return [Para(md(s["q"] + " ", bold=True) + md(s.get("hint", ""), italic=True, color=MUTED), before=50)]
+        # The question is the step heading (F-2027-01-01-2); only the hint is left.
+        hint = self.steps[sid].get("hint")
+        return [Para(md(hint, italic=True, color=MUTED), before=50)] if hint else []
 
     def step_body(self, sid):
         notes, rest = self.info(sid)

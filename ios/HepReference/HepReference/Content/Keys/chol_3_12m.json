@@ -11,7 +11,6 @@
           "text": "An infant still cholestatic after 3 months has already lost time. Treat bleeding and liver failure first; then make sure late biliary atresia is not missed."
         }
       ],
-      "q": "Any of these now?",
       "hint": "Several fit? Take the top one, and act on every line that fits.",
       "options": [
         {
@@ -142,7 +141,7 @@
     },
     {
       "id": "stool",
-      "h": "Stools first — late biliary atresia",
+      "h": "Late biliary atresia first — what are the stools, and has there been a Kasai?",
       "notes": [
         {
           "k": "dontmiss",
@@ -186,7 +185,6 @@
           ]
         }
       ],
-      "q": "Stools, and has there been a Kasai?",
       "hint": "Take the top one that fits.",
       "options": [
         {
@@ -211,7 +209,7 @@
     },
     {
       "id": "late",
-      "h": "Late biliary atresia",
+      "h": "Late biliary atresia — is the liver compensated?",
       "notes": [
         {
           "k": "warn",
@@ -237,7 +235,6 @@
           ]
         }
       ],
-      "q": "Is the liver compensated?",
       "hint": "Take the top one that fits.",
       "options": [
         {
@@ -261,7 +258,7 @@
     },
     {
       "id": "after",
-      "h": "After the Kasai",
+      "h": "After the Kasai — what does follow-up show?",
       "notes": [
         {
           "text": "Total bilirubin below 2 mg/dL by 3 months after the Kasai means bile drainage (Shneider 2016)."
@@ -272,7 +269,6 @@
           "link_label": "Fat-soluble vitamin dosing"
         }
       ],
-      "q": "On follow-up?",
       "hint": "Several fit? Take the top one, and act on every line that fits.",
       "options": [
         {
@@ -311,7 +307,7 @@
     },
     {
       "id": "ggt",
-      "h": "Pigmented stools — sort by GGT",
+      "h": "Pigmented stools — what are GGT and bile acids?",
       "notes": [
         {
           "text": "Read GGT against the range for age, and pair it with fasting serum bile acids from the same draw (EASL 2024; lesson 05-07).",
@@ -332,7 +328,6 @@
           "text": "Pigmented stools do not exclude atresia for good: stools turning pale or direct bilirubin rising → back to the atresia step today."
         }
       ],
-      "q": "GGT and bile acids?",
       "hint": "Take the top one that fits.",
       "options": [
         {
@@ -379,7 +374,7 @@
     },
     {
       "id": "high",
-      "h": "High GGT, pigmented stools — what fits?",
+      "h": "High GGT, pigmented stools — what fits best?",
       "notes": [
         {
           "k": "pitfall",
@@ -398,7 +393,6 @@
           "text": "A negative gene panel is not final: check its date and gene list, and ask for reanalysis at least every 3 years or when the picture changes (EASL 2024)."
         }
       ],
-      "q": "What fits best?",
       "hint": "Several fit? Take the top one, and act on every line that fits.",
       "options": [
         {
@@ -508,7 +502,7 @@
     },
     {
       "id": "care",
-      "h": "Every infant with persistent cholestasis",
+      "h": "Every infant with persistent cholestasis — growing and comfortable?",
       "notes": [
         {
           "text": "Fat-soluble vitamins A, D, E and K: levels and INR every 3–6 months, monthly if severely cholestatic (Mouzaki 2019).",
@@ -535,7 +529,6 @@
           ]
         }
       ],
-      "q": "Growing and comfortable?",
       "hint": "Several fit? Take the top one, and act on every line that fits.",
       "options": [
         {

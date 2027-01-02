@@ -11,7 +11,6 @@
           "k": "warn"
         }
       ],
-      "q": "Any of these now?",
       "hint": "Several fit? Take the top one, and act on every line that fits.",
       "options": [
         {
@@ -63,7 +62,7 @@
     },
     {
       "id": "stool",
-      "h": "Stool first",
+      "h": "Stool first — what are the stool color and direct bilirubin?",
       "notes": [
         {
           "text": "Look at stool color at every diaper change; use a stool color card. An unfed infant passes little stool — look harder, not less."
@@ -74,7 +73,6 @@
           "link_label": "Conjugated bilirubin: cholestasis?"
         }
       ],
-      "q": "Stool color and direct bilirubin?",
       "hint": "Take the top one that fits.",
       "options": [
         {
@@ -100,7 +98,7 @@
     },
     {
       "id": "fit",
-      "h": "Does the course fit PN cholestasis?",
+      "h": "Do the course and scan fit PN cholestasis?",
       "notes": [
         {
           "text": "Fits: PN for 2 weeks or more before the rise, little enteral feeding, NEC, gut surgery or sepsis, and direct bilirubin levels off or falls as feeds advance."
@@ -114,7 +112,6 @@
           "link_label": "Which Imaging When"
         }
       ],
-      "q": "Course and scan?",
       "hint": "Take the top one that fits.",
       "options": [
         {
@@ -146,7 +143,7 @@
     },
     {
       "id": "treat",
-      "h": "Treat PN cholestasis, then follow",
+      "h": "Treat PN cholestasis — what does follow-up show?",
       "notes": [
         {
           "text": "Feed the gut: trophic feeds early, advance as tolerated; breast milk preferred. Feeds are the most reliable cure."
@@ -180,7 +177,6 @@
           "k": "info"
         }
       ],
-      "q": "On follow-up?",
       "hint": "Several fit? Take the top one, and act on every line that fits.",
       "options": [
         {

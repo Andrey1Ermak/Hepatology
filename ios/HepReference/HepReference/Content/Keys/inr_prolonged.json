@@ -15,7 +15,6 @@
           "text": "Alagille syndrome bleeds with a normal INR: 38 of 174 children (22%) had a major bleed without liver failure, with normal median platelets and prothrombin time (Lykavieris 2003)."
         }
       ],
-      "q": "Any of these now?",
       "hint": "Several fit? Take the top one, and act on every line that fits.",
       "options": [
         {
@@ -124,7 +123,7 @@
     },
     {
       "id": "real",
-      "h": "Is the INR real?",
+      "h": "Is the INR real on a clean venipuncture repeat today?",
       "notes": [
         {
           "text": "INR > 1.5 in a well child: redraw today by clean venipuncture, with factors V, VII, VIII and fibrinogen; call hepatology today. Give parenteral vitamin K after that draw — the response is the test.",
@@ -145,7 +144,6 @@
           "k": "warn"
         }
       ],
-      "q": "Repeat INR by clean venipuncture — today?",
       "orders": [
         {
           "label": "Blood — before vitamin K",
@@ -187,7 +185,7 @@
     },
     {
       "id": "trial",
-      "h": "Vitamin K trial",
+      "h": "Vitamin K trial — what is the INR after the dose?",
       "notes": [
         {
           "text": "Before the dose, send factors V, VII, VIII and fibrinogen (and PIVKA-II where available) — factor VII changes within hours of vitamin K."
@@ -213,7 +211,6 @@
           "text": "Give parenteral vitamin K before you call any INR synthetic failure."
         }
       ],
-      "q": "INR after the dose?",
       "orders": [
         {
           "label": "Treat and recheck",
@@ -245,7 +242,7 @@
     },
     {
       "id": "corrected",
-      "h": "INR corrected: deficiency",
+      "h": "INR corrected, so deficiency — which cause fits?",
       "notes": [
         {
           "text": "Vitamin K deficiency, not synthetic failure."
@@ -255,7 +252,6 @@
           "text": "PIVKA-II stays high for days after vitamin K — it can still prove deficiency once the INR has corrected."
         }
       ],
-      "q": "Which fits?",
       "hint": "Several fit? Take the top one.",
       "options": [
         {
@@ -322,7 +318,7 @@
     },
     {
       "id": "failure",
-      "h": "Still prolonged: read the factors",
+      "h": "Still prolonged — what do the factors show?",
       "notes": [
         {
           "k": "dontmiss",
@@ -369,7 +365,6 @@
           "text": "A high INR is not protection from clotting and not, on its own, a reason to withhold thromboprophylaxis."
         }
       ],
-      "q": "Which fits?",
       "hint": "Several fit? Take the top one.",
       "options": [
         {

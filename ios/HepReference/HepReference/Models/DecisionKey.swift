@@ -27,15 +27,16 @@ struct DecisionKey: Decodable {
     }
 }
 
-/// One couplet of the key: what to know first (`notes`), then one
-/// question (`q`) and its answers.
+/// One couplet of the key: one question (`h`), what to know before
+/// answering (`notes`, `orders`, `hint`), then its answers.
 struct KeyStep: Decodable {
     let id: String
-    /// Short name of the step, e.g. "Is the child sick?".
+    /// The step's one question, shown beside its number and in the
+    /// folded trail, e.g. "Prolonged unconjugated jaundice — which fits?"
+    /// (F-2027-01-01-2: no separate name and question line).
     let h: String
     /// Facts the reader needs before answering — always shown.
     let notes: [KeyNote]
-    let q: String
     /// How to choose when answers can overlap, e.g. "Take the first that fits."
     let hint: String?
     let options: [KeyOption]
@@ -44,14 +45,13 @@ struct KeyStep: Decodable {
     /// group on the step where its condition is chosen.
     let orders: [WorkupGroup]
 
-    enum CodingKeys: String, CodingKey { case id, h, notes, q, hint, options, orders }
+    enum CodingKeys: String, CodingKey { case id, h, notes, hint, options, orders }
 
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         id = try c.decode(String.self, forKey: .id)
         h = try c.decode(String.self, forKey: .h)
         notes = try c.decodeIfPresent([KeyNote].self, forKey: .notes) ?? []
-        q = try c.decode(String.self, forKey: .q)
         hint = try c.decodeIfPresent(String.self, forKey: .hint)
         options = try c.decode([KeyOption].self, forKey: .options)
         orders = try c.decodeIfPresent([WorkupGroup].self, forKey: .orders) ?? []

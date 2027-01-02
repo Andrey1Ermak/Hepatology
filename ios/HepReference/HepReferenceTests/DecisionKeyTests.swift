@@ -10,15 +10,15 @@ final class DecisionKeyTests: XCTestCase {
 
     private let sound = #"""
     {"id":"k","start":"a","steps":[
-      {"id":"a","h":"Age","q":"How old?","options":[
+      {"id":"a","h":"Age","options":[
         {"label":"Newborn","age":"neo","next":"b"},
         {"label":"Older","out":{"kind":"dc","text":"Clinic","link_card_id":"alt_elevated"}}]},
       {"id":"b","h":"Sick?","notes":[{"text":"Check","k":"warn","link_calc_id":"c_uln","link_label":"ULN"}],
-       "q":"Any?","hint":"First that fits","options":[
+       "hint":"First that fits","options":[
         {"label":"Yes","out":{"kind":"picu","text":"Call now","notes":[{"text":"Dose","link_calc_id":"nac"}]}},
         {"label":"INR high","out":{"text":"Vitamin K","link_card_id":"inr_prolonged"},"next":"c"},
         {"label":"No","out":{"text":"Repeat"}}]},
-      {"id":"c","h":"Recheck","q":"INR?","options":[
+      {"id":"c","h":"Recheck","options":[
         {"label":"High","out":{"kind":"picu","text":"Call"}},
         {"label":"Normal","out":{"text":"Home"}}]}]}
     """#
@@ -51,9 +51,9 @@ final class DecisionKeyTests: XCTestCase {
     func testFaultsCatchDeadEndsMissingStepsOrphansAndLoops() throws {
         let k = try key(#"""
         {"id":"k","start":"a","steps":[
-          {"id":"a","h":"A","q":"?","options":[{"label":"x","next":"b"},{"label":"y"}]},
-          {"id":"b","h":"B","q":"?","options":[{"label":"back","next":"a"},{"label":"z","next":"nowhere"}]},
-          {"id":"o","h":"O","q":"?","options":[{"label":"only","out":{"text":"t"}}]}]}
+          {"id":"a","h":"A","options":[{"label":"x","next":"b"},{"label":"y"}]},
+          {"id":"b","h":"B","options":[{"label":"back","next":"a"},{"label":"z","next":"nowhere"}]},
+          {"id":"o","h":"O","options":[{"label":"only","out":{"text":"t"}}]}]}
         """#)
         let faults = k.faults
         XCTAssertTrue(faults.contains("k/a: answer 'y' is a dead end"), "\(faults)")
@@ -66,8 +66,8 @@ final class DecisionKeyTests: XCTestCase {
     func testFaultsCatchMisplacedOrRepeatedAgeAnswers() throws {
         let k = try key(#"""
         {"id":"k","start":"a","steps":[
-          {"id":"a","h":"A","q":"?","options":[{"label":"x","age":"neo","next":"b"},{"label":"y","age":"neo","out":{"text":"t"}}]},
-          {"id":"b","h":"B","q":"?","options":[{"label":"z","age":"teen","out":{"text":"t"}},{"label":"w","out":{"text":"t"}}]}]}
+          {"id":"a","h":"A","options":[{"label":"x","age":"neo","next":"b"},{"label":"y","age":"neo","out":{"text":"t"}}]},
+          {"id":"b","h":"B","options":[{"label":"z","age":"teen","out":{"text":"t"}},{"label":"w","out":{"text":"t"}}]}]}
         """#)
         XCTAssertTrue(k.faults.contains("k/a: an age is offered twice"), "\(k.faults)")
         XCTAssertTrue(k.faults.contains("k/b: age answers off the start step"), "\(k.faults)")

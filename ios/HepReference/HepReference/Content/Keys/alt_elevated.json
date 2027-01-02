@@ -4,8 +4,7 @@
   "steps": [
     {
       "id": "age",
-      "h": "Age",
-      "q": "How old is the child?",
+      "h": "How old is the child?",
       "options": [
         {
           "label": "0–28 days",
@@ -42,7 +41,6 @@
           "k": "crit"
         }
       ],
-      "q": "Any of these now?",
       "hint": "Several fit? Take the top one, and act on every line that fits.",
       "options": [
         {
@@ -110,8 +108,7 @@
     },
     {
       "id": "neo_inr_check",
-      "h": "Check the INR",
-      "q": "INR?",
+      "h": "Check the INR — what is it?",
       "options": [
         {
           "label": "INR > 1.5",
@@ -130,8 +127,7 @@
     },
     {
       "id": "neo_inr",
-      "h": "INR after vitamin K",
-      "q": "INR on the recheck?",
+      "h": "What is the INR after vitamin K?",
       "options": [
         {
           "label": "Still ≥ 2.0 after vitamin K, or ≥ 1.5 with encephalopathy",
@@ -148,7 +144,7 @@
     },
     {
       "id": "neo_picture",
-      "h": "Look for the bigger picture",
+      "h": "Isolated rise in a well newborn — which fits?",
       "notes": [
         {
           "text": "A raised ALT in a newborn is usually part of something larger: sepsis, hypoxic-ischemic injury, congenital infection, cholestasis, metabolic crisis."
@@ -165,7 +161,6 @@
           "link_card_id": "ref_norms"
         }
       ],
-      "q": "Isolated rise in a well newborn — which fits?",
       "options": [
         {
           "label": "AST > ALT",
@@ -198,7 +193,6 @@
           "k": "crit"
         }
       ],
-      "q": "Any of these now?",
       "hint": "Several fit? Take the top one, and act on every line that fits.",
       "options": [
         {
@@ -267,8 +261,7 @@
     },
     {
       "id": "infant_inr",
-      "h": "Check the INR",
-      "q": "INR?",
+      "h": "Check the INR — what is it?",
       "options": [
         {
           "label": "INR > 1.5 without encephalopathy",
@@ -286,7 +279,7 @@
     },
     {
       "id": "infant_test",
-      "h": "Which test is raised?",
+      "h": "Against the right upper limit of normal (ULN), which test is raised?",
       "notes": [
         {
           "text": "Under 11 y: use your lab's age-specific range — the app applies 26/22 from 11 y; AASLD validates it from 10 y.",
@@ -306,7 +299,6 @@
           "text": "Raised ALT and AST in a boy: check CK before any liver test or biopsy — muscular dystrophy. Duchenne diagnosis was delayed by a liver workup in 6 boys (McMillan 2011)."
         }
       ],
-      "q": "Read against the right upper limit of normal (ULN) — what is raised?",
       "hint": "Several fit? Take the top one.",
       "options": [
         {
@@ -345,7 +337,7 @@
     },
     {
       "id": "infant_pattern",
-      "h": "Name the pattern",
+      "h": "Name the pattern — what is the R ratio?",
       "notes": [
         {
           "text": "R = (ALT ÷ ALT ULN) ÷ (ALP ÷ ALP ULN). Use the child's own age-specific ALP ULN — growth raises ALP.",
@@ -353,7 +345,6 @@
           "link_label": "R ratio"
         }
       ],
-      "q": "R ratio?",
       "options": [
         {
           "label": "R ≥ 5 hepatocellular · R 2–5 mixed",
@@ -370,14 +361,13 @@
     },
     {
       "id": "infant_level",
-      "h": "Repeat or investigate",
+      "h": "Repeat or investigate — how high is ALT?",
       "notes": [
         {
           "text": "New drug or supplement: stop or review it now — do not wait it out.",
           "k": "warn"
         }
       ],
-      "q": "How high is ALT?",
       "options": [
         {
           "label": "ALT > 10 × ULN",
@@ -427,8 +417,7 @@
     },
     {
       "id": "infant_repeat",
-      "h": "After the repeat",
-      "q": "ALT on the repeat?",
+      "h": "What is ALT on the repeat?",
       "options": [
         {
           "label": "Normal on repeat",
@@ -475,7 +464,7 @@
     },
     {
       "id": "infant_weigh",
-      "h": "Infant · what to weigh",
+      "h": "Infant — what does tier 1 show?",
       "notes": [
         {
           "k": "dontmiss",
@@ -518,7 +507,6 @@
           "text": "Celiac disease — tTG-IgA with total IgA"
         }
       ],
-      "q": "Tier 1 result?",
       "options": [
         {
           "label": "Tier 1 unrevealing, rise persists",
@@ -556,8 +544,7 @@
     },
     {
       "id": "infant_tier2",
-      "h": "After tier 2",
-      "q": "Tier 2 result?",
+      "h": "What does tier 2 show?",
       "options": [
         {
           "label": "Tier 2 unrevealing",
@@ -582,8 +569,7 @@
     },
     {
       "id": "infant_tier3",
-      "h": "After tier 3",
-      "q": "Where does it stand?",
+      "h": "After tier 3 — where does it stand?",
       "options": [
         {
           "label": "Still unexplained",
@@ -622,7 +608,6 @@
           "text": "In jaundice, a low ALP is a red flag. ALP:bilirubin < 4 and AST:ALT > 2.2 each had 94% sensitivity for acute Wilson failure in a mixed adult–pediatric cohort (Korman 2008). In 40 children with Wilson liver failure, sensitivity fell to 32.5% (ALP:bilirubin < 4) and 77.5% (AST:ALT ≥ 1.85) (Yasmin 2022). A negative ratio does not exclude Wilson."
         }
       ],
-      "q": "Any of these now?",
       "hint": "Several fit? Take the top one, and act on every line that fits.",
       "options": [
         {
@@ -681,8 +666,7 @@
     },
     {
       "id": "child_inr",
-      "h": "Check the INR",
-      "q": "INR?",
+      "h": "Check the INR — what is it?",
       "options": [
         {
           "label": "INR > 1.5 without encephalopathy",
@@ -700,7 +684,7 @@
     },
     {
       "id": "child_test",
-      "h": "Which test is raised?",
+      "h": "Against the right upper limit of normal (ULN), which test is raised?",
       "notes": [
         {
           "text": "Under 11 y: use your lab's age-specific range — the app applies 26/22 from 11 y; AASLD validates it from 10 y.",
@@ -724,7 +708,6 @@
           "text": "A normal ALT in a child with obesity is not a normal liver if the lab ULN is 40 U/L or more."
         }
       ],
-      "q": "Read against the right upper limit of normal (ULN) — what is raised?",
       "hint": "Several fit? Take the top one.",
       "options": [
         {
@@ -763,7 +746,7 @@
     },
     {
       "id": "child_pattern",
-      "h": "Name the pattern",
+      "h": "Name the pattern — what is the R ratio?",
       "notes": [
         {
           "text": "R = (ALT ÷ ALT ULN) ÷ (ALP ÷ ALP ULN). Use the child's own age-specific ALP ULN — growth raises ALP.",
@@ -771,7 +754,6 @@
           "link_label": "R ratio"
         }
       ],
-      "q": "R ratio?",
       "options": [
         {
           "label": "R ≥ 5 hepatocellular · R 2–5 mixed",
@@ -788,14 +770,13 @@
     },
     {
       "id": "child_level",
-      "h": "Repeat or investigate",
+      "h": "Repeat or investigate — how high is ALT?",
       "notes": [
         {
           "text": "New drug or supplement: stop or review it now — do not wait it out.",
           "k": "warn"
         }
       ],
-      "q": "How high is ALT?",
       "options": [
         {
           "label": "ALT > 10 × ULN",
@@ -848,8 +829,7 @@
     },
     {
       "id": "child_repeat",
-      "h": "After the repeat",
-      "q": "ALT on the repeat?",
+      "h": "What is ALT on the repeat?",
       "options": [
         {
           "label": "Normal on repeat",
@@ -896,7 +876,7 @@
     },
     {
       "id": "child_weigh",
-      "h": "Child · what to weigh",
+      "h": "Child — could MASLD (metabolic dysfunction-associated steatotic liver disease) explain it?",
       "notes": [
         {
           "text": "Causes: viral (EBV, CMV, HAV, adenovirus) · celiac disease · autoimmune hepatitis (AIH; anti-LKM1: type 2 is typical of young children) · Wilson disease, usually from age 3 · alpha-1 antitrypsin (A1AT) deficiency · drugs · muscle (Duchenne in boys).",
@@ -910,7 +890,6 @@
           "link_label": "Metabolic Workup in One Draw"
         }
       ],
-      "q": "Does MASLD (metabolic dysfunction-associated steatotic liver disease) explain it?",
       "options": [
         {
           "label": "MASLD suspected, but the child is under 8 y or not overweight",
@@ -947,7 +926,7 @@
     },
     {
       "id": "child_tiers",
-      "h": "If still raised · tiers",
+      "h": "If still raised — what does tier 1 show?",
       "notes": [
         {
           "text": "3–6-month rule: finish tiers 1–2 within 3–6 months of the first abnormal result. Over 6 months = chronic. Full evaluation within 12 months."
@@ -969,7 +948,6 @@
           "text": "Celiac disease — tTG-IgA with total IgA"
         }
       ],
-      "q": "Tier 1 result?",
       "options": [
         {
           "label": "Tier 1 unrevealing, rise persists",
@@ -988,8 +966,7 @@
     },
     {
       "id": "child_tier2",
-      "h": "After tier 2",
-      "q": "Tier 2 result?",
+      "h": "What does tier 2 show?",
       "options": [
         {
           "label": "Tier 2 unrevealing",
@@ -1014,8 +991,7 @@
     },
     {
       "id": "child_tier3",
-      "h": "After tier 3",
-      "q": "Where does it stand?",
+      "h": "After tier 3 — where does it stand?",
       "options": [
         {
           "label": "Still unexplained",
@@ -1054,7 +1030,6 @@
           "text": "In jaundice, a low ALP is a red flag. ALP:bilirubin < 4 and AST:ALT > 2.2 each had 94% sensitivity for acute Wilson failure in a mixed adult–pediatric cohort (Korman 2008). In 40 children with Wilson liver failure, sensitivity fell to 32.5% (ALP:bilirubin < 4) and 77.5% (AST:ALT ≥ 1.85) (Yasmin 2022). A negative ratio does not exclude Wilson."
         }
       ],
-      "q": "Any of these now?",
       "hint": "Several fit? Take the top one, and act on every line that fits.",
       "options": [
         {
@@ -1113,8 +1088,7 @@
     },
     {
       "id": "teen_inr",
-      "h": "Check the INR",
-      "q": "INR?",
+      "h": "Check the INR — what is it?",
       "options": [
         {
           "label": "INR > 1.5 without encephalopathy",
@@ -1132,7 +1106,7 @@
     },
     {
       "id": "teen_test",
-      "h": "Which test is raised?",
+      "h": "Against the right upper limit of normal (ULN), which test is raised?",
       "notes": [
         {
           "text": "11–18 y: ALT above 26 U/L (boys) or 22 U/L (girls) is raised, whatever the lab prints (AASLD 2025).",
@@ -1163,7 +1137,6 @@
           "text": "From age 11, read ALT against 26 U/L (boys) or 22 U/L (girls), whatever the lab prints. AASLD applies these from age 10."
         }
       ],
-      "q": "Read against the right upper limit of normal (ULN) — what is raised?",
       "hint": "Several fit? Take the top one.",
       "options": [
         {
@@ -1202,7 +1175,7 @@
     },
     {
       "id": "teen_pattern",
-      "h": "Name the pattern",
+      "h": "Name the pattern — what is the R ratio?",
       "notes": [
         {
           "text": "R = (ALT ÷ ALT ULN) ÷ (ALP ÷ ALP ULN). Use the child's own age-specific ALP ULN — growth raises ALP.",
@@ -1210,7 +1183,6 @@
           "link_label": "R ratio"
         }
       ],
-      "q": "R ratio?",
       "options": [
         {
           "label": "R ≥ 5 hepatocellular · R 2–5 mixed",
@@ -1227,14 +1199,13 @@
     },
     {
       "id": "teen_level",
-      "h": "Repeat or investigate",
+      "h": "Repeat or investigate — how high is ALT?",
       "notes": [
         {
           "text": "New drug or supplement: stop or review it now — do not wait it out.",
           "k": "warn"
         }
       ],
-      "q": "How high is ALT?",
       "options": [
         {
           "label": "ALT > 10 × ULN",
@@ -1295,8 +1266,7 @@
     },
     {
       "id": "teen_repeat",
-      "h": "After the repeat",
-      "q": "ALT on the repeat?",
+      "h": "What is ALT on the repeat?",
       "options": [
         {
           "label": "Normal on repeat",
@@ -1343,7 +1313,7 @@
     },
     {
       "id": "teen_weigh",
-      "h": "Teen · what to weigh",
+      "h": "Teen — does metabolic dysfunction-associated steatotic liver disease (MASLD) fit?",
       "notes": [
         {
           "text": "Causes: MASLD · drugs, supplements, alcohol · autoimmune hepatitis (AIH) · Wilson disease · HBV, HCV · EBV · celiac disease · thyroid disease · muscle."
@@ -1356,7 +1326,6 @@
           "text": "Raised ALT plus a neurological or psychiatric change (tremor, slurred speech, drooling, dystonia, new mood disorder, marked side effects on an antipsychotic) → exclude Wilson disease even if MASLD fits: ceruloplasmin, 24-h urine copper, slit-lamp exam for Kayser–Fleischer rings, neurology; brain MRI if the neuro exam is abnormal. A normal ceruloplasmin does not exclude Wilson (AASLD 2022)."
         }
       ],
-      "q": "Does metabolic dysfunction-associated steatotic liver disease (MASLD) fit?",
       "hint": "Several fit? Take the top one, and act on every line that fits.",
       "options": [
         {
@@ -1442,7 +1411,7 @@
     },
     {
       "id": "teen_tiers",
-      "h": "If still raised · tiers",
+      "h": "If still raised — what does tier 1 show?",
       "notes": [
         {
           "text": "3–6-month rule: finish tiers 1–2 within 3–6 months of the first abnormal result. Over 6 months = chronic. Full evaluation within 12 months."
@@ -1464,7 +1433,6 @@
           "text": "Celiac disease — tTG-IgA with total IgA"
         }
       ],
-      "q": "Tier 1 result?",
       "options": [
         {
           "label": "Tier 1 unrevealing, rise persists",
@@ -1483,8 +1451,7 @@
     },
     {
       "id": "teen_tier2",
-      "h": "After tier 2",
-      "q": "Tier 2 result?",
+      "h": "What does tier 2 show?",
       "options": [
         {
           "label": "Tier 2 unrevealing",
@@ -1509,8 +1476,7 @@
     },
     {
       "id": "teen_tier3",
-      "h": "After tier 3",
-      "q": "Where does it stand?",
+      "h": "After tier 3 — where does it stand?",
       "options": [
         {
           "label": "Still unexplained",

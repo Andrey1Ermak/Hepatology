@@ -5,7 +5,6 @@
     {
       "id": "sick",
       "h": "Is the child sick?",
-      "q": "Any of these now?",
       "hint": "Several fit? Take the top one, and act on every line that fits.",
       "options": [
         {
@@ -85,7 +84,7 @@
     },
     {
       "id": "isolated",
-      "h": "Is it really isolated?",
+      "h": "Is it really isolated — what else is abnormal?",
       "notes": [
         {
           "text": "Isolated AST: AST above the lab's range for age, ALT normal.",
@@ -109,7 +108,6 @@
           "text": "Advanced liver disease — AST above ALT with low platelets or a large spleen"
         }
       ],
-      "q": "What else is abnormal?",
       "options": [
         {
           "label": "ALT also raised",
@@ -146,17 +144,16 @@
     },
     {
       "id": "ck",
-      "h": "Muscle first: repeat with CK",
+      "h": "Muscle first — repeat AST with creatine kinase (CK): is CK raised?",
       "notes": [
         {
-          "text": "Read CK, LDH, CBC with reticulocytes, TSH and free T4 on the repeat (orders under \"Is it really isolated?\")."
+          "text": "Read CK, LDH, CBC with reticulocytes, TSH and free T4 on the repeat (orders at the step \"Is it really isolated — what else is abnormal?\")."
         },
         {
           "k": "dontmiss",
           "text": "Duchenne or Becker muscular dystrophy — boy with high AST: CK before any liver test"
         }
       ],
-      "q": "Creatine kinase (CK) on the repeat?",
       "options": [
         {
           "label": "CK raised",
@@ -181,7 +178,6 @@
           "text": "GLDH stays normal in muscular dystrophy and rises with true liver injury (Schomaker 2020) — useful where available."
         }
       ],
-      "q": "Which fits?",
       "options": [
         {
           "label": "High TSH, low free T4",
@@ -213,8 +209,7 @@
     },
     {
       "id": "ck_normal",
-      "h": "CK normal — what else?",
-      "q": "Which fits?",
+      "h": "CK normal — what else fits?",
       "options": [
         {
           "label": "High TSH, low free T4",
@@ -246,7 +241,7 @@
     },
     {
       "id": "macro",
-      "h": "Well child, AST alone → macro-AST",
+      "h": "Well child, AST alone — is it macro-AST?",
       "notes": [
         {
           "text": "Macro-AST: AST bound to immunoglobulin, too large to clear. Child well; ALT, CK and LDH normal."
@@ -260,7 +255,6 @@
           "text": "Macro-AST is harmless and often lifelong. Check the parents' AST — familial forms are common (Kulecka 2017)."
         }
       ],
-      "q": "PEG precipitation result?",
       "options": [
         {
           "label": "Macro-AST confirmed",

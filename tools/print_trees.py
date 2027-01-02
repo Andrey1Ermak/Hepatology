@@ -158,7 +158,6 @@ class Tree:
         stem = p + "│   "
         self.notes(stem, s.get("notes", []))
         self.orders(stem, s.get("orders", []))
-        self.line(stem, [run(s["q"], bold=True, italic=True, color=NAVY)], keep_next=True)
         if s.get("hint"):
             self.line(stem, [run(s["hint"], italic=True, color=MUTED, size=SZ - 1)])
         opts = s["options"]

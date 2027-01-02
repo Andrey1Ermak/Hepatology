@@ -4,7 +4,7 @@ import UIKit
 /// The algorithm as one dichotomous key (F-2026-12-04-7, D-2026-12-06-1):
 /// one card, one question at a time. Answered steps fold into a numbered
 /// trail ("1 · Is the child sick? — Well"), tap one to change that answer;
-/// the open step shows what to know, the question and its answers; an
+/// the open step shows its question, what to know and its answers; an
 /// answer that ends the path shows its outcome — action, card, calculator.
 /// Nothing branches sideways, so there are no boxes and arrows: the reader
 /// walks down one column, like keying out a plant.
@@ -15,6 +15,7 @@ struct DecisionKeyBlockView: View {
     var cardId: String? = nil
 
     @Environment(CardSession.self) private var session: CardSession?
+    @Environment(\.anatomyNumbering) private var numbering
     /// Index of the chosen answer at each step along the path.
     @State private var picks: [Int] = []
     @State private var didApplyInitialState = false
@@ -42,16 +43,23 @@ struct DecisionKeyBlockView: View {
         let trail = self.trail
         SectionCard(background: Color.hepCard, stripe: Color.hepNavy) {
             VStack(alignment: .leading, spacing: Spacing.m) {
-                HStack(alignment: .firstTextBaseline) {
-                    BlockHeading(text: heading)
-                    Spacer(minLength: Spacing.s)
-                    if !picks.isEmpty {
-                        Button("Start over") { choose(nil, at: 0) }
-                            .font(.hepTag)
-                            .foregroundStyle(Color.hepBlue)
-                            .frame(minHeight: 44)
-                            .contentShape(Rectangle())
-                            .buttonStyle(.plain)
+                // The card's only section needs no "I Algorithm" heading
+                // (F-2027-01-01-1); the row stays for "Start over".
+                let showsHeading = !numbering.hidesHeading(heading)
+                if showsHeading || !picks.isEmpty {
+                    HStack(alignment: .firstTextBaseline) {
+                        if showsHeading {
+                            BlockHeading(text: heading)
+                        }
+                        Spacer(minLength: Spacing.s)
+                        if !picks.isEmpty {
+                            Button("Start over") { choose(nil, at: 0) }
+                                .font(.hepTag)
+                                .foregroundStyle(Color.hepBlue)
+                                .frame(minHeight: 44)
+                                .contentShape(Rectangle())
+                                .buttonStyle(.plain)
+                        }
                     }
                 }
                 // Identity = step and chosen answer, so a row's folded or
@@ -90,6 +98,9 @@ struct DecisionKeyBlockView: View {
                 }
             }
         }
+        // VoiceOver still names the block when its heading is hidden (a
+        // shown heading already reads as the header).
+        .modifier(HiddenHeadingLabel(label: numbering.hidesHeading(heading) ? heading ?? "Algorithm" : nil))
         .animation(.easeOut(duration: 0.2), value: picks)
         .onAppear(perform: applyInitialState)
         // `-hepAge` (and any age set before this view) may land after onAppear.
@@ -141,6 +152,22 @@ struct DecisionKeyBlockView: View {
     }
 }
 
+/// Names the key block for VoiceOver when its visible heading is hidden
+/// (F-2027-01-01-1); with no label the block is left as it is.
+private struct HiddenHeadingLabel: ViewModifier {
+    let label: String?
+
+    func body(content: Content) -> some View {
+        if let label {
+            content
+                .accessibilityElement(children: .contain)
+                .accessibilityLabel(label)
+        } else {
+            content
+        }
+    }
+}
+
 /// A numbered disc — the key's step number, navy like the lessons' section marks.
 private struct StepNumber: View {
     let number: Int
@@ -160,7 +187,7 @@ private struct StepNumber: View {
     }
 }
 
-/// A step already answered: number, the step's name, the answer given.
+/// A step already answered: number, the step's question, the answer given.
 /// Tapping reopens the step.
 private struct AnsweredStepRow: View {
     let number: Int
@@ -176,6 +203,7 @@ private struct AnsweredStepRow: View {
                     Text(step.h)
                         .font(.hepCaption)
                         .foregroundStyle(Color.hepMuted)
+                        .fixedSize(horizontal: false, vertical: true)
                     Text(CardMarkup.attributedString(answer))
                         .font(.hepCaptionBold)
                         .foregroundStyle(Color.hepInk)
@@ -208,11 +236,13 @@ private struct OpenStepView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.s) {
+            // One line: number and the question (F-2027-01-01-2).
             HStack(alignment: .firstTextBaseline, spacing: Spacing.s) {
                 StepNumber(number: number)
                 Text(step.h)
                     .font(.hepSectionHeading)
                     .foregroundStyle(Color.hepNavy)
+                    .fixedSize(horizontal: false, vertical: true)
                     .accessibilityAddTraits(.isHeader)
             }
             if !step.notes.isEmpty {
@@ -221,15 +251,11 @@ private struct OpenStepView: View {
             if !step.orders.isEmpty {
                 KeyOrdersView(groups: step.orders, startsExpanded: isFirst)
             }
-            Text(CardMarkup.attributedString(step.q))
-                .font(.hepBodyEmphasis)
-                .foregroundStyle(Color.hepInk)
-                .fixedSize(horizontal: false, vertical: true)
-                .padding(.top, Spacing.xs)
             if let hint = step.hint {
                 Text(hint)
                     .font(.hepCitation)
                     .foregroundStyle(Color.hepMuted)
+                    .padding(.top, Spacing.xs)
             }
             VStack(spacing: Spacing.s) {
                 ForEach(Array(step.options.enumerated()), id: \.offset) { index, option in

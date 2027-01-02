@@ -234,7 +234,7 @@ def key_html(key, cards, calcs):
             f'<section class="kstep"><div class="stephead"><span class="num">{n}</span>'
             f'<span class="h">{esc(s["h"])}</span>{frm_html}</div>'
             f'{notes_html(s.get("notes", []), cards, calcs)}{orders_html(s.get("orders", []))}'
-            f'<div class="q">{esc(s["q"])}</div>{hint}{"".join(rows)}</section>'
+            f'{hint}{"".join(rows)}</section>'
         )
     return "".join(blocks)
 
@@ -279,7 +279,6 @@ ul.notes li.note.pitfall::before { content: "▲"; color: #D97A0B; }
 .orders { background: #DCE6F1; border-left: 2pt solid #1B355E; padding: 1pt 3pt 1pt 6pt; margin: 3pt 0 0; }
 .orders .otag { font-weight: 700; text-transform: uppercase; color: #1B355E; font-size: 90%; }
 .orders ul { margin: 0; padding-left: 10pt; }
-.q { font-weight: 700; font-style: italic; color: #1B355E; margin: 4pt 0 2pt; }
 .hint { font-style: italic; color: #555555; font-size: 7.4pt; margin-bottom: 2pt; }
 .opt { display: grid; grid-template-columns: 15pt 1fr; column-gap: 3pt; border-top: .5pt solid #D4D7DB; padding: 2.5pt 0; }
 .letter { font-weight: 700; color: #1B355E; font-variant-numeric: tabular-nums; }

@@ -4,8 +4,7 @@
   "steps": [
     {
       "id": "age",
-      "h": "Age",
-      "q": "How old is the infant?",
+      "h": "How old is the infant?",
       "options": [
         {
           "label": "Under 2 weeks",
@@ -22,7 +21,6 @@
     {
       "id": "early_sick",
       "h": "Is the newborn sick or bleeding?",
-      "q": "Any of these now?",
       "hint": "Several fit? Take the top one, and act on every line that fits.",
       "options": [
         {
@@ -106,14 +104,13 @@
     },
     {
       "id": "early_stool",
-      "h": "Look at the stool and urine",
+      "h": "What color are the stool and urine?",
       "notes": [
         {
           "text": "\"Stools look yellow\" from parents is not enough. Look at a diaper yourself; pallor can be intermittent and early atresia stools can be pigmented. Use a stool color card. Ask about stool and urine color at every visit.",
           "k": "pitfall"
         }
       ],
-      "q": "Stool and urine color?",
       "options": [
         {
           "label": "Pale, clay-colored or white stools, or dark urine that stains the diaper — whatever the numbers",
@@ -151,7 +148,7 @@
     },
     {
       "id": "early_direct",
-      "h": "Read the direct or conjugated value",
+      "h": "What is the direct or conjugated bilirubin?",
       "notes": [
         {
           "text": "Look up every bilirubin drawn since birth. A direct or conjugated value is often reported beside the total and never read."
@@ -188,7 +185,6 @@
           "k": "pearl"
         }
       ],
-      "q": "Direct or conjugated bilirubin?",
       "options": [
         {
           "label": "Direct or conjugated ≥ 1.0 mg/dL (17 µmol/L), at any total",
@@ -236,7 +232,7 @@
     },
     {
       "id": "early_unconj",
-      "h": "Unconjugated in the first 2 weeks",
+      "h": "Unconjugated in the first 2 weeks — which fits?",
       "notes": [
         {
           "text": "Total bilirubin against the AAP 2022 phototherapy and escalation thresholds for gestational age and risk factors — neonatal team."
@@ -252,7 +248,6 @@
           "text": "Review the newborn screen result (thyroid, galactosemia)."
         }
       ],
-      "q": "Which fits?",
       "hint": "Several fit? Take the top one, and act on every line that fits.",
       "options": [
         {
@@ -283,7 +278,6 @@
     {
       "id": "late_sick",
       "h": "Is the infant sick or bleeding?",
-      "q": "Any of these now?",
       "hint": "Several fit? Take the top one, and act on every line that fits.",
       "options": [
         {
@@ -351,7 +345,7 @@
     },
     {
       "id": "late_fraction",
-      "h": "Fractionate every jaundiced infant",
+      "h": "Fractionate every jaundiced infant — what color are the stool and urine?",
       "notes": [
         {
           "text": "Still jaundiced at 2 weeks or later — breastfed or formula-fed — measure total and direct (or conjugated) bilirubin today. Do not wait for 3–4 weeks.",
@@ -374,7 +368,6 @@
           "k": "pitfall"
         }
       ],
-      "q": "Stool and urine color?",
       "options": [
         {
           "label": "Pale, clay-colored or white stools, or dark urine that stains the diaper — whatever the numbers",
@@ -422,7 +415,7 @@
     },
     {
       "id": "late_direct",
-      "h": "Conjugated or not?",
+      "h": "Conjugated or not — what is the direct or conjugated bilirubin?",
       "notes": [
         {
           "text": "Never divide. A direct bilirubin of 1.4 mg/dL on a total of 12 is a ratio of 0.12 — and still cholestasis.",
@@ -453,7 +446,6 @@
           "k": "pearl"
         }
       ],
-      "q": "Direct or conjugated bilirubin?",
       "options": [
         {
           "label": "Direct or conjugated ≥ 1.0 mg/dL (17 µmol/L), at any total",
@@ -510,7 +502,7 @@
     },
     {
       "id": "late_unconj",
-      "h": "Prolonged unconjugated jaundice",
+      "h": "Prolonged unconjugated jaundice — which fits?",
       "notes": [
         {
           "text": "Review the newborn screen (hypothyroidism, galactosemia) and check TSH and free T4 (NASPGHAN/ESPGHAN 2017)."
@@ -527,7 +519,6 @@
           "k": "dontmiss"
         }
       ],
-      "q": "Which fits?",
       "hint": "Several fit? Take the top one, and act on every line that fits.",
       "options": [
         {

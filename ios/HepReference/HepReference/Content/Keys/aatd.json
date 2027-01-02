@@ -4,8 +4,7 @@
   "steps": [
     {
       "id": "age",
-      "h": "Age",
-      "q": "How old is the child?",
+      "h": "How old is the child?",
       "options": [
         {
           "label": "0–28 days",
@@ -38,7 +37,6 @@
           "text": "Alpha-1 antitrypsin deficiency (AATD) in an infant usually means cholestasis. Treat bleeding, liver failure and sepsis first — the genotype can wait an hour, vitamin K cannot."
         }
       ],
-      "q": "Any of these now?",
       "hint": "Several fit? Take the top one, and act on every line that fits.",
       "options": [
         {
@@ -139,7 +137,6 @@
           "text": "Most children with AATD look well. Portal hypertension is often silent: few symptoms, normal growth and liver tests that overlap with mild disease (Childhood Liver Disease Research Network, ChiLDReN; Teckman 2015)."
         }
       ],
-      "q": "Any of these now?",
       "hint": "Several fit? Take the top one, and act on every line that fits.",
       "options": [
         {
@@ -232,7 +229,6 @@
           ]
         }
       ],
-      "q": "Which fits?",
       "hint": "Take the top one that fits.",
       "options": [
         {
@@ -359,7 +355,6 @@
           "text": "A normal ALT does not exclude fibrosis in AATD: raised enzymes are found in only 10–15% of Pi*ZZ adults (EASL 2024), and in children chemistries alone could not identify portal hypertension (Teckman 2015)."
         }
       ],
-      "q": "Which fits?",
       "hint": "Take the top one that fits.",
       "options": [
         {
@@ -424,14 +419,13 @@
     },
     {
       "id": "discordant",
-      "h": "Level and type disagree",
+      "h": "AAT level and Pi type disagree — what explains it?",
       "notes": [
         {
           "k": "pearl",
           "text": "Three windows: the level reflects gene dose and inflammation; the phenotype shows whatever protein circulates; the genotype reads only DNA (lesson 06-02)."
         }
       ],
-      "q": "What explains it?",
       "hint": "Take the top one that fits.",
       "options": [
         {
@@ -498,7 +492,6 @@
           ]
         }
       ],
-      "q": "Which fits?",
       "hint": "Take the top one that fits.",
       "options": [
         {
@@ -571,7 +564,6 @@
           "text": "Test relatives by DNA genotype, not by level alone: the level rises with inflammation, and family testing is warranted even above 110 mg/dL (EASL 2024). Pregnancy and estrogen also raise it (expert opinion)."
         }
       ],
-      "q": "Which relative?",
       "hint": "Go through each that applies.",
       "options": [
         {

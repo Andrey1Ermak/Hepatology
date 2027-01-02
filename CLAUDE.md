@@ -124,7 +124,7 @@ tools/screenshot.sh reports/shots/YYYY-MM-DD-<что>.png    # запускае�
 | 9 | **Test yourself** | `case` | Learn |
 | 10 | **Links** | формируется автоматически (next / refs / calcs / study / linked from) | — |
 
-Строки 1–3 объединены в один блок по Feedback F-2026-12-04-5/-7 и F-2026-12-06-1 (D-2026-12-12-1): отдельных Red flags и Age больше нет. Номера в столбце # — позиции §3.3 в коде (`ContentGate.Section`, `CardAnatomy`); на экране разделы нумеруются подряд по показанным (I, II, III…). Замороженный откат (`note` Red flags → `age_switch` → `pathway` у 10 первых карточек, флаг `showsDecisionKeys`) удалён на аудите v0.2 (D-2026-12-25-1); связи старых путей закреплены тестом `testDecisionKeyKeepsEveryRemovedPathwayLink`. Все карточки — **только с ключом**; шлюз запрещает Red flags, `age_switch` и `pathway` рядом с ключом.
+Строки 1–3 объединены в один блок по Feedback F-2026-12-04-5/-7 и F-2026-12-06-1 (D-2026-12-12-1): отдельных Red flags и Age больше нет. Номера в столбце # — позиции §3.3 в коде (`ContentGate.Section`, `CardAnatomy`); на экране разделы нумеруются подряд по показанным (I, II, III…); если на карточке показан один раздел (только ключ), у него нет ни заголовка «Algorithm», ни номера (F-2027-01-01-1; `h` в JSON остаётся для шлюза и печати, VoiceOver называет блок «Algorithm»). Замороженный откат (`note` Red flags → `age_switch` → `pathway` у 10 первых карточек, флаг `showsDecisionKeys`) удалён на аудите v0.2 (D-2026-12-25-1); связи старых путей закреплены тестом `testDecisionKeyKeepsEveryRemovedPathwayLink`. Все карточки — **только с ключом**; шлюз запрещает Red flags, `age_switch` и `pathway` рядом с ключом.
 
 Справочные карточки (A–G) свободнее по структуре, но всегда с источниками и датой проверки. Блоки слоя *Learn* скрываются в режиме *Duty* (появится в день 46).
 
@@ -346,12 +346,12 @@ ID неизменны: на них держатся все ссылки. Наз�
 ```json
 {"id": "kasai_fever", "start": "sick", "steps": [
   {"id": "sick", "h": "Is the child sick?", "notes": [{"k": "crit", "text": "…"}],
-   "q": "Any of these now?", "hint": "Several fit? Take the top one, and act on every line that fits.",
+   "hint": "Several fit? Take the top one, and act on every line that fits.",
    "options": [
      {"label": "…", "out": {"kind": "picu", "text": "Emergency department now: …", "link_card_id": "…", "link_label": "…"}},
      {"label": "Well — none of these", "next": "fever"}]}]}
 ```
-- Шаг: `id`, `h` (признак), `notes?` (`{k, text, link_*?}` — что знать до выбора), `q`, `hint?`, `options`. Ответ: `label` + `next` (следующий шаг) и/или `out` (исход: `kind` = dc/step/floor/picu, `text`, `notes?`, `link_card_id?`/`link_calc_id?`, `link_label?`); `age` у ответов стартового шага — выбор возраста.
+- Шаг: `id`, `h` — **один вопрос** шага, понятный сам по себе и в свёрнутом виде («Prolonged unconjugated jaundice — which fits?»), оканчивается «?»; отдельного `q` нет (F-2027-01-01-2, шлюз `testEveryKeyStepIsOneQuestion`); `notes?` (`{k, text, link_*?}` — что знать до выбора), `hint?`, `options`. На экране: номер и вопрос → заметки и назначения → подсказка → ответы; условие, срок или порядок действий не теряются — остаются в вопросе или уходят в заметку шага. Ответ: `label` + `next` (следующий шаг) и/или `out` (исход: `kind` = dc/step/floor/picu, `text`, `notes?`, `link_card_id?`/`link_calc_id?`, `link_label?`); `age` у ответов стартового шага — выбор возраста.
 - **Назначения и заметки в ключе** (F-2026-12-12-1…3, D-2026-12-13-2): у шага и у `out` — необязательное `orders` (`[{label, items}]`, схема групп `workup`; в приложении — свёрнутое «Orders · N» с Copy и сводка «Orders so far» по пройденному пути). `notes[].k`: `crit`/`warn`/`info` — плашки; `dontmiss` — «не пропустить» (цвет `urg`); `pitfall` — ловушка, видна всегда; `pearl` — жемчужина, свёрнута под «Pearls · N». Карточка, у которой First contact, Don't miss и Pearls перенесены в ключ, хранит их старый текст в `HepReferenceTests/FoldedSectionsFixture.swift` (тест сохранности `FoldedSectionsTests`); только такие карточки могут быть без этих блоков. Перенесены: ast_isolated, alt_elevated, alp_isolated, ggt_isolated, inr_prolonged, unconj_bili, neo_jaundice; остальные 3 (chol_0_3m, chol_preterm_pn, kasai_fever) — задача бэклога.
 - Ключ на карточке: блок `{"t": "key", "h": "Algorithm", "key_id": "<id>"}`. Проверки — `DecisionKey.faults` и `ContentIntegrityTests` (достижимость, нет тупиков, ссылки, «sick»-шаг первым).
 
@@ -615,7 +615,7 @@ ID неизменны: на них держатся все ссылки. Наз�
 ### 12.3. Компоненты
 - **Шапка карточки:** надзаголовок (бейдж `maroon` с римским номером или категорией + текст `blue` капслоком) → заголовок `hepTitle` `navy` → **двойная линейка** (2 pt `ink` + 0.5 pt `ink`, зазор 2 pt). Строка источников, бейдж статуса и возрастные плашки скрыты флагами (F-2026-12-12-5); источники и «Checked MM/YYYY» — одной строкой `hepCitation` под тонкой линией в самом низу карточки (`CardSourcesFooter`). Фиксированная шапка растёт с Dynamic Type только до AX1 (D-2026-12-13-4).
 - **Блок-секция:** скругление `Radius.medium`, заливка tint-цветом смысла блока (нейтральный блок — `surface`, справочная заметка — `infoTint`), **верхняя полоса 4 pt** насыщенного цвета (red flags — crit, first contact — info/navy, don't miss — urg, нейтральное — navy), мягкая тень, без обводки. Вложенные в уже размеченный раздел нейтральные панели полосы не получают. Заголовок `hepSectionHeading` `ink`, пункты — квадратные маркеры `▪`.
-- **Нумерация разделов** анатомии карточки римскими цифрами, как разделы уроков, подряд по показанным разделам: I Algorithm · II First contact · III Don't miss · IV Why · V Pearls (Guidelines и Test yourself пока скрыты флагами, D-2026-12-05-1).
+- **Нумерация разделов** анатомии карточки римскими цифрами, как разделы уроков, подряд по показанным разделам: I Algorithm · II First contact · III Don't miss · IV Why · V Pearls (Guidelines и Test yourself пока скрыты флагами, D-2026-12-05-1). Один показанный раздел (карточка только с ключом) не нумеруется и не получает заголовка (F-2027-01-01-1).
 - **Таблицы:** шапка `navy` с жирным текстом `onSolid`, строки — зебра `surface`/`background`, первая колонка жирная. Ячейка вердикта — сплошная заливка цветом вердикта, `hepTag` цветом `onSolid` (на `urg`/`gap` — `onBright`) по центру.
 - **Стат-карточка** (пороги, ключевые числа): `surface`, верхняя полоса цветом смысла, большое число `hepMetric` `navy`, подпись `muted`.
 - **Итоговая строка** блока — `hepTakeaway`; **источники** — `hepCitation` под тонкой линией.

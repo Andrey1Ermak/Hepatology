@@ -11,7 +11,6 @@
           "k": "crit"
         }
       ],
-      "q": "Any of these now?",
       "hint": "Several fit? Take the top one, and act on every line that fits.",
       "options": [
         {
@@ -56,7 +55,7 @@
     },
     {
       "id": "bard",
-      "h": "Could this be cholangitis?",
+      "h": "Could this be cholangitis — how many from A and from B?",
       "notes": [
         {
           "text": "A · Clinical: fever without another source, or shivering; paler stools; new or deeper jaundice; abdominal discomfort — vomiting, poor feeding, irritability."
@@ -73,7 +72,6 @@
           "k": "warn"
         }
       ],
-      "q": "How many from A and from B?",
       "hint": "Take the top one that fits.",
       "options": [
         {
@@ -110,7 +108,7 @@
     },
     {
       "id": "first_hour",
-      "h": "First hour",
+      "h": "First hour — empiric antibiotics: stable or septic?",
       "notes": [
         {
           "text": "Blood culture before the first dose — 2 sets if you can; culture the line too if there is one."
@@ -140,7 +138,6 @@
           "k": "info"
         }
       ],
-      "q": "Which empiric antibiotic?",
       "options": [
         {
           "label": "Stable, first episode or breakthrough",
@@ -174,8 +171,7 @@
     },
     {
       "id": "response",
-      "h": "Culture and response",
-      "q": "At 72 hours?",
+      "h": "At 72 hours — what do the culture and response show?",
       "hint": "Several fit? Take the top one, and act on every line that fits.",
       "options": [
         {
@@ -201,7 +197,7 @@
     },
     {
       "id": "after",
-      "h": "After the episode",
+      "h": "After the cholangitis course — which fits?",
       "notes": [
         {
           "text": "Complete the course: 10–14 days if suspected, 14–21 days if confirmed (BARD Delphi, first year). Give it IV — no data support an early oral switch (lesson 03-07)."
@@ -211,7 +207,6 @@
           "k": "info"
         }
       ],
-      "q": "After the course?",
       "hint": "Take the top one that fits.",
       "options": [
         {

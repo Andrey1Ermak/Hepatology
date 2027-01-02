@@ -31,11 +31,17 @@ enum CardAnatomy {
 /// Which numeral each anatomy section carries on one card. Numbers run
 /// I, II, III… over the sections the card actually shows, in display order,
 /// with no gaps: a card without an Age switch, or with Guidelines hidden,
-/// simply has fewer numbers (F-2026-12-04-6, D-2026-12-05-2). The empty
+/// simply has fewer numbers (F-2026-12-04-6, D-2026-12-05-2). A card with
+/// one section numbers nothing (F-2027-01-01-1). The empty
 /// numbering — reference cards, any view outside a card — numbers nothing.
 struct AnatomyNumbering: Equatable {
     /// Canonical section title → numeral.
     private(set) var numerals: [String: String] = [:]
+    /// The card's only anatomy section, when it shows just one (an
+    /// algorithm card whose sections all live in the key): it is neither
+    /// numbered nor headed — "I Algorithm" alone says nothing
+    /// (F-2027-01-01-1).
+    private(set) var soleSection: String?
 
     init() {}
 
@@ -48,6 +54,10 @@ struct AnatomyNumbering: Equatable {
             else { continue }
             numerals[section] = numeral
         }
+        if numerals.count == 1 {
+            soleSection = numerals.keys.first
+            numerals = [:]
+        }
     }
 
     /// The numbering of a card as shown: algorithm cards only, hidden
@@ -55,6 +65,12 @@ struct AnatomyNumbering: Equatable {
     init(card: Card) {
         guard card.cat != .ref else { self.init(); return }
         self.init(headings: card.shownBlocks.map(\.displayHeading))
+    }
+
+    /// Whether a heading names the card's only section, and so is not shown.
+    func hidesHeading(_ heading: String?) -> Bool {
+        guard let soleSection else { return false }
+        return CardAnatomy.section(named: heading) == soleSection
     }
 
     /// The numeral for a heading that names a numbered section; `nil` otherwise.

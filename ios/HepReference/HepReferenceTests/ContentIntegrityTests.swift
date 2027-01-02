@@ -174,10 +174,19 @@ final class ContentIntegrityTests: XCTestCase {
             let shown = card.shownBlocks.map(\.displayHeading)
                 .compactMap { CardAnatomy.section(named: $0) }
             XCTAssertEqual(Set(shown).count, shown.count, "\(card.id): a section is shown twice")
+            XCTAssertFalse(shown.isEmpty, "\(card.id): no anatomy section")
+            // F-2027-01-01-1: a lone section (the key) is neither numbered
+            // nor headed.
+            if shown.count == 1 {
+                XCTAssertTrue(numbering.numerals.isEmpty, "\(card.id): its only section is numbered")
+                XCTAssertEqual(numbering.soleSection, shown.first, "\(card.id): lone section not recognized")
+                XCTAssertTrue(numbering.hidesHeading(shown.first), "\(card.id): lone section still headed")
+                continue
+            }
+            XCTAssertNil(numbering.soleSection, "\(card.id): several sections, yet one is treated as alone")
             let numerals = shown.map { numbering.numeral(for: $0) }
             let expected = (0..<shown.count).map { RomanNumeral.string($0 + 1) }
             XCTAssertEqual(numerals, expected, "\(card.id): section numbers are not I, II, III… without gaps")
-            XCTAssertFalse(shown.isEmpty, "\(card.id): no numbered section")
             // Independent of the numbering code: shown sections follow the
             // §3.3 order, so numeral I always lands on the first section.
             let order = shown.compactMap { CardAnatomy.sections.firstIndex(of: $0) }
@@ -490,6 +499,23 @@ final class ContentIntegrityTests: XCTestCase {
             XCTAssertEqual(key.faults, [], "\(key.id): unsound key")
             XCTAssertEqual(owners.filter { $0.0 == key.id }.count, 1, "\(key.id): shown by \(owners.filter { $0.0 == key.id }.count) cards, expected 1")
             XCTAssertEqual(url.deletingPathExtension().lastPathComponent, key.id, "\(url.lastPathComponent): id differs from file name")
+        }
+    }
+
+    /// F-2027-01-01-2: a step is one question beside its number — `h` is
+    /// that question, ends in "?", is not blank, and no step keeps the old
+    /// separate `q` line (the app no longer shows it, so its words would
+    /// silently vanish).
+    func testEveryKeyStepIsOneQuestion() throws {
+        for url in jsonFiles("Keys") {
+            let raw = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
+            let steps = try XCTUnwrap(raw["steps"] as? [[String: Any]], url.lastPathComponent)
+            for step in steps {
+                let id = step["id"] as? String ?? "?"
+                XCTAssertNil(step["q"], "\(url.lastPathComponent) · \(id): separate \"q\" line — fold it into \"h\"")
+                let h = (step["h"] as? String ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+                XCTAssertTrue(h.hasSuffix("?"), "\(url.lastPathComponent) · \(id): \"\(h)\" is not a question")
+            }
         }
     }
 

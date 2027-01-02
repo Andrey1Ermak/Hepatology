@@ -11,7 +11,6 @@
           "k": "warn"
         }
       ],
-      "q": "Any of these now?",
       "hint": "Several fit? Take the top one, and act on every line that fits.",
       "options": [
         {
@@ -146,7 +145,7 @@
     },
     {
       "id": "clues",
-      "h": "Day-1 exclusions and clues",
+      "h": "Day-1 exclusions — any clue to a cause?",
       "notes": [
         {
           "text": "Day-1 exclusions in every infant:",
@@ -175,7 +174,6 @@
           "link_label": "Fat-soluble vitamin dosing"
         }
       ],
-      "q": "Any clue to a cause?",
       "hint": "Several fit? Act on every line that fits — atresia runs in parallel whatever you pick.",
       "options": [
         {
@@ -227,7 +225,7 @@
     },
     {
       "id": "stool",
-      "h": "Stool first — atresia runs in parallel",
+      "h": "Stool first — what are the stool color and direct bilirubin?",
       "notes": [
         {
           "text": "Open a diaper and look yourself; use a stool color card. Pallor can come and go, and early atresia stools can look pigmented."
@@ -236,9 +234,11 @@
           "text": "Cholestasis: direct or conjugated bilirubin ≥ 1.0 mg/dL.",
           "link_calc_id": "c_conj_bili",
           "link_label": "Conjugated bilirubin: cholestasis?"
+        },
+        {
+          "text": "The atresia workup runs in parallel with the day-1 exclusions, not after them."
         }
       ],
-      "q": "Stool color and direct bilirubin?",
       "hint": "Take the top one that fits.",
       "options": [
         {
@@ -282,8 +282,11 @@
     },
     {
       "id": "parallel",
-      "h": "Parallel, not serial — within 1–2 days",
+      "h": "Results in hand — how likely is atresia?",
       "notes": [
+        {
+          "text": "Parallel, not serial: send all of these within 1–2 days."
+        },
         {
           "text": "INR and parenteral vitamin K before any invasive step."
         },
@@ -310,7 +313,6 @@
           "link_label": "Genetic Testing"
         }
       ],
-      "q": "Results in hand — how likely is atresia?",
       "hint": "Take the top one that fits.",
       "options": [
         {
@@ -358,14 +360,13 @@
     },
     {
       "id": "late",
-      "h": "Older than 90 days",
+      "h": "Older than 90 days — is the liver compensated?",
       "notes": [
         {
           "text": "No age is too late for a Kasai if the liver is compensated: native-liver survival at 4 years was 23% after 90 days (Schreiber 2007).",
           "k": "warn"
         }
       ],
-      "q": "Is the liver compensated?",
       "hint": "Take the top one that fits.",
       "options": [
         {
@@ -389,14 +390,13 @@
     },
     {
       "id": "biopsy",
-      "h": "Biopsy read",
+      "h": "What do the biopsy and course show?",
       "notes": [
         {
           "text": "Older than 90 days: check compensation before any Kasai — ascites, INR not correcting or established cirrhosis → transplant-center assessment first (expert opinion).",
           "k": "warn"
         }
       ],
-      "q": "Biopsy and course?",
       "hint": "Take the top one that fits.",
       "options": [
         {
@@ -417,7 +417,7 @@
     },
     {
       "id": "other",
-      "h": "Atresia unlikely — name the cause",
+      "h": "Atresia unlikely — is another cause found, or do the stools turn pale?",
       "notes": [
         {
           "text": "Low GGT: PFIC, bile acid synthesis defect (treatable) — urine bile acids before UDCA.",
@@ -437,7 +437,6 @@
           "k": "warn"
         }
       ],
-      "q": "Where does it stand?",
       "hint": "Take the top one that fits.",
       "options": [
         {
@@ -460,7 +459,7 @@
     },
     {
       "id": "after",
-      "h": "After the Kasai",
+      "h": "After the Kasai — what does follow-up show?",
       "notes": [
         {
           "text": "Track total bilirubin monthly for 3 months: below 2 mg/dL within 3 months means bile drainage (Superina 2011; Shneider 2016)."
@@ -471,7 +470,6 @@
           "link_label": "Fat-soluble vitamin dosing"
         }
       ],
-      "q": "On follow-up?",
       "hint": "Several fit? Take the top one, and act on every line that fits.",
       "options": [
         {

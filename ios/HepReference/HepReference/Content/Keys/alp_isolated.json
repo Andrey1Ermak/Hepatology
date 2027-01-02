@@ -5,7 +5,6 @@
     {
       "id": "sick",
       "h": "Is the child sick?",
-      "q": "Any of these now?",
       "hint": "Several fit? Take the top one, and act on every line that fits.",
       "options": [
         {
@@ -104,7 +103,7 @@
     },
     {
       "id": "level",
-      "h": "Is ALP normal for age and sex?",
+      "h": "Is ALP normal, low or high for age and sex?",
       "notes": [
         {
           "k": "pitfall",
@@ -132,7 +131,6 @@
           "text": "Preterm infant in the NICU: a high ALP with low phosphate is metabolic bone disease of prematurity — outside this card; follow neonatology."
         }
       ],
-      "q": "ALP against the range for age and sex?",
       "options": [
         {
           "label": "Within the range for age and sex",
@@ -153,7 +151,7 @@
     },
     {
       "id": "source",
-      "h": "Liver or bone? Check GGT",
+      "h": "Liver or bone — what do GGT, ALT and bilirubin on the same panel show?",
       "notes": [
         {
           "text": "GGT is not made by bone: a raised GGT usually means the ALP is from the liver."
@@ -175,7 +173,6 @@
           "text": "Cholestatic liver disease — raised GGT means liver"
         }
       ],
-      "q": "GGT, ALT and bilirubin on the same panel?",
       "hint": "Several fit? Take the top one.",
       "options": [
         {
@@ -257,8 +254,7 @@
     },
     {
       "id": "iso",
-      "h": "Borderline GGT: ALP isoenzymes",
-      "q": "Which fraction is raised?",
+      "h": "Borderline GGT — which ALP isoenzyme fraction is raised?",
       "options": [
         {
           "label": "Bone and liver fractions both raised; child well, ALT and bilirubin normal",
@@ -289,7 +285,7 @@
     },
     {
       "id": "bone",
-      "h": "Bone: rickets, tumor, endocrine",
+      "h": "Bone — what did the tests and exam show: rickets, tumor or endocrine?",
       "notes": [
         {
           "text": "Examine: wide wrists, bowed legs, rachitic rosary, bone pain, limp, swelling."
@@ -307,7 +303,6 @@
           "text": "Rickets with a normal vitamin D is not nutritional rickets — see the low-phosphate line."
         }
       ],
-      "q": "What did the tests and exam show?",
       "hint": "Several fit? Take the top one, and act on every line that fits.",
       "options": [
         {
@@ -444,8 +439,7 @@
     },
     {
       "id": "well",
-      "h": "Well child, ALP alone",
-      "q": "Age?",
+      "h": "Well child, ALP alone — how old?",
       "options": [
         {
           "label": "Under 5 years",
@@ -459,7 +453,7 @@
     },
     {
       "id": "thi",
-      "h": "Under 5: transient hyperphosphatasemia?",
+      "h": "Under 5 — does transient hyperphosphatasemia fit?",
       "notes": [
         {
           "text": "Transient hyperphosphatasemia (THI): age < 5 years, no bone or liver disease, normal again within about 4 months. Often found during or after an intercurrent illness — a link, not a proven cause (Gualco 2013)."
@@ -473,7 +467,6 @@
           "text": "Well toddler, ALP in the thousands, everything else normal: THI. Repeat in 3–4 months, nothing else (Gualco 2013)."
         }
       ],
-      "q": "Which fits?",
       "options": [
         {
           "label": "First finding — well, exam normal: fits THI",
@@ -493,13 +486,12 @@
     },
     {
       "id": "older",
-      "h": "5 years and older",
+      "h": "5 years and older — which fits?",
       "notes": [
         {
           "text": "The pubertal growth spurt explains most. THI also occurs in older children and adults."
         }
       ],
-      "q": "Which fits?",
       "options": [
         {
           "label": "First finding, growing well, exam normal",
@@ -524,7 +516,7 @@
     },
     {
       "id": "low",
-      "h": "ALP low for age",
+      "h": "ALP low for age — which fits?",
       "notes": [
         {
           "text": "Low ALP is abnormal. Repeat first — unless a line below needs action now: an EDTA or oxalate tube, or hemolysis, falsely lowers ALP.",
@@ -547,7 +539,6 @@
           "text": "Zinc deficiency — lowers ALP and can hide cholestasis"
         }
       ],
-      "q": "Which fits?",
       "hint": "Several fit? Take the top one, and act on every line that fits.",
       "options": [
         {

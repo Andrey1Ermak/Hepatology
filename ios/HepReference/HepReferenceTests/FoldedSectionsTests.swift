@@ -46,7 +46,7 @@ final class FoldedSectionsTests: XCTestCase {
     private func corpus(_ keys: [DecisionKey]) -> String {
         keys.flatMap { key in
             key.steps.flatMap { step -> [String] in
-                var lines = [step.h, step.q] + (step.hint.map { [$0] } ?? []) + step.notes.map(\.text)
+                var lines = [step.h] + (step.hint.map { [$0] } ?? []) + step.notes.map(\.text)
                 lines += step.orders.flatMap { [$0.label] + $0.items }
                 for option in step.options {
                     lines.append(option.label)
@@ -175,9 +175,9 @@ final class FoldedSectionsTests: XCTestCase {
     func testOrdersAlongAPathMergeByLabelAndDropRepeats() throws {
         let json = #"""
         {"id":"x","start":"a","steps":[
-         {"id":"a","h":"A","q":"Q","orders":[{"label":"Blood","items":["INR","ALT"]}],
+         {"id":"a","h":"A","orders":[{"label":"Blood","items":["INR","ALT"]}],
           "options":[{"label":"go","next":"b","out":{"text":"Do","orders":[{"label":"Imaging","items":["Ultrasound"]}]}},{"label":"stop","out":{"text":"End"}}]},
-         {"id":"b","h":"B","q":"Q","orders":[{"label":"Blood","items":["ALT","CK"]}],
+         {"id":"b","h":"B","orders":[{"label":"Blood","items":["ALT","CK"]}],
           "options":[{"label":"x","out":{"text":"X","orders":[{"label":"If anemia","items":["ALT"]}]}},{"label":"y","out":{"text":"Y"}}]}]}
         """#
         let key = try JSONDecoder().decode(DecisionKey.self, from: Data(json.utf8))
@@ -192,7 +192,7 @@ final class FoldedSectionsTests: XCTestCase {
     func testEmptyOrderGroupIsAFault() throws {
         let json = #"""
         {"id":"x","start":"a","steps":[
-         {"id":"a","h":"A","q":"Q","orders":[{"label":"Blood","items":[]}],
+         {"id":"a","h":"A","orders":[{"label":"Blood","items":[]}],
           "options":[{"label":"x","out":{"text":"X"}},{"label":"y","out":{"text":"Y"}}]}]}
         """#
         let key = try JSONDecoder().decode(DecisionKey.self, from: Data(json.utf8))

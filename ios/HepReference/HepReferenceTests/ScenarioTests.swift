@@ -248,7 +248,7 @@ final class ScenarioTests: XCTestCase {
             .calc("c_kasai_clock"),
             .outcome("Pale, clay-colored or white stools · Call pediatric hepatology and surgery today"),
             .outcome("triangular cord, high GGT, high MMP-7 on a validated assay · Intraoperative cholangiogram, with Kasai",
-                     arm: "Parallel, not serial — within 1–2 days"),
+                     arm: "Results in hand — how likely is atresia?"),
         ]),
     ]
 
@@ -380,13 +380,13 @@ final class ScenarioTests: XCTestCase {
         """#.utf8))
         let key = try JSONDecoder().decode(DecisionKey.self, from: Data(#"""
         {"id":"k_a","start":"age","steps":[
-          {"id":"age","h":"Age","q":"?","options":[
+          {"id":"age","h":"Age","options":[
             {"label":"Newborn","age":"neo","next":"sick"},
             {"label":"Infant","age":"infant","out":{"kind":"step","text":"Infant outcome","link_calc_id":"c_kasai_clock"},"next":"stool"}]},
-          {"id":"sick","h":"Sick?","q":"?","options":[
+          {"id":"sick","h":"Sick?","options":[
             {"label":"Bleeding","out":{"kind":"picu","text":"Vitamin K now","link_card_id":"b"}},
             {"label":"Well","out":{"text":"Follow"}}]},
-          {"id":"stool","h":"Stool","q":"?","options":[
+          {"id":"stool","h":"Stool","options":[
             {"label":"Pale","out":{"kind":"step","text":"Call surgery today"}},
             {"label":"Pigmented","out":{"text":"Workup","notes":[{"text":"Norms","link_card_id":"ref_x"}]}}]}]}
         """#.utf8))

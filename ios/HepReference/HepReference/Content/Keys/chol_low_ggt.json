@@ -4,8 +4,7 @@
   "steps": [
     {
       "id": "age",
-      "h": "Age",
-      "q": "How old is the child?",
+      "h": "How old is the child?",
       "options": [
         {
           "label": "0–28 days",
@@ -38,7 +37,6 @@
           "text": "Conjugated (direct) bilirubin is raised but gamma-glutamyl transferase (GGT) is normal or low. That is not reassurance — it is the pattern of the secretion and synthesis defects. Treat liver failure, bleeding and low glucose first."
         }
       ],
-      "q": "Any of these now?",
       "hint": "Several fit? Take the top one, and act on every line that fits.",
       "options": [
         {
@@ -172,7 +170,7 @@
     },
     {
       "id": "infant_stool",
-      "h": "Stools first — atresia is still possible",
+      "h": "Stools first — atresia is still possible: what are they?",
       "notes": [
         {
           "k": "pitfall",
@@ -218,7 +216,6 @@
           ]
         }
       ],
-      "q": "Stools?",
       "hint": "Take the top one that fits.",
       "options": [
         {
@@ -247,7 +244,7 @@
     },
     {
       "id": "infant_sort",
-      "h": "Sort by bile acids and itch",
+      "h": "Serum bile acids and itch — which fits?",
       "notes": [
         {
           "text": "Fasting serum bile acids and itch, read together with GGT, sort the low-GGT infant (EASL 2024; lesson 05-07)."
@@ -261,7 +258,6 @@
           "text": "On UDCA, routine serum bile acid assays can read high: send urine bile acids whatever the serum level (expert opinion)."
         }
       ],
-      "q": "Serum bile acids and itch?",
       "hint": "Take the top one that fits.",
       "options": [
         {
@@ -347,7 +343,6 @@
           "text": "Beyond infancy, low-GGT cholestasis is usually episodic (BRIC), a late or mild PFIC, a drug, or not cholestasis at all (Dubin–Johnson, Rotor). Rule out liver failure and bleeding first."
         }
       ],
-      "q": "Any of these now?",
       "hint": "Several fit? Take the top one, and act on every line that fits.",
       "options": [
         {
@@ -408,7 +403,7 @@
     },
     {
       "id": "older_pattern",
-      "h": "What is the pattern?",
+      "h": "Which pattern fits best?",
       "notes": [
         {
           "k": "dontmiss",
@@ -434,7 +429,6 @@
           ]
         }
       ],
-      "q": "Which fits best?",
       "hint": "Take the top one that fits.",
       "options": [
         {
@@ -538,7 +532,7 @@
     },
     {
       "id": "care",
-      "h": "Every child with low-GGT cholestasis",
+      "h": "Every child with low-GGT cholestasis — what does follow-up show?",
       "notes": [
         {
           "text": "Fat-soluble vitamins A, D, E and K: levels and INR every 3–6 months, monthly if severely cholestatic (Mouzaki 2019).",
@@ -567,7 +561,6 @@
           ]
         }
       ],
-      "q": "On follow-up?",
       "hint": "Several fit? Take the top one, and act on every line that fits.",
       "options": [
         {

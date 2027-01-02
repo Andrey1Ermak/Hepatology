@@ -114,11 +114,11 @@ final class ContentGateTests: XCTestCase {
             try JSONDecoder().decode(DecisionKey.self, from: Data(#"{"id":"x","start":"s","steps":[\#(step)]}"#.utf8))
         }
         let full = try key(#"""
-        {"id":"s","h":"S","q":"Q","notes":[{"k":"dontmiss","text":"Sepsis"}],
+        {"id":"s","h":"S","notes":[{"k":"dontmiss","text":"Sepsis"}],
          "orders":[{"label":"Blood","items":["INR"]}],
          "options":[{"label":"A","out":{"text":"Act"}},{"label":"B","out":{"text":"Wait"}}]}
         """#)
-        let bare = try key(#"{"id":"s","h":"S","q":"Q","options":[{"label":"A","out":{"text":"Act"}},{"label":"B","out":{"text":"Wait"}}]}"#)
+        let bare = try key(#"{"id":"s","h":"S","options":[{"label":"A","out":{"text":"Act"}},{"label":"B","out":{"text":"Wait"}}]}"#)
         XCTAssertEqual(ContentGate.anatomyViolations(of: try card(blocks: keyOnly), keys: [full]), [])
         XCTAssertEqual(ContentGate.anatomyViolations(of: try card(blocks: keyOnly), keys: [bare]), [
             "x: no First contact block and no orders in the key",

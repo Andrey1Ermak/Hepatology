@@ -5,7 +5,6 @@
     {
       "id": "sick",
       "h": "Is the child sick?",
-      "q": "Any of these now?",
       "hint": "Several fit? Take the top one, and act on every line that fits.",
       "options": [
         {
@@ -66,7 +65,7 @@
     },
     {
       "id": "isolated",
-      "h": "Is it really isolated?",
+      "h": "Is it really isolated — what is ALT on the same panel?",
       "notes": [
         {
           "text": "Isolated GGT: GGT above the lab's range for age; ALT and bilirubin normal. ALP may be raised too.",
@@ -82,7 +81,6 @@
           "text": "Obese teen with \"isolated\" GGT: check ALT against 26 (boys) or 22 (girls) — if above, it is not isolated (AASLD 2025)."
         }
       ],
-      "q": "ALT on the same panel?",
       "options": [
         {
           "label": "ALT also raised",
@@ -110,7 +108,6 @@
           "text": "Drug-induced liver injury — once ALT or bilirubin rise"
         }
       ],
-      "q": "Which fits?",
       "hint": "Several fit? Take the top one.",
       "options": [
         {
@@ -165,13 +162,12 @@
     },
     {
       "id": "repeat",
-      "h": "Unexplained: repeat once",
+      "h": "Unexplained — what does one repeat show?",
       "notes": [
         {
           "text": "Repeat once, within 3 months (expert opinion)."
         }
       ],
-      "q": "On the repeat?",
       "orders": [
         {
           "label": "Repeat — confirm it is isolated",
@@ -198,7 +194,7 @@
     },
     {
       "id": "look",
-      "h": "Still raised: look for the cause",
+      "h": "Still raised — what did the search for a cause show?",
       "notes": [
         {
           "k": "dontmiss",
@@ -229,7 +225,6 @@
           "text": "A normal ultrasound does not exclude sclerosing cholangitis. MRCP is the test (ACG 2017; van Rheenen 2025)."
         }
       ],
-      "q": "What did it show?",
       "hint": "Several fit? Take the top one.",
       "orders": [
         {
@@ -282,7 +277,7 @@
     },
     {
       "id": "ibd",
-      "h": "Child with IBD",
+      "h": "Child with IBD — what is GGT?",
       "notes": [
         {
           "text": "Every child with IBD: check GGT every 3–6 months. PSC is often found this way (van Rheenen 2025)."
@@ -296,7 +291,6 @@
           "k": "info"
         }
       ],
-      "q": "GGT?",
       "options": [
         {
           "label": "GGT ≥ 2 × ULN, or rising",

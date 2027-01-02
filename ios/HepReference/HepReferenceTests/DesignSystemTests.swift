@@ -126,6 +126,23 @@ final class DesignSystemTests: XCTestCase {
         XCTAssertEqual(CardAnatomy.sections.count, 9)
     }
 
+    /// F-2027-01-01-1: a card that shows one anatomy section (the key
+    /// alone, beside unnumbered blocks) numbers nothing and hides that
+    /// heading; with two sections both are numbered and headed again.
+    func testLoneSectionIsNeitherNumberedNorHeaded() {
+        let lone = AnatomyNumbering(headings: ["Algorithm", "ALT norms for age", nil])
+        XCTAssertTrue(lone.numerals.isEmpty)
+        XCTAssertEqual(lone.soleSection, "Algorithm")
+        XCTAssertTrue(lone.hidesHeading("algorithm"))
+        XCTAssertFalse(lone.hidesHeading("ALT norms for age"))
+        XCTAssertFalse(lone.hidesHeading(nil))
+        let two = AnatomyNumbering(headings: ["Algorithm", "First contact"])
+        XCTAssertNil(two.soleSection)
+        XCTAssertFalse(two.hidesHeading("Algorithm"))
+        XCTAssertEqual(two.numeral(for: "Algorithm"), "I")
+        XCTAssertFalse(AnatomyNumbering().hidesHeading("Algorithm"))
+    }
+
     /// D-2026-12-05-1, F-2026-12-12-4: while Why, Guidelines and Test
     /// yourself are hidden, their blocks are not shown and take no number;
     /// a card with all nine sections then stops at VI.

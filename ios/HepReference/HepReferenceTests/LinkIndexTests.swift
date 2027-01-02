@@ -129,7 +129,7 @@ final class LinkIndexTests: XCTestCase {
     func testKeyLinksFeedNextRefsCalcsAndLinkedFrom() throws {
         let key = try JSONDecoder().decode(DecisionKey.self, from: Data(#"""
         {"id":"k_a","start":"s","steps":[
-          {"id":"s","h":"S","q":"?","notes":[{"k":"info","text":"Norms","link_card_id":"ref_norms"}],"options":[
+          {"id":"s","h":"S","notes":[{"k":"info","text":"Norms","link_card_id":"ref_norms"}],"options":[
             {"label":"INR high","out":{"kind":"picu","text":"See","link_card_id":"inr_prolonged","link_calc_id":"c_vitk_inr"}},
             {"label":"Well","out":{"text":"Follow","link_calc_id":"c_vitk_inr"}}]}]}
         """#.utf8))
